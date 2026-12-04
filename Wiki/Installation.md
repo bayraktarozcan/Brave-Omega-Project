@@ -14,7 +14,7 @@ Complete installation guide for Brave Omega v3.1.0.5 (runtime version detection;
 | Requirement | Minimum | Recommended |
 | ------------- | --------- | ------------- |
 | **Operating System** | Windows 11 26H2 (build 26300.9550) | Windows 11 26H2 (latest stable) |
-| **Brave Browser** | 1.91.x | Stable, Beta, or Nightly ([brave.com/download](https://brave.com/download)) |
+| **Brave Browser** | Any current build | Stable, Beta, or Nightly ([brave.com/download](https://brave.com/download)) |
 | **PowerShell** | 5.1 | PowerShell 7+ recommended (5.1+ built into Windows 11 also supported) |
 | **Privileges** | Administrator | Administrator |
 | **Disk Space** | 1 MB | 5 MB (for backups) |
@@ -290,7 +290,7 @@ Brave Omega v3.1.0.5 için tam kurulum kılavuzu (çalışma anında sürüm alg
 | Gereksinim | Minimum | Önerilen |
 | ------------ | --------- | ---------- |
 | **İşletim Sistemi** | Windows 11 26H2 (derleme 26300.9550) | Windows 11 26H2 (en güncel kararlı) |
-| **Brave Browser** | 1.91.x | Stable, Beta veya Nightly ([brave.com/download](https://brave.com/download)) |
+| **Brave Browser** | Güncel herhangi bir derleme | Stable, Beta veya Nightly ([brave.com/download](https://brave.com/download)) |
 | **PowerShell** | 5.1 | PowerShell 7+ önerilir (Windows 11 ile gelen 5.1+ da desteklenir) |
 | **Ayrıcalık** | Yönetici | Yönetici |
 | **Disk Alanı** | 1 MB | 5 MB (yedekler için) |
