@@ -225,7 +225,7 @@ Tier counts (v2.4.1.0): BraveOnly 24 / Essential 28 / Balanced 31 / Advanced 21 
 | **Policy Review** | ADMX diff on every Brave stable release |
 | **Breaking Change Notices** | Changelog migration notes for removed/renamed keys |
 | **Community Currency** | Version mismatches & new policies reviewed promptly |
-| **Stable Recommendation** | Always recommends latest stable Brave |
+| **Channel Coverage** | Stable, Beta, and Nightly detected; user-level preferences written to each installed channel |
 
 ---
 
@@ -439,7 +439,7 @@ Katman sayıları (v2.4.1.0): Brave Yalnız 24 / Temel 28 / Dengeli 31 / Gelişm
 | **Politika İncelemesi** | Her Brave kararlı sürümünde ADMX farkı |
 | **Kırıcı Değişiklik Bildirimleri** | Kaldırılan/yeniden adlandırılan anahtarlar için değişiklik günlüğü geçiş notları |
 | **Topluluk Güncelliği** | Sürüm uyuşmazlıkları ve yeni politikalar hızla incelenir |
-| **Kararlı Sürüm Önerisi** | Her zaman en güncel kararlı Brave'i önerir |
+| **Kanal Kapsamı** | Stable, Beta ve Nightly tespit edilir; kullanıcı düzeyi tercihler kurulu her kanala yazılır |
 
 ---
 

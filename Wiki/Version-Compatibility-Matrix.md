@@ -84,8 +84,9 @@ version mismatch. That is a runtime property, not a guarantee that every policy 
 every future browser build:
 
 - Brave and Chromium versions are detected at runtime
+- Brave Stable, Beta, and Nightly are detected as separate installations; the enterprise policy root is shared and every installed channel receives user-level preferences at its own HKCU data root
 - No release pins a browser version; Windows build requirements are stated separately
-- Policy validity is reviewed on every stable release; a new build is not behaviorally verified until that review is done
+- Policy definitions are reviewed against the Brave Stable ADMX package; a new build is not behaviorally verified until that review is done
 
 > **No ambiguity:** detection is automatic, but absolute compatibility is not guaranteed without the per-release review.
 
@@ -129,10 +130,12 @@ every future browser build:
 ### Quick Check (PowerShell)
 
 ```powershell
-# Get installed Brave version
-$bravePath = "${env:ProgramFiles}\BraveSoftware\Brave-Browser\Application\brave.exe"
-if (Test-Path $bravePath) {
-    (Get-Item $bravePath).VersionInfo.FileVersion
+# Get every installed Brave channel version
+foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nightly')) {
+    $bravePath = "${env:ProgramFiles}\BraveSoftware\$vendor\Application\brave.exe"
+    if (Test-Path $bravePath) {
+        "$vendor : $((Get-Item $bravePath).VersionInfo.FileVersion)"
+    }
 }
 ```
 
@@ -229,7 +232,7 @@ Before running, verify:
 - [ ] Chromium version matches
 - [ ] Windows 11 26H2 (recommended)
 - [ ] Administrator account available
-- [ ] Brave Browser is **latest stable** (not Beta/Nightly)
+- [ ] Brave Browser is **Stable, Beta, or Nightly**
 
 ---
 
@@ -327,8 +330,9 @@ Her Brave Omega V3 sürümü kurulu tarayıcıyı çalışma anında tespit eder
 sürümünde geçerli olduğu garantisi değildir:
 
 - Brave ve Chromium sürümleri çalışma anında tespit edilir
+- Brave Stable, Beta ve Nightly ayrı kurulumlar olarak tespit edilir; kurumsal politika kökü paylaşılır ve kurulu her kanal kullanıcı düzeyi tercihleri kendi HKCU veri kökünde alır
 - Hiçbir sürüm tarayıcı sürümüne sabitlenmez; Windows derleme gereksinimi ayrıca belirtilir
-- Politika geçerliliği her kararlı sürümde gözden geçirilir; yeni sürüm bu gözden geçirme yapılmadan davranışsal olarak doğrulanmış sayılmaz
+- Politika tanımları Brave Stable ADMX paketine göre gözden geçirilir; yeni sürüm bu gözden geçirme yapılmadan davranışsal olarak doğrulanmış sayılmaz
 
 > **Belirsizlik yok:** algılama otomatiktir, ancak sürüm başına gözden geçirme olmadan mutlak uyumluluk garanti edilmez.
 
@@ -372,10 +376,12 @@ sürümünde geçerli olduğu garantisi değildir:
 ### Hızlı Kontrol (PowerShell)
 
 ```powershell
-# Yüklü Brave sürümünü al
-$bravePath = "${env:ProgramFiles}\BraveSoftware\Brave-Browser\Application\brave.exe"
-if (Test-Path $bravePath) {
-    (Get-Item $bravePath).VersionInfo.FileVersion
+# Kurulu her Brave kanalının sürümünü al
+foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nightly')) {
+    $bravePath = "${env:ProgramFiles}\BraveSoftware\$vendor\Application\brave.exe"
+    if (Test-Path $bravePath) {
+        "$vendor : $((Get-Item $bravePath).VersionInfo.FileVersion)"
+    }
 }
 ```
 
@@ -473,7 +479,7 @@ if (Test-Path $bravePath) {
 - [ ] Chromium sürümü eşleşiyor
 - [ ] Windows 11 26H2 (önerilen)
 - [ ] Yönetici hesabı mevcut
-- [ ] Brave Browser **en güncel kararlı** sürüm (Beta/Nightly değil)
+- [ ] Brave Browser **Stable, Beta veya Nightly** sürümü
 
 ---
 

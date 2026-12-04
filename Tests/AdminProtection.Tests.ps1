@@ -19,7 +19,7 @@ Describe "Administrator protection compatibility" -Tag "Unit" {
 
     It "should detect Brave without environment user paths" {
         $content = Get-Content -Path $ScriptMain -Raw
-        $start = $content.IndexOf('function Get-BraveVersion')
+        $start = $content.IndexOf('function Get-BraveChannelName')
         $end = $content.IndexOf('STEP 0A', $start)
         $body = $content.Substring($start, $end - $start)
         ([regex]::Matches($body, '\$env:LOCALAPPDATA')).Count | Should -BeLessOrEqual 1

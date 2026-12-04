@@ -21,7 +21,7 @@
 > **Date:** 2026-11-11\
 > **Total unique policies:** 149 (150 declarations; one intentional Strict override)\
 > **Type distribution:** 120 DWord · 8 String · 20 MultiString · 1 ExpandString\
-> **Validated on:** runtime version detection (no pinned target); validity reviewed on every stable Brave release
+> **Validated on:** runtime version detection (no pinned target); Brave Stable, Beta, and Nightly supported; policy definitions reviewed against the Brave Stable ADMX package
 
 ---
 
@@ -258,7 +258,7 @@ All 25 BraveOnly policies are also applied on Linux through the managed JSON ins
 > **Tarih:** 2026-11-11\
 > **Toplam benzersiz politika:** 149 (150 tanım; bir kasıtlı Katı geçersiz kılma)\
 > **Tür dağılımı:** 120 DWord · 8 String · 20 MultiString · 1 ExpandString\
-> **Doğrulandı:** çalışma anında sürüm algılama (sabit hedef yok); geçerlilik her kararlı Brave sürümünde gözden geçirilir
+> **Doğrulandı:** çalışma anında sürüm algılama (sabit hedef yok); Brave Stable, Beta ve Nightly desteklenir; politika tanımları Brave Stable ADMX paketine göre gözden geçirilir
 
 ---
 

@@ -99,7 +99,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1"
 1. Check Brave version: `brave://version`
 2. Check [Compatibility Matrix](Version-Compatibility-Matrix) for your Brave Omega version
 3. If Brave newer than matrix: Check [Releases](https://github.com/bayraktarozcan/Brave-Omega-Project/releases) for updated Brave Omega
-4. If Brave older: Update Brave to latest stable
+4. If Brave older: Update Brave to the latest build of your channel
 
 > **Rule:** Always run Brave Omega version matching your installed Brave version.
 
@@ -353,7 +353,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1"
 1. Brave sürümünü kontrol edin: `brave://version`
 2. Brave Omega sürümünüz için [Uyumluluk Matrisi](Version-Compatibility-Matrix#-türkçe)'ni kontrol edin
 3. Brave matristen yeniyse: Güncellenmiş Brave Omega için [Sürümlere](https://github.com/bayraktarozcan/Brave-Omega-Project/releases) bakın
-4. Brave eskiyse: Brave'i en güncel kararlı sürüme güncelleyin
+4. Brave eskiyse: Brave'i kanalınızın en güncel derlemesine güncelleyin
 
 > **Kural:** Her zaman yüklü Brave sürümünüzle eşleşen Brave Omega sürümünü çalıştırın.
 

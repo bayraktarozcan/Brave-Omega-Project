@@ -14,12 +14,12 @@
 | Requirement | Detail |
 | ------------- | -------- |
 | **OS** | Windows 11 (latest stable 26H2 build recommended) |
-| **Browser** | **Brave Browser — latest stable** ([brave.com/download](https://brave.com/download)) |
+| **Browser** | **Brave Browser — Stable, Beta, or Nightly** ([brave.com/download](https://brave.com/download)) |
 | **PowerShell** | 5.1+ (included with Windows 11; PowerShell 7+ recommended) |
 | **Privileges** | **Administrator** (required for HKLM registry writes) |
 | **Execution Policy** | Handled automatically via `-ExecutionPolicy Bypass` flag |
 
-> ⚠️ **Always use the latest stable Brave release** before running. Verify at [brave.com/latest](https://brave.com/latest).
+> ℹ️ **Stable, Beta, and Nightly are all supported.** Use a current build of your channel and verify it at `brave://version`.
 
 ---
 
@@ -201,12 +201,12 @@ Each file carries a timestamp (e.g. `HKLM_BravePolicy_20260613_120000.reg`).
 | Gereksinim | Ayrıntı |
 | ------------ | --------- |
 | **İşletim Sistemi** | Windows 11 (önerilen: en güncel kararlı 26H2 derlemesi) |
-| **Tarayıcı** | **Brave Browser — en güncel kararlı** ([brave.com/download](https://brave.com/download)) |
+| **Tarayıcı** | **Brave Browser — Stable, Beta veya Nightly** ([brave.com/download](https://brave.com/download)) |
 | **PowerShell** | 5.1+ (Windows 11 ile birlikte gelir; PowerShell 7+ önerilir) |
 | **Ayrıcalık** | **Yönetici** (HKLM kayıt defteri yazmaları için gerekli) |
 | **Çalıştırma İlkesi** | `-ExecutionPolicy Bypass` bayrağı ile otomatik olarak yönetilir |
 
-> ⚠️ **Çalıştırmadan önce her zaman en güncel kararlı Brave sürümünü kullanın.** [brave.com/latest](https://brave.com/latest) adresinden doğrulayın.
+> ℹ️ **Stable, Beta ve Nightly kanallarının tümü desteklenir.** Kanalınızın güncel bir derlemesini kullanın ve `brave://version` adresinde doğrulayın.
 
 ---
 

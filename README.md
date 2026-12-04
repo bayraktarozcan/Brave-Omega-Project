@@ -118,7 +118,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 | 💾 **Automatic Backup** | Time-stamped `.reg` backups of the HKLM policy hive and the HKCU Brave root before any modifications (stored at `$env:TEMP\BravePolicyBackup\`) |
 | 🔁 **One-Command Rollback** | Full restoration with a single command: `reg import "<backup_file.reg>"` |
 | 🛡️ **Brave Process Guard** | Detects running Brave instances and presents a continue/cancel decision before applying changes |
-| 🔍 **Version Check** | Automatically detects installed Brave version and warns on mismatch with validated target |
+| 🔍 **Version Check** | Detects every installed Brave channel (Stable, Beta, Nightly) and reports its version; never blocks on a mismatch |
 | 👁️ **Dry-Run Mode** | `-WhatIf` parameter previews all changes without writing to the registry — cascades through every nested function for full fidelity |
 | 🧹 **Clean Uninstall** | `-Reset` parameter removes all applied Brave Omega policies from HKLM, HKCU, and Omaha GUIDs |
 | 🎯 **Dynamic Omaha GUID Discovery** | Scans registry recursively with regex to find Omaha updater GUIDs — no hardcoded IDs, resilient to version changes |
@@ -134,17 +134,19 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 | Requirement | Detail |
 |-------------|--------|
 | **Operating System** | Windows 11 26H2 (required: build 26300.9550) |
-| **Browser** | **Brave Browser — latest stable release** (see [brave.com/download](https://brave.com/download)) |
+| **Browser** | **Brave Browser — Stable, Beta, or Nightly** (see [brave.com/download](https://brave.com/download)) |
 | **PowerShell** | 5.1+ (included with Windows 11 — no additional installation needed; PowerShell 7+ recommended) |
 | **Privileges** | Run as Administrator (required for HKLM registry writes) |
 | **Execution Policy** | `Bypass` (session-scoped only — see Quick Start) |
 
 > [!IMPORTANT]
-> **Always use the latest stable Brave release before running this script.**
-> Brave's enterprise policy landscape evolves with every Chromium update. Running this script
-> against an outdated Brave version may result in unrecognized policy keys, mismatched registry
-> types, or missing features. Verify your version at
-> [brave.com/latest](https://brave.com/latest) and cross-check with the
+> **Brave Stable, Beta, and Nightly are all supported.**
+> All three channels share the Windows enterprise policy root, and Brave Omega applies user-level
+> preferences to each installed channel's own data root. Brave's enterprise policy landscape evolves
+> with every Chromium update, and policy definitions are reviewed against the Brave Stable ADMX
+> package, so a Beta or Nightly build may surface a policy before that review reaches it. Running
+> against an outdated build may still result in unrecognized policy keys, mismatched registry types,
+> or missing features. Check your build at `brave://version` and cross-check with the
 > [Version Compatibility Matrix](#8-version-compatibility-matrix) before proceeding.
 
 ---
@@ -237,7 +239,9 @@ and offers **five hardening levels** that determine how many policies are applie
 ┌─────────────────────────────────────────────────────────────┐
 │  TIER 1 — HKCU (User Preference Layer)                     │
 │  HKCU:\Software\BraveSoftware\Brave-Browser                 │
-│  ↳  UsageStatsInSample = 0                                  │
+│  HKCU:\Software\BraveSoftware\Brave-Browser-Beta            │
+│  HKCU:\Software\BraveSoftware\Brave-Browser-Nightly         │
+│  ↳  UsageStatsInSample = 0 (each installed channel)         │
 │     ChromeVariations = 1 (HKCU)                             │
 │     Chromium user-level telemetry sampling disabled.        │
 │     Provides a fallback during policy propagation delays.   │
@@ -320,9 +324,11 @@ no longer have any effect.
 - **Community-Driven Currency** — Version mismatches, newly deprecated keys, and
   newly available policies identified by contributors are reviewed and merged promptly.
 
-- **Always-Stable Recommendation** — The project consistently recommends the **latest stable
-  Brave release**. Beta and Nightly builds may not have fully stabilized ADMX behavior and
-  are not the primary validation target.
+- **Stable, Beta, and Nightly Coverage** — Brave Stable, Beta, and Nightly all share the
+  Windows enterprise policy root, and the script detects every installed channel and applies
+  user-level preferences to each channel's own data root. Policy definitions are reviewed
+  against the Brave Stable ADMX package; a Beta or Nightly build may surface a policy before
+  that review reaches it, and the script never blocks on a version mismatch.
 
 ---
 
@@ -382,7 +388,7 @@ no longer have any effect.
 > **Before running:** Verify your installed Brave version against the matrix above.
 > If a newer Brave version has been released, check the [Releases](https://github.com/bayraktarozcan/Brave-Omega-Project/releases) page
 > for a corresponding updated Brave Omega release before running an older script version.
-> When in doubt, always update Brave to the latest stable release first.
+> When in doubt, update Brave to the latest build of your channel first.
 
 ---
 
@@ -623,7 +629,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projection sync
 │   ├── Release.ps1                        Release automation
 │   └── Mojibake-Scan.py                   Character-integrity scanner
-├── Tests/                                 Pester suite (latest release; 51 test files + 2 helpers)
+├── Tests/                                 Pester suite (latest release; 52 test files + 2 helpers)
 ├── Wiki/                                  Wiki source of truth (15 pages)
 ├── index.html                             Landing page (GitHub Pages)
 ├── AGENTS.md                              Agent and contributor rules
@@ -693,7 +699,7 @@ BRAVE OMEGA PROJECT/
 - [x] **Reset/uninstall mode** via `-Reset` parameter — remove all applied policies cleanly (v2.1)
 - [x] **CONTRIBUTING.md** and GitHub issue templates (v2.1)
 - [x] **GitHub Actions ADMX validation pipeline** — weekly automated policy diff validation (v2.1)
-- [x] **Quality & Test Infrastructure** — 440 Pester tests (51 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
+- [x] **Quality & Test Infrastructure** — 447 Pester tests (52 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
 - [ ] Additional language editions (community contributions welcome — see CONTRIBUTING.md)
 - [ ] Per-policy override support — explicitly include/exclude individual policies from any level
 - [ ] PowerShell help system (`Get-Help BraveOmega.ps1 -Detailed`)
@@ -851,7 +857,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 | 💾 **Otomatik Yedekleme** | Değişikliklerden önce HKLM politika kovası ve HKCU Brave kökü için zaman damgalı `.reg` yedekleri (`$env:TEMP\BravePolicyBackup\` konumunda saklanır) |
 | 🔁 **Tek Komutla Geri Alma** | Tek komutla tam eski duruma dönüş: `reg import "<yedek_dosyası.reg>"` |
 | 🛡️ **Brave Süreç Koruyucusu** | Değişiklik uygulanmadan önce çalışan Brave örnekleri tespit edilip kullanıcıya karar sunulur |
-| 🔍 **Sürüm Denetimi** | Yüklü Brave sürümünü otomatik algılar ve doğrulanmış hedefle uyuşmazlıkta uyarır |
+| 🔍 **Sürüm Denetimi** | Kurulu her Brave kanalını (Stable, Beta, Nightly) algılar ve sürümünü bildirir; uyuşmazlıkta asla engellemez |
 | 👁️ **Kuru Çalıştırma Kipi** | `-WhatIf` parametresi kayıt defterine yazmadan tüm değişiklikleri önizler — her iç içe fonksiyona yayılarak tam sadakat sağlar |
 | 🧹 **Temiz Kaldırma** | `-Sıfırla` parametresi uygulanan tüm Brave Omega politikalarını HKLM, HKCU ve Omaha GUID'lerinden kaldırır |
 | 🎯 **Dinamik Omaha GUID Keşfi** | Kayıt defterini regex ile tarayarak Omaha güncelleyici GUID'lerini bulur — sabit kodlanmış ID yok, sürüm değişikliklerine karşı dayanıklı |
@@ -867,17 +873,20 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 | Gereksinim | Ayrıntı |
 |------------|---------|
 | **İşletim Sistemi** | Windows 11 26H2 (gerekli derleme: 26300.9550) |
-| **Tarayıcı** | **Brave Browser — en güncel kararlı sürüm** (bkz. [brave.com/download](https://brave.com/download)) |
+| **Tarayıcı** | **Brave Browser — Stable, Beta veya Nightly** (bkz. [brave.com/download](https://brave.com/download)) |
 | **PowerShell** | 5.1+ (Windows 11 ile birlikte gelir — ek kurulum gerekmez; PowerShell 7+ önerilir) |
 | **Ayrıcalık** | Yönetici olarak çalıştır (HKLM kayıt defteri yazma işlemi için zorunlu) |
 | **Çalıştırma İlkesi** | `Bypass` (yalnızca oturum bazında — bkz. Hızlı Başlangıç) |
 
 > [!IMPORTANT]
-> **Bu betiği çalıştırmadan önce her zaman en güncel kararlı Brave sürümünü kullanın.**
-> Brave'in kurumsal politika yapısı her Chromium güncellemesiyle birlikte gelişir. Güncel
-> olmayan bir Brave sürümünde bu betiği çalıştırmak; tanınmayan politika anahtarlarına, kayıt
-> defteri türü uyuşmazlıklarına veya eksik özelliklere yol açabilir. Devam etmeden önce
-> [brave.com/latest](https://brave.com/latest) adresini kontrol edin ve
+> **Brave Stable, Beta ve Nightly kanallarının tümü desteklenir.**
+> Üç kanal da Windows kurumsal politika kökünü paylaşır ve Brave Omega kullanıcı düzeyi
+> tercihleri kurulu her kanalın kendi veri köküne uygular. Brave'in kurumsal politika yapısı her
+> Chromium güncellemesiyle birlikte gelişir ve politika tanımları Brave Stable ADMX paketine göre
+> gözden geçirilir; bu nedenle Beta veya Nightly derlemesi bir politikayı bu gözden geçirme ona
+> ulaşmadan önce sunabilir. Güncel olmayan bir derlemede betiği çalıştırmak yine de tanınmayan
+> politika anahtarlarına, kayıt defteri türü uyuşmazlıklarına veya eksik özelliklere yol açabilir.
+> Devam etmeden önce derlemenizi `brave://version` adresinde kontrol edin ve
 > [Sürüm Uyumluluk Matrisi](#8-sürüm-uyumluluk-matrisi) ile karşılaştırın.
 
 ---
@@ -969,7 +978,9 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 ┌─────────────────────────────────────────────────────────────┐
 │  KATMAN 1 — HKCU (Kullanıcı Tercihi Katmanı)              │
 │  HKCU:\Software\BraveSoftware\Brave-Browser                 │
-│  ↳  UsageStatsInSample = 0                                  │
+│  HKCU:\Software\BraveSoftware\Brave-Browser-Beta            │
+│  HKCU:\Software\BraveSoftware\Brave-Browser-Nightly         │
+│  ↳  UsageStatsInSample = 0 (kurulu her kanal)               │
 │     Chromium kullanıcı düzeyi veri aktarımı kapatıldı.     │
 │     Politika yayılma gecikmelerinde yedek güvence sağlar.  │
 ├─────────────────────────────────────────────────────────────┤
@@ -1055,9 +1066,11 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
   uyuşmazlıkları, kullanımdan kalkmış anahtarlar ve yeni kullanılabilir politikalar
   hızla gözden geçirilip dahil edilir.
 
-- **Her Zaman Kararlı Sürüm Önerisi** — Proje, tutarlı biçimde **en güncel kararlı Brave
-  sürümünü** önerir. Beta ve Nightly derlemeleri ADMX davranışı açısından henüz tam
-  kararlı olmayabilir; bu nedenle birincil doğrulama hedefi değildir.
+- **Stable, Beta ve Nightly Kapsamı** — Brave Stable, Beta ve Nightly kanalları Windows
+  kurumsal politika kökünü paylaşır; betik kurulu her kanalı tespit eder ve kullanıcı düzeyi
+  tercihleri her kanalın kendi veri köküne uygular. Politika tanımları Brave Stable ADMX
+  paketine göre gözden geçirilir; Beta veya Nightly derlemesi bir politikayı bu gözden geçirme
+  ona ulaşmadan önce sunabilir ve betik hiçbir zaman sürüm uyuşmazlığında durmaz.
 
 ---
 
@@ -1117,7 +1130,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 > **Çalıştırmadan önce:** Yüklü Brave sürümünüzün yukarıdaki matrisle eşleşip eşleşmediğini
 > doğrulayın. Daha yeni bir Brave sürümü yayımlandıysa eski bir betik sürümünü çalıştırmadan
 > önce [Sürümler](https://github.com/bayraktarozcan/Brave-Omega-Project/releases) sayfasında güncellenmiş bir Brave Omega sürümü olup
-> olmadığını kontrol edin. Şüphe durumunda önce Brave'i en güncel kararlı sürüme güncelleyin.
+> olmadığını kontrol edin. Şüphe durumunda önce Brave'i kendi kanalınızın en güncel derlemesine güncelleyin.
 
 ---
 
@@ -1359,7 +1372,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projeksiyonu eşitleme
 │   ├── Release.ps1                        Sürüm otomasyonu
 │   └── Mojibake-Scan.py                   Karakter bütünlüğü tarayıcı
-├── Tests/                                 Pester paketi (en güncel sürüm; 51 test dosyası + 2 yardımcı)
+├── Tests/                                 Pester paketi (en güncel sürüm; 52 test dosyası + 2 yardımcı)
 ├── Wiki/                                  Wiki kaynağı (15 sayfa)
 ├── index.html                             Açılış sayfası (GitHub Pages)
 ├── AGENTS.md                              Ajan ve katkıcı kuralları
@@ -1446,7 +1459,7 @@ BRAVE OMEGA PROJECT/
 
 #### ✅ Aşama 3 — Kalite & Test
 
-- [x] **Pester test takımı** — 51 birim + entegrasyon test dosyası, 440 test
+- [x] **Pester test takımı** — 52 birim + entegrasyon test dosyası, 447 test
 - [x] **PSScriptAnalyzer** — statik analiz CI entegrasyonu
 - [x] **Politika bütünlük CI** — ADMX çapraz referans doğrulama
 - [x] **Platform matrisi** — ubuntu + windows CI

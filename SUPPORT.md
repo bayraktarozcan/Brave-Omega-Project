@@ -44,14 +44,14 @@
 |-----------|-------------|
 | Windows | 11 26H2 (validated build) |
 | PowerShell | 5.1 or newer (Windows PowerShell; `pwsh` is not required) |
-| Brave | Runtime version detection, no pinned version; policy validity reviewed on each stable release |
+| Brave | Stable, Beta, and Nightly supported; runtime version detection, no pinned version; policy definitions reviewed against the Brave Stable ADMX package |
 | Privileges | Elevated (Administrator) session required for policy writes |
 
 See the [Version Compatibility Matrix](Wiki/Version-Compatibility-Matrix.md) for the full version history.
 
 ### Before Filing a Bug
 
-- Confirm that you run the latest stable Brave and the current Brave Omega release.
+- Confirm that you run a current build of your Brave channel and the current Brave Omega release.
 - Reproduce with `-WhatIf` first and capture the output.
 - Include: Windows build, PowerShell version, Brave version (from `brave://version`),
   the exact command, and the full output (no personal data).
@@ -59,7 +59,7 @@ See the [Version Compatibility Matrix](Wiki/Version-Compatibility-Matrix.md) for
 
 ### Out of Scope
 
-- Validation for Beta / Nightly / Chromium-only builds — the README documents the stable-first recommendation.
+- Validation for Chromium-only builds.
 - Running on Linux or macOS.
 - Semi-automated tweaks outside the five published tiers (Brave Only / Essential / Balanced / Advanced / Strict).
 
@@ -82,14 +82,14 @@ See the [Version Compatibility Matrix](Wiki/Version-Compatibility-Matrix.md) for
 |---------|------------|
 | Windows | 11 26H2 (doğrulanmış derleme) |
 | PowerShell | 5.1 veya üzeri (Windows PowerShell; `pwsh` gerekmez) |
-| Brave | Çalışma anında sürüm algılama, sabit sürüm yok; politika geçerliliği her kararlı sürümde gözden geçirilir |
+| Brave | Stable, Beta ve Nightly desteklenir; çalışma anında sürüm algılama, sabit sürüm yok; politika tanımları Brave Stable ADMX paketine göre gözden geçirilir |
 | Ayrıcalıklar | Politika yazımı için yükseltilmiş (Yönetici) oturum gerekir |
 
 Tam sürüm geçmişi için [Sürüm Uyumluluk Matrisi'ne](Wiki/Version-Compatibility-Matrix.md) bakın.
 
 ### Hata Bildirmeden Önce
 
-- Güncel kararlı Brave ve mevcut Brave Omega sürümünü çalıştırdığınızdan emin olun.
+- Brave kanalınızın güncel bir derlemesini ve mevcut Brave Omega sürümünü çalıştırdığınızdan emin olun.
 - Önce `-WhatIf` ile yeniden üretin ve çıktıyı alın.
 - Belirtin: Windows derlemesi, PowerShell sürümü, Brave sürümü (`brave://version`),
   tam komut ve çıktı (kişisel veri olmadan).
@@ -97,6 +97,6 @@ Tam sürüm geçmişi için [Sürüm Uyumluluk Matrisi'ne](Wiki/Version-Compatib
 
 ### Kapsam Dışı
 
-- Beta / Nightly / yalnız Chromium derlemeleri için doğrulama — README, kararlı-önce yaklaşımını belgeler.
+- Yalnız Chromium derlemeleri için doğrulama.
 - Linux veya macOS üzerinde çalıştırma.
 - Beş yayınlanmış seviyenin (Brave Yalnız / Temel / Dengeli / Gelişmiş / Katı) dışında yarı otomatik ayarlar.
