@@ -29,7 +29,7 @@
 #   pester-tests uses apt. Images carry the other tools they need
 #   (node:alpine, python:${PYTHON_VERSION} with a
 #   3.11 + latest parallel matrix,
-#   mcr.microsoft.com/powershell:latest -> git installed via apt in pester-tests, alpine -> apk git).
+#   mcr.microsoft.com/powershell:7.5-ubuntu-24.04 -> git installed via apt in pester-tests, alpine -> apk git).
 # * The runner shell is bash/sh; PowerShell is piped to `pwsh -Command -`
 #   via a quoted heredoc (<<"'PWSH'">>), so the exact GitHub bodies run
 #   verbatim with no quoting mangling.
@@ -102,7 +102,7 @@ yaml-validate:
 
 powershell-syntax:
   stage: validate
-  image: mcr.microsoft.com/powershell:latest
+  image: mcr.microsoft.com/powershell:7.5-ubuntu-24.04
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule"'
   script:
@@ -124,7 +124,7 @@ powershell-syntax:
 
 version-check:
   stage: validate
-  image: mcr.microsoft.com/powershell:latest
+  image: mcr.microsoft.com/powershell:7.5-ubuntu-24.04
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule"'
       changes: ["Brave-Omega/*.ps1"]
@@ -168,7 +168,7 @@ hygiene:
 
 admx-validate:
   stage: validate
-  image: mcr.microsoft.com/powershell:latest
+  image: mcr.microsoft.com/powershell:7.5-ubuntu-24.04
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule"'
       changes: ["ADMX/**", "Brave-Omega/BraveOmega.ps1"]
@@ -222,7 +222,7 @@ admx-validate:
 
 pester-tests:
   stage: test
-  image: mcr.microsoft.com/powershell:latest
+  image: mcr.microsoft.com/powershell:7.5-ubuntu-24.04
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule"'
   before_script:
@@ -267,7 +267,7 @@ pester-tests:
 
 ps-script-analyzer:
   stage: test
-  image: mcr.microsoft.com/powershell:latest
+  image: mcr.microsoft.com/powershell:7.5-ubuntu-24.04
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule"'
   before_script:
@@ -281,7 +281,7 @@ ps-script-analyzer:
 
 policy-integrity:
   stage: test
-  image: mcr.microsoft.com/powershell:latest
+  image: mcr.microsoft.com/powershell:7.5-ubuntu-24.04
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule"'
   script:

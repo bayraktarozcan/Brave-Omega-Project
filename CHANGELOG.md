@@ -257,6 +257,7 @@ All notable changes to this project are documented below, following the [Keep a 
 - Runtime: `try/finally` now opens before the pre-flight backup so every mounted hive is released on all exit paths. A locked profile is counted once in a dedicated counter, reported on its own summary line and included in the exit code; HKCU and Omaha failures also affect the exit code instead of being silently reported as success.
 - Docs: catalog values, README and Wiki suite counts, the Turkish compatibility matrix total and absolute version-compatibility claims were aligned with the unchanged policy data layer. Historical changelog records were deliberately left intact.
 - CI: Pester code coverage now targets `BraveOmega.ps1` explicitly and documents that the percentage is informational only; it remains outside the gate.
+- CI: the GitLab `ps-script-analyzer` job failed because the `mcr.microsoft.com/powershell:latest` image resolved to PowerShell Core 7.4.2, below the 7.4.6 minimum PSScriptAnalyzer requires, so the module could not load; the six GitLab PowerShell jobs now run on `mcr.microsoft.com/powershell:7.5-ubuntu-24.04` (pwsh 7.5.0).
 
 ---
 
@@ -2793,6 +2794,7 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 - Çalışma zamanı: `try/finally` artık yedeklemeden önce açılıyor, böylece bağlanan her kovan tüm çıkış yollarında bırakılıyor. Kilitli bir profil özel bir sayaca yalnızca bir kez yazılıyor, ayrı özet satırında gösteriliyor ve çıkış koduna yansıyor; HKCU ve Omaha hataları da başarı olarak raporlanmak yerine çıkış kodunu etkiliyor.
 - Belgeler: katalog değerleri, README ve Wiki test sayıları, Türkçe uyumluluk matrisi toplamı ve mutlak sürüm uyumluluğu iddiaları değişmeyen politika veri katmanıyla eşitlendi. Tarihsel değişiklik günlüğü kayıtları bilinçli olarak dokunulmadı.
 - CI: Pester kod kapsamı artık açıkça `BraveOmega.ps1`'i hedefliyor; yüzde yalnızca bilgilendirme amaçlı ve kapının dışında kalıyor.
+- CI: GitLab `ps-script-analyzer` işi, `mcr.microsoft.com/powershell:latest` görünümünün PowerShell Core 7.4.2'e çözümlendiğini ve bunun PSScriptAnalyzer'ın 7.4.6 minimumunu gerektirdiğini tespit ederek başarısız oldu; altı GitLab PowerShell işi artık `mcr.microsoft.com/powershell:7.5-ubuntu-24.04` (pwsh 7.5.0) çalıştırıyor.
 
 ---
 
