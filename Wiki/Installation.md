@@ -5,7 +5,7 @@
 
 # 🔧 Installation — Complete Setup Guide
 
-Complete installation guide for Brave Omega v3.1.0.5 (runtime version detection; policy validity is reviewed on every stable Brave release).
+Complete installation guide for Brave Omega v3.1.0.5 (runtime version detection; Stable, Beta, and Nightly channels supported; policy definitions reviewed against the Brave Stable ADMX package).
 
 ---
 
@@ -14,7 +14,7 @@ Complete installation guide for Brave Omega v3.1.0.5 (runtime version detection;
 | Requirement | Minimum | Recommended |
 | ------------- | --------- | ------------- |
 | **Operating System** | Windows 11 26H2 (build 26300.9550) | Windows 11 26H2 (latest stable) |
-| **Brave Browser** | 1.91.x | Latest stable ([brave.com/download](https://brave.com/download)) |
+| **Brave Browser** | 1.91.x | Stable, Beta, or Nightly ([brave.com/download](https://brave.com/download)) |
 | **PowerShell** | 5.1 | PowerShell 7+ recommended (5.1+ built into Windows 11 also supported) |
 | **Privileges** | Administrator | Administrator |
 | **Disk Space** | 1 MB | 5 MB (for backups) |
@@ -24,12 +24,12 @@ Complete installation guide for Brave Omega v3.1.0.5 (runtime version detection;
 ## Pre-Installation Checklist
 
 - [ ] Windows 11 installed and updated
-- [ ] Brave Browser **latest stable** installed ([brave.com/download](https://brave.com/download))
-- [ ] Brave version verified at [brave.com/latest](https://brave.com/latest)
+- [ ] Brave Browser **Stable, Beta, or Nightly** installed ([brave.com/download](https://brave.com/download))
+- [ ] Brave version verified at `brave://version`
 - [ ] Version matches [Compatibility Matrix](Version-Compatibility-Matrix)
 - [ ] Administrator account available
 
-> ⚠️ **Critical:** Always run against the **latest stable Brave release**. Beta/Nightly builds may have unstable ADMX behavior.
+> ℹ️ **Channel coverage:** Brave Stable, Beta, and Nightly are all supported. All three share the Windows enterprise policy root, and the script applies user-level preferences to each installed channel's own data root. Policy definitions are reviewed against the Brave Stable ADMX package, so a Beta or Nightly build may surface a policy before that review reaches it.
 
 ---
 
@@ -246,7 +246,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projection sync
 │   ├── Release.ps1                        Release automation
 │   └── Mojibake-Scan.py                   Character-integrity scanner
-├── Tests/                                 Pester suite (latest release; 51 test files + 2 helpers)
+├── Tests/                                 Pester suite (latest release; 52 test files + 2 helpers)
 ├── Wiki/                                  Wiki source of truth (15 pages)
 ├── index.html                             Landing page (GitHub Pages)
 ├── AGENTS.md                              Agent and contributor rules
@@ -281,7 +281,7 @@ BRAVE OMEGA PROJECT/
 
 # 🔧 Kurulum — Tam Kurulum Kılavuzu
 
-Brave Omega v3.1.0.5 için tam kurulum kılavuzu (çalışma anında sürüm algılama; politika geçerliliği her kararlı Brave sürümünde gözden geçirilir).
+Brave Omega v3.1.0.5 için tam kurulum kılavuzu (çalışma anında sürüm algılama; Stable, Beta ve Nightly kanalları desteklenir; politika tanımları Brave Stable ADMX paketine göre gözden geçirilir).
 
 ---
 
@@ -290,7 +290,7 @@ Brave Omega v3.1.0.5 için tam kurulum kılavuzu (çalışma anında sürüm alg
 | Gereksinim | Minimum | Önerilen |
 | ------------ | --------- | ---------- |
 | **İşletim Sistemi** | Windows 11 26H2 (derleme 26300.9550) | Windows 11 26H2 (en güncel kararlı) |
-| **Brave Browser** | 1.91.x | En güncel kararlı ([brave.com/download](https://brave.com/download)) |
+| **Brave Browser** | 1.91.x | Stable, Beta veya Nightly ([brave.com/download](https://brave.com/download)) |
 | **PowerShell** | 5.1 | PowerShell 7+ önerilir (Windows 11 ile gelen 5.1+ da desteklenir) |
 | **Ayrıcalık** | Yönetici | Yönetici |
 | **Disk Alanı** | 1 MB | 5 MB (yedekler için) |
@@ -300,12 +300,12 @@ Brave Omega v3.1.0.5 için tam kurulum kılavuzu (çalışma anında sürüm alg
 ## Kurulum Öncesi Kontrol Listesi
 
 - [ ] Windows 11 yüklü ve güncel
-- [ ] Brave Browser **en güncel kararlı** sürümü yüklü ([brave.com/download](https://brave.com/download))
-- [ ] Brave sürümü [brave.com/latest](https://brave.com/latest) adresinde doğrulandı
+- [ ] Brave Browser **Stable, Beta veya Nightly** sürümü yüklü ([brave.com/download](https://brave.com/download))
+- [ ] Brave sürümü `brave://version` adresinde doğrulandı
 - [ ] Sürüm, [Uyumluluk Matrisi](Version-Compatibility-Matrix#-türkçe) ile eşleşiyor
 - [ ] Yönetici hesabı mevcut
 
-> ⚠️ **Kritik:** Her zaman **en güncel kararlı Brave sürümüne** karşı çalıştırın. Beta/Nightly derlemeleri kararsız ADMX davranışına sahip olabilir.
+> ℹ️ **Kanal kapsamı:** Brave Stable, Beta ve Nightly kanallarının tümü desteklenir. Üçü de Windows kurumsal politika kökünü paylaşır ve betik kullanıcı düzeyi tercihleri kurulu her kanalın kendi veri köküne uygular. Politika tanımları Brave Stable ADMX paketine göre gözden geçirilir; bu nedenle Beta veya Nightly derlemesi bir politikayı bu gözden geçirme ona ulaşmadan önce sunabilir.
 
 ---
 
@@ -523,7 +523,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projeksiyonu eşitleme
 │   ├── Release.ps1                        Sürüm otomasyonu
 │   └── Mojibake-Scan.py                   Karakter bütünlüğü tarayıcı
-├── Tests/                                 Pester paketi (en güncel sürüm; 51 test dosyası + 2 yardımcı)
+├── Tests/                                 Pester paketi (en güncel sürüm; 52 test dosyası + 2 yardımcı)
 ├── Wiki/                                  Wiki kaynağı (15 sayfa)
 ├── index.html                             Açılış sayfası (GitHub Pages)
 ├── AGENTS.md                              Ajan ve katkıcı kuralları

@@ -44,7 +44,7 @@ Describe 'Browser target selection' -Tag 'Unit' {
 
     It 'should resolve profiles through a mockable helper' {
         $content = Get-Content -Path $ScriptMain -Raw
-        $start = $content.IndexOf('function Get-BraveVersion')
+        $start = $content.IndexOf('function Get-BraveChannelName')
         $end = $content.IndexOf('STEP 0A', $start)
         $body = $content.Substring($start, $end - $start)
         $body -match 'Get-OmegaUserProfileList' | Should -Be $true

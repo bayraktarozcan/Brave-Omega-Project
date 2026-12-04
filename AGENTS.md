@@ -443,7 +443,7 @@ All committed file and directory names are English.
 
 - **Policy and data edits.** Policy definitions live only in `Brave-Omega/config.json` plus `Brave-Omega/Profiles/*.json` (with `origin`/`platforms` tags and `Brave-Omega/Browsers/*.json` for browser targets), loaded at runtime via `Import-OmegaPolicyData` into `$OmegaState`. Deprecated policies are removed from the profile files; `ADMX/ADMX-Validate.ps1` enforces the cross-reference.
 - **Environment variables.** Never commit real secrets: `.env` stays out of Git, and there is no `.env.example` in this project because the script reads no environment configuration (all behavior comes from parameters and the data layer); variable names use `UPPER_SNAKE_CASE` where they appear.
-- **Testing quality bar.** The Pester suite (currently 440 tests) must pass before any commit — Invoke-Pester Tests/ -PassThru          # expected: 440/440 passing. Pre-commit gates: the local conformance gate (`Scripts/Invoke-CI.ps1`, 9 checks), secret scan, `.gitignore` compliance. Test levels in this project: unit plus integration under one `Tests/` suite and one CI job per host; each invariant gets its own file, and every guard is first seen to fail.
+- **Testing quality bar.** The Pester suite (currently 447 tests) must pass before any commit — Invoke-Pester Tests/ -PassThru          # expected: 447/447 passing. Pre-commit gates: the local conformance gate (`Scripts/Invoke-CI.ps1`, 9 checks), secret scan, `.gitignore` compliance. Test levels in this project: unit plus integration under one `Tests/` suite and one CI job per host; each invariant gets its own file, and every guard is first seen to fail.
 - **Setup & deployment.** Provisioning is one step: `Scripts/Deploy-Brave-Omega.ps1` applies the Enterprise `.reg` artifacts; runtime state is verified with `Scripts/Detect-Brave-Omega.ps1`. Production deployment runs through the CI/CD pipeline on both hosts.
 
 ### Local Human-Language Mirror
@@ -494,6 +494,8 @@ Policy totals: 149 across 5 tiers; cumulative chain `25 → 51 → 82 → 121 �
 
 Versions follow `v{Version}.{Major}.{Minor}.{Revision}`. Bump scope: Revision = bug fixes, Minor = security patches and improvements, Major = features, Version = major additions. Every runtime, build and dev dependency uses the latest version; no pinned version is kept.
 
+Browser channels: Brave Stable, Beta, and Nightly are all supported. All three share the Windows enterprise policy root (`HKLM\SOFTWARE\Policies\BraveSoftware\Brave`), while user-level preferences are written to each installed channel's own HKCU data root (`Brave-Browser`, `Brave-Browser-Beta`, `Brave-Browser-Nightly`). Policy definitions are reviewed against the Brave Stable ADMX package.
+
 ### Commands
 
 Run from the repository root (PowerShell 7+ `pwsh` when present, otherwise Windows PowerShell 5.1):
@@ -506,7 +508,7 @@ Run from the repository root (PowerShell 7+ `pwsh` when present, otherwise Windo
 & "Scripts/Invoke-CI.ps1" -InstallHook
 
 # Pester
-Invoke-Pester Tests/ -PassThru          # expected: 440/440 passing
+Invoke-Pester Tests/ -PassThru          # expected: 447/447 passing
 
 # ADMX cross-reference
 & "ADMX/ADMX-Validate.ps1"              # expected: PASS - 149/149
@@ -721,4 +723,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=2a64f1a83f558be39e6e7706f8edd82c6ea85cc9 -->
+<!-- mirror-sync: sync-sha=df4a2c675d3ea129616d3e26f9fed1ca0e673e27 -->

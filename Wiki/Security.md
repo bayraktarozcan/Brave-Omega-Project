@@ -160,7 +160,7 @@ Before running, verify:
 - [ ] Script downloaded from official GitHub release
 - [ ] SHA256 checksum matches release notes (if provided)
 - [ ] Running on Windows 11 with latest updates
-- [ ] Brave Browser **latest stable** installed
+- [ ] Brave Browser **Stable, Beta, or Nightly** installed
 - [ ] Brave version matches [Compatibility Matrix](Version-Compatibility-Matrix)
 - [ ] Running PowerShell as Administrator
 - [ ] No critical applications running that might conflict
@@ -380,7 +380,7 @@ Get-Item "HKCU:\Software\BraveSoftware\Update\ClientState\*" | ForEach-Object {
 - [ ] Betik resmî GitHub sürümünden indirildi
 - [ ] SHA256 sağlama toplamı sürüm notlarıyla eşleşiyor (varsa)
 - [ ] Windows 11'de en güncel güncellemelerle çalışıyor
-- [ ] Brave Browser **en güncel kararlı** sürümü yüklü
+- [ ] Brave Browser **Stable, Beta veya Nightly** sürümü yüklü
 - [ ] Brave sürümü [Uyumluluk Matrisi](Version-Compatibility-Matrix#-türkçe) ile eşleşiyor
 - [ ] PowerShell Yönetici olarak çalışıyor
 - [ ] Çakışabilecek kritik uygulamalar çalışmıyor

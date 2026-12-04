@@ -80,7 +80,7 @@ Adds `ProxySettings` to Essential tier for proxy configuration placeholder suppo
 ### Changed
 
 - Script version → `{VERSION}`
-- Browser support → runtime version detection, no pinned version; policy validity reviewed on each stable release
+- Browser support → runtime version detection, no pinned version; Brave Stable, Beta, and Nightly supported; policy definitions reviewed against the Brave Stable ADMX package
 - Documentation updated (README, Wiki, CHANGELOG)
 
 ### Files

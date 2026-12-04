@@ -101,7 +101,7 @@ When Brave releases a new stable version:
 
 ### Testing (Phase 3)
 
-**Pester tests** live in `Tests/` (51 files, 440 It blocks).
+**Pester tests** live in `Tests/` (52 files, 447 It blocks).
 
 When adding or modifying policies:
 
@@ -169,7 +169,7 @@ Test expectations:
 - [ ] EN/TR parity maintained (if user-facing)
 - [ ] Documentation updated (wiki + README if needed)
 - [ ] Changelog entry added (for version/policy changes)
-- [ ] Tested on Windows 11 + latest stable Brave
+- [ ] Tested on Windows 11 + a Brave channel (Stable, Beta, or Nightly)
 - [ ] No `[ERROR]` lines in output
 - [ ] `brave://policy` shows all policies active
 
@@ -307,7 +307,7 @@ Brave yeni bir kararlı sürüm yayımladığında:
 
 ### Test Etme (Faz 3)
 
-**Pester testleri** `Tests/` klasöründedir (51 dosya, 440 It bloğu).
+**Pester testleri** `Tests/` klasöründedir (52 dosya, 447 It bloğu).
 
 Politika eklerken veya değiştirirken:
 
@@ -375,7 +375,7 @@ Test beklentileri:
 - [ ] EN/TR eşlemesi korundu (kullanıcıya yönelikse)
 - [ ] Belgelendirme güncellendi (wiki + README gerekirse)
 - [ ] Değişiklik günlüğü girdisi eklendi (sürüm/politika değişiklikleri için)
-- [ ] Windows 11 + en güncel kararlı Brave'de test edildi
+- [ ] Windows 11 + bir Brave kanalında (Stable, Beta veya Nightly) test edildi
 - [ ] Çıktıda `[HATA]` satırı yok
 - [ ] `brave://policy` tüm politikaları etkin gösteriyor
 

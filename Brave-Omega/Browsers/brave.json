@@ -6,7 +6,7 @@
         "hklmRoot":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
         "hkcuRoot":  "HKCU:\\Software\\BraveSoftware",
         "hkcuTarget":  "HKCU:\\Software\\BraveSoftware\\Brave-Browser",
-        "exeVendors":  ["BraveSoftware\\Brave-Browser"],
+        "exeVendors":  ["BraveSoftware\\Brave-Browser", "BraveSoftware\\Brave-Browser-Beta", "BraveSoftware\\Brave-Browser-Nightly"],
         "exeNames":  ["brave.exe"]
     }
 }

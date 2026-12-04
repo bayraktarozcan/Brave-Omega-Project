@@ -14,9 +14,12 @@
 #
 # V3 DESIGN NOTE   : No browser version is pinned; the installed Brave/Chromium
 #                    is detected at runtime and detection never blocks execution.
-#                    Policy validity is reviewed on every stable release. Runtime
-#                    detection alone is not a guarantee that a policy is still
-#                    honored by a future browser build.
+#                    Brave Stable, Beta, and Nightly are all supported: every
+#                    installed channel is detected and receives user-level
+#                    preferences at its own HKCU data root. Policy definitions
+#                    are reviewed against the Brave Stable ADMX package, so
+#                    runtime detection alone is not a guarantee that a policy
+#                    is still honored by a future browser build.
 #
 # CHANGELOG (v3.1.0.5)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -758,7 +761,7 @@ $script:Strings = @{
     UserHiveMounted = @{ EN = "  [OK] Offline hive mounted for '{0}'"; TR = "  [OK] '{0}' için çevrimdışı kovan bağlandı" }
     UserHiveMountFailed = @{ EN = "  [WARN] Hive for '{0}' unavailable: {1} — profile skipped"; TR = "  [UYARI] '{0}' kovanı kullanılamıyor: {1} — profil atlandı" }
     UserHiveUnmounted = @{ EN = "  [OK] Unmounted hive for '{0}'"; TR = "  [OK] '{0}' kovanı ayrıldı" }
-    ProfileSummary = @{ EN = "  User profiles      : {0} applied / {1} skipped"; TR = "  Kullanıcı profilleri : {0} uygulandı / {1} atlandı" }
+    ProfileSummary = @{ EN = "  User targets       : {0} applied / {1} skipped"; TR = "  Kullanıcı hedefleri : {0} uygulandı / {1} atlandı" }
     SummaryHiveFails = @{ EN = "  User hive mounts   : {0} failed"; TR = "  Kullanıcı kovası bağlama : {0} başarısız" }
     FinalWarn2 = @{ EN = "            review the ERROR lines above and check required permissions."; TR = "            yukarıdaki HATA satırlarını inceleyin ve gerekli izinleri kontrol edin." }
 }
@@ -795,55 +798,126 @@ function Get-OmegaUserProfileList {
     }
 }
 
-function Get-BraveVersion {
+function Get-BraveChannelName {
+    param([string]$Vendor)
+    # Brave keeps one user-data root per channel and names it after the install
+    # directory, so the leaf carries the channel identity. A channel added
+    # upstream is named from its suffix without a script update.
+    $leaf = ($Vendor -split '\\')[-1]
+    switch -Regex ($leaf) {
+        '^Brave-Browser$' { return 'Stable' }
+        '^Brave-Browser-(.+)$' { return $Matches[1] }
+        default { return $null }
+    }
+}
+
+function Get-BraveChannelList {
     param([string]$Browser = "Brave")
+    # Brave ships Stable, Beta, and Nightly as separate install directories
+    # that share one enterprise policy root. Detect every channel separately:
+    # the user-data root is channel-specific, so a Nightly-only machine must
+    # still receive the user-level preferences.
+    $vendors = @(
+        "BraveSoftware\Brave-Browser",
+        "BraveSoftware\Brave-Browser-Beta",
+        "BraveSoftware\Brave-Browser-Nightly"
+    )
+    $exe = "brave.exe"
+    if ($Browser -eq "Chrome") {
+        $vendors = @("Google\Chrome")
+        $exe = "chrome.exe"
+    }
+
     # Filesystem scan, not environment lookup: under Administrator protection
     # an elevated process carries the isolated profile's LOCALAPPDATA, so the
     # real user's per-user install is found by walking every local profile.
-    $vendors = @("BraveSoftware\Brave-Browser")
-    $exes = @("brave.exe")
-    if ($Browser -eq "Chrome") {
-        $vendors = @("Google\Chrome")
-        $exes = @("chrome.exe")
-    }
-    $paths = @()
+    $roots = @()
     foreach ($programFiles in @($env:ProgramFiles, ${env:ProgramFiles(x86)})) {
         if ([string]::IsNullOrEmpty($programFiles)) { continue }
-        foreach ($vendor in $vendors) {
-            foreach ($exe in $exes) {
-                $paths += Join-Path $programFiles "$vendor\Application\$exe"
-            }
-        }
+        $roots += @{ Path = $programFiles; Scope = 'Machine' }
     }
     $profiles = Get-OmegaUserProfileList
     foreach ($userProfile in $profiles) {
-        foreach ($vendor in $vendors) {
-            foreach ($exe in $exes) {
-                $paths += Join-Path -Path $userProfile.LocalPath -ChildPath "AppData\Local\$vendor\Application\$exe"
-            }
+        if ([string]::IsNullOrEmpty($userProfile.LocalPath)) { continue }
+        $roots += @{
+            Path  = (Join-Path -Path $userProfile.LocalPath -ChildPath "AppData\Local")
+            Scope = 'User'
         }
     }
     if ($profiles.Count -eq 0) {
-        $paths += "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\Application\brave.exe"
+        $localAppData = $env:LOCALAPPDATA
+        if (-not [string]::IsNullOrEmpty($localAppData)) {
+            $roots += @{ Path = $localAppData; Scope = 'User' }
+        }
     }
-    foreach ($path in $paths) {
-        if (Test-Path $path) {
+
+    # A channel directory added upstream is still detected: the vendor
+    # directory carries the channel name.
+    if ($Browser -eq "Brave") {
+        foreach ($programFiles in @($env:ProgramFiles, ${env:ProgramFiles(x86)})) {
+            if ([string]::IsNullOrEmpty($programFiles)) { continue }
+            $vendorRoot = Join-Path $programFiles "BraveSoftware"
+            if (-not (Test-Path -LiteralPath $vendorRoot)) { continue }
+            foreach ($vendorDir in @(Get-ChildItem -LiteralPath $vendorRoot -Directory -ErrorAction SilentlyContinue)) {
+                if ($vendorDir.Name -notlike 'Brave-Browser*') { continue }
+                $vendor = "BraveSoftware\" + $vendorDir.Name
+                if ($vendors -notcontains $vendor) { $vendors += $vendor }
+            }
+        }
+    }
+
+    $installations = @()
+    foreach ($vendor in $vendors) {
+        foreach ($root in $roots) {
+            $candidate = Join-Path -Path $root.Path -ChildPath "$vendor\Application\$exe"
+            if (-not (Test-Path -LiteralPath $candidate)) { continue }
             try {
-                $verInfo = (Get-Item $path).VersionInfo
+                $verInfo = (Get-Item -LiteralPath $candidate).VersionInfo
                 $productVer = $verInfo.ProductVersion
-                if ($productVer) {
-                    $parts = $productVer.Split('.')
-                    if ($parts.Count -lt 4) { continue }
-                    return @{
-                        Path           = $path
-                        BraveVersion   = "$($parts[1]).$($parts[2]).$($parts[3])"
-                        ChromiumMajor  = $parts[0]
-                    }
+                if (-not $productVer) { continue }
+                $parts = $productVer.Split('.')
+                if ($parts.Count -lt 4) { continue }
+                $installations += @{
+                    Channel       = (Get-BraveChannelName -Vendor $vendor)
+                    Vendor        = $vendor
+                    Path          = $candidate
+                    BraveVersion  = "$($parts[1]).$($parts[2]).$($parts[3])"
+                    ChromiumMajor = $parts[0]
+                    Scope         = $root.Scope
                 }
+                break
             } catch { continue }
         }
     }
-    return $null
+    return $installations
+}
+
+function Get-BraveChannelHkcuTarget {
+    param([object[]]$Installations)
+    if (-not $Installations -or $Installations.Count -eq 0) {
+        $Installations = @(Get-BraveChannelList)
+    }
+    $targets = @()
+    foreach ($installation in $Installations) {
+        $target = "HKCU:\Software\" + $installation.Vendor
+        if ($targets -notcontains $target) { $targets += $target }
+    }
+    return $targets
+}
+
+function Get-BraveVersion {
+    param([string]$Browser = "Brave")
+    # Compatibility surface kept for callers and tests: the first installation
+    # is the primary channel (Stable, then Beta, then Nightly).
+    $installations = @(Get-BraveChannelList -Browser $Browser)
+    if ($installations.Count -eq 0) { return $null }
+    $primary = $installations[0]
+    return @{
+        Path          = $primary.Path
+        BraveVersion  = $primary.BraveVersion
+        ChromiumMajor = $primary.ChromiumMajor
+        Channel       = $primary.Channel
+    }
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1001,7 +1075,8 @@ Write-Host ""
 # false "not detected" on a Chrome-only machine.
 # V3: no hardcoded validated versions. Detection never blocks execution.
 # ─────────────────────────────────────────────────────────────────────────────
-$braveInfo = Get-BraveVersion -Browser $Browser
+$OmegaInstalledChannels = @(Get-BraveChannelList -Browser $Browser)
+$braveInfo = if ($OmegaInstalledChannels.Count -gt 0) { $OmegaInstalledChannels[0] } else { $null }
 
 if ($braveInfo) {
     $ValidatedBrave = $braveInfo.BraveVersion
@@ -1033,21 +1108,29 @@ function Get-OmegaLocalUserHive {
     # Read-only enumeration: no hive is mounted here. Each entry carries the
     # SID, a display label, the registry paths derived from the SID and the
     # given HKCU roots, and the NTUSER.DAT path used to mount offline hives
-    # on demand.
-    param([string]$HkcuTarget, [string]$HkcuRoot)
+    # on demand. One entry is emitted per profile and channel target so every
+    # installed Brave channel receives its own user-level preferences.
+    param([string]$HkcuTarget, [string]$HkcuRoot, [string[]]$HkcuTargets)
+    if (-not $HkcuTargets -or $HkcuTargets.Count -eq 0) { $HkcuTargets = @($HkcuTarget) }
     $hives = @()
     $profiles = Get-OmegaUserProfileList
     foreach ($userProfile in $profiles) {
         $sid = [string]$userProfile.SID
         if ([string]::IsNullOrEmpty($sid)) { continue }
-        $hives += @{
-            Sid        = $sid
-            Label      = Split-Path -Leaf $userProfile.LocalPath
-            HivePath   = "Registry::HKEY_USERS\$sid"
-            HkcuTarget = ($HkcuTarget -replace '^HKCU:', ("Registry::HKEY_USERS\$sid"))
-            HkcuRoot   = ($HkcuRoot -replace '^HKCU:', ("Registry::HKEY_USERS\$sid"))
-            NtUserDat  = Join-Path -Path $userProfile.LocalPath -ChildPath "NTUSER.DAT"
-            Mounted    = $false
+        foreach ($channelTarget in $HkcuTargets) {
+            $label = Split-Path -Leaf $userProfile.LocalPath
+            $channelName = Get-BraveChannelName -Vendor $channelTarget
+            if ($channelName) { $label = "$label ($channelName)" }
+            $hives += @{
+                Sid        = $sid
+                Label      = $label
+                Channel    = $channelName
+                HivePath   = "Registry::HKEY_USERS\$sid"
+                HkcuTarget = ($channelTarget -replace '^HKCU:', ("Registry::HKEY_USERS\$sid"))
+                HkcuRoot   = ($HkcuRoot -replace '^HKCU:', ("Registry::HKEY_USERS\$sid"))
+                NtUserDat  = Join-Path -Path $userProfile.LocalPath -ChildPath "NTUSER.DAT"
+                Mounted    = $false
+            }
         }
     }
     return $hives
@@ -1117,20 +1200,35 @@ if ($BrowserProfile -and $BrowserProfile.windows) {
     $BrowserHkcuRoot = $OmegaState.Registry.hkcuRoot
 }
 
+# Every installed Brave channel has its own user-data root. The enterprise
+# policy root is shared, but the two HKCU preferences are read per channel.
+$HKCU_Targets = @($HKCU_Target)
+if ($Browser -eq "Brave") {
+    $channelTargets = @(Get-BraveChannelHkcuTarget -Installations $OmegaInstalledChannels)
+    if ($channelTargets.Count -gt 0) { $HKCU_Targets = $channelTargets }
+}
+
 # Per-user targets for every local profile. When enumeration finds nothing
 # (no CIM, no profiles), fall back to the single current-user context so the
 # script keeps working exactly as before instead of skipping silent work.
-$OmegaUserHives = Get-OmegaLocalUserHive -HkcuTarget $HKCU_Target -HkcuRoot $BrowserHkcuRoot
+$OmegaUserHives = Get-OmegaLocalUserHive -HkcuTarget $HKCU_Target -HkcuRoot $BrowserHkcuRoot -HkcuTargets $HKCU_Targets
 if (-not $OmegaUserHives -or $OmegaUserHives.Count -eq 0) {
-    $OmegaUserHives = @(@{
-        Sid        = ''
-        Label      = 'current user'
-        HivePath   = 'HKCU:'
-        HkcuTarget = $HKCU_Target
-        HkcuRoot   = $BrowserHkcuRoot
-        NtUserDat  = ''
-        Mounted    = $false
-    })
+    $OmegaUserHives = @()
+    foreach ($channelTarget in $HKCU_Targets) {
+        $channelName = Get-BraveChannelName -Vendor $channelTarget
+        $fallbackLabel = 'current user'
+        if ($channelName) { $fallbackLabel = "current user ($channelName)" }
+        $OmegaUserHives += @{
+            Sid        = ''
+            Label      = $fallbackLabel
+            Channel    = $channelName
+            HivePath   = 'HKCU:'
+            HkcuTarget = $channelTarget
+            HkcuRoot   = $BrowserHkcuRoot
+            NtUserDat  = ''
+            Mounted    = $false
+        }
+    }
 }
 Write-Host ((Get-LocalizedString 'UserHiveTargets') -f (($OmegaUserHives | ForEach-Object { $_.Label }) -join ', ')) -ForegroundColor DarkGray
 
@@ -1230,7 +1328,10 @@ if ($Reset) {
         $ResetBackupTargets = @(
             @{ Path = $HKLM_Target; Prefix = "HKLM_BravePolicy"; Label = "HKLM policy hive" }
         )
+        $BackedUpHives = @{}
         foreach ($UserHive in $OmegaUserHives) {
+            if ($BackedUpHives.ContainsKey($UserHive.HivePath)) { continue }
+            $BackedUpHives[$UserHive.HivePath] = $true
             if (-not (Mount-OmegaUserHive -UserHive $UserHive -WhatIf:$WhatIf)) { continue }
             $safeLabel = $UserHive.Label -replace '[^A-Za-z0-9]', '_'
             $ResetBackupTargets += @{ Path = $UserHive.HkcuRoot; Prefix = ("HKCU_BraveSoftware_" + $safeLabel); Label = ("HKCU Brave data [" + $UserHive.Label + "]") }
@@ -1290,7 +1391,10 @@ if ($Reset) {
     # Remove Omaha usagestats from GUIDs (every local profile)
     $omahaCount = 0
     $omahaFail = 0
+    $OmahaHives = @{}
     foreach ($UserHive in $OmegaUserHives) {
+        if ($OmahaHives.ContainsKey($UserHive.HivePath)) { continue }
+        $OmahaHives[$UserHive.HivePath] = $true
         if (-not (Mount-OmegaUserHive -UserHive $UserHive -WhatIf:$WhatIf)) { continue }
         $rootPath = $UserHive.HkcuRoot
         if (-not (Test-Path "$rootPath\Update\ClientState")) { continue }
@@ -1485,10 +1589,13 @@ if ($WhatIf) {
     } else {
         Write-Host (Get-LocalizedString 'Step2NoHive') -ForegroundColor DarkGray
     }
+    $BackedUpHives = @{}
     foreach ($UserHive in $OmegaUserHives) {
+        if ($BackedUpHives.ContainsKey($UserHive.HivePath)) { continue }
+        $BackedUpHives[$UserHive.HivePath] = $true
         if (-not (Mount-OmegaUserHive -UserHive $UserHive -WhatIf:$WhatIf)) { continue }
         if (Test-Path $UserHive.HkcuRoot) {
-            $safeLabel = $UserHive.Label -replace '[^A-Za-z0-9]', '_'
+            $safeLabel = ($UserHive.Label -replace '\s*\([^)]*\)$', '') -replace '[^A-Za-z0-9]', '_'
             $null = Export-OmegaRegistryBackup -Path $UserHive.HkcuRoot -FileNamePrefix ("HKCU_BraveSoftware_" + $safeLabel)
         }
     }
@@ -1636,14 +1743,23 @@ Write-Host (Get-LocalizedString 'StepGuidScan') -ForegroundColor Gray
 
 $OmahaSuccessCount = 0
 $OmahaErrorCount = 0
+$OmahaScanHives = @{}
+$FailedHives = @{}
 
 foreach ($UserHive in $OmegaUserHives) {
+    # The Omaha data root is per user profile, not per channel: scan it once
+    # even though the channel list carries several targets for the same hive.
+    if ($OmahaScanHives.ContainsKey($UserHive.HivePath)) { continue }
+    $OmahaScanHives[$UserHive.HivePath] = $true
     $RootPath = $UserHive.HkcuRoot
     if (-not (Mount-OmegaUserHive -UserHive $UserHive -WhatIf:$WhatIf)) {
-        # Counted once here only. Steps 4 and 6 skip an already-failed hive
-        # without adding to their own failure counters, so one locked profile
+        # Counted once per profile here only. Steps 4 and 6 skip an already-failed
+        # hive without adding to their own failure counters, so one locked profile
         # cannot become three failures and force a misleading hard exit.
-        if (-not $WhatIf) { $HiveMountFailCount++ }
+        if (-not $WhatIf -and -not $FailedHives.ContainsKey($UserHive.HivePath)) {
+            $FailedHives[$UserHive.HivePath] = $true
+            $HiveMountFailCount++
+        }
         Write-Host ((Get-LocalizedString 'UserHiveMountFailed') -f $UserHive.Label, $RootPath) -ForegroundColor Yellow
         continue
     }

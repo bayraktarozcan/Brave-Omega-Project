@@ -15,7 +15,9 @@ Brave Omega uses a **three-tier enforcement model** that creates redundant, inde
 ┌─────────────────────────────────────────────────────────────┐
 │  TIER 1 — HKCU (User Preference Layer)                     │
 │  HKCU:\Software\BraveSoftware\Brave-Browser                 │
-│  ↳  UsageStatsInSample = 0                                  │
+│  HKCU:\Software\BraveSoftware\Brave-Browser-Beta            │
+│  HKCU:\Software\BraveSoftware\Brave-Browser-Nightly         │
+│  ↳  UsageStatsInSample = 0 (each installed channel)         │
 │     Chromium user-level telemetry sampling disabled.        │
 │     Provides a fallback during policy propagation delays.   │
 ├─────────────────────────────────────────────────────────────┤
@@ -57,7 +59,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Level Essential
 
 ### Tier 1 — HKCU (User Preference Layer)
 
-- **Registry Path:** `HKCU:\Software\BraveSoftware\Brave-Browser`
+- **Registry Paths:** `HKCU:\Software\BraveSoftware\Brave-Browser`, `...-Beta`, and `...-Nightly` — one root per installed channel
 - **Policy:** `UsageStatsInSample = 0`
 - **Effect:** Disables browser-level usage statistics sampling sent to Brave servers
 - **Role:** Fallback during policy propagation delays; user-level preference
@@ -196,7 +198,9 @@ Brave Omega, Windows + Brave + Omaha yığınının her katmanında bağımsız 
 ┌─────────────────────────────────────────────────────────────┐
 │  KATMAN 1 — HKCU (Kullanıcı Tercihi Katmanı)              │
 │  HKCU:\Software\BraveSoftware\Brave-Browser                 │
-│  ↳  UsageStatsInSample = 0                                  │
+│  HKCU:\Software\BraveSoftware\Brave-Browser-Beta            │
+│  HKCU:\Software\BraveSoftware\Brave-Browser-Nightly         │
+│  ↳  UsageStatsInSample = 0 (kurulu her kanal)               │
 │     Chromium kullanıcı düzeyi veri aktarımı kapatıldı.     │
 │     Politika yayılma gecikmelerinde yedek güvence sağlar.  │
 ├─────────────────────────────────────────────────────────────┤
@@ -238,7 +242,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Level Temel
 
 ### Katman 1 — HKCU (Kullanıcı Tercihi Katmanı)
 
-- **Kayıt Defteri Yolu:** `HKCU:\Software\BraveSoftware\Brave-Browser`
+- **Kayıt Defteri Yolları:** `HKCU:\Software\BraveSoftware\Brave-Browser`, `...-Beta` ve `...-Nightly` — kurulu her kanal için bir kök
 - **Politika:** `UsageStatsInSample = 0`
 - **Etki:** Brave sunucularına gönderilen tarayıcı düzeyi kullanım istatistiği örneklemesini devre dışı bırakır
 - **Rol:** Politika yayılma gecikmelerinde yedek güvence; kullanıcı düzeyi tercih
