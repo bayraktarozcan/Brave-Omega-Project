@@ -2,6 +2,15 @@ BeforeAll {
     . $PSScriptRoot\TestHelper.ps1
     $funcBlock = New-FunctionScriptBlock -ScriptPath $ScriptMain
     . $funcBlock
+    # Detection reads the machine root first. Non-Windows runners leave
+    # ProgramFiles unset, so supply one and let each test's mocks answer for
+    # the filesystem; the original value is restored when the file finishes.
+    $script:SavedProgramFiles = $env:ProgramFiles
+    $env:ProgramFiles = '/mock/ProgramFiles'
+}
+
+AfterAll {
+    $env:ProgramFiles = $script:SavedProgramFiles
 }
 
 Describe 'Browser target selection' -Tag 'Unit' {
