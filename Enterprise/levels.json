@@ -1,6 +1,6 @@
 ﻿{
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-11-11T17:13:06Z",
+  "generatedAtUtc": "2026-12-05T17:54:07Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.1.0.5",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -59,7 +59,7 @@
         {
           "name": "BravePlaylistEnabled",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "BraveReduceLanguageEnabled",
@@ -212,7 +212,7 @@
         {
           "name": "BravePlaylistEnabled",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "BraveReduceLanguageEnabled",
@@ -490,7 +490,7 @@
         {
           "name": "BravePlaylistEnabled",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "BraveReduceLanguageEnabled",
@@ -921,7 +921,7 @@
         {
           "name": "BravePlaylistEnabled",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "BraveReduceLanguageEnabled",
@@ -1553,7 +1553,7 @@
         {
           "name": "BravePlaylistEnabled",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "BraveReduceLanguageEnabled",

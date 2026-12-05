@@ -414,7 +414,7 @@ no longer have any effect.
 | `BraveAIChatEnabled` | `0` | DWord | Disables Leo AI Chat engine |
 | `BraveTalkDisabled` | `1` | DWord | Disables Brave Talk video conferencing |
 | `BraveNewsDisabled` | `1` | DWord | Disables Brave News feed on New Tab Page |
-| `BravePlaylistEnabled` | `0` | DWord | Disables Brave Playlist offline media |
+| `BravePlaylistEnabled` | `1` | DWord | Enables Brave Playlist offline media (users cannot disable it) |
 | `BraveSpeedreaderEnabled` | `0` | DWord | Disables Speedreader mode |
 | `BraveWaybackMachineEnabled` | `0` | DWord | Disables Wayback Machine integration |
 | `BraveP3AEnabled` | `0` | DWord | Disables P3A data transmission |
@@ -1156,7 +1156,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `BraveAIChatEnabled` | `0` | DWord | Leo AI Chat motorunu devre dışı bırakır |
 | `BraveTalkDisabled` | `1` | DWord | Brave Talk video konferansını devre dışı bırakır |
 | `BraveNewsDisabled` | `1` | DWord | Yeni Sekme Sayfasında Brave News beslemesini devre dışı bırakır |
-| `BravePlaylistEnabled` | `0` | DWord | Brave Playlist çevrimdışı ortamını devre dışı bırakır |
+| `BravePlaylistEnabled` | `1` | DWord | Brave Playlist çevrimdışı ortamını etkinleştirir (kullanıcılar devre dışı bırakamaz) |
 | `BraveSpeedreaderEnabled` | `0` | DWord | Speedreader modunu devre dışı bırakır |
 | `BraveWaybackMachineEnabled` | `0` | DWord | Wayback Machine entegrasyonunu devre dışı bırakır |
 | `BraveP3AEnabled` | `0` | DWord | P3A veri iletimini devre dışı bırakır |

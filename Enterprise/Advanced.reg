@@ -15,7 +15,7 @@ Windows Registry Editor Version 5.00
 "BraveGlobalPrivacyControlEnabled"=dword:00000001
 "BraveNewsDisabled"=dword:00000001
 "BraveP3AEnabled"=dword:00000000
-"BravePlaylistEnabled"=dword:00000000
+"BravePlaylistEnabled"=dword:00000001
 "BraveReduceLanguageEnabled"=dword:00000001
 "BraveRewardsDisabled"=dword:00000001
 "BraveSpeedreaderEnabled"=dword:00000000
