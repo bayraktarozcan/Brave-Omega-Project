@@ -37,11 +37,11 @@ Complete installation guide for Brave Omega v3.1.0.5 (runtime version detection;
 
 1. Go to [Releases](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 2. Download `Brave-Omega-Project.zip` from latest release
-3. Extract to desired location (e.g., `C:\Users\Downloads\Brave-Omega`)
+3. Extract to desired location (e.g., `$env:USERPROFILE\Downloads\Brave-Omega`)
 
 ```powershell
 # Example: Extract to Downloads
-Expand-Archive -Path ".\Brave-Omega-Project.zip" -DestinationPath "C:\Users\Downloads\Brave-Omega"
+Expand-Archive -Path ".\Brave-Omega-Project.zip" -DestinationPath "$env:USERPROFILE\Downloads\Brave-Omega"
 ```
 
 ---
@@ -56,7 +56,7 @@ Expand-Archive -Path ".\Brave-Omega-Project.zip" -DestinationPath "C:\Users\Down
 ### 2. Navigate to Project Folder
 
 ```powershell
-cd "C:\Users\Downloads\Brave-Omega"
+cd "$env:USERPROFILE\Downloads\Brave-Omega"
 ```
 
 > Adjust path to your extraction location.
@@ -313,11 +313,11 @@ Brave Omega v3.1.0.5 için tam kurulum kılavuzu (çalışma anında sürüm alg
 
 1. [Sürümlere](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest) gidin
 2. En son sürümden `Brave-Omega-Project.zip` dosyasını indirin
-3. İstediğiniz konuma çıkarın (ör. `C:\Users\Downloads\Brave-Omega`)
+3. İstediğiniz konuma çıkarın (ör. `$env:USERPROFILE\Downloads\Brave-Omega`)
 
 ```powershell
 # Örnek: İndirilenler klasörüne çıkarma
-Expand-Archive -Path ".\Brave-Omega-Project.zip" -DestinationPath "C:\Users\Downloads\Brave-Omega"
+Expand-Archive -Path ".\Brave-Omega-Project.zip" -DestinationPath "$env:USERPROFILE\Downloads\Brave-Omega"
 ```
 
 ---
@@ -332,7 +332,7 @@ Expand-Archive -Path ".\Brave-Omega-Project.zip" -DestinationPath "C:\Users\Down
 ### 2. Proje Klasörüne Git
 
 ```powershell
-cd "C:\Users\Downloads\Brave-Omega"
+cd "$env:USERPROFILE\Downloads\Brave-Omega"
 ```
 
 > Çıkarma konumunuza göre yolu ayarlayın.
