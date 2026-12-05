@@ -158,7 +158,7 @@ Right-click the PowerShell icon → **Run as Administrator**
 
 **Step 2 — Navigate to the project folder**
 ```powershell
-cd "C:\Users\Downloads\Brave-Omega"
+cd "$env:USERPROFILE\Downloads\Brave-Omega"
 ```
 
 **Step 3 — Run the script with temporary bypass**
@@ -898,7 +898,7 @@ PowerShell simgesine sağ tıkla → **Yönetici olarak çalıştır**
 
 **Adım 2 — Proje klasörüne geç**
 ```powershell
-cd "C:\Users\Downloads\Brave-Omega"
+cd "$env:USERPROFILE\Downloads\Brave-Omega"
 ```
 
 **Adım 3 — Geçici bypass ile betiği çalıştır**

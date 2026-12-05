@@ -108,7 +108,7 @@ at `chrome://policy` instead of `brave://policy`.
 ### 2. Navigate to Project Folder
 
 ```powershell
-cd "C:\Users\Downloads\Brave-Omega"
+cd "$env:USERPROFILE\Downloads\Brave-Omega"
 ```
 
 > Adjust path if you extracted elsewhere.
@@ -296,7 +296,7 @@ adresinden yapın.
 ### 2. Proje Klasörüne Git
 
 ```powershell
-cd "C:\Users\Downloads\Brave-Omega"
+cd "$env:USERPROFILE\Downloads\Brave-Omega"
 ```
 
 > Farklı bir yere çıkardıysanız yolu buna göre ayarlayın.
