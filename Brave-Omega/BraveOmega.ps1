@@ -21,7 +21,15 @@
 #                    runtime detection alone is not a guarantee that a policy
 #                    is still honored by a future browser build.
 #
-# CHANGELOG (v3.1.0.5)
+# CHANGELOG (v3.1.0.6)
+# ─────────────────────────────────────────────────────────────────────────────
+# v3.1.0.6             Feature release — Brave Playlist enabled in every tier with full channel coverage:
+#
+#     [ADDED]       Stable, Beta and Nightly detection with per-channel HKCU routing.
+#     [CHANGED]     BravePlaylistEnabled is 1 in every tier; the policy set stays at 149.
+#     [ADDED]       Canonical bilingual release notes generated from CHANGELOG.md.
+#     [FIXED]       Release, CI and documentation audit findings; 447 tests green.
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.1.0.5             Patch release — release-note and formatting corrections:
 #
@@ -609,7 +617,7 @@ param(
 # ─────────────────────────────────────────────────────────────────────────────
 # SCRIPT VERSION CONSTANTS
 # ─────────────────────────────────────────────────────────────────────────────
-$ScriptVersion   = "v3.1.0.5"
+$ScriptVersion   = "v3.1.0.6"
 # V3 DESIGN: Validated versions are no longer hardcoded.
 # The script detects the installed Brave version at runtime and adapts policies
 # globally — no future version update of this script is required for new Brave releases.

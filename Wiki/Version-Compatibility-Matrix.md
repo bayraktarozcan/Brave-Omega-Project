@@ -13,7 +13,8 @@ Complete compatibility reference for Brave Omega versions.
 
 | Brave Omega | Brave Version | Chromium | Windows | Status | Release Date |
 | ------------- | --------------- | ---------- | --------- | -------- | -------------- |
-| **v3.1.0.5** ✅ | all | all | Windows 11 26H2 | ✅ Active | 2026-11-21 |
+| **v3.1.0.6** ✅ | all | all | Windows 11 26H2 | ✅ Active | 2026-12-05 |
+| **v3.1.0.5** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-11-21 |
 | **v3.1.0.4** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-11-21 |
 | **v3.1.0.3** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-11-12 |
 | **v3.1.0.2** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-10-23 |
@@ -94,15 +95,15 @@ every future browser build:
 
 ## Version Selection Guide
 
-### Use Current (V3.1.0.5) If
+### Use Current (V3.1.0.6) If
 
 - Running a Brave release detected at runtime (no pinned version; review policy validity on new stable builds)
 - Want the latest 5-tier hardening model (Brave Only/Essential/Balanced/Advanced/Strict)
 - Need full extension lockdown, proxy enforcement, and 149 total policies
 
-### Use Previous (V3.1.0.4) If
+### Use Previous (V3.1.0.5) If
 
-- Cannot update to v3.1.0.5 immediately
+- Cannot update to v3.1.0.6 immediately
 - Do not need Windows Chrome support
 
 ### Use Legacy (V2.2.1.0) If
@@ -145,8 +146,8 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Scenario | Recommendation |
 | ---------- | ---------------- |
-| Any Brave release (V3) | Use v3.1.0.5 — runtime detection, no version pin; review new stable builds |
-| Staying on an older release | Update to v3.1.0.5 for the latest policy set |
+| Any Brave release (V3) | Use v3.1.0.6 — runtime detection, no version pin; review new stable builds |
+| Staying on an older release | Update to v3.1.0.6 for the latest policy set |
 | Windows build differs | Windows 11 recommended; other builds likely compatible |
 
 ---
@@ -155,6 +156,7 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Version | Policies | Coverage | New Policies |
 | --------- | ---------- | ---------- | -------------- |
+| v3.1.0.6 | 149 | 100% | Feature release — Brave Playlist enabled in every tier and all release channels supported; policy set unchanged. No regressions across all 5 tiers |
 | v3.1.0.5 | 149 | 100% | Patch release — release-note and formatting corrections; policy set unchanged. No regressions across all 5 tiers |
 | v3.1.0.4 | 149 | 100% | Patch release — always-latest dependency policy, CI hardening and documentation parity; policy set unchanged. No regressions across all 5 tiers |
 | v3.1.0.3 | 149 | 100% | Patch release — deprecated Autofill policy removed (2026-11-12). `AutofillPredictionSettings` dropped from the Advanced tier (deprecated in Chromium M157, replaced upstream by `AutofillGenAiSettings`); Advanced 40 → 39, totals 150 → 149, Chrome 123 → 122; ADMX vendor snapshot preserved at 763 entries (not regenerated). Chain 25 / 51 / 82 / 121 / 149. No regressions across all 5 tiers |
@@ -259,7 +261,8 @@ Brave Omega sürümleri için tam uyumluluk referansı.
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum | Yayın Tarihi |
 | ------------- | -------------- | ---------- | --------- | ------- | -------------- |
-| **v3.1.0.5** ✅ | tümü | tümü | Windows 11 26H2 | ✅ Etkin | 2026-11-21 |
+| **v3.1.0.6** ✅ | tümü | tümü | Windows 11 26H2 | ✅ Etkin | 2026-12-05 |
+| **v3.1.0.5** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-11-21 |
 | **v3.1.0.4** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-11-21 |
 | **v3.1.0.3** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-11-12 |
 | **v3.1.0.2** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-10-23 |
@@ -340,15 +343,15 @@ sürümünde geçerli olduğu garantisi değildir:
 
 ## Sürüm Seçim Kılavuzu
 
-### Güncel (V3.1.0.5) Kullan Eğer
+### Güncel (V3.1.0.6) Kullan Eğer
 
 - Çalışma anında algılanagelen bir Brave sürümü varsa (sabit sürüm yok; yeni kararlı sürümlerde politika geçerliliğini gözden geçirin)
 - En son 5 katmanlı sıkılaştırma modelini istiyorsanız (Brave Yalnız/Temel/Dengeli/Gelişmiş/Katı)
 - Tam uzantı kilitleme, proxy zorunlu kılma ve 149 toplam politika
 
-### Önceki (V3.1.0.4) Kullan Eğer
+### Önceki (V3.1.0.5) Kullan Eğer
 
-- Hemen v3.1.0.5'e güncelleyemiyorsanız
+- Hemen v3.1.0.6'e güncelleyemiyorsanız
 - Windows Chrome desteğine ihtiyacınız yoksa
 
 ### Eski (V2.2.1.0) Kullan Eğer
@@ -391,8 +394,8 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Senaryo | Öneri |
 | --------- | ------- |
-| Herhangi bir Brave sürümü (V3) | v3.1.0.5 kullanın — çalışma anında algılama, sürüm sabitlemesi yok; yeni kararlı sürümleri gözden geçirin |
-| Eski bir sürümde kalınıyorsa | En güncel politika seti için v3.1.0.5'e geçin |
+| Herhangi bir Brave sürümü (V3) | v3.1.0.6 kullanın — çalışma anında algılama, sürüm sabitlemesi yok; yeni kararlı sürümleri gözden geçirin |
+| Eski bir sürümde kalınıyorsa | En güncel politika seti için v3.1.0.6'ya geçin |
 | Windows derlemesi farklı | Windows 11 önerilir; diğer derlemeler muhtemelen uyumludur |
 
 ---
@@ -401,6 +404,7 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Sürüm | Politika | Kapsam | Yeni Politikalar |
 | --------- | ---------- | ---------- | -------------- |
+| v3.1.0.6 | 149 | 100% | Özellik sürümü — Brave Playlist tüm kademelerde etkin ve tüm yayın kanalları destekleniyor; politika seti değişmedi. 5 seviyede de gerileme yok |
 | v3.1.0.5 | 149 | 100% | Yama sürümü — yayın notu ve biçim düzeltmeleri; politika seti değişmedi. 5 seviyede de gerileme yok |
 | v3.1.0.4 | 149 | 100% | Yama sürümü — her daim en güncel bağımlılık ilkesi, CI sertleştirmesi ve belge eşliği; politika seti değişmedi. 5 seviyede de gerileme yok |
 | v3.1.0.3 | 149 | 100% | Yama sürümü — Kullanımdan kaldırılmış Otomatik Doldurma politikası kaldırıldı (2026-11-12). `AutofillPredictionSettings` İleri katmandan çıkarıldı (Chromium M157'de kullanımdan kaldırıldı, yukarı akış Chromium'da `AutofillGenAiSettings` ile değiştirildi); İleri 40 → 39, toplam 150 → 149; Chrome 123 → 122; ADMX satıcı anlık görüntüsü 763 girdi olarak korundu (yeniden üretilmedi). Zincir 25 / 51 / 82 / 121 / 149. 5 seviyede de gerileme yok |

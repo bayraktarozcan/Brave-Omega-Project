@@ -26,194 +26,199 @@
 
 ### Table of Contents
 1. [Unreleased](#en-unreleased)
-2. [v3.1.0.5 — 2026-11-21](#en-v3105)
+2. [v3.1.0.6 — 2026-12-05](#en-v3106)
+    * [Summary](#en-v3106-summary)
+    * [Added](#en-v3106-added)
+    * [Changed](#en-v3106-changed)
+    * [Fixed](#en-v3106-fixed)
+3. [v3.1.0.5 — 2026-11-21](#en-v3105)
     * [Summary](#en-v3105-summary)
     * [Fixed](#en-v3105-fixed)
-3. [v3.1.0.4 — 2026-11-21](#en-v3104)
+4. [v3.1.0.4 — 2026-11-21](#en-v3104)
     * [Summary](#en-v3104-summary)
     * [Added](#en-v3104-added)
     * [Changed](#en-v3104-changed)
     * [Fixed](#en-v3104-fixed)
-4. [v3.1.0.3 — 2026-11-12](#en-v3103)
+5. [v3.1.0.3 — 2026-11-12](#en-v3103)
     * [Summary](#en-v3103-summary)
     * [Removed](#en-v3103-removed)
     * [Changed](#en-v3103-changed)
-5. [v3.1.0.2 — 2026-10-23](#en-v3102)
+6. [v3.1.0.2 — 2026-10-23](#en-v3102)
     * [Summary](#en-v3102-summary)
     * [Added](#en-v3102-added)
     * [Fixed](#en-v3102-fixed)
-6. [v3.1.0.1 — 2026-10-22](#en-v3101)
+7. [v3.1.0.1 — 2026-10-22](#en-v3101)
     * [Summary](#en-v3101-summary)
     * [Removed](#en-v3101-removed)
     * [Changed](#en-v3101-changed)
-7. [v3.1.0.0 — 2026-10-09](#en-v3100)
+8. [v3.1.0.0 — 2026-10-09](#en-v3100)
     * [Summary](#en-v3100-summary)
     * [Changed](#en-v3100-changed)
-8. [v3.0.2.0 — 2026-10-08](#en-v3020)
+9. [v3.0.2.0 — 2026-10-08](#en-v3020)
     * [Summary](#en-v3020-summary)
     * [Changed](#en-v3020-changed)
-9. [v3.0.1.0 — 2026-10-08](#en-v3010)
+10. [v3.0.1.0 — 2026-10-08](#en-v3010)
     * [Summary](#en-v3010-summary)
     * [Changed](#en-v3010-changed)
-10. [v3.0.0.0 — 2026-10-06](#en-v3000)
+11. [v3.0.0.0 — 2026-10-06](#en-v3000)
     * [Summary](#en-v3000-summary)
     * [Changed](#en-v3000-changed)
     * [Added](#en-v3000-added)
     * [Fixed](#en-v3000-fixed)
-11. [v2.8.1.1 — 2026-09-26](#en-v2811)
+12. [v2.8.1.1 — 2026-09-26](#en-v2811)
     * [Summary](#en-v2811-summary)
     * [Removed](#en-v2811-removed)
     * [Fixed](#en-v2811-fixed)
-12. [v2.8.1.0 — 2026-09-25](#en-v2810)
+13. [v2.8.1.0 — 2026-09-25](#en-v2810)
     * [Summary](#en-v2810-summary)
     * [Changed](#en-v2810-changed)
-13. [v2.8.0.0 — 2026-09-22](#en-v2800)
+14. [v2.8.0.0 — 2026-09-22](#en-v2800)
     * [Summary](#en-v2800-summary)
     * [Changed](#en-v2800-changed)
-14. [v2.7.3.0 — 2026-09-19](#en-v2730)
+15. [v2.7.3.0 — 2026-09-19](#en-v2730)
     * [Summary](#en-v2730-summary)
     * [Changed](#en-v2730-changed)
-15. [v2.7.2.0 — 2026-09-18](#en-v2720)
+16. [v2.7.2.0 — 2026-09-18](#en-v2720)
     * [Summary](#en-v2720-summary)
     * [Changed](#en-v2720-changed)
-16. [v2.7.1.0 — 2026-09-11](#en-v2710)
+17. [v2.7.1.0 — 2026-09-11](#en-v2710)
     * [Summary](#en-v2710-summary)
     * [Changed](#en-v2710-changed)
-17. [v2.7.0.0 — 2026-09-09](#en-v2700)
+18. [v2.7.0.0 — 2026-09-09](#en-v2700)
     * [Summary](#en-v2700-summary)
     * [Added](#en-v2700-added)
     * [Changed](#en-v2700-changed)
-18. [v2.6.2.0 — 2026-09-07](#en-v2620)
+19. [v2.6.2.0 — 2026-09-07](#en-v2620)
     * [Summary](#en-v2620-summary)
     * [Changed](#en-v2620-changed)
-19. [v2.6.1.1 — 2026-09-06](#en-v2611)
+20. [v2.6.1.1 — 2026-09-06](#en-v2611)
     * [Summary](#en-v2611-summary)
     * [Changed](#en-v2611-changed)
-20. [v2.6.1.0 — 2026-08-31](#en-v2610)
+21. [v2.6.1.0 — 2026-08-31](#en-v2610)
     * [Summary](#en-v2610-summary)
     * [Removed](#en-v2610-removed)
     * [Changed](#en-v2610-changed)
-21. [v2.6.0.0 — 2026-08-29](#en-v2600)
+22. [v2.6.0.0 — 2026-08-29](#en-v2600)
     * [Summary](#en-v2600-summary)
     * [Added](#en-v2600-added)
     * [Changed](#en-v2600-changed)
-22. [v2.5.5.4 — 2026-08-27](#en-v2554)
+23. [v2.5.5.4 — 2026-08-27](#en-v2554)
     * [Summary](#en-v2554-summary)
     * [Changed](#en-v2554-changed)
-23. [v2.5.5.3 — 2026-08-22](#en-v2553)
+24. [v2.5.5.3 — 2026-08-22](#en-v2553)
     * [Summary](#en-v2553-summary)
     * [Changed](#en-v2553-changed)
-24. [v2.5.5.2 — 2026-08-13](#en-v2552)
+25. [v2.5.5.2 — 2026-08-13](#en-v2552)
     * [Summary](#en-v2552-summary)
     * [Fixed](#en-v2552-fixed)
     * [Changed](#en-v2552-changed)
-25. [v2.5.5.1 — 2026-08-01](#en-v2551)
+26. [v2.5.5.1 — 2026-08-01](#en-v2551)
     * [Summary](#en-v2551-summary)
     * [Changed](#en-v2551-changed)
-26. [v2.5.5.0 — 2026-08-01](#en-v2550)
+27. [v2.5.5.0 — 2026-08-01](#en-v2550)
     * [Summary](#en-v2550-summary)
     * [Changed](#en-v2550-changed)
-27. [v2.5.4.0 — 2026-07-31](#en-v2540)
+28. [v2.5.4.0 — 2026-07-31](#en-v2540)
     * [Summary](#en-v2540-summary)
     * [Added](#en-v2540-added)
     * [Changed](#en-v2540-changed)
-28. [v2.5.3.0 — 2026-07-31](#en-v2530)
+29. [v2.5.3.0 — 2026-07-31](#en-v2530)
     * [Summary](#en-v2530-summary)
     * [Added](#en-v2530-added)
     * [Changed](#en-v2530-changed)
-29. [v2.5.2.1 — 2026-07-31](#en-v2521)
+30. [v2.5.2.1 — 2026-07-31](#en-v2521)
     * [Summary](#en-v2521-summary)
     * [Changed](#en-v2521-changed)
-30. [v2.5.2.0 — 2026-07-25](#en-v2520)
+31. [v2.5.2.0 — 2026-07-25](#en-v2520)
     * [Summary](#en-v2520-summary)
     * [Changed](#en-v2520-changed)
-31. [Introduction](#en-introduction)
-32. [v2.5.1.0 — 2026-07-23](#en-v2510)
+32. [Introduction](#en-introduction)
+33. [v2.5.1.0 — 2026-07-23](#en-v2510)
     * [Summary](#en-v2510-summary)
     * [Changed](#en-v2510-changed)
-33. [v2.5.0.0 — 2026-07-21](#en-v2500)
+34. [v2.5.0.0 — 2026-07-21](#en-v2500)
     * [Summary](#en-v2500-summary)
     * [Added](#en-v2500-added)
     * [Removed](#en-v2500-removed)
-34. [v2.4.2.0 — 2026-07-21](#en-v2420)
+35. [v2.4.2.0 — 2026-07-21](#en-v2420)
     * [Summary](#en-v2420-summary)
-35. [v2.4.1.0 — 2026-07-12](#en-v2410)
+36. [v2.4.1.0 — 2026-07-12](#en-v2410)
     * [Summary](#en-v2410-summary)
     * [Removed](#en-v2410-removed)
     * [Changed](#en-v2410-changed)
-36. [v2.4.0.0 — 2026-07-11](#en-v2400)
+37. [v2.4.0.0 — 2026-07-11](#en-v2400)
     * [Summary](#en-v2400-summary)
     * [Added](#en-v2400-added)
     * [Changed](#en-v2400-changed)
-37. [v2.3.1.0 — 2026-07-10](#en-v2310)
+38. [v2.3.1.0 — 2026-07-10](#en-v2310)
     * [Summary](#en-v2310-summary)
     * [Added](#en-v2310-added)
     * [Changed](#en-v2310-changed)
-38. [v2.3.0.0 — 2026-07-09](#en-v2300)
+39. [v2.3.0.0 — 2026-07-09](#en-v2300)
     * [Summary](#en-v2300-summary)
     * [Added](#en-v2300-added)
     * [Changed](#en-v2300-changed)
     * [Notes](#en-v2300-notes)
-39. [v2.2.1.0 — 2026-07-07](#en-v2210)
+40. [v2.2.1.0 — 2026-07-07](#en-v2210)
     * [Summary](#en-v2210-summary)
     * [Added](#en-v2210-added)
     * [Changed](#en-v2210-changed)
-40. [v2.2.0.2 — 2026-07-07](#en-v2202)
+41. [v2.2.0.2 — 2026-07-07](#en-v2202)
     * [Summary](#en-v2202-summary)
     * [Changed](#en-v2202-changed)
     * [Removed](#en-v2202-removed)
-41. [v2.2.0.1 — 2026-07-06](#en-v2201)
+42. [v2.2.0.1 — 2026-07-06](#en-v2201)
     * [Summary](#en-v2201-summary)
-42. [v2.2.0 — 2026-07-06](#en-v220)
+43. [v2.2.0 — 2026-07-06](#en-v220)
     * [Summary](#en-v220-summary)
     * [Added](#en-v220-added)
     * [Changed](#en-v220-changed)
-43. [v2.1.6 — 2026-07-05](#en-v216)
+44. [v2.1.6 — 2026-07-05](#en-v216)
     * [Summary](#en-v216-summary)
     * [Added](#en-v216-added)
     * [Removed](#en-v216-removed)
     * [Changed](#en-v216-changed)
-44. [v2.1.5 — 2026-07-03](#en-v215)
+45. [v2.1.5 — 2026-07-03](#en-v215)
     * [Summary](#en-v215-summary)
     * [Changed](#en-v215-changed)
-45. [v2.1.4 — 2026-06-27](#en-v214)
+46. [v2.1.4 — 2026-06-27](#en-v214)
     * [Summary](#en-v214-summary)
     * [Changed](#en-v214-changed)
-46. [v2.1.3 — 2026-06-26](#en-v213)
+47. [v2.1.3 — 2026-06-26](#en-v213)
     * [Summary](#en-v213-summary)
     * [Changed](#en-v213-changed)
-47. [v2.1.2 — 2026-06-18](#en-v212)
+48. [v2.1.2 — 2026-06-18](#en-v212)
     * [Summary](#en-v212-summary)
     * [Changed](#en-v212-changed)
-48. [v2.1.1 — 2026-06-18](#en-v211)
+49. [v2.1.1 — 2026-06-18](#en-v211)
     * [Summary](#en-v211-summary)
     * [Fixed](#en-v211-fixed)
-49. [v2.1 — 2026-06-16](#en-v21)
+50. [v2.1 — 2026-06-16](#en-v21)
     * [Summary](#en-v21-summary)
     * [Added](#en-v21-added)
     * [Changed](#en-v21-changed)
     * [Statistics](#en-v21-statistics)
-50. [v2.0 — 2026-06-16](#en-v20)
+51. [v2.0 — 2026-06-16](#en-v20)
     * [Summary](#en-v20-summary)
     * [Added](#en-v20-added)
     * [Changed](#en-v20-changed)
     * [Statistics](#en-v20-statistics)
-51. [v1.2.2 — 2026-06-13](#en-v122)
+52. [v1.2.2 — 2026-06-13](#en-v122)
     * [Summary](#en-v122-summary)
     * [Changed](#en-v122-changed)
-52. [v1.2.1 — 2026-06-13](#en-v121)
+53. [v1.2.1 — 2026-06-13](#en-v121)
     * [Changed](#en-v121-changed)
-53. [v1.2 — 2026-06-12](#en-v12)
+54. [v1.2 — 2026-06-12](#en-v12)
     * [Summary](#en-v12-summary)
-54. [v1.1.1 — 2026-06-12](#en-v111)
+55. [v1.1.1 — 2026-06-12](#en-v111)
     * [Fixed](#en-v111-fixed)
-55. [v1.1 — 2026-06-12](#en-v11)
+56. [v1.1 — 2026-06-12](#en-v11)
     * [Summary](#en-v11-summary)
-56. [v1.0.1 — 2026-06-11](#en-v101)
+57. [v1.0.1 — 2026-06-11](#en-v101)
     * [Fixed](#en-v101-fixed)
-57. [v1.0 — 2026-06-08](#en-v10)
+58. [v1.0 — 2026-06-08](#en-v10)
     * [Summary](#en-v10-summary)
-58. [Notes](#en-notes)
+59. [Notes](#en-notes)
 
 
 ---
@@ -228,9 +233,23 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ## [Unreleased]
 
+---
+
+<a id="en-v3106"></a>
+
+## [v3.1.0.6] — 2026-12-05
+
+<a id="en-v3106-summary"></a>
+
+### Summary
+
+**Feature release — Brave Playlist enabled in every tier with full channel coverage.** Stable, Beta and Nightly are all supported end to end, the release pipeline now generates canonical bilingual notes from this changelog, and every surface was audited against the live repository state. No policy count changed: 149 policies, chain `25 → 51 → 82 → 121 → 149`, Chrome 122, ADMX 149/149, 447 tests.
+
+<a id="en-v3106-added"></a>
+
 ### Added
 
-- Brave channel support: `Get-BraveChannelList` detects Stable, Beta, and Nightly as separate installations, `Get-BraveChannelHkcuTarget` maps each installed channel to its own HKCU data root, and `Get-OmegaLocalUserHive` emits one target per profile and channel. Reset backups and Omaha cleanup deduplicate by hive path, `Brave-Omega/Browsers/brave.json` lists all three channel vendor directories, and `Tests/BraveChannels.Tests.ps1` pins channel naming, multi-channel detection, Nightly-only detection, and HKCU routing.
+- Brave channel support: `Get-BraveChannelList` detects Stable, Beta, and Nightly as separate installations, `Get-BraveChannelHkcuTarget` maps each installed channel to its own HKCU data root, and `Get-OmegaLocalUserHive` emits one target per profile and channel. Reset backups and Omaha cleanup deduplicate by hive path, `Brave-Omega/Browsers/brave.json` lists all three channel vendor directories, and `Tests/BraveChannels.Tests.ps1` pins channel naming, multi-channel detection, Nightly-only detection, and HKCU routing. The channel tests also supply an explicit machine root on non-Windows runners, where the real Program Files variables are unset.
 - `Scripts/Build-ReleaseNotes.ps1` derives canonical, bilingual release titles and notes from `CHANGELOG.md` at release time; `Scripts/Release.ps1` now uses it by default for the current tag and for deprecating older ones, so a new release cannot drift from the §12 title/body rules. `Tests/ReleaseNotes.Tests.ps1` pins that behavior. The helper is PowerShell-only, so the release path needs no extra runtime.
 - EOL-aware Python floor automation: `Scripts/Update-PythonFloor.ps1` resolves the oldest supported Python minor from the Python core team's calendar, refuses downgrades and declaration drift, and updates only the two CI manifests while preserving their BOM state. `.github/workflows/python-floor.yml` opens one pull request weekly when the floor becomes EOL and merges it after the Quality checks, then mirrors main to GitLab. `Tests/PythonFloor.Tests.ps1` pins the calendar logic and drift detection.
 - Weekly published-text audit: `.github/workflows/text-audit.yml` downloads GitHub and GitLab metadata and release bodies into a temporary directory and scans them with the existing `Scripts/Mojibake-Scan.py`. `Tests/TextAudit.Tests.ps1` pins the schedule, both hosts and JSON payload scanning.
@@ -239,29 +258,36 @@ All notable changes to this project are documented below, following the [Keep a 
 - `Scripts/Assert-ReleaseHygiene.ps1` audits every published release on both hosts by name and runs in the weekly Hygiene workflow; `Tests/ReleaseHygiene.Tests.ps1` pins each named check with injected release data. GitLab is read through its public REST endpoint without any credential, so no `glab` binary or push token is needed on CI runners; `glab` remains a local fallback. A sixth check, `changelog-coverage`, verifies that each released version's changelog bullets still appear in the matching language half of its published notes, with a named and narrow historical exemption for v1.0 and v1.1 whose notes were curated after the post-release audit. API payloads are now parsed identically on Windows PowerShell 5.1 and PowerShell 7, including explicit UTF-8 decoding of the GitLab response. A seventh check, `note-generator`, runs `Scripts/Build-ReleaseNotes.ps1` for the current tag and requires both language halves, core sections, matching content sections and non-empty summaries.
 - `Tests/ActionRefs.Tests.ps1` now also forbids `${{` expressions inside `run:` blocks and exercises a planted violation. `wiki-sync.yml` passes the commit SHA through `env:` instead.
 - `Tests/FinalNewline.Tests.ps1` pins LF at the end of every tracked text file with declared exceptions for vendor artifacts and runtime-owned state; 18 tracked files were brought into compliance.
-- Quality audit of `a1705f6..ca884a1`: existing invariants now pin catalog default values against the data layer, README suite counts, pre-flight backup ordering, the widened exit condition, `try` placement before the first hive mount, and single-count hive failures. No new `It` blocks were added, so the suite stays at 440.
+- Quality audit of `a1705f6..ca884a1`: existing invariants now pin catalog default values against the data layer, README suite counts, pre-flight backup ordering, the widened exit condition, `try` placement before the first hive mount, and single-count hive failures. No new `It` blocks were added at that stage, so the suite stood at 440 then; later guards in this release raised it to 447.
+
+<a id="en-v3106-changed"></a>
 
 ### Changed
 
 - `BravePlaylistEnabled` is now `1` in the BraveOnly data layer; because the tiers are cumulative, Essential, Balanced, Advanced and Strict enable Brave Playlist instead of disabling it. The five `Enterprise/*.reg` artifacts and `Enterprise/levels.json` were regenerated from the same source. The vendor ADMX/ADML defines `1` as enabled and `0` as disabled; setting the policy also prevents users from disabling Playlist. No policy count changed: 149 policies, chain `25 → 51 → 82 → 121 → 149`.
 
+<a id="en-v3106-fixed"></a>
+
 ### Fixed
 
-- Release script no longer appends `[DEPRECATED]` to the end of a title; the marker is always a prefix. Current-state test count updated to 440.
-- Quality audit of `ae5b376..def8d2b`: `README.md` keeps its UTF-8 BOM, both changelog tables of contents are renumbered after the Unreleased entry, the generator preserves dotted version numbers and removes table skeletons emptied by row filtering, explicit `-Title`/`-NotesFile` no longer require a changelog section, and the release guards exercise releases that actually contain the defects.
+- Release script no longer appends `[DEPRECATED]` to the end of a title; the marker is always a prefix. The then-current test-count reference was updated to 440.
+- Quality audit of `ae5b376..def8d2b`: both changelog tables of contents are renumbered after the Unreleased entry, the generator preserves dotted version numbers and removes table skeletons emptied by row filtering, explicit `-Title`/`-NotesFile` no longer require a changelog section, and the release guards exercise releases that actually contain the defects.
 - CodeQL documentation now matches the live default setup (`state: configured`, weekly, languages `actions` and `python`) instead of claiming that no code scanning exists.
 - Quality audit of `4384373`: the host tool probe no longer declares winget IDs that do not resolve (`koalamer.ShellCheck`, `tamasfe.yamllint`, `DavidAnson.markdownlint-cli2`); shellcheck uses the verified `koalaman.shellcheck`, while yamllint and markdownlint-cli2 are probed through pip and npm at per-user scope. `Tests/HostTools.Tests.ps1` pins the verified ID map.
 - Pages deployment retries once after a short pause when the artifact metadata API fails transiently, and fails only when both attempts lose. `Tests/PagesDeploy.Tests.ps1` pins the retry path.
 - v2.8.1.1 release notes no longer carry a bare `PR #37357` token that GitHub would autolink to an unrelated local issue; both hosts were updated byte-identically.
 - Quality audit of `9bc624d`: the published-release audit no longer receives the write-capable `GITLAB_PUSH_TOKEN`; it reads the public GitLab REST endpoint without credentials and keeps `glab` only as a local fallback. `Tests/ReleaseHygiene.Tests.ps1` pins the least-privilege contract.
-- AGENTS.md compliance certification: fixed the hidden-layer naming rule's self-contradiction (scratch directory named in this rule and §13, tooling exceptions declared), restored UTF-8 BOM on `Scripts/Assert-ReleaseHygiene.ps1`, `Brave-Omega/Profiles/Advanced.json` and `Enterprise/levels.json`, and recorded the tool-owned JSONC BOM exception for `.github/linters/`.
+- AGENTS.md compliance certification: fixed the hidden-layer naming rule's self-contradiction (scratch directory named in this rule and §13, tooling exceptions declared), restored UTF-8 BOM on `Scripts/Assert-ReleaseHygiene.ps1`, `Brave-Omega/Profiles/Advanced.json` and `Enterprise/levels.json`, and recorded the tool-owned JSONC BOM exception for `.github/linters/`. The rule layer now declares rules rather than drift-prone values, and the heading-case rule was refined without rewriting its existing definition.
 - AGENTS.md now also records that a ruleset-level owner bypass does not print the classic branch-protection warnings; the nine required checks appear on the subsequent run instead.
 - General audit: `AGENTS.md` and `SECURITY.md` now match the live GitHub configuration — the `main-guard` ruleset is `active` with nine required checks and the repository owner is an `always` bypass actor, while `sha_pinning_required` is not exposed by the repository API and is described by its observable effect instead of an unverifiable field value. The documented workflow count is 13 in every current-state document, pinned by a new parity test. The local pre-push hook was reinstalled so it matches the generator's `pwsh`-first contract, and Dependabot Auto-Merge gained a no-op job so a run with no mergeable PR reports success instead of "all jobs skipped".
 - Runtime: version detection now runs after browser selection, so an interactive Chrome target no longer reports a false Brave "not detected"; the missing `ProcContinue` localization key was added. The apply-flow backup runs before the first write and backs up per-user hives independently of the HKLM key, and Reset normalizes `HKEY_CURRENT_USER` GUID paths like the apply path.
 - Runtime: `try/finally` now opens before the pre-flight backup so every mounted hive is released on all exit paths. A locked profile is counted once in a dedicated counter, reported on its own summary line and included in the exit code; HKCU and Omaha failures also affect the exit code instead of being silently reported as success.
 - Docs: catalog values, README and Wiki suite counts, the Turkish compatibility matrix total and absolute version-compatibility claims were aligned with the unchanged policy data layer. Historical changelog records were deliberately left intact.
-- CI: Pester code coverage now targets `BraveOmega.ps1` explicitly and documents that the percentage is informational only; it remains outside the gate.
+- CI: Pester code coverage now targets `BraveOmega.ps1` explicitly and documents that the percentage is informational only; it remains outside the gate. GitLab mirrors the same informational Cobertura settings, so both hosts stay symmetric.
 - CI: the GitLab `ps-script-analyzer` job failed because the `mcr.microsoft.com/powershell:latest` image resolved to PowerShell Core 7.4.2, below the 7.4.6 minimum PSScriptAnalyzer requires, so the module could not load; the six GitLab PowerShell jobs now run on `mcr.microsoft.com/powershell:7.5-ubuntu-24.04` (pwsh 7.5.0).
+- AGENTS.md §12 now defines release title and body hygiene: the tag appears exactly once, `[DEPRECATED]` is always a prefix, notes are bilingual at equal scope, and every release on both hosts is audited for byte identity.
+- Documentation: sample commands in `README.md`, `Wiki/Installation.md`, `Wiki/Quick-Start.md` and `index.html` now use `$env:USERPROFILE\Downloads\Brave-Omega` instead of one machine's hardcoded path, so they work on any Windows account.
+- Release-note generator: the changelog table-of-contents filter now drops only real TOC headings and entries, so a prose bullet that happens to mention the changelog tables of contents survives, and the release-notes guard now pins bullet parity between the two language halves.
 
 ---
 
@@ -2552,209 +2578,214 @@ Initial community release. Stable, tested hardening automation for Brave Browser
 
 ### İçindekiler
 1. [Yayınlanmadı](#tr-unreleased)
-2. [v3.1.0.5 — 2026-11-21](#tr-v3105)
+2. [v3.1.0.6 — 2026-12-05](#tr-v3106)
+    * [Özet](#tr-v3106-ozet)
+    * [Eklenenler](#tr-v3106-eklenen)
+    * [Değiştirilenler](#tr-v3106-degistirilenler)
+    * [Düzeltilenler](#tr-v3106-duzeltilen)
+3. [v3.1.0.5 — 2026-11-21](#tr-v3105)
     * [Özet](#tr-v3105-ozet)
     * [Düzeltilenler](#tr-v3105-duzeltilen)
-3. [v3.1.0.4 — 2026-11-21](#tr-v3104)
+4. [v3.1.0.4 — 2026-11-21](#tr-v3104)
     * [Özet](#tr-v3104-ozet)
     * [Eklenenler](#tr-v3104-eklenen)
     * [Değiştirilenler](#tr-v3104-degisiklik)
     * [Düzeltilenler](#tr-v3104-duzeltilen)
-4. [v3.1.0.3 — 2026-11-12](#tr-v3103)
+5. [v3.1.0.3 — 2026-11-12](#tr-v3103)
     * [Özet](#tr-v3103-ozet)
     * [Kaldırıldı](#tr-v3103-kaldirildi)
     * [Değişiklik](#tr-v3103-degisiklik)
-5. [v3.1.0.2 — 2026-10-23](#tr-v3102)
+6. [v3.1.0.2 — 2026-10-23](#tr-v3102)
     * [Özet](#tr-v3102-ozet)
     * [Eklendi](#tr-v3102-eklendi)
     * [Düzeltildi](#tr-v3102-duzeltildi)
-6. [v3.1.0.1 — 2026-10-22](#tr-v3101)
+7. [v3.1.0.1 — 2026-10-22](#tr-v3101)
     * [Özet](#tr-v3101-ozet)
     * [Kaldırıldı](#tr-v3101-kaldirildi)
     * [Değişiklik](#tr-v3101-degisiklik)
-7. [v3.1.0.0 — 2026-10-09](#tr-v3100)
+8. [v3.1.0.0 — 2026-10-09](#tr-v3100)
     * [Özet](#tr-v3100-ozet)
     * [Değişiklik](#tr-v3100-degisiklik)
-8. [v3.0.2.0 — 2026-10-08](#tr-v3020)
+9. [v3.0.2.0 — 2026-10-08](#tr-v3020)
     * [Özet](#tr-v3020-ozet)
     * [Değişiklik](#tr-v3020-degisiklik)
-9. [v3.0.1.0 — 2026-10-08](#tr-v3010)
+10. [v3.0.1.0 — 2026-10-08](#tr-v3010)
     * [Özet](#tr-v3010-ozet)
     * [Değişiklik](#tr-v3010-degisiklik)
-10. [v3.0.0.0 — 2026-10-06](#tr-v3000)
+11. [v3.0.0.0 — 2026-10-06](#tr-v3000)
     * [Özet](#tr-v3000-ozet)
     * [Değişiklik](#tr-v3000-degisiklik)
     * [Eklendi](#tr-v3000-eklendi)
     * [Düzeltildi](#tr-v3000-duzeltildi)
-11. [v2.8.1.1 — 2026-09-26](#tr-v2811)
+12. [v2.8.1.1 — 2026-09-26](#tr-v2811)
     * [Özet](#tr-v2811-ozet)
     * [Kaldırıldı](#tr-v2811-kaldirildi)
     * [Düzeltildi](#tr-v2811-duzeltildi)
-12. [v2.8.1.0 — 2026-09-25](#tr-v2810)
+13. [v2.8.1.0 — 2026-09-25](#tr-v2810)
     * [Özet](#tr-v2810-ozet)
     * [Değiştirildi](#tr-v2810-degistirildi)
-13. [v2.8.0.0 — 2026-09-22](#tr-v2800)
+14. [v2.8.0.0 — 2026-09-22](#tr-v2800)
     * [Özet](#tr-v2800-ozet)
     * [Değiştirildi](#tr-v2800-degistirildi)
-14. [v2.7.3.0 — 2026-09-19](#tr-v2730)
+15. [v2.7.3.0 — 2026-09-19](#tr-v2730)
     * [Özet](#tr-v2730-ozet)
     * [Değiştirildi](#tr-v2730-degistirildi)
-15. [v2.7.2.0 — 2026-09-18](#tr-v2720)
+16. [v2.7.2.0 — 2026-09-18](#tr-v2720)
     * [Özet](#tr-v2720-ozet)
     * [Değiştirildi](#tr-v2720-degistirildi)
-16. [v2.7.1.0 — 2026-09-11](#tr-v2710)
+17. [v2.7.1.0 — 2026-09-11](#tr-v2710)
     * [Özet](#tr-v2710-ozet)
     * [Değiştirildi](#tr-v2710-degistirildi)
-17. [v2.7.0.0 — 2026-09-09](#tr-v2700)
+18. [v2.7.0.0 — 2026-09-09](#tr-v2700)
     * [Özet](#tr-v2700-ozet)
     * [Eklendi](#tr-v2700-eklendi)
     * [Değiştirildi](#tr-v2700-degistirildi)
-18. [v2.6.2.0 — 2026-09-07](#tr-v2620)
+19. [v2.6.2.0 — 2026-09-07](#tr-v2620)
     * [Özet](#tr-v2620-ozet)
     * [Değiştirildi](#tr-v2620-degistirildi)
-19. [v2.6.1.1 — 2026-09-06](#tr-v2611)
+20. [v2.6.1.1 — 2026-09-06](#tr-v2611)
     * [Özet](#tr-v2611-ozet)
     * [Değiştirildi](#tr-v2611-degistirildi)
-20. [v2.6.1.0 — 2026-08-31](#tr-v2610)
+21. [v2.6.1.0 — 2026-08-31](#tr-v2610)
     * [Özet](#tr-v2610-ozet)
     * [Kaldırıldı](#tr-v2610-kaldirildi)
     * [Değiştirildi](#tr-v2610-degistirildi)
-21. [v2.6.0.0 — 2026-08-29](#tr-v2600)
+22. [v2.6.0.0 — 2026-08-29](#tr-v2600)
     * [Özet](#tr-v2600-ozet)
     * [Eklendi](#tr-v2600-eklendi)
     * [Değiştirildi](#tr-v2600-degistirildi)
-22. [v2.5.5.4 — 2026-08-27](#tr-v2554)
+23. [v2.5.5.4 — 2026-08-27](#tr-v2554)
     * [Özet](#tr-v2554-ozet)
     * [Değiştirildi](#tr-v2554-degistirildi)
-23. [v2.5.5.3 — 2026-08-22](#tr-v2553)
+24. [v2.5.5.3 — 2026-08-22](#tr-v2553)
     * [Özet](#tr-v2553-ozet)
     * [Değiştirildi](#tr-v2553-degistirildi)
-24. [v2.5.5.2 — 2026-08-13](#tr-v2552)
+25. [v2.5.5.2 — 2026-08-13](#tr-v2552)
     * [Özet](#tr-v2552-ozet)
     * [Düzeltildi](#tr-v2552-duzeltildi)
     * [Değiştirildi](#tr-v2552-degistirildi)
-25. [v2.5.5.1 — 2026-08-01](#tr-v2551)
+26. [v2.5.5.1 — 2026-08-01](#tr-v2551)
     * [Özet](#tr-v2551-ozet)
     * [Değiştirildi](#tr-v2551-degistirildi)
-26. [v2.5.5.0 — 2026-08-01](#tr-v2550)
+27. [v2.5.5.0 — 2026-08-01](#tr-v2550)
     * [Özet](#tr-v2550-ozet)
     * [Değiştirildi](#tr-v2550-degistirildi)
-27. [v2.5.4.0 — 2026-07-31](#tr-v2540)
+28. [v2.5.4.0 — 2026-07-31](#tr-v2540)
     * [Özet](#tr-v2540-ozet)
     * [Eklendi](#tr-v2540-eklendi)
     * [Değiştirildi](#tr-v2540-degistirildi)
-28. [v2.5.3.0 — 2026-07-31](#tr-v2530)
+29. [v2.5.3.0 — 2026-07-31](#tr-v2530)
     * [Özet](#tr-v2530-ozet)
     * [Eklendi](#tr-v2530-eklendi)
     * [Değiştirildi](#tr-v2530-degistirildi)
-29. [v2.5.2.1 — 2026-07-31](#tr-v2521)
+30. [v2.5.2.1 — 2026-07-31](#tr-v2521)
     * [Özet](#tr-v2521-ozet)
     * [Değiştirildi](#tr-v2521-degistirildi)
-30. [v2.5.2.0 — 2026-07-25](#tr-v2520)
+31. [v2.5.2.0 — 2026-07-25](#tr-v2520)
     * [Özet](#tr-v2520-ozet)
     * [Değiştirildi](#tr-v2520-degistirildi)
-31. [Giriş](#tr-introduction)
-32. [v2.5.1.0 — 2026-07-23](#tr-v2510)
+32. [Giriş](#tr-introduction)
+33. [v2.5.1.0 — 2026-07-23](#tr-v2510)
     * [Özet](#tr-v2510-ozet)
     * [Değiştirildi](#tr-v2510-degistirildi)
-33. [v2.5.0.0 — 2026-07-21](#tr-v2500)
+34. [v2.5.0.0 — 2026-07-21](#tr-v2500)
     * [Özet](#tr-v2500-ozet)
     * [Eklendi](#tr-v2500-eklendi)
     * [Kaldırıldı](#tr-v2500-kaldirildi)
-34. [v2.4.2.0 — 2026-07-21](#tr-v2420)
+35. [v2.4.2.0 — 2026-07-21](#tr-v2420)
     * [Özet](#tr-v2420-ozet)
-35. [v2.4.1.0 — 2026-07-12](#tr-v2410)
+36. [v2.4.1.0 — 2026-07-12](#tr-v2410)
     * [Özet](#tr-v2410-ozet)
     * [Kaldırıldı](#tr-v2410-kaldirildi)
     * [Değiştirildi](#tr-v2410-degistirildi)
-36. [v2.4.0.0 — 2026-07-11](#tr-v2400)
+37. [v2.4.0.0 — 2026-07-11](#tr-v2400)
     * [Özet](#tr-v2400-ozet)
     * [Eklendi](#tr-v2400-eklendi)
     * [Değiştirildi](#tr-v2400-degistirildi)
-37. [v2.3.1.0 — 2026-07-10](#tr-v2310)
+38. [v2.3.1.0 — 2026-07-10](#tr-v2310)
     * [Özet](#tr-v2310-ozet)
     * [Eklendi](#tr-v2310-eklendi)
     * [Değiştirildi](#tr-v2310-degistirildi)
-38. [v2.3.0.0 — 2026-07-09](#tr-v2300)
+39. [v2.3.0.0 — 2026-07-09](#tr-v2300)
     * [Özet](#tr-v2300-ozet)
     * [Eklendi](#tr-v2300-eklendi)
     * [Değiştirildi](#tr-v2300-degisti)
     * [Notlar](#tr-v2300-notlar)
-39. [v2.2.1.0 — 2026-07-07](#tr-v2210)
+40. [v2.2.1.0 — 2026-07-07](#tr-v2210)
     * [Özet](#tr-v2210-ozet)
     * [Eklendi](#tr-v2210-eklendi)
     * [Değiştirildi](#tr-v2210-degisti)
-40. [v2.2.0.2 — 2026-07-07](#tr-v2202)
+41. [v2.2.0.2 — 2026-07-07](#tr-v2202)
     * [Özet](#tr-v2202-ozet)
     * [Değiştirildi](#tr-v2202-degisti)
-41. [v2.2.0.1 — 2026-07-06](#tr-v2201)
+42. [v2.2.0.1 — 2026-07-06](#tr-v2201)
     * [Özet](#tr-v2201-ozet)
-42. [v2.2.0 — 2026-07-06](#tr-v220)
+43. [v2.2.0 — 2026-07-06](#tr-v220)
     * [Özet](#tr-v220-ozet)
     * [Eklendi](#tr-v220-eklendi)
     * [Değiştirildi](#tr-v220-degistirildi)
-43. [v2.1.6 — 2026-07-05](#tr-v216)
+44. [v2.1.6 — 2026-07-05](#tr-v216)
     * [Özet](#tr-v216-summary)
     * [Eklendi](#tr-v216-added)
     * [Kaldırıldı](#tr-v216-removed)
     * [Değiştirildi](#tr-v216-changed)
-44. [v2.1.5 — 2026-07-03](#tr-v215)
+45. [v2.1.5 — 2026-07-03](#tr-v215)
     * [Özet](#tr-v215-summary)
     * [Değiştirildi](#tr-v215-changed)
-45. [v2.1.4 — 2026-06-27](#tr-v214)
+46. [v2.1.4 — 2026-06-27](#tr-v214)
     * [Özet](#tr-v214-summary)
     * [Değiştirildi](#tr-v214-changed)
-46. [v2.1.3 — 2026-06-26](#tr-v213)
+47. [v2.1.3 — 2026-06-26](#tr-v213)
     * [Özet](#tr-v213-summary)
     * [Değiştirildi](#tr-v213-changed)
-47. [v2.1.2 — 2026-06-18](#tr-v212)
+48. [v2.1.2 — 2026-06-18](#tr-v212)
     * [Özet](#tr-v212-summary)
     * [Değiştirildi](#tr-v212-changed)
-48. [v2.1.1 — 2026-06-18](#tr-v211)
+49. [v2.1.1 — 2026-06-18](#tr-v211)
     * [Özet](#tr-v211-summary)
     * [Düzeltildi](#tr-v211-fixed)
-49. [v2.1 — 2026-06-16](#tr-v21)
+50. [v2.1 — 2026-06-16](#tr-v21)
     * [Özet](#tr-v21-summary)
     * [Eklendi](#tr-v21-added)
     * [Değiştirildi](#tr-v21-changed)
     * [İstatistikler](#tr-v21-statistics)
-50. [v2.0 — 2026-06-16](#tr-v20)
+51. [v2.0 — 2026-06-16](#tr-v20)
     * [Özet](#tr-v20-summary)
     * [Eklendi](#tr-v20-added)
     * [Değiştirildi](#tr-v20-changed)
     * [İstatistikler](#tr-v20-statistics)
-51. [v1.2.2 — 2026-06-13](#tr-v122)
+52. [v1.2.2 — 2026-06-13](#tr-v122)
     * [Özet](#tr-v122-summary)
     * [Değiştirildi](#tr-v122-changed)
-52. [v1.2.1 — 2026-06-13](#tr-v121)
+53. [v1.2.1 — 2026-06-13](#tr-v121)
     * [Özet](#tr-v121-summary)
     * [Değiştirildi](#tr-v121-changed)
-53. [v1.2 — 2026-06-12](#tr-v12)
+54. [v1.2 — 2026-06-12](#tr-v12)
     * [Özet](#tr-v12-summary)
     * [Eklendi](#tr-v12-added)
     * [İstatistikler](#tr-v12-statistics)
     * [Değiştirildi](#tr-v12-changed)
     * [Güvenlik](#tr-v12-security)
-54. [v1.1.1 — 2026-06-12](#tr-v111)
+55. [v1.1.1 — 2026-06-12](#tr-v111)
     * [Özet](#tr-v111-ozet)
     * [Düzeltildi](#tr-v111-duzeltildi)
-55. [v1.1 — 2026-06-05](#tr-v11)
+56. [v1.1 — 2026-06-05](#tr-v11)
     * [Özet](#tr-v11-summary)
     * [Eklendi](#tr-v11-added)
     * [Değiştirildi](#tr-v11-changed)
     * [Kaldırıldı](#tr-v11-removed)
     * [Detaylar](#tr-v11-details)
-56. [v1.0.1 — 2026-06-04](#tr-v101)
+57. [v1.0.1 — 2026-06-04](#tr-v101)
     * [Özet](#tr-v101-ozet)
     * [Düzeltildi](#tr-v101-duzeltildi)
-57. [v1.0 — 2026-06-04](#tr-v10)
+58. [v1.0 — 2026-06-04](#tr-v10)
     * [Özet](#tr-v10-summary)
     * [Özellikler](#tr-v10-features)
     * [Başlangıç Politikaları](#tr-v10-initial-policies)
     * [Belgelendirme](#tr-v10-documentation)
-58. [Sürüm Geçmişi Özeti](#tr-version-history-summary)
-59. [İlgili Belgelendirme](#tr-related-documentation)
-60. [Notlar](#tr-notes)
+59. [Sürüm Geçmişi Özeti](#tr-version-history-summary)
+60. [İlgili Belgelendirme](#tr-related-documentation)
+61. [Notlar](#tr-notes)
 
 
 ---
@@ -2769,40 +2800,61 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 
 ## [Yayınlanmadı]
 
+---
+
+<a id="tr-v3106"></a>
+
+## [v3.1.0.6] — 2026-12-05
+
+<a id="tr-v3106-ozet"></a>
+
+### Özet
+
+**Özellik sürümü — Brave Playlist tüm kademelerde tam kanal kapsamıyla etkin.** Stable, Beta ve Nightly kanallarının tümü uçtan uca destekleniyor, yayın hattı artık kanonik iki dilli notları bu değişiklik günlüğünden üretiyor ve her yüzey canlı depo durumuyla denetlendi. Politika sayısı değişmedi: 149 politika, zincir `25 → 51 → 82 → 121 → 149`, Chrome 122, ADMX 149/149, 447 test.
+
+<a id="tr-v3106-eklenen"></a>
+
 ### Eklenenler
 
-- Brave kanal desteği: `Get-BraveChannelList` Stable, Beta ve Nightly kanallarını ayrı kurulumlar olarak tespit eder, `Get-BraveChannelHkcuTarget` kurulu her kanalı kendi HKCU veri köküne eşler ve `Get-OmegaLocalUserHive` profil ile kanal başına bir hedef üretir. Sıfırlama yedekleri ve Omaha temizliği kovan yoluna göre tekilleştirilir, `Brave-Omega/Browsers/brave.json` üç kanalın satıcı dizinlerini listeler ve `Tests/BraveChannels.Tests.ps1` kanal adlandırmasını, çok kanallı tespiti, yalnız Nightly tespitini ve HKCU yönlendirmesini sabitler.
+- Brave kanal desteği: `Get-BraveChannelList` Stable, Beta ve Nightly kanallarını ayrı kurulumlar olarak tespit eder, `Get-BraveChannelHkcuTarget` kurulu her kanalı kendi HKCU veri köküne eşler ve `Get-OmegaLocalUserHive` profil ile kanal başına bir hedef üretir. Sıfırlama yedekleri ve Omaha temizliği kovan yoluna göre tekilleştirilir, `Brave-Omega/Browsers/brave.json` üç kanalın satıcı dizinlerini listeler ve `Tests/BraveChannels.Tests.ps1` kanal adlandırmasını, çok kanallı tespiti, yalnız Nightly tespitini ve HKCU yönlendirmesini sabitler. Kanal testleri ayrıca gerçek Program Files değişkenlerinin tanımsız olduğu Windows dışı koşucularda açık bir makine kökü sağlar.
 - `Scripts/Build-ReleaseNotes.ps1`, yayın zamanında `CHANGELOG.md`'den kanonik iki dilli başlık ve notlar üretir; `Scripts/Release.ps1` artık güncel etiket ve eski sürümleri deprecate ederken bunu varsayılan olarak kullanır, böylece yeni bir sürüm §12 başlık/gövde kurallarından sapamaz. `Tests/ReleaseNotes.Tests.ps1` bu davranışı sabitler. Yardımcı yalnızca PowerShell olduğundan yayın yolu ek bir çalışma zamanı gerektirmez.
 - Python alt sınırı için EOL otomasyonu: `Scripts/Update-PythonFloor.ps1`, Python çekirdek ekibinin takviminden desteklenen en eski küçük sürümü çözer; düşürmeyi ve bildirim sapmasını reddeder, yalnızca iki CI bildirimini günceller ve dosyaların BOM'unu korur. `.github/workflows/python-floor.yml`, alt sınır EOL olduğunda haftalık tek bir çekme isteği açar, Quality denetimlerinden sonra birleştirir ve ana dalı GitLab'a aynalar. `Tests/PythonFloor.Tests.ps1` takvim mantığını ve sapma tespitini sabitler.
-- Haftalık yayın metni denetimi: `.github/workflows/text-audit.yml` GitHub ve GitLab metadata ile yayın gövdelerini geçici dizine indirir ve mevcut `Scripts/Mojibake-Scan.py` ile tarar. `Tests/TextAudit.Tests.ps1` zamanlamayı, iki konakları ve JSON taramasını sabitler.
+- Haftalık yayın metni denetimi: `.github/workflows/text-audit.yml` GitHub ve GitLab metadata ile yayın gövdelerini geçici dizine indirir ve mevcut `Scripts/Mojibake-Scan.py` ile tarar. `Tests/TextAudit.Tests.ps1` zamanlamayı, iki konağı ve JSON taramasını sabitler.
 - `Scripts/Update-HostTools.ps1` winget ve PowerShell Gallery'i sorgular, her host aracı için bir satır gösterir ve `-Apply` olmadan hiçbir şey değiştirmez; tüm yazımlar per-user kapsamda kalır, yükseltme gerekmez. `Tests/HostTools.Tests.ps1` sayısal sürüm karşılaştırmasını ve probe-first sözleşmesini sabitler.
 - `Tests/HiddenLayerNames.Tests.ps1` isimlendirme yasağını korur: yalnızca kurallar, ignore desenleri, tarihsel kayıtlar ve katmanı kullanması gereken araçlar özel yol adı yazabilir.
 - `Scripts/Assert-ReleaseHygiene.ps1` iki hosttaki her yayını adıyla denetler ve haftalık Hygiene iş akışında çalışır; `Tests/ReleaseHygiene.Tests.ps1` her denetimi enjekte edilmiş yayın verisiyle sabitler. GitLab herkese açık REST uç noktasından kimliksiz okunur; CI koşucusunda `glab` veya push token gerekmez, `glab` yalnızca yerel yedektir. Altıncı denetim olan `changelog-coverage`, her sürümün değişiklik günlüğü maddelerinin yayınlanmış notların ilgili dil yarısında hâlâ yer alıp almadığını doğrular; yayın sonrası denetimde özetlenen v1.0 ve v1.1 için adlandırılmış, dar bir tarihsel istisna vardır. API yanıtları Windows PowerShell 5.1 ve PowerShell 7'de aynı şekilde ayrıştırılır; GitLab yanıtı açıkça UTF-8 olarak çözülür. Yedinci denetim olan `note-generator`, güncel etiket için `Scripts/Build-ReleaseNotes.ps1`'i çalıştırıp iki dil yarısını, temel bölümleri, eşleşen içerik bölümlerini ve boş olmayan özetleri zorunlu kılar.
 - `Tests/ActionRefs.Tests.ps1` artık `run:` blokları içindeki `${{` ifadelerini de yasaklıyor ve dikilmiş bir ihlali çalıştırıyor. `wiki-sync.yml` commit SHA'sını `env:` üzerinden geçiriyor.
 - `Tests/FinalNewline.Tests.ps1` izlenen her metin dosyasının LF ile bitmesini sabitler; vendor artifact'ları ve çalışma zamanına ait durumlar bildirilmiş istisnadır. 18 izlenen dosya uyumlu hâle getirildi.
-- `a1705f6..ca884a1` kalite denetimi: mevcut değişmez kontrolleri katalog varsayılan değerlerini veri katmanıyla, README test sayılarını, yedekleme sırasını, genişletilmiş çıkış koşulunu, ilk kovan mount'undan önceki `try` konumunu ve tek kez sayılan kovan hatalarını sabitliyor. Yeni `It` eklenmedi; paket 440 testte kalıyor.
+- `a1705f6..ca884a1` kalite denetimi: mevcut değişmez kontrolleri katalog varsayılan değerlerini veri katmanıyla, README test sayılarını, yedekleme sırasını, genişletilmiş çıkış koşulunu, ilk kovan mount'undan önceki `try` konumunu ve tek kez sayılan kovan hatalarını sabitliyor. O aşamada yeni `It` eklenmedi; paket 440 testteydi, bu sürümdeki sonraki korumalar sayıyı 447'ye çıkardı.
+
+<a id="tr-v3106-degistirilenler"></a>
 
 ### Değiştirilenler
 
 - `BravePlaylistEnabled` BraveOnly veri katmanında artık `1`; kademeler kümülatif olduğundan Essential, Balanced, Advanced ve Strict, Brave Playlist'i devre dışı bırakmak yerine etkinleştiriyor. Beş `Enterprise/*.reg` artefaktı ve `Enterprise/levels.json` aynı kaynaktan yeniden üretildi. Satıcı ADMX/ADML `1` değerini etkin, `0` değerini devre dışı olarak tanımlar; politika ayarlandığında kullanıcılar Playlist'i devre dışı bırakamaz. Politika sayısı değişmedi: 149 politika, zincir `25 → 51 → 82 → 121 → 149`.
 
+<a id="tr-v3106-duzeltilen"></a>
+
 ### Düzeltilenler
 
-- Yayın betiği `[DEPRECATED]` işaretini artık başlığın sonuna eklemiyor; işaret her zaman öne konuyor. Güncel test sayısı 440 olarak güncellendi.
-- `ae5b376..def8d2b` kalite denetimi: `README.md` UTF-8 BOM'unu koruyor, her iki değişiklik günlüğü içindekiler tablosu Yayınlanmadı girdisinden sonra yeniden numaralandırıldı, üreteç noktalı sürüm numaralarını koruyor ve satır filtrelemesiyle boşalan tablo iskeletlerini kaldırıyor, açık `-Title`/`-NotesFile` artık changelog bölümü gerektirmiyor ve yayın korumaları kusuru gerçekten taşıyan sürümleri sınıyor.
+- Yayın betiği `[DEPRECATED]` işaretini artık başlığın sonuna eklemiyor; işaret her zaman öne konuyor. O sıradaki güncel test sayısı başvurusu 440 olarak güncellendi.
+- `ae5b376..def8d2b` kalite denetimi: her iki değişiklik günlüğü içindekiler tablosu Yayınlanmadı girdisinden sonra yeniden numaralandırıldı, üreteç noktalı sürüm numaralarını koruyor ve satır filtrelemesiyle boşalan tablo iskeletlerini kaldırıyor, açık `-Title`/`-NotesFile` artık changelog bölümü gerektirmiyor ve yayın korumaları kusuru gerçekten taşıyan sürümleri sınıyor.
 - CodeQL belgeleri canlı varsayılan kurulumla eşleşiyor (`state: configured`, haftalık, diller `actions` ve `python`); kod taramasının olmadığı iddiası kaldırıldı.
 - `4384373` kalite denetimi: host aracı sorgusu artık çözümlenmeyen winget kimliklerini bildirmiyor (`koalamer.ShellCheck`, `tamasfe.yamllint`, `DavidAnson.markdownlint-cli2`); shellcheck doğrulanmış `koalaman.shellcheck` kimliğini kullanıyor, yamllint ve markdownlint-cli2 ise pip ve npm üzerinden per-user kapsamda sorgulanıyor. `Tests/HostTools.Tests.ps1` doğrulanmış kimlik haritasını sabitliyor.
 - Pages dağıtımı, artifact metadata API'si geçici olarak hata verdiğinde kısa bir beklemeden sonra bir kez yeniden deniyor; yalnızca iki deneme de başarısız olursa kırmızıya dönüyor. `Tests/PagesDeploy.Tests.ps1` yeniden deneme yolunu sabitliyor.
 - v2.8.1.1 yayın notlarında GitHub'ı ilgisiz yerel bir issue'ya bağlayacak çıplak `PR #37357` belirteci kaldırıldı; iki host bayt özdeş güncellendi.
 - `9bc624d` kalite denetimi: yayın denetimi artık yazma yetkili `GITLAB_PUSH_TOKEN`'ı almıyor; herkese açık GitLab REST uç noktasını kimliksiz okuyor, `glab` yalnızca yerel yedek. `Tests/ReleaseHygiene.Tests.ps1` en az yetki sözleşmesini sabitliyor.
-- AGENTS.md uyum sertifikasyonu: gizli katman adlandırma kuralının kendi iç çelişkisi düzeltildi (scratch dizini bu kuralda ve §13'te; araç istisnaları bildirildi), `Scripts/Assert-ReleaseHygiene.ps1`, `Brave-Omega/Profiles/Advanced.json` ve `Enterprise/levels.json` dosyalarına UTF-8 BOM geri eklendi ve `.github/linters/` altındaki araca ait JSONC için BOM istisnası kaydedildi.
+- AGENTS.md uyum sertifikasyonu: gizli katman adlandırma kuralının kendi iç çelişkisi düzeltildi (scratch dizini bu kuralda ve §13'te; araç istisnaları bildirildi), `Scripts/Assert-ReleaseHygiene.ps1`, `Brave-Omega/Profiles/Advanced.json` ve `Enterprise/levels.json` dosyalarına UTF-8 BOM geri eklendi ve `.github/linters/` altındaki araca ait JSONC için BOM istisnası kaydedildi. Kural katmanı artık sürüklenebilir değerler yerine kuralları bildiriyor ve başlık büyük harf kuralı mevcut tanımı yeniden yazılmadan rafine edildi.
 - AGENTS.md ayrıca ruleset seviyesindeki sahip atlatmasının klasik branch koruma uyarılarını basmadığını; dokuz zorunlu kontrolün izleyen koşuda göründüğünü kaydediyor.
 - Genel denetim: `AGENTS.md` ve `SECURITY.md` canlı GitHub yapılandırmasıyla eşleşiyor — `main-guard` ruleset'i dokuz zorunlu kontrolle `active` ve depo sahibi `always` atlatma aktörü; `sha_pinning_required` depo API'sinde yer almadığı için doğrulanamayan alan değeri yerine gözlemlenen etkisiyle anlatılıyor. Tüm güncel durum belgelerinde iş akışı sayısı 13 olarak düzeltildi ve yeni bir parite testiyle sabitlendi. Yerel pre-push kancası üreticisinin `pwsh` öncelikli sözleşmesiyle eşleşecek şekilde yeniden kuruldu; Dependabot Auto-Merge, birleştirilecek PR olmayan koşularda "tüm işler atlandı" yerine başarılı rapor vermesi için no-op iş kazandı.
 - Çalışma zamanı: sürüm algılama artık tarayıcı seçiminden sonra çalışıyor; etkileşimli Chrome hedefinde yanlış "Brave bulunamadı" uyarısı verilmiyor ve eksik `ProcContinue` yerelleştirme anahtarı eklendi. Uygulama yedeği ilk yazımdan önce alınıyor, kullanıcı kovaları HKLM anahtarının varlığından bağımsız yedekleniyor ve sıfırlama modu GUID yollarını uygulama yolu gibi normalleştiriyor.
 - Çalışma zamanı: `try/finally` artık yedeklemeden önce açılıyor, böylece bağlanan her kovan tüm çıkış yollarında bırakılıyor. Kilitli bir profil özel bir sayaca yalnızca bir kez yazılıyor, ayrı özet satırında gösteriliyor ve çıkış koduna yansıyor; HKCU ve Omaha hataları da başarı olarak raporlanmak yerine çıkış kodunu etkiliyor.
 - Belgeler: katalog değerleri, README ve Wiki test sayıları, Türkçe uyumluluk matrisi toplamı ve mutlak sürüm uyumluluğu iddiaları değişmeyen politika veri katmanıyla eşitlendi. Tarihsel değişiklik günlüğü kayıtları bilinçli olarak dokunulmadı.
-- CI: Pester kod kapsamı artık açıkça `BraveOmega.ps1`'i hedefliyor; yüzde yalnızca bilgilendirme amaçlı ve kapının dışında kalıyor.
+- CI: Pester kod kapsamı artık açıkça `BraveOmega.ps1`'i hedefliyor; yüzde yalnızca bilgilendirme amaçlı ve kapının dışında kalıyor. GitLab aynı bilgilendirici Cobertura ayarlarını aynalıyor, böylece iki host simetrik kalıyor.
 - CI: GitLab `ps-script-analyzer` işi, `mcr.microsoft.com/powershell:latest` görünümünün PowerShell Core 7.4.2'e çözümlendiğini ve bunun PSScriptAnalyzer'ın 7.4.6 minimumunu gerektirdiğini tespit ederek başarısız oldu; altı GitLab PowerShell işi artık `mcr.microsoft.com/powershell:7.5-ubuntu-24.04` (pwsh 7.5.0) çalıştırıyor.
+- AGENTS.md §12 artık yayın başlığı ve gövdesi hijyenini tanımlıyor: etiket tam olarak bir kez görünür, `[DEPRECATED]` her zaman öne konur, notlar eşit kapsamda iki dillidir ve iki hosttaki her yayın bayt özdeşliği için denetlenir.
+- Belgeler: `README.md`, `Wiki/Installation.md`, `Wiki/Quick-Start.md` ve `index.html` içindeki örnek komutlar tek bir makinenin sabit yolunu değil `$env:USERPROFILE\Downloads\Brave-Omega` biçimini kullanıyor; böylece her Windows hesabında çalışıyor.
+- Yayın notu üreticisi: değişiklik günlüğü içindekiler filtresi artık yalnızca gerçek içindekiler başlıklarını ve girdilerini kaldırıyor; değişiklik günlüğü tablolarına değinen bir madde metni artık atlanmıyor ve yayın notu görevlisi artık iki dil yarısının madde paritesini sabitliyor.
 
 ---
 

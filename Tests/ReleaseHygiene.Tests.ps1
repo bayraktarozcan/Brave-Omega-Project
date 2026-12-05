@@ -191,7 +191,7 @@ Describe 'Published release hygiene' -Tag 'Unit' {
 
     It 'audits the generator for the canonical current tag' {
         $generator = Join-Path $script:RepoRoot 'Scripts\Build-ReleaseNotes.ps1'
-        @(Test-NoteGenerator -CurrentTag 'v3.1.0.5' -GeneratorPath $generator -RepoRoot $script:RepoRoot) | Should -BeNullOrEmpty
+        @(Test-NoteGenerator -CurrentTag 'v3.1.0.6' -GeneratorPath $generator -RepoRoot $script:RepoRoot) | Should -BeNullOrEmpty
     }
 
     It 'keeps the historical coverage exemption narrow' {
