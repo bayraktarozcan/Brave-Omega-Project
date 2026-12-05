@@ -46,7 +46,7 @@
                      {
                          "name":  "BravePlaylistEnabled",
                          "type":  "DWord",
-                         "value":  0,
+                         "value":  1,
                          "origin":  "brave",
                          "platforms":  ["windows", "linux"]
                      },

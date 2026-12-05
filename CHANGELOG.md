@@ -241,6 +241,10 @@ All notable changes to this project are documented below, following the [Keep a 
 - `Tests/FinalNewline.Tests.ps1` pins LF at the end of every tracked text file with declared exceptions for vendor artifacts and runtime-owned state; 18 tracked files were brought into compliance.
 - Quality audit of `a1705f6..ca884a1`: existing invariants now pin catalog default values against the data layer, README suite counts, pre-flight backup ordering, the widened exit condition, `try` placement before the first hive mount, and single-count hive failures. No new `It` blocks were added, so the suite stays at 440.
 
+### Changed
+
+- `BravePlaylistEnabled` is now `1` in the BraveOnly data layer; because the tiers are cumulative, Essential, Balanced, Advanced and Strict enable Brave Playlist instead of disabling it. The five `Enterprise/*.reg` artifacts and `Enterprise/levels.json` were regenerated from the same source. The vendor ADMX/ADML defines `1` as enabled and `0` as disabled; setting the policy also prevents users from disabling Playlist. No policy count changed: 149 policies, chain `25 → 51 → 82 → 121 → 149`.
+
 ### Fixed
 
 - Release script no longer appends `[DEPRECATED]` to the end of a title; the marker is always a prefix. Current-state test count updated to 440.
@@ -2777,6 +2781,10 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 - `Tests/ActionRefs.Tests.ps1` artık `run:` blokları içindeki `${{` ifadelerini de yasaklıyor ve dikilmiş bir ihlali çalıştırıyor. `wiki-sync.yml` commit SHA'sını `env:` üzerinden geçiriyor.
 - `Tests/FinalNewline.Tests.ps1` izlenen her metin dosyasının LF ile bitmesini sabitler; vendor artifact'ları ve çalışma zamanına ait durumlar bildirilmiş istisnadır. 18 izlenen dosya uyumlu hâle getirildi.
 - `a1705f6..ca884a1` kalite denetimi: mevcut değişmez kontrolleri katalog varsayılan değerlerini veri katmanıyla, README test sayılarını, yedekleme sırasını, genişletilmiş çıkış koşulunu, ilk kovan mount'undan önceki `try` konumunu ve tek kez sayılan kovan hatalarını sabitliyor. Yeni `It` eklenmedi; paket 440 testte kalıyor.
+
+### Değiştirilenler
+
+- `BravePlaylistEnabled` BraveOnly veri katmanında artık `1`; kademeler kümülatif olduğundan Essential, Balanced, Advanced ve Strict, Brave Playlist'i devre dışı bırakmak yerine etkinleştiriyor. Beş `Enterprise/*.reg` artefaktı ve `Enterprise/levels.json` aynı kaynaktan yeniden üretildi. Satıcı ADMX/ADML `1` değerini etkin, `0` değerini devre dışı olarak tanımlar; politika ayarlandığında kullanıcılar Playlist'i devre dışı bırakamaz. Politika sayısı değişmedi: 149 politika, zincir `25 → 51 → 82 → 121 → 149`.
 
 ### Düzeltilenler
 
