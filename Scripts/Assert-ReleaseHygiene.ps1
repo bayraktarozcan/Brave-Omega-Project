@@ -189,9 +189,18 @@ function Test-ReleaseHygiene {
         # A #N inside Markdown link text is an explicit link, not an
         # accidental GitHub autolink. A bare one in prose still is.
         # "Fixes #50" is an intentional GitHub keyword link, not a bare token.
-        if ($body -cmatch '(?m)^\s*\|\s*#\d+' -or
-            $body -cmatch '(?<!Fixes )(?<!\w)#\d+\b(?!\]\()') { $garbage += "$tag (bare #N)" }
-        if ($body -match 'Table of Contents|İçindekiler|<details|<a id=') { $garbage += "$tag (embedded TOC)" }
+        # Inline code spans (backticked text such as `PR #37357`) are content,
+        # not prose, and must not be read as bare tokens.
+        $plainBody = [regex]::Replace($body, '`[^`]*`', '')
+        if ($plainBody -cmatch '(?m)^\s*\|\s*#\d+' -or
+            $plainBody -cmatch '(?<!Fixes )(?<!\w)#\d+\b(?!\]\()') { $garbage += "$tag (bare #N)" }
+        # Garbage is structural: real TOC headings, TOC list entries, empty
+        # details blocks and raw anchors. Prose that merely mentions the
+        # changelog tables of contents is legitimate content; the filter must
+        # therefore anchor on the shape of TOC syntax, not the words.
+        if ($body -cmatch '(?m)^#{1,6}\s*(Table of Contents|İçindekiler)\s*$' -or
+            $body -cmatch '(?m)^\s*(\d+\.|\*)\s*\[[^\]]+\]\(#') { $garbage += "$tag (embedded TOC)" }
+        if ($body -cmatch '<details|<a id=') { $garbage += "$tag (embedded TOC)" }
         foreach ($other in $ghByTag.Keys) {
             if ($other -cne $tag -and $body -cmatch '(?m)^## ' + [regex]::Escape($other) + ' —') {
                 $garbage += "$tag (other version $other)"
