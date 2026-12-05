@@ -486,7 +486,7 @@ Facts this project states once, here. Nothing below restates a rule from §§1�
 
 | Constant | Current | Where |
 |----------|---------|-------|
-| Script | `v3.1.0.5` | `BraveOmega.ps1` header + `$ScriptVersion` |
+| Script | `v3.1.0.6` | `BraveOmega.ps1` header + `$ScriptVersion` |
 | Brave | _(unpinned — detected at runtime)_ | `$ValidatedBrave` (populated from install; V3 never blocks) |
 | Chromium | _(unpinned — detected at runtime)_ | `$ValidatedChromium` (populated from install; V3 never blocks) |
 
@@ -723,4 +723,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=df4a2c675d3ea129616d3e26f9fed1ca0e673e27 -->
+<!-- mirror-sync: sync-sha=0bb69c53c0842fda1027bfb1bda019ce7788e8d1 -->

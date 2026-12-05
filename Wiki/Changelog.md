@@ -23,6 +23,25 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v3.1.0.6 - 2026-12-05
+
+**Feature Release — Brave Playlist in Every Tier and Full Channel Coverage**
+
+**Added:**
+
+- Stable, Beta and Nightly are detected as separate installations, each with its own HKCU data root.
+- Canonical bilingual release notes are generated from `CHANGELOG.md`; Python floor and published-text audits automated.
+
+**Changed:**
+
+- `BravePlaylistEnabled` is `1` in every tier; policy set unchanged at 149 (25→51→82→121→149).
+
+**Fixed:**
+
+- Release, CI and documentation audit findings; sample paths made profile-relative; 447 tests green.
+
+---
+
 ### v3.1.0.5 - 2026-11-21
 
 **Patch Release — Release-Note and Formatting Corrections**
@@ -914,7 +933,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.1.0.5** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.1.0.6** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.1.0.5** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.4** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.3** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.2** | all | all | 11 26H2 | 📦 Previous |
@@ -1017,6 +1037,25 @@ Brave Omega için tam sürüm geçmişi.
 ---
 
 ## Sürüm Geçmişi
+
+### v3.1.0.6 - 2026-12-05
+
+**Özellik Sürümü — Brave Playlist Tüm Kademelerde ve Tam Kanal Kapsamı**
+
+**Eklenenler:**
+
+- Stable, Beta ve Nightly ayrı kurulumlar olarak, her biri kendi HKCU veri köküyle algılanır.
+- `CHANGELOG.md`'den kanonik iki dilli yayın notları üretilir; Python alt sınırı ve yayın metni denetimleri otomatikleşti.
+
+**Değiştirilenler:**
+
+- `BravePlaylistEnabled` her kademede `1`; politika seti 149'da değişmedi (25→51→82→121→149).
+
+**Düzeltilenler:**
+
+- Yayın, CI ve belge denetim bulguları; örnek yollar profile göreli hâle getirildi; 447 test yeşil.
+
+---
 
 ### v3.1.0.5 - 2026-11-21
 
@@ -1910,7 +1949,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.1.0.5** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.1.0.6** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.1.0.5** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.4** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.3** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.2** | tümü | tümü | 11 26H2 | 📦 Önceki |

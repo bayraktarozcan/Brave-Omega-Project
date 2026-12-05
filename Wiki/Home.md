@@ -28,7 +28,7 @@
 
 ---
 
-> **Latest Release:** [v3.1.0.5 - Release-note and formatting corrections](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Latest Release:** [v3.1.0.6 - Brave Playlist in every tier with full channel coverage](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 
@@ -71,7 +71,7 @@
 
 ---
 
-> **Son Sürüm:** [v3.1.0.5 - Yayın notu ve biçim düzeltmeleri](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Son Sürüm:** [v3.1.0.6 - Brave Playlist tüm kademelerde tam kanal kapsamıyla](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 

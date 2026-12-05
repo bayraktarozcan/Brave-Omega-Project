@@ -151,7 +151,7 @@ function Convert-Body {
         }
         if ($trimmed -eq '---' -or $trimmed -like '<a id=*' -or $trimmed -like '<*') { continue }
         if ($trimmed -cmatch '^#{1,2}\s') { continue }
-        if ($trimmed -match 'Table of Contents|İçindekiler') { continue }
+        if ($trimmed -cmatch '^\s*#{1,6}\s*(Table of Contents|İçindekiler)\s*$') { continue }
         if ($trimmed -cmatch '^\d+\.\s*\[' -or $trimmed -cmatch '^\s+\*\s*\[') { continue }
         if ($trimmed -cmatch '^\|\s*v\d' -or $trimmed -cmatch '^\|\s*#\d+') { continue }
         if ($trimmed -cmatch '^#{3,6}\s') {
