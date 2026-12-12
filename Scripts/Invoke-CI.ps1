@@ -498,6 +498,18 @@ function Install-PrePushHook {    $hooks = Join-Path (git rev-parse --git-dir) '
     [System.IO.File]::WriteAllText(
         $hook, $body.Replace("`n", "`r`n"), (New-Object System.Text.UTF8Encoding($false)))
     Write-Host "pre-push hook installed at $hook" -ForegroundColor Green
+
+    $preCommitSource = Join-Path $script:RepoRoot '.githooks/pre-commit'
+    if (-not (Test-Path -LiteralPath $preCommitSource)) {
+        throw "tracked pre-commit hook not found: $preCommitSource"
+    }
+    $preCommitHook = Join-Path $hooks 'pre-commit'
+    if (Test-Path -LiteralPath $preCommitHook) {
+        Copy-Item -LiteralPath $preCommitHook -Destination "$preCommitHook.bak" -Force
+        Write-Host "previous hook kept as pre-commit.bak" -ForegroundColor Yellow
+    }
+    Copy-Item -LiteralPath $preCommitSource -Destination $preCommitHook -Force
+    Write-Host "pre-commit hook installed at $preCommitHook" -ForegroundColor Green
 }
 
 if ($InstallHook) {

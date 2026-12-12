@@ -1,0 +1,12 @@
+#!/bin/sh
+# Brave Omega pre-commit hook: gitleaks over staged changes.
+# Canonical source tracked in .githooks/pre-commit; installed into
+# .git/hooks/pre-commit by Scripts/Invoke-CI.ps1 -InstallHook.
+# Where the ggshield hooksPath wrapper is installed, it runs this file
+# first and then scans with ggshield, so both scanners must pass.
+# Fail closed: a missing gitleaks refuses the commit.
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "pre-commit: gitleaks not found on PATH; refusing to commit." >&2
+    exit 1
+fi
+exec gitleaks git --staged --redact=100 --exit-code 1 .
