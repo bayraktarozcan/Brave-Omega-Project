@@ -91,13 +91,13 @@ Describe "Mojibake scanner - lossy '?' damage" -Tag "Unit" {
     Context "Damage the scanner used to walk past" {
 
         It "flags the UTF-16-pass corruption the changelog actually suffered" {
-            $r = Invoke-ScanProbe -Request @(@{ kind = "blob"; spec = "3e46658:CHANGELOG.md" })
+            $r = Invoke-ScanProbe -Request @(@{ kind = "blob"; spec = "ee19e086097e:CHANGELOG.md" })
             $r.total | Should -BeGreaterThan 0 -Because "every damaged character in this revision became one or more literal '?' and the scanner reported the tree as CLEAN"
             $r.categories | Should -Contain "question-run"
         }
 
         It "flags the UTF-8-pass corruption the code of conduct actually suffered" {
-            $r = Invoke-ScanProbe -Request @(@{ kind = "blob"; spec = "3beb414:CODE_OF_CONDUCT.md" })
+            $r = Invoke-ScanProbe -Request @(@{ kind = "blob"; spec = "fa883f7552d7:CODE_OF_CONDUCT.md" })
             $r.total | Should -BeGreaterThan 0 -Because "this file was committed damaged and was only ever found by reading it by hand"
             $r.categories | Should -Contain "question-run"
         }
@@ -144,7 +144,7 @@ Describe "Mojibake scanner - lossy '?' damage" -Tag "Unit" {
         }
 
         It "reports nothing across the undamaged donor revision of the changelog" {
-            $r = Invoke-ScanProbe -Request @(@{ kind = "blob"; spec = "2d3f632:CHANGELOG.md" })
+            $r = Invoke-ScanProbe -Request @(@{ kind = "blob"; spec = "64a02323c79b:CHANGELOG.md" })
             $r.total | Should -Be 0 -Because "a signature that fires on clean bilingual prose is worse than no signature at all"
         }
     }
