@@ -38,9 +38,10 @@ Describe 'Host tool currency' -Tag 'Unit' {
         # update, which is a silently dead guard.
         @($script:WingetTools | ForEach-Object Id) | Should -Be @(
             'Gitleaks.Gitleaks', 'rhysd.actionlint', 'lycheeverse.lychee',
-            'koalaman.shellcheck', 'Microsoft.PowerShell'
+            'koalaman.shellcheck', 'Microsoft.PowerShell', 'Git.Git',
+            'GitHub.cli', 'GLab.GLab', 'GnuPG.GnuPG'
         )
-        @($script:PackageTools | ForEach-Object Manager) | Should -Be @('pip', 'npm')
+        @($script:PackageTools | ForEach-Object Manager) | Should -Be @('pip', 'npm', 'pipx')
 
         # A resolved interpreter is an executable plus a prefix argument;
         # passing the whole array as one command name silently breaks the
@@ -52,5 +53,19 @@ Describe 'Host tool currency' -Tag 'Unit' {
         $version = Get-PackageVersion -Id 'yamllint' -Manager pip
         $version | Should -Not -BeNullOrEmpty
         $version | Should -Not -Match 'not recognized|cmdlet|terim'
+
+        $ggVersion = Get-PackageVersion -Id 'ggshield' -Manager pipx
+        $ggVersion | Should -Not -BeNullOrEmpty
+        $ggVersion | Should -Not -Match 'not recognized|cmdlet|terim'
+
+        # `winget list` prints a table, never a "Version:" label: the parser
+        # must read the version from the row carrying the exact ID, and
+        # duplicate rows (machine- and user-scope copies) resolve upward.
+        $fixture = "Name Id Version Source`r`nGit Git.Git 2.50.0 winget`r`nGit Git.Git 2.56.1.2 winget"
+        Select-WingetListVersion -Output $fixture -Id 'Git.Git' | Should -Be '2.56.1.2'
+        Select-WingetListVersion -Output $fixture -Id 'GLab.GLab' | Should -BeNullOrEmpty
+
+        Get-ToolCommandVersion -Command 'git' -VersionArgs @('--version') |
+            Should -Not -BeNullOrEmpty
     }
 }

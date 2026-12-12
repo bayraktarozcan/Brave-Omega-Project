@@ -22,24 +22,33 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Verified with `winget show --id <id> --exact` on 2026-11-21. An ID that does
-# not resolve must not sit here: the probe would report it as "not installed"
-# forever and no update could ever be offered.
+# Verified with `winget show --id <id> --exact` (the first five on 2026-11-21,
+# Git/GitHub.cli/GLab.GLab/GnuPG.GnuPG on 2026-12-13). An ID that does not
+# resolve must not sit here: the probe would report it as "not installed"
+# forever and no update could ever be offered. Command/VersionArgs name the
+# binary whose own --version output is the effective current version when the
+# winget registry does not own the install (direct download, another
+# interpreter's Scripts directory, a machine-scope copy shadowing PATH).
 $script:WingetTools = @(
-    @{ Name = 'gitleaks';   Id = 'Gitleaks.Gitleaks' }
-    @{ Name = 'actionlint'; Id = 'rhysd.actionlint' }
-    @{ Name = 'lychee';     Id = 'lycheeverse.lychee' }
-    @{ Name = 'shellcheck'; Id = 'koalaman.shellcheck' }
-    @{ Name = 'PowerShell 7'; Id = 'Microsoft.PowerShell' }
+    @{ Name = 'gitleaks';    Id = 'Gitleaks.Gitleaks';  Command = 'gitleaks';   VersionArgs = @('version') }
+    @{ Name = 'actionlint';  Id = 'rhysd.actionlint';   Command = 'actionlint'; VersionArgs = @('--version') }
+    @{ Name = 'lychee';      Id = 'lycheeverse.lychee'; Command = 'lychee';     VersionArgs = @('--version') }
+    @{ Name = 'shellcheck';  Id = 'koalaman.shellcheck'; Command = 'shellcheck'; VersionArgs = @('--version') }
+    @{ Name = 'PowerShell 7'; Id = 'Microsoft.PowerShell'; Command = 'pwsh';   VersionArgs = @('--version') }
+    @{ Name = 'Git';         Id = 'Git.Git';            Command = 'git';        VersionArgs = @('--version') }
+    @{ Name = 'GitHub CLI';  Id = 'GitHub.cli';         Command = 'gh';         VersionArgs = @('--version') }
+    @{ Name = 'glab';        Id = 'GLab.GLab';          Command = 'glab';       VersionArgs = @('--version') }
+    @{ Name = 'GnuPG';       Id = 'GnuPG.GnuPG';        Command = 'gpg';        VersionArgs = @('--version') }
 )
 
 $script:ModuleTools = @('Pester', 'PSScriptAnalyzer')
 
-# These two have no winget package. They are installed at per-user scope with
+# These have no winget package. They are installed at per-user scope with
 # their own package managers, so the probe and the update stay elevation-free.
 $script:PackageTools = @(
     @{ Name = 'yamllint'; Id = 'yamllint'; Manager = 'pip' }
     @{ Name = 'markdownlint-cli2'; Id = 'markdownlint-cli2'; Manager = 'npm' }
+    @{ Name = 'ggshield'; Id = 'ggshield'; Manager = 'pipx' }
 )
 
 function Get-VersionKey {
@@ -73,6 +82,47 @@ function Test-CommandExists {
     return [bool](Get-Command $Name -ErrorAction SilentlyContinue)
 }
 
+function Select-WingetListVersion {
+    # `winget list` prints a table (Name Id Version Source), never a
+    # "Version:" label, so the installed version must be read from the row
+    # carrying the exact ID. The text after the ID is searched for the first
+    # version-shaped token, which keeps the parse independent of the output
+    # language. Duplicate rows (machine- and user-scope copies) resolve to
+    # the highest version.
+    param([string]$Output, [string]$Id)
+    $best = $null
+    $bestKey = $null
+    foreach ($line in ($Output -split "\r?\n")) {
+        $idIndex = $line.IndexOf($Id, [System.StringComparison]::OrdinalIgnoreCase)
+        if ($idIndex -lt 0) { continue }
+        $rest = $line.Substring($idIndex + $Id.Length)
+        $match = [regex]::Match($rest, '(\d+\.\d+(?:\.\d+)*(?:-[0-9A-Za-z.-]+)?)')
+        if (-not $match.Success) { continue }
+        $key = Get-VersionKey -Version $match.Groups[1].Value
+        if ($null -ne $key -and ($null -eq $bestKey -or $key -gt $bestKey)) {
+            $best = $match.Groups[1].Value
+            $bestKey = $key
+        }
+    }
+    return $best
+}
+
+function Get-ToolCommandVersion {
+    # Effective version of the binary PATH resolves, independent of which
+    # manager owns the install. Returns $null when the command is absent or
+    # its output carries no version-shaped token.
+    param([string]$Command, [string[]]$VersionArgs)
+    $ErrorActionPreference = 'Continue'
+    $cmd = Get-Command $Command -ErrorAction SilentlyContinue
+    if (-not $cmd) { return $null }
+    try {
+        $output = & $cmd.Source @VersionArgs 2>&1 | Out-String
+    } catch { return $null }
+    $match = [regex]::Match($output, '(\d+\.\d+(?:\.\d+)*(?:-[0-9A-Za-z.-]+)?)')
+    if ($match.Success) { return $match.Groups[1].Value }
+    return $null
+}
+
 function Get-WingetVersion {
     param([string]$Id, [switch]$Installed)
     # Native stderr is an ErrorRecord in Windows PowerShell 5.1; without this
@@ -82,6 +132,11 @@ function Get-WingetVersion {
     $flag = if ($Installed) { 'list' } else { 'show' }
     $output = & winget $flag --id $Id --exact --accept-source-agreements 2>&1 | Out-String
     if ($LASTEXITCODE -ne 0) { return 'not installed' }
+    if ($Installed) {
+        $selected = Select-WingetListVersion -Output $output -Id $Id
+        if ($selected) { return $selected }
+        return 'unknown'
+    }
     $match = [regex]::Match($output, '(?m)^\s*(?:Version|Installed Version)\s*:\s*([^\r\n]+)')
     if ($match.Success) { return $match.Groups[1].Value.Trim() }
     return 'unknown'
@@ -130,6 +185,27 @@ function Get-PackageVersion {
         $output = & $python[0] @($python | Select-Object -Skip 1) -m pip show $Id 2>&1 | Out-String
         $match = [regex]::Match($output, '(?m)^Version:\s*([^\r\n]+)')
         if ($match.Success) { return $match.Groups[1].Value.Trim() }
+        # The resolved interpreter may not own the install (the binary can
+        # live under another interpreter's Scripts directory on PATH, which
+        # is the copy every other tool actually runs).
+        $cmdVersion = Get-ToolCommandVersion -Command $Id -VersionArgs @('--version')
+        if ($cmdVersion) { return $cmdVersion }
+        return 'not installed'
+    }
+    if ($Manager -eq 'pipx') {
+        if ($Latest) {
+            try {
+                $release = Invoke-RestMethod -Uri "https://pypi.org/pypi/$Id/json" -TimeoutSec 20
+                return $release.info.version
+            } catch { return 'index unavailable' }
+        }
+        if (Test-CommandExists -Name 'pipx') {
+            $list = & pipx list 2>&1 | Out-String
+            $match = [regex]::Match($list, "(?m)^\s*package\s+$([regex]::Escape($Id))\s+(\d+\.\d+(?:\.\d+)*)")
+            if ($match.Success) { return $match.Groups[1].Value }
+        }
+        $cmdVersion = Get-ToolCommandVersion -Command $Id -VersionArgs @('--version')
+        if ($cmdVersion) { return $cmdVersion }
         return 'not installed'
     }
     if (-not (Test-CommandExists -Name 'npm')) { return 'npm unavailable' }
@@ -151,6 +227,10 @@ function Get-HostToolPlan {
     $plan = @()
     foreach ($tool in $script:WingetTools) {
         $current = Get-WingetVersion -Id $tool.Id -Installed
+        if ($current -in @('not installed', 'unknown') -and $tool.Command) {
+            $cmdVersion = Get-ToolCommandVersion -Command $tool.Command -VersionArgs $tool.VersionArgs
+            if ($cmdVersion) { $current = $cmdVersion }
+        }
         $available = Get-WingetVersion -Id $tool.Id
         $plan += [pscustomobject]@{
             Name      = $tool.Name
@@ -195,6 +275,10 @@ function Invoke-HostToolUpdate {
             $flag = if ($row.Action -eq 'Install available') { 'install' } else { 'upgrade' }
             & winget $flag --id $id --exact --scope user --accept-source-agreements --accept-package-agreements
             if ($LASTEXITCODE -ne 0) { Write-Warning "winget failed for $($row.Name)" }
+        } elseif ($row.Source -like 'pipx:*') {
+            if (-not (Test-CommandExists -Name 'pipx')) { Write-Warning "pipx unavailable for $($row.Name)"; continue }
+            if ($row.Action -eq 'Install available') { & pipx install $row.Name } else { & pipx upgrade $row.Name }
+            if ($LASTEXITCODE -ne 0) { Write-Warning "pipx failed for $($row.Name)" }
         } elseif ($row.Source -like 'pip:*') {
             $python = @(Get-PythonCommand | Where-Object { $_ })
             if ($python.Count -eq 0) { Write-Warning "python unavailable for $($row.Name)"; continue }
