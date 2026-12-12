@@ -581,7 +581,7 @@ Per-directory conventions and exemptions live in `Tests/FileNaming.Tests.ps1` (s
 
 ### Dependencies
 
-- Host tool dependencies are declared in §13 Toolchain (latest releases of Pester, PSScriptAnalyzer, shellcheck, markdownlint, yamllint and Python; no pinned version is kept). Per "Local dependencies", global scope is the default and machine-wide installation is the person's decision.
+- Host tool dependencies are declared in §13 Toolchain (latest releases of Pester, PSScriptAnalyzer, shellcheck, markdownlint, yamllint, gitleaks, actionlint, lychee, ggshield, Git, GitHub CLI, glab, GnuPG and Python; no pinned version is kept). Per "Local dependencies", global scope is the default and machine-wide installation is the person's decision.
 - No project-scope install is approved in this project; none is recorded here.
 - Retained exceptions: none recorded. (A version kept past its support window would be listed here with reason, exposure, exit trigger, and review cadence.)
 - The gate itself (`Scripts/Invoke-CI.ps1`) installs nothing; CI jobs install their own tools.
@@ -723,4 +723,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=d9ccbfa1e9e2ef9059f67c9008bb354c9cb76822 -->
+<!-- mirror-sync: sync-sha=2a3f36854ecb92eccd4cd243921931fd1a0d2225 -->
