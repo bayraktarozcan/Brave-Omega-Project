@@ -504,7 +504,7 @@ Run from the repository root (PowerShell 7+ `pwsh` when present, otherwise Windo
 # CI conformance gate - runs every check the Quality workflow declares.
 & "Scripts/Invoke-CI.ps1"
 
-# Install the pre-push hook that runs the gate for you
+# Install the pre-push gate hook and the tracked gitleaks pre-commit hook
 & "Scripts/Invoke-CI.ps1" -InstallHook
 
 # Pester
@@ -723,4 +723,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=0bb69c53c0842fda1027bfb1bda019ce7788e8d1 -->
+<!-- mirror-sync: sync-sha=d9ccbfa1e9e2ef9059f67c9008bb354c9cb76822 -->
