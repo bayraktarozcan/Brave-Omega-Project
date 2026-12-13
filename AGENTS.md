@@ -507,6 +507,9 @@ Run from the repository root (PowerShell 7+ `pwsh` when present, otherwise Windo
 # Install the pre-push gate hook and the tracked gitleaks pre-commit hook
 & "Scripts/Invoke-CI.ps1" -InstallHook
 
+# Fresh-clone gate - full gate in a reachable-only clone (catches what a local object store can hide)
+& "Scripts/Invoke-FreshGate.ps1"
+
 # Pester
 Invoke-Pester Tests/ -PassThru          # expected: 447/447 passing
 
@@ -723,4 +726,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=ecf28c4e8e2a641b0522baed3c18c2de57608f48 -->
+<!-- mirror-sync: sync-sha=53a1bf8aeee968627007f35240566e01823d9879 -->
