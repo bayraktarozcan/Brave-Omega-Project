@@ -74,6 +74,14 @@ Describe "CI conformance" {
                 }
             }
             $checked | Should -BeGreaterThan 0 -Because "a check that finds no job is a check that has never been exercised"
+
+            $freshGatePath = Join-Path $script:RepoRoot "Scripts/Invoke-FreshGate.ps1"
+            Test-Path -LiteralPath $freshGatePath | Should -BeTrue -Because "the fresh-clone gate is the local reproduction of a runner checkout, so its absence removes the only pre-push proof that history-resolving checks pass without unreachable objects"
+            $freshGate = Get-Content -LiteralPath $freshGatePath -Raw
+            $freshGate | Should -Match 'clone --no-local' -Because "only a transport clone excludes objects no ref reaches; a local copy would carry the dangling objects that let the local gate pass checks a fresh checkout fails"
+            $freshGate | Should -Match 'finally' -Because "the clone is created by the script and must be removed by the script, or every run leaves a full checkout behind"
+            $freshGate | Should -Match 'Invoke-CI\.ps1' -Because "the fresh clone must run the same gate, not a paraphrase of it"
+            $freshGate | Should -Not -Match 'git (push|commit)' -Because "the fresh gate only clones and runs checks; it must never write history"
         }
 
         It "keeps full history in the second gate rather than letting the hosts disagree" {

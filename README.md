@@ -622,6 +622,7 @@ BRAVE OMEGA PROJECT/
 │   ├── BraveOnly.reg … Strict.reg         Per-tier registry packages
 ├── Scripts/
 │   ├── Invoke-CI.ps1                      Local conformance gate (9 checks)
+│   ├── Invoke-FreshGate.ps1               Fresh-clone gate (reachable-only clone)
 │   ├── Deploy-Brave-Omega.ps1             Deployment entry point
 │   ├── Detect-Brave-Omega.ps1             Installed-state detection
 │   ├── Export-PolicyCatalog.ps1           Regenerates the policy catalog
@@ -1365,6 +1366,7 @@ BRAVE OMEGA PROJECT/
 │   ├── BraveOnly.reg … Strict.reg         Kademe başına kayıt defteri paketleri
 ├── Scripts/
 │   ├── Invoke-CI.ps1                      Yerel uyumluluk kapısı (9 kontrol)
+│   ├── Invoke-FreshGate.ps1               Taze klon kapısı (yalnızca erişilebilir nesneler)
 │   ├── Deploy-Brave-Omega.ps1             Dağıtım giriş noktası
 │   ├── Detect-Brave-Omega.ps1             Kurulu durum algılama
 │   ├── Export-PolicyCatalog.ps1           Politika kataloğunu yeniden üretir
