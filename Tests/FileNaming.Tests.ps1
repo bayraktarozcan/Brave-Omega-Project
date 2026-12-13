@@ -31,6 +31,7 @@ BeforeAll {
         ".gitattributes"
         ".gitignore"
         ".gitlab-ci.yml"
+        ".gitleaks.toml"
         "CODEOWNERS"
         "LICENSE"
         "NOTICE"

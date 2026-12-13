@@ -1,0 +1,17 @@
+# Brave Omega gitleaks config: upstream defaults plus one project rule for
+# credential-named assignments whose literal value matches no provider
+# format. Discovered automatically by the local pre-commit hook and by both
+# CI secret-scan jobs when they run gitleaks at the repository root.
+title = "Brave Omega gitleaks"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "credential-assignment-literal"
+description = "Credential-named variable assigned a literal string value"
+regex = '''(?i)\b(?:api[_-]?key|apikey|password|passwd|pwd|client[_-]?secret|access[_-]?token|auth[_-]?token|secret|token)\b\s*[:=]\s*['"]([A-Za-z0-9_\-+/=.]{8,})['"]'''
+keywords = ["api", "password", "passwd", "pwd", "secret", "token"]
+
+[allowlist]
+regexes = ['''(?i)changeme|example|placeholder|redacted|your[-_]''']
