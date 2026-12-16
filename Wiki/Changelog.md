@@ -34,6 +34,7 @@ Complete version history for Brave Omega.
 **Changed:**
 
 - Total policies 149 → 148 (25→51→82→120→148); Advanced 39 → 38; Chrome-origin total 122 → 121. `Enterprise/*.reg` and `levels.json` regenerated from the data layer.
+- A retired-policy list in `Brave-Omega/config.json` keeps the removed name inside the reset and stale-cleanup sets, so a value written by an older release is deleted on the next run instead of surviving as an unknown policy; `Tests/ResetMode.Tests.ps1` pins that every retired name is absent from every tier and still reaches the cleanup list.
 
 ---
 
@@ -1064,6 +1065,7 @@ Brave Omega için tam sürüm geçmişi.
 **Değişiklik:**
 
 - Toplam politika 149 → 148 (25→51→82→120→148); İleri 39 → 38; Chrome kökenli toplam 122 → 121. `Enterprise/*.reg` ve `levels.json` veri katmanından yeniden üretildi.
+- `Brave-Omega/config.json` içindeki emekli politika listesi, kaldırılan adı sıfırlama ve bayat temizlik kümelerinde tutar; böylece eski bir sürümün yazdığı değer bir sonraki çalıştırmada silinir ve bilinmeyen politika olarak kalmaz; `Tests/ResetMode.Tests.ps1` her emekli adın hiçbir katmanda bulunmadığını ve yine de temizlik listesine ulaştığını sabitler.
 
 ---
 
