@@ -6,6 +6,9 @@
                        "Advanced",
                        "Strict"
                    ],
+    "retiredPolicies":  [
+                            "HistorySearchSettings"
+                        ],
     "registry":  {
                      "hkcuTarget":  "HKCU:\\Software\\BraveSoftware\\Brave-Browser",
                      "hklmTarget":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",

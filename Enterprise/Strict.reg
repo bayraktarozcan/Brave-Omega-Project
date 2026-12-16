@@ -78,7 +78,6 @@ Windows Registry Editor Version 5.00
 "GenAILocalFoundationalModelSettings"=dword:00000001
 "HelpMeWriteSettings"=dword:00000002
 "HideWebStoreIcon"=dword:00000001
-"HistorySearchSettings"=dword:00000002
 "HttpsOnlyMode"="force_enabled"
 "ImportAutofillFormData"=dword:00000000
 "ImportBookmarks"=dword:00000000

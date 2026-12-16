@@ -214,7 +214,6 @@ function Get-OmegaTierPolicyNames {
             "GeminiSparkSettings"
             "HelpMeWriteSettings"
             "HideWebStoreIcon"
-            "HistorySearchSettings"
             "ImportAutofillFormData"
             "ImportHistory"
             "ImportHomepage"

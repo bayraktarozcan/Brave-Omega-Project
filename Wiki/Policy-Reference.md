@@ -5,7 +5,7 @@
 
 # 📋 Policy Reference — Complete Registry Table
 
-Complete policy reference for Brave Omega v3.1.0.6 — **149 enterprise policies** across 5 progressive restriction levels, plus 2 documented legacy HKCU user-preference keys.
+Complete policy reference for Brave Omega v3.1.0.7 — **148 enterprise policies** across 5 progressive restriction levels, plus 2 documented legacy HKCU user-preference keys.
 
 ---
 
@@ -16,12 +16,12 @@ Complete policy reference for Brave Omega v3.1.0.6 — **149 enterprise policies
 | **1. Brave Only** | 25 | — | 25 | Base |
 | **2. Essential** ⭐ | 26 | UsageStatsInSample | 51 | Includes Level 1 |
 | **3. Balanced** | 31 | UsageStatsInSample | 82 | Includes Levels 1-2 |
-| **4. Advanced** | 39 | UsageStatsInSample | 121 | Includes Levels 1-3 |
-| **5. Strict** | 28 | UsageStatsInSample | 149 | Includes Levels 1-4 |
+| **4. Advanced** | 38 | UsageStatsInSample | 120 | Includes Levels 1-3 |
+| **5. Strict** | 28 | UsageStatsInSample | 148 | Includes Levels 1-4 |
 
 ## Policy Reference by Level
 
-> All 149 enterprise policies are listed below (plus 2 legacy HKCU keys marked as such) — no need to consult the script. Policies are organized by registry hive and hardening level.
+> All 148 enterprise policies are listed below (plus 2 legacy HKCU keys marked as such) — no need to consult the script. Policies are organized by registry hive and hardening level.
 
 ### HKCU — User-Level Preferences (All Levels)
 
@@ -160,7 +160,6 @@ Complete policy reference for Brave Omega v3.1.0.6 — **149 enterprise policies
 | `CreateThemesSettings` | `2` | DWord | Disables AI theme creation |
 | `DevToolsGenAiSettings` | `2` | DWord | Disables AI in DevTools |
 | `HelpMeWriteSettings` | `2` | DWord | Disables AI writing assistant |
-| `HistorySearchSettings` | `2` | DWord | Disables AI-powered history search |
 | `SearchContentSharingSettings` | `1` | DWord | Disables AI content sharing |
 | `SmartTabSharingSettings` | `1` | DWord | Disables AI tab sharing |
 | `TabCompareSettings` | `2` | DWord | Disables AI tab comparison |
@@ -207,7 +206,7 @@ Complete policy reference for Brave Omega v3.1.0.6 — **149 enterprise policies
 
 > The Strict profile also sets `NotificationsAllowedForUrls` to an empty list,
 > clearing the Brave Only allowlist. Because it overrides an existing policy
-> rather than adding one, the unique total stays at 149.
+> rather than adding one, the unique total stays at 148.
 
 ---
 
@@ -229,7 +228,7 @@ After running Brave Omega, verify all policies at:
 brave://policy
 ```
 
-All 149 policies should show as **Active** (green checkmark).
+All 148 policies should show as **Active** (green checkmark).
 
 ---
 
@@ -266,7 +265,7 @@ All 149 policies should show as **Active** (green checkmark).
 
 # 📋 Politika Başvurusu — Tam Kayıt Defteri Tablosu
 
-Brave Omega v3.1.0.6 için tam politika başvurusu — 5 kademeli ilerleyici kısıtlama düzeyinde **149 kurumsal politika** ve belgelenmiş 2 eski HKCU kullanıcı tercihi anahtarı.
+Brave Omega v3.1.0.7 için tam politika başvurusu — 5 kademeli ilerleyici kısıtlama düzeyinde **148 kurumsal politika** ve belgelenmiş 2 eski HKCU kullanıcı tercihi anahtarı.
 
 ---
 
@@ -277,12 +276,12 @@ Brave Omega v3.1.0.6 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | **1. Brave Yalnız** | 25 Brave'e özgü | — | 25 | Temel |
 | **2. Temel** ⭐ | 26 | UsageStatsInSample | 51 | 1. Seviyeyi kapsar |
 | **3. Dengeli** | 31 | UsageStatsInSample | 82 | 1-2. Seviyeleri kapsar |
-| **4. Gelişmiş** | 39 | UsageStatsInSample | 121 | 1-3. Seviyeleri kapsar |
-| **5. Katı** | 28 | UsageStatsInSample | 149 | 1-4. Seviyeleri kapsar |
+| **4. Gelişmiş** | 38 | UsageStatsInSample | 120 | 1-3. Seviyeleri kapsar |
+| **5. Katı** | 28 | UsageStatsInSample | 148 | 1-4. Seviyeleri kapsar |
 
 ## Seviyelere göre Politika Başvurusu
 
-> 149 kurumsal politikanın tamamı (artık eski olarak işaretlenmiş 2 HKCU anahtarı) aşağıda listelenmiştir — betik kaynağına bakmanıza gerek yok. Politikalar kayıt defteri kovanı ve sıkılaştırma seviyesine göre düzenlenmiştir.
+> 148 kurumsal politikanın tamamı (artık eski olarak işaretlenmiş 2 HKCU anahtarı) aşağıda listelenmiştir — betik kaynağına bakmanıza gerek yok. Politikalar kayıt defteri kovanı ve sıkılaştırma seviyesine göre düzenlenmiştir.
 
 ### HKCU — Kullanıcı Düzeyi Tercihleri (Tüm Seviyeler)
 
@@ -421,7 +420,6 @@ Brave Omega v3.1.0.6 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `CreateThemesSettings` | `2` | DWord | Yapay zeka tema oluşturmayı devre dışı bırakır |
 | `DevToolsGenAiSettings` | `2` | DWord | Geliştirici araçlarındaki yapay zekayı devre dışı bırakır |
 | `HelpMeWriteSettings` | `2` | DWord | Yapay zeka yazma asistanını devre dışı bırakır |
-| `HistorySearchSettings` | `2` | DWord | Yapay zeka destekli geçmiş aramayı devre dışı bırakır |
 | `SearchContentSharingSettings` | `1` | DWord | Yapay zeka içerik paylaşımını devre dışı bırakır |
 | `SmartTabSharingSettings` | `1` | DWord | Yapay zeka sekme paylaşımını devre dışı bırakır |
 | `TabCompareSettings` | `2` | DWord | Yapay zeka sekme karşılaştırmayı devre dışı bırakır |
@@ -468,7 +466,7 @@ Brave Omega v3.1.0.6 için tam politika başvurusu — 5 kademeli ilerleyici kı
 
 > Katı profili ayrıca `NotificationsAllowedForUrls` politikasını boş bir listeyle
 > ayarlayarak Brave Yalnız izin listesini temizler. Yeni bir politika eklemek
-> yerine mevcut olanı geçersiz kıldığı için benzersiz toplam 149 olarak kalır.
+> yerine mevcut olanı geçersiz kıldığı için benzersiz toplam 148 olarak kalır.
 
 ---
 
@@ -490,7 +488,7 @@ Brave Omega'yı çalıştırdıktan sonra tüm politikaları şu adreste doğrul
 brave://policy
 ```
 
-149 politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
+148 politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
 
 ---
 

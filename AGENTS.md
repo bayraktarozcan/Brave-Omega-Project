@@ -486,11 +486,11 @@ Facts this project states once, here. Nothing below restates a rule from §§1�
 
 | Constant | Current | Where |
 |----------|---------|-------|
-| Script | `v3.1.0.6` | `BraveOmega.ps1` header + `$ScriptVersion` |
+| Script | `v3.1.0.7` | `BraveOmega.ps1` header + `$ScriptVersion` |
 | Brave | _(unpinned — detected at runtime)_ | `$ValidatedBrave` (populated from install; V3 never blocks) |
 | Chromium | _(unpinned — detected at runtime)_ | `$ValidatedChromium` (populated from install; V3 never blocks) |
 
-Policy totals: 149 across 5 tiers; cumulative chain `25 → 51 → 82 → 121 → 149` (Brave; Chrome keeps the 122 chromium-origin policies).
+Policy totals: 148 across 5 tiers; cumulative chain `25 → 51 → 82 → 120 → 148` (Brave; Chrome keeps the 121 chromium-origin policies).
 
 Versions follow `v{Version}.{Major}.{Minor}.{Revision}`. Bump scope: Revision = bug fixes, Minor = security patches and improvements, Major = features, Version = major additions. Every runtime, build and dev dependency uses the latest version; no pinned version is kept.
 
@@ -514,7 +514,7 @@ Run from the repository root (PowerShell 7+ `pwsh` when present, otherwise Windo
 Invoke-Pester Tests/ -PassThru          # expected: 447/447 passing
 
 # ADMX cross-reference
-& "ADMX/ADMX-Validate.ps1"              # expected: PASS - 149/149
+& "ADMX/ADMX-Validate.ps1"              # expected: PASS - 148/148
 
 # PSScriptAnalyzer (exclude list is an array; a comma-joined string is silently
 # accepted and then ignored, so pass a real array)
@@ -726,4 +726,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=53a1bf8aeee968627007f35240566e01823d9879 -->
+<!-- mirror-sync: sync-sha=16edc192db4089c2ce67ef4fecae350f02a8f4df -->

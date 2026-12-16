@@ -1,8 +1,8 @@
-﻿{
+{
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-05T17:54:07Z",
+  "generatedAtUtc": "2026-12-16T20:42:35Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
-  "scriptVersion": "v3.1.0.6",
+  "scriptVersion": "v3.1.0.7",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "registryTargetPs": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "levelOrder": [
@@ -16,15 +16,15 @@
     "BraveOnly": 25,
     "Essential": 26,
     "Balanced": 31,
-    "Advanced": 39,
+    "Advanced": 38,
     "Strict": 29
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
     "Essential": 51,
     "Balanced": 82,
-    "Advanced": 121,
-    "Strict": 149
+    "Advanced": 120,
+    "Strict": 148
   },
   "levels": {
     "BraveOnly": {
@@ -845,8 +845,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 121,
-      "cumulativeCount": 121,
+      "policyCount": 120,
+      "cumulativeCount": 120,
       "policies": [
         {
           "name": "AIModeSettings",
@@ -1221,11 +1221,6 @@
           "value": 1
         },
         {
-          "name": "HistorySearchSettings",
-          "type": "DWord",
-          "value": 2
-        },
-        {
           "name": "HttpsOnlyMode",
           "type": "String",
           "value": "force_enabled"
@@ -1472,8 +1467,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 149,
-      "cumulativeCount": 149,
+      "policyCount": 148,
+      "cumulativeCount": 148,
       "policies": [
         {
           "name": "AIModeSettings",
@@ -1911,11 +1906,6 @@
           "name": "HideWebStoreIcon",
           "type": "DWord",
           "value": 1
-        },
-        {
-          "name": "HistorySearchSettings",
-          "type": "DWord",
-          "value": 2
         },
         {
           "name": "HttpsOnlyMode",

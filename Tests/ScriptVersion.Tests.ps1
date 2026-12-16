@@ -5,7 +5,7 @@ BeforeAll {
 Describe "Script Version Consistency" -Tag "Integration" {
     It "unified script should have correct version string" {
         $v = Get-VariableRegex -ScriptPath $ScriptMain -VariableName "ScriptVersion"
-        $v | Should -BeExactly "v3.1.0.6"
+        $v | Should -BeExactly "v3.1.0.7"
     }
 
     It "unified script should have a single version variable (no per-language fork)" {
@@ -14,8 +14,8 @@ Describe "Script Version Consistency" -Tag "Integration" {
         ([regex]::Matches($content, '\$ScriptVersion\s*=\s*"')).Count | Should -BeExactly 1
     }
 
-    It "unified script should carry all 150 policy definitions in one place" {
+    It "unified script should carry all 149 policy definitions in one place" {
         $policies = Get-PolicyLines -ScriptPath $ScriptMain
-        $policies.Count | Should -BeGreaterOrEqual 150
+        $policies.Count | Should -BeGreaterOrEqual 149
     }
 }

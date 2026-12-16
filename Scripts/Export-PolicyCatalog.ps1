@@ -535,7 +535,7 @@ function Export-OmegaPolicyCatalog {
             'BraveOnly' = 25
             'Essential' = 26
             'Balanced'  = 31
-            'Advanced'  = 39
+            'Advanced'  = 38
             'Strict'    = 29
         }
     }
@@ -574,7 +574,7 @@ function Export-OmegaPolicyCatalog {
         -SourceScript $ScriptPath `
         -ScriptVersion (Get-OmegaScriptVersion -ScriptPath $ScriptPath) `
         -GeneratedAtUtc (Get-Date)
-    $jsonContent = ($jsonObject | ConvertTo-Json -Depth 10)
+    $jsonContent = ($jsonObject | ConvertTo-Json -Depth 10) + "`n"
     Assert-OmegaAsciiContent -Text $jsonContent -ContextName 'levels.json'
     $jsonPath = Join-Path $OutputDir 'levels.json'
     [System.IO.File]::WriteAllText($jsonPath, $jsonContent, $utf8NoBom)

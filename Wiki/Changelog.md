@@ -23,6 +23,20 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v3.1.0.7 - 2026-12-16
+
+**Patch Release — Brave-Retired Policy Removal**
+
+**Removed:**
+
+- `HistorySearchSettings` dropped from the Advanced tier: Brave marks the policy removed in its current ADMX package, so `brave://policy/` reported it as unknown and the configured value was ignored.
+
+**Changed:**
+
+- Total policies 149 → 148 (25→51→82→120→148); Advanced 39 → 38; Chrome-origin total 122 → 121. `Enterprise/*.reg` and `levels.json` regenerated from the data layer.
+
+---
+
 ### v3.1.0.6 - 2026-12-05
 
 **Feature Release — Brave Playlist in Every Tier and Full Channel Coverage**
@@ -933,7 +947,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.1.0.6** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.1.0.7** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.1.0.6** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.5** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.4** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.3** | all | all | 11 26H2 | 📦 Previous |
@@ -1037,6 +1052,20 @@ Brave Omega için tam sürüm geçmişi.
 ---
 
 ## Sürüm Geçmişi
+
+### v3.1.0.7 - 2026-12-16
+
+**Yama Sürümü — Brave'in Kaldırdığı Politika Temizliği**
+
+**Kaldırıldı:**
+
+- `HistorySearchSettings` İleri katmandan çıkarıldı: Brave güncel ADMX paketinde politikayı kaldırılmış işaretliyor; `brave://policy/` onu bilinmeyen politika olarak gösteriyordu ve yapılandırılan değer yok sayılıyordu.
+
+**Değişiklik:**
+
+- Toplam politika 149 → 148 (25→51→82→120→148); İleri 39 → 38; Chrome kökenli toplam 122 → 121. `Enterprise/*.reg` ve `levels.json` veri katmanından yeniden üretildi.
+
+---
 
 ### v3.1.0.6 - 2026-12-05
 
@@ -1949,7 +1978,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.1.0.6** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.1.0.7** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.1.0.6** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.5** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.4** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.3** | tümü | tümü | 11 26H2 | 📦 Önceki |

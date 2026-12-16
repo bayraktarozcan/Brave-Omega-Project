@@ -209,13 +209,6 @@
                          "platforms":  ["windows", "linux"]
                      },
                      {
-                         "name":  "HistorySearchSettings",
-                         "type":  "DWord",
-                         "value":  2,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
                          "name":  "SearchContentSharingSettings",
                          "type":  "DWord",
                          "value":  1,

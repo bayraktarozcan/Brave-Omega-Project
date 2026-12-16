@@ -57,9 +57,18 @@ Describe "Reset Mode - Path Constants Defined Before Reset Block" -Tag "Unit" {
 }
 
 Describe "Reset Mode - allPolicyNames Array" -Tag "Unit" {
-    It "unified script should source allPolicyNames from the data layer" {
+    It "unified script should source allPolicyNames from the data layer, retired names included" {
         $content = Get-Content -Path $ScriptMain -Raw
-        $content -match '\$allPolicyNames\s*=\s*\$OmegaState\.AllPolicyNames' | Should -Be $true
+        $content -match '\$allPolicyNames\s*=\s*@\(\$OmegaState\.AllPolicyNames\)\s*\+\s*@\(\$OmegaState\.RetiredPolicyNames\)' |
+            Should -Be $true -Because "the cleanup and reset loops read allPolicyNames, so a retired name left out of it survives forever"
+
+        $config = Get-Content -LiteralPath (Join-Path (Split-Path -Parent $PSScriptRoot) 'Brave-Omega\config.json') -Raw | ConvertFrom-Json
+        $retired = @($config.retiredPolicies | Where-Object { $_ })
+        $retired.Count | Should -BeGreaterThan 0 -Because "a retired list that quietly empties stops removing values older releases wrote"
+        $active = @(Get-OmegaAllPolicyNames -ScriptPath $ScriptMain)
+        foreach ($name in $retired) {
+            $active -contains $name | Should -Be $false -Because "$name is retired; keeping it active would shadow the tier that defines it"
+        }
     }
 
     It "data-layer allPolicyNames should include BraveRewardsDisabled" {

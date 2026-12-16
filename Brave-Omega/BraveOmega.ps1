@@ -21,7 +21,18 @@
 #                    runtime detection alone is not a guarantee that a policy
 #                    is still honored by a future browser build.
 #
-# CHANGELOG (v3.1.0.6)
+# CHANGELOG (v3.1.0.7)
+# ─────────────────────────────────────────────────────────────────────────────
+# v3.1.0.7             Patch release — Brave-retired policy removal:
+#
+#     [REMOVED]     HistorySearchSettings from the Advanced tier. Brave
+#                   marks it removed in the current ADMX package (1.103.x),
+#                   so brave://policy/ reported it as unknown.
+#                   Advanced drops 39 → 38; totals 149 → 148; cumulative
+#                   chain 25 → 51 → 82 → 120 → 148.
+#
+#     [UNCHANGED]   ADMX entries remain 763 (vendor snapshot preserved).
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.1.0.6             Feature release — Brave Playlist enabled in every tier with full channel coverage:
 #
@@ -617,7 +628,7 @@ param(
 # ─────────────────────────────────────────────────────────────────────────────
 # SCRIPT VERSION CONSTANTS
 # ─────────────────────────────────────────────────────────────────────────────
-$ScriptVersion   = "v3.1.0.6"
+$ScriptVersion   = "v3.1.0.7"
 # V3 DESIGN: Validated versions are no longer hardcoded.
 # The script detects the installed Brave version at runtime and adapts policies
 # globally — no future version update of this script is required for new Brave releases.
@@ -995,6 +1006,14 @@ function Import-OmegaPolicyData {
 
     $definitions = @{}
     $allNames    = @()
+    # Policies retired from the data layer but still worth removing from a
+    # registry an older release wrote to (brave://policy/ lists a leftover
+    # value of a removed policy as an unknown policy).
+    $retiredNames = @()
+    foreach ($retiredName in @($config.retiredPolicies)) {
+        if ([string]::IsNullOrWhiteSpace([string]$retiredName)) { continue }
+        $retiredNames += [string]$retiredName
+    }
     foreach ($tier in $order) {
         $profilePath = Join-Path -Path $OmegaProfilesDir -ChildPath ("{0}.json" -f $tier)
         $tierProfile = ConvertTo-OmegaHashtable -Value (Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json)
@@ -1028,10 +1047,11 @@ function Import-OmegaPolicyData {
     }
 
     return @{
-        LevelOrder        = $order
-        Registry          = $registry
-        AllPolicyNames    = $allNames
-        PolicyDefinitions = $definitions
+        LevelOrder         = $order
+        Registry           = $registry
+        AllPolicyNames     = $allNames
+        RetiredPolicyNames = $retiredNames
+        PolicyDefinitions  = $definitions
     }
 }
 
@@ -1191,8 +1211,10 @@ function Dismount-OmegaUserHive {
 # ─────────────────────────────────────────────────────────────────────────────
 
 # All known policy names (union across all levels, from the data layer).
-# Used by both -Reset mode and the per-run stale policy cleanup (v2.5.4.0)
-$allPolicyNames = $OmegaState.AllPolicyNames
+# Used by both -Reset mode and the per-run stale policy cleanup (v2.5.4.0).
+# Retired names are appended so a value written by an older release is still
+# removed after its policy definition leaves the data layer.
+$allPolicyNames = @($OmegaState.AllPolicyNames) + @($OmegaState.RetiredPolicyNames)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
