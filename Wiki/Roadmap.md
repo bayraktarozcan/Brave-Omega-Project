@@ -11,17 +11,17 @@ Brave Omega's development roadmap — community-driven, lifecycle-first, organiz
 
 ## Current Version
 
-**v3.1.0.7** — *Brave-retired policy removal* (2026-12-16)
+**v3.2.0.0** — *Double-click launcher* (2026-12-17)
 
-Current release: 148 policies across 5 hardening tiers (Brave Only 25 / Essential 26 / Balanced 31 / Advanced 38 / Strict 28); `HistorySearchSettings` is removed because Brave marks it removed in its current ADMX package, so `brave://policy/` reported it as unknown. Cumulative chain: 25→51→82→120→148.
+Current release: 148 policies across 5 hardening tiers (Brave Only 25 / Essential 26 / Balanced 31 / Advanced 38 / Strict 28); `BraveOmega.bat` runs the script from a double-click with UAC elevation, PowerShell 7 preference and full argument forwarding. Cumulative chain: 25→51→82→120→148.
 
 ---
 
 ## Previous Version
 
-**v3.1.0.6** — *Brave Playlist in every tier, full channel coverage* (2026-12-05)
+**v3.1.0.7** — *Brave-retired policy removal* (2026-12-16)
 
-Previous release: 149 policies across 5 hardening tiers; `BravePlaylistEnabled` is now `1` in every tier, Stable, Beta and Nightly are detected as separate channels with their own HKCU roots, and the policy set is unchanged from v3.1.0.5. Cumulative chain: 25→51→82→121→149.
+Previous release: 148 policies across 5 hardening tiers; `HistorySearchSettings` is removed because Brave marks it removed in its current ADMX package, so `brave://policy/` reported it as unknown. Cumulative chain: 25→51→82→120→148.
 
 ---
 
@@ -262,17 +262,17 @@ Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü ö
 
 ## Güncel Sürüm
 
-**v3.1.0.7** — *Brave tarafından kaldırılan politika temizliği* (2026-12-16)
+**v3.2.0.0** — *Çift tık başlatıcı* (2026-12-17)
 
-Güncel sürüm: 5 sıkılaştırma katmanında 148 politika (Brave Yalnız 25 / Temel 26 / Dengeli 31 / Gelişmiş 38 / Katı 28); `HistorySearchSettings` kaldırıldı çünkü Brave güncel ADMX paketinde onu kaldırılmış olarak işaretliyor ve `brave://policy/` onu bilinmeyen politika olarak gösteriyordu. Kümülatif zincir: 25→51→82→120→148.
+Güncel sürüm: 5 sıkılaştırma katmanında 148 politika (Brave Yalnız 25 / Temel 26 / Dengeli 31 / Gelişmiş 38 / Katı 28); `BraveOmega.bat` betiği çift tıklamayla UAC yükseltmesi, PowerShell 7 tercihi ve tam argüman aktarımıyla çalıştırır. Kümülatif zincir: 25→51→82→120→148.
 
 ---
 
 ## Önceki Sürüm
 
-**v3.1.0.6** — *Brave Playlist tüm kademelerde, tam kanal kapsamı* (2026-12-05)
+**v3.1.0.7** — *Brave tarafından kaldırılan politika temizliği* (2026-12-16)
 
-Önceki sürüm: 5 sıkılaştırma katmanında 149 politika; `BravePlaylistEnabled` artık her kademede `1`, Stable, Beta ve Nightly ayrı kanallar olarak kendi HKCU kökleriyle algılanıyor ve politika seti v3.1.0.5'ten değişmedi. Kümülatif zincir: 25→51→82→121→149.
+Önceki sürüm: 5 sıkılaştırma katmanında 148 politika; `HistorySearchSettings` kaldırıldı çünkü Brave güncel ADMX paketinde onu kaldırılmış olarak işaretliyor ve `brave://policy/` onu bilinmeyen politika olarak gösteriyordu. Kümülatif zincir: 25→51→82→120→148.
 
 ---
 

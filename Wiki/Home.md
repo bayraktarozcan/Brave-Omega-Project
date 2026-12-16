@@ -28,7 +28,7 @@
 
 ---
 
-> **Latest Release:** [v3.1.0.7 - Brave-Retired Policy Removal](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Latest Release:** [v3.2.0.0 - Double-Click Launcher](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 
@@ -71,7 +71,7 @@
 
 ---
 
-> **Son Sürüm:** [v3.1.0.7 - Brave Tarafından Kaldırılan Politika Temizliği](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Son Sürüm:** [v3.2.0.0 - Çift Tık Başlatıcı](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 

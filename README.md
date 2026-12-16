@@ -153,6 +153,8 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 ### 5. Quick Start
 
+**Shortcut (Windows):** open the `Brave-Omega` folder and double-click `BraveOmega.bat` instead of steps 1–3. It requests administrator approval through UAC, runs the script with the same launch-flag execution policy, and forwards every argument (`BraveOmega.bat -Language EN -Level Essential -WhatIf`).
+
 **Step 1 — Open PowerShell as Administrator**
 Right-click the PowerShell icon → **Run as Administrator**
 
@@ -336,7 +338,8 @@ no longer have any effect.
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 |-------------|---------------|----------|---------|--------|
-| **v3.1.0.7** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.2.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.1.0.7** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.1** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.0.2.0** | all | all | 11 26H2 | 📦 Previous |
@@ -607,6 +610,7 @@ BRAVE OMEGA PROJECT/
 │   └── Brave.adml                         ADML language resources
 ├── Brave-Omega/
 │   ├── BraveOmega.ps1                     The single bilingual script (EN/TR)
+│   ├── BraveOmega.bat                     Double-click launcher (Windows)
 │   ├── config.json                        ** required at runtime ** level order + registry targets
 │   ├── Profiles/                          ** required at runtime ** policy data layer
 │   │   ├── BraveOnly.json                 Tier 1 policies
@@ -629,7 +633,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projection sync
 │   ├── Release.ps1                        Release automation
 │   └── Mojibake-Scan.py                   Character-integrity scanner
-├── Tests/                                 Pester suite (latest release; 52 test files + 2 helpers)
+├── Tests/                                 Pester suite (latest release; 53 test files + 2 helpers)
 ├── Wiki/                                  Wiki source of truth (15 pages)
 ├── index.html                             Landing page (GitHub Pages)
 ├── AGENTS.md                              Agent and contributor rules
@@ -690,7 +694,7 @@ BRAVE OMEGA PROJECT/
 - [x] **Multi-type registry engine** — DWord, String, MultiString, ExpandString type-aware dispatching (v2.0)
 - [x] **`-Level` parameter** — silent/automated deployment without interactive menu (v2.0)
 - [x] **SECURITY.md** — comprehensive security policy with vulnerability disclosure process (v2.0)
-- [x] **148 total policies** — expanded from 17 to 150 across 5 levels (v2.0–v2.5.0.0), reduced to 149 in v3.1.0.3 and to 148 in v3.1.0.7. Shipped as v3.1.0.7.
+- [x] **148 total policies** — expanded from 17 to 150 across 5 levels (v2.0–v2.5.0.0), reduced to 149 in v3.1.0.3 and to 148 in v3.1.0.7. Shipped as v3.2.0.0.
 - [x] **v2.2.1.0 — Policy Expansion** — 12 new Chromium security/data policies added across Essential and Balanced levels (v2.2.1.0)
 - [x] **v2.3.0.0 — Phase 8 Expansion** — 19 new enterprise policies added across all 5 levels: Safe Browsing protection, extension lockdown (block all + forcelist), Incognito disable, developer tools disable, proxy configuration, printing disable, and more
 - [x] **5-tier hardening model** — Advanced level added between Balanced and Strict (v2.2.0)
@@ -699,7 +703,7 @@ BRAVE OMEGA PROJECT/
 - [x] **Reset/uninstall mode** via `-Reset` parameter — remove all applied policies cleanly (v2.1)
 - [x] **CONTRIBUTING.md** and GitHub issue templates (v2.1)
 - [x] **GitHub Actions ADMX validation pipeline** — weekly automated policy diff validation (v2.1)
-- [x] **Quality & Test Infrastructure** — 447 Pester tests (52 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
+- [x] **Quality & Test Infrastructure** — 460 Pester tests (53 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
 - [ ] Additional language editions (community contributions welcome — see CONTRIBUTING.md)
 - [ ] Per-policy override support — explicitly include/exclude individual policies from any level
 - [ ] PowerShell help system (`Get-Help BraveOmega.ps1 -Detailed`)
@@ -893,6 +897,8 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 ### 5. Hızlı Başlangıç
 
+**Kısayol (Windows):** `Brave-Omega` klasörünü açıp 1–3. adımlar yerine `BraveOmega.bat` dosyasına çift tıklayın. UAC üzerinden yönetici onayı ister, betiği aynı oturumluk çalıştırma ilkesiyle çalıştırır ve tüm argümanları iletir (`BraveOmega.bat -Language TR -Level Temel -WhatIf`).
+
 **Adım 1 — PowerShell'i Yönetici olarak aç**
 PowerShell simgesine sağ tıkla → **Yönetici olarak çalıştır**
 
@@ -1078,7 +1084,8 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 |-------------|--------------|----------|---------|-------|
-| **v3.1.0.7** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.2.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.1.0.7** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.0.2.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
@@ -1350,6 +1357,7 @@ BRAVE OMEGA PROJECT/
 │   └── Brave.adml                         ADML dil kaynakları
 ├── Brave-Omega/
 │   ├── BraveOmega.ps1                     Tek iki dilli betik (EN/TR)
+│   ├── BraveOmega.bat                     Çift tık başlatıcı (Windows)
 │   ├── config.json                        ** çalışma anında zorunlu ** kademe sırası + kayıt defteri hedefleri
 │   ├── Profiles/                          ** çalışma anında zorunlu ** politika veri katmanı
 │   │   ├── BraveOnly.json                 1. kademe politikaları
@@ -1372,7 +1380,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projeksiyonu eşitleme
 │   ├── Release.ps1                        Sürüm otomasyonu
 │   └── Mojibake-Scan.py                   Karakter bütünlüğü tarayıcı
-├── Tests/                                 Pester paketi (en güncel sürüm; 52 test dosyası + 2 yardımcı)
+├── Tests/                                 Pester paketi (en güncel sürüm; 53 test dosyası + 2 yardımcı)
 ├── Wiki/                                  Wiki kaynağı (15 sayfa)
 ├── index.html                             Açılış sayfası (GitHub Pages)
 ├── AGENTS.md                              Ajan ve katkıcı kuralları
@@ -1437,7 +1445,7 @@ BRAVE OMEGA PROJECT/
 - [x] **Çok katmanlı sıkılaştırma sistemi** — Brave Yalnız / Temel / Dengeli / Katı
 - [x] **Çoklu tür kayıt defteri motoru** — DWord, String, MultiString, ExpandString
 - [x] **`-Level` parametresi** — sessiz/otomatik dağıtım
-- [x] **148 toplam politika** — 17'den 150'e genişletildi, v3.1.0.3'te 149'a, v3.1.0.7'de 148'e indirildi; güncel sürüm v3.1.0.7
+- [x] **148 toplam politika** — 17'den 150'e genişletildi, v3.1.0.3'te 149'a, v3.1.0.7'de 148'e indirildi; güncel sürüm v3.2.0.0
 - [x] **Otomatik Brave sürüm tespiti** — yüklü sürüm doğrulanmış hedeften farklıysa uyar
 - [x] **`-WhatIf` parametresiyle kuru çalıştırma kipi**
 - [x] **Sıfırlama/kaldırma kipi** — `-Sıfırla` parametresiyle tüm politikaları temizle
@@ -1459,7 +1467,7 @@ BRAVE OMEGA PROJECT/
 
 #### ✅ Aşama 3 — Kalite & Test
 
-- [x] **Pester test takımı** — 52 birim + entegrasyon test dosyası, 447 test
+- [x] **Pester test takımı** — 53 birim + entegrasyon test dosyası, 460 test
 - [x] **PSScriptAnalyzer** — statik analiz CI entegrasyonu
 - [x] **Politika bütünlük CI** — ADMX çapraz referans doğrulama
 - [x] **Platform matrisi** — ubuntu + windows CI

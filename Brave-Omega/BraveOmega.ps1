@@ -21,7 +21,21 @@
 #                    runtime detection alone is not a guarantee that a policy
 #                    is still honored by a future browser build.
 #
-# CHANGELOG (v3.1.0.7)
+# CHANGELOG (v3.2.0.0)
+# ─────────────────────────────────────────────────────────────────────────────
+# v3.2.0.0             Feature release — double-click launcher:
+#
+#     [ADDED]       BraveOmega.bat beside the unified script. Prefers
+#                   PowerShell 7, passes -NoProfile -ExecutionPolicy Bypass
+#                   as launch flags only, requests administrator rights
+#                   through UAC for a real run (-WhatIf stays unelevated),
+#                   forwards every argument, and returns the exit code.
+#                   Shipped inside the Brave-Omega folder of the Windows
+#                   package; Tests/Launcher.Tests.ps1 pins it.
+#
+#     [UNCHANGED]   No policy change: 148 policies, chain 25 → 51 → 82 →
+#                   120 → 148, ADMX 148/148.
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.1.0.7             Patch release — Brave-retired policy removal:
 #
@@ -628,7 +642,7 @@ param(
 # ─────────────────────────────────────────────────────────────────────────────
 # SCRIPT VERSION CONSTANTS
 # ─────────────────────────────────────────────────────────────────────────────
-$ScriptVersion   = "v3.1.0.7"
+$ScriptVersion   = "v3.2.0.0"
 # V3 DESIGN: Validated versions are no longer hardcoded.
 # The script detects the installed Brave version at runtime and adapts policies
 # globally — no future version update of this script is required for new Brave releases.

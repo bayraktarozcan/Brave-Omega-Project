@@ -101,7 +101,7 @@ When Brave releases a new stable version:
 
 ### Testing (Phase 3)
 
-**Pester tests** live in `Tests/` (52 files, 447 It blocks).
+**Pester tests** live in `Tests/` (53 files, 460 It blocks).
 
 When adding or modifying policies:
 
@@ -307,7 +307,7 @@ Brave yeni bir kararlı sürüm yayımladığında:
 
 ### Test Etme (Faz 3)
 
-**Pester testleri** `Tests/` klasöründedir (52 dosya, 447 It bloğu).
+**Pester testleri** `Tests/` klasöründedir (53 dosya, 460 It bloğu).
 
 Politika eklerken veya değiştirirken:
 

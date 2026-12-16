@@ -14,15 +14,15 @@ BeforeAll {
         return @{ Title = $title; Body = $body }
     }
 
-    $script:Current = Get-ReleaseMetadata -Version 'v3.1.0.7' -Current
+    $script:Current = Get-ReleaseMetadata -Version 'v3.2.0.0' -Current
     $script:Older = Get-ReleaseMetadata -Version 'v3.1.0.5'
 }
 
 Describe 'Release notes invariants' -Tag 'Unit' {
     It 'derives a canonical current title without a DEPRECATED prefix' {
-        $script:Current.Title | Should -Match '^v3\.1\.0\.7 — \S'
+        $script:Current.Title | Should -Match '^v3\.2\.0\.0 — \S'
         $script:Current.Title | Should -Not -Match '\[DEPRECATED\]'
-        ([regex]::Matches($script:Current.Title, 'v3\.1\.0\.7')).Count | Should -Be 1
+        ([regex]::Matches($script:Current.Title, 'v3\.2\.0\.0')).Count | Should -Be 1
     }
 
     It 'prefixes older release titles at the start' {
@@ -31,7 +31,7 @@ Describe 'Release notes invariants' -Tag 'Unit' {
     }
 
     It 'emits a clean bilingual body with no bare issue links or embedded TOC' {
-        $script:Current.Body | Should -Match '(?m)^## v3\.1\.0\.7 — '
+        $script:Current.Body | Should -Match '(?m)^## v3\.2\.0\.0 — '
         $script:Current.Body | Should -Match '(?m)^### Summary\s*$'
         $script:Current.Body | Should -Match '(?m)^### Özet\s*$'
         $script:Current.Body | Should -Match '(?m)^### Documentation\s*$'
@@ -42,7 +42,7 @@ Describe 'Release notes invariants' -Tag 'Unit' {
         # dropped such a bullet from the Turkish half.
         $script:Current.Body | Should -Not -Match '(?m)^#{1,6}\s*(Table of Contents|İçindekiler)\s*$'
         $script:Current.Body | Should -Not -Match '(?m)^\s*(\d+\.|\*)\s*\[[^\]]+\]\(#'
-        $halves = $script:Current.Body -split '(?m)^## v3\.1\.0\.7 — ', 3
+        $halves = $script:Current.Body -split '(?m)^## v3\.2\.0\.0 — ', 3
         $enBullets = ([regex]::Matches($halves[1], '(?m)^- ')).Count
         $trBullets = ([regex]::Matches($halves[2], '(?m)^- ')).Count
         $trBullets | Should -Be $enBullets -Because 'AGENTS.md §12 requires both language halves at equal scope, so a bullet dropped from one half is a defect'

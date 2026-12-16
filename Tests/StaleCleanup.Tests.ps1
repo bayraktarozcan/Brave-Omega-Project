@@ -4,8 +4,8 @@ BeforeAll {
 
 Describe "Stale Policy Cleanup" -Tag "Unit" {
 
-    It "should declare v3.1.0.7 in the unified script" {
-        (Get-VariableRegex -ScriptPath $ScriptMain -VariableName "ScriptVersion") | Should -Be "v3.1.0.7"
+    It "should declare v3.2.0.0 in the unified script" {
+        (Get-VariableRegex -ScriptPath $ScriptMain -VariableName "ScriptVersion") | Should -Be "v3.2.0.0"
     }
 
     It "should define the known-policy array OUTSIDE the -Reset block in unified script" {

@@ -23,6 +23,16 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v3.2.0.0 - 2026-12-17
+
+**Feature Release — Double-Click Launcher**
+
+**Added:**
+
+- `BraveOmega.bat` launcher beside the unified script: prefers PowerShell 7, passes `-NoProfile -ExecutionPolicy Bypass` as launch flags only, requests administrator rights through UAC for a real run (a `-WhatIf` preview stays unelevated), forwards every argument, and returns the script's exit code. `Tests/Launcher.Tests.ps1` pins it and `Scripts/Release.ps1` ships it in the Windows package.
+
+---
+
 ### v3.1.0.7 - 2026-12-16
 
 **Patch Release — Brave-Retired Policy Removal**
@@ -948,7 +958,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.1.0.7** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.2.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.1.0.7** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.6** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.5** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.4** | all | all | 11 26H2 | 📦 Previous |
@@ -1053,6 +1064,16 @@ Brave Omega için tam sürüm geçmişi.
 ---
 
 ## Sürüm Geçmişi
+
+### v3.2.0.0 - 2026-12-17
+
+**Özellik Sürümü — Çift Tık Başlatıcı**
+
+**Eklenenler:**
+
+- Birleşik betiğin yanına `BraveOmega.bat` başlatıcısı: PowerShell 7'yi tercih eder, `-NoProfile -ExecutionPolicy Bypass` yalnızca başlatma bayrağı olarak geçer, gerçek çalıştırma için UAC üzerinden yönetici hakları ister (`-WhatIf` önizlemesi yükseltilmez), tüm argümanları iletir ve betiğin çıkış kodunu döndürür. `Tests/Launcher.Tests.ps1` sabitler ve `Scripts/Release.ps1` onu Windows paketinde yayınlar.
+
+---
 
 ### v3.1.0.7 - 2026-12-16
 
@@ -1980,7 +2001,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.1.0.7** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.2.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.1.0.7** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.6** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.5** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.4** | tümü | tümü | 11 26H2 | 📦 Önceki |

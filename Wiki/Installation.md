@@ -1,11 +1,11 @@
-﻿> **Language / Dil** &nbsp;
+> **Language / Dil** &nbsp;
 > [EN English](#-english) &nbsp;·&nbsp; [TR Türkçe](#-türkçe)
 
 <a id="-english"></a>
 
 # 🔧 Installation — Complete Setup Guide
 
-Complete installation guide for Brave Omega v3.1.0.7 (runtime version detection; Stable, Beta, and Nightly channels supported; policy definitions reviewed against the Brave Stable ADMX package).
+Complete installation guide for Brave Omega v3.2.0.0 (runtime version detection; Stable, Beta, and Nightly channels supported; policy definitions reviewed against the Brave Stable ADMX package).
 
 ---
 
@@ -63,13 +63,14 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > **Run the script from inside the `Brave-Omega` folder, with its data files
-> next to it.** `BraveOmega.ps1` is the entry point, but the 149 policies are
+> next to it.** `BraveOmega.ps1` is the entry point, but the 148 policies are
 > not written inside the script — they are read at startup from
 > `BraveOmega.ps1`'s own folder:
 >
 > ```text
 > Brave-Omega/
 > ├── BraveOmega.ps1     ← the script you run
+> ├── BraveOmega.bat     ← double-click launcher (Windows)
 > ├── config.json        ← level order + registry targets
 > └── Profiles/          ← the policy definitions, one JSON per tier
 >     ├── BraveOnly.json
@@ -96,6 +97,8 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN
 ```
 
 > The `-ExecutionPolicy Bypass` flag applies **only to this single command** — no permanent execution policy change.
+
+> **Shortcut:** double-click `BraveOmega.bat` in the same folder instead of typing the command. It asks for administrator approval through UAC, keeps the same launch-flag policy, and forwards arguments (`BraveOmega.bat -Language EN -Level Essential -WhatIf`).
 
 ### 4. Follow On-Screen Prompts
 
@@ -124,7 +127,7 @@ Navigate to `brave://policy` — all Essential level policies (51) should show *
 | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` | Session only | Current process | ✅ Better |
 | **`PowerShell -ExecutionPolicy Bypass -File ...`** *(used)* | **Single command** | **Child process only** | ✅ **Best — no persistence** |
 
-> **Brave Omega v3.1.0.7 uses the safest method:** `-ExecutionPolicy Bypass` as a launch flag — applies only to the child process, no registry changes, no attack surface.
+> **Brave Omega v3.2.0.0 uses the safest method:** `-ExecutionPolicy Bypass` as a launch flag — applies only to the child process, no registry changes, no attack surface.
 
 ---
 
@@ -247,7 +250,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projection sync
 │   ├── Release.ps1                        Release automation
 │   └── Mojibake-Scan.py                   Character-integrity scanner
-├── Tests/                                 Pester suite (latest release; 52 test files + 2 helpers)
+├── Tests/                                 Pester suite (latest release; 53 test files + 2 helpers)
 ├── Wiki/                                  Wiki source of truth (15 pages)
 ├── index.html                             Landing page (GitHub Pages)
 ├── AGENTS.md                              Agent and contributor rules
@@ -282,7 +285,7 @@ BRAVE OMEGA PROJECT/
 
 # 🔧 Kurulum — Tam Kurulum Kılavuzu
 
-Brave Omega v3.1.0.7 için tam kurulum kılavuzu (çalışma anında sürüm algılama; Stable, Beta ve Nightly kanalları desteklenir; politika tanımları Brave Stable ADMX paketine göre gözden geçirilir).
+Brave Omega v3.2.0.0 için tam kurulum kılavuzu (çalışma anında sürüm algılama; Stable, Beta ve Nightly kanalları desteklenir; politika tanımları Brave Stable ADMX paketine göre gözden geçirilir).
 
 ---
 
@@ -340,13 +343,14 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > **Betigi, veri dosyaları yanında olacak şekilde `Brave-Omega` klasörünün
-> içinden çalıştırın.** `BraveOmega.ps1` giriş noktasıdır, ancak 149 politika
+> içinden çalıştırın.** `BraveOmega.ps1` giriş noktasıdır, ancak 148 politika
 > betiğin içine gömülü değildir — çalışma anında betiğin kendi klasöründeki
 > dosyalardan okunur:
 >
 > ```text
 > Brave-Omega/
 > ├── BraveOmega.ps1     ← çalıştırdığınız betik
+> ├── BraveOmega.bat     ← çift tık başlatıcı (Windows)
 > ├── config.json        ← kademe sırası + kayıt defteri hedefleri
 > └── Profiles/          ← politika tanımları, her kademe için bir JSON
 >     ├── BraveOnly.json
@@ -373,6 +377,8 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language TR
 PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN
 
 > `-ExecutionPolicy Bypass` bayrağı **yalnızca bu tek komut için** geçerlidir — kalıcı çalıştırma ilkesi değişikliği yok.
+
+> **Kısayol:** komut yazmak yerine aynı klasördeki `BraveOmega.bat` dosyasına çift tıklayın. UAC üzerinden yönetici onayı ister, aynı oturumluk ilkeyi korur ve argümanları iletir (`BraveOmega.bat -Language TR -Level Temel -WhatIf`).
 
 ### 4. Ekran İstemlerini Takip Et
 
@@ -401,7 +407,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN
 | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` | Yalnızca oturum | Geçerli işlem | ✅ Daha iyi |
 | **`PowerShell -ExecutionPolicy Bypass -File ...`** *(kullanılan)* | **Tek komut** | **Yalnızca alt işlem** | ✅ **En iyi — kalıcılık yok** |
 
-> **Brave Omega v3.1.0.7 en güvenli yöntemi kullanır:** `-ExecutionPolicy Bypass` başlatma bayrağı olarak — yalnızca alt işlem için geçerlidir, kayıt defteri değişikliği yok, saldırı yüzeyi yok.
+> **Brave Omega v3.2.0.0 en güvenli yöntemi kullanır:** `-ExecutionPolicy Bypass` başlatma bayrağı olarak — yalnızca alt işlem için geçerlidir, kayıt defteri değişikliği yok, saldırı yüzeyi yok.
 
 ---
 
@@ -525,7 +531,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projeksiyonu eşitleme
 │   ├── Release.ps1                        Sürüm otomasyonu
 │   └── Mojibake-Scan.py                   Karakter bütünlüğü tarayıcı
-├── Tests/                                 Pester paketi (en güncel sürüm; 52 test dosyası + 2 yardımcı)
+├── Tests/                                 Pester paketi (en güncel sürüm; 53 test dosyası + 2 yardımcı)
 ├── Wiki/                                  Wiki kaynağı (15 sayfa)
 ├── index.html                             Açılış sayfası (GitHub Pages)
 ├── AGENTS.md                              Ajan ve katkıcı kuralları

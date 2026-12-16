@@ -89,6 +89,7 @@ function New-OmegaReleasePackage {
     New-Item -ItemType Directory -Path (Join-Path $stageDir "Brave-Omega/Profiles") | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $stageDir "Brave-Omega/Docs") | Out-Null
     Copy-Item (Join-Path $RepoRoot "Brave-Omega/BraveOmega.ps1") (Join-Path $stageDir "Brave-Omega/")
+    Copy-Item (Join-Path $RepoRoot "Brave-Omega/BraveOmega.bat") (Join-Path $stageDir "Brave-Omega/")
     Copy-Item (Join-Path $RepoRoot "Brave-Omega/config.json") (Join-Path $stageDir "Brave-Omega/")
     Copy-Item (Join-Path $RepoRoot "Brave-Omega/Profiles/*.json") (Join-Path $stageDir "Brave-Omega/Profiles/")
     Copy-Item (Join-Path $RepoRoot "Brave-Omega/Docs/Policy-Catalog.md") (Join-Path $stageDir "Brave-Omega/Docs/")
