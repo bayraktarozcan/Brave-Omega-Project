@@ -587,18 +587,6 @@ Azami gizlilik. Çeviri, pano, dosya sistemi, JIT, çerezler, yazdırma, indirme
 
 ---
 
-## Tür Dağılımı
-
-| Tür | Adet | Yüzde |
-|-----|------|-------|
-| DWord | 159 | %75,4 |
-| String | 17 | %8,1 |
-| MultiString | 34 | %16,1 |
-| ExpandString | 1 | %0,5 |
-| **Toplam (benzersiz)** | **211** | **%100** |
-
----
-
 ## Hariç Tutulan Politikalar
 
 | Politika Adı | Gerekçe |
