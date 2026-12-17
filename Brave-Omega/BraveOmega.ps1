@@ -725,6 +725,13 @@ function Read-OmegaChoice {
     try {
         if (-not [Console]::IsInputRedirected) {
             $key = [Console]::ReadKey($true)
+            # Ctrl+C is intercepted as a key, so cancellation is forwarded by
+            # hand: exiting with 130 keeps Read-Host's abort behavior instead of
+            # letting the menu treat the control character as a default choice.
+            if ([int]$key.KeyChar -eq 3) {
+                Write-Host ''
+                exit 130
+            }
             Write-Host ([string]$key.KeyChar)
             return [string]$key.KeyChar
         }
