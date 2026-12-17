@@ -241,6 +241,10 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ## [Unreleased]
 
+### Fixed
+
+- Release tags are proven signed before they are published: `Scripts/Release.ps1` verifies the GPG signature (`git tag -v`) after creating the tag and checks that the remote tag is the same signed object. An unsigned or tampered tag aborts the release; an existing unverifiable tag is reported, never rewritten. The private key stays local and never enters a CI secret.
+
 ---
 
 <a id="en-v3200"></a>
@@ -2872,6 +2876,10 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 <a id="tr-unreleased"></a>
 
 ## [Yayınlanmadı]
+
+### Düzeltilenler
+
+- Yayın etiketleri yayınlanmadan önce imzalı oldukları kanıtlanır: `Scripts/Release.ps1` etiketi oluşturduktan sonra GPG imzasını doğrular (`git tag -v`) ve uzaktaki etiketin aynı imzalı nesne olduğunu kontrol eder. İmzasız veya kurcalanmış etiket yayını durdurur; doğrulanamayan mevcut etiket yeniden yazılmaz, bildirilir. Özel anahtar yerelde kalır ve asla bir CI sırrına girmez.
 
 ---
 

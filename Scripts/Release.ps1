@@ -212,12 +212,28 @@ Write-Step "2/7" "Checking git tag..."
 $existingTag = git tag -l $Version 2>$null
 if ($existingTag) {
     Write-OK "Tag $Version already exists"
+    # A release tag is a signed object; an existing tag that cannot be
+    # verified is reported, never rewritten behind the person's back.
+    git tag -v $Version 2>&1 | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warn "Existing tag $Version has no verifiable GPG signature. Re-create it with: git tag -f -m <title> $Version"
+    }
 } else {
     Write-Host "  Creating tag $Version..." -ForegroundColor White
     if (-not $DryRun) {
         git tag -m $Title $Version
+        if ($LASTEXITCODE -ne 0) { throw "Failed to create tag $Version" }
+        # The tag is signed locally by tag.gpgSign; the private key never goes
+        # into a CI secret, and no workflow creates release tags. Verify before
+        # publishing, because an unsigned or broken tag is worse than none.
+        git tag -v $Version 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Tag $Version is not a valid signed tag; check tag.gpgSign and your GPG key" }
+        $tagObject = git rev-parse $Version
         git push origin $Version 2>&1
         if ($LASTEXITCODE -ne 0) { throw "Failed to push tag $Version" }
+        # The signed object itself must be what the remote received.
+        $remoteTag = @(git ls-remote origin "refs/tags/$Version" | ForEach-Object { ($_ -split "`t")[0] })[0]
+        if ($remoteTag -ne $tagObject) { throw "Remote tag $Version ($remoteTag) is not the signed local tag ($tagObject)" }
     }
     Write-OK "Tag $Version created and pushed"
 }
