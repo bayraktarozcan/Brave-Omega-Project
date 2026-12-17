@@ -245,6 +245,10 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- The vendored Brave ADMX snapshot is refreshed from Brave's official `policy_templates.zip` release asset (vendor stamp 154.1.98.28 → 160.1.104.1) and kept current: `Scripts/Update-ADMX.ps1` resolves the newest brave-browser release that publishes the asset, verifies the published SHA-256, converts the vendor files to UTF-8/LF and re-applies the documented policy removals; the weekly `admx-refresh.yml` workflow opens one pull request when the stamp changes. All 177 policies now validate directly against the ADMX (772 entries), so the three documented exceptions are gone.
+
 ### Fixed
 
 - Release tags are proven signed before they are published: `Scripts/Release.ps1` verifies the GPG signature (`git tag -v`) after creating the tag and checks that the remote tag is the same signed object. An unsigned or tampered tag aborts the release; an existing unverifiable tag is reported, never rewritten. The private key stays local and never enters a CI secret.
@@ -2912,6 +2916,10 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 <a id="tr-unreleased"></a>
 
 ## [Yayınlanmadı]
+
+### Değişti
+
+- Satıcı ADMX anlık görüntüsü Brave'in resmî `policy_templates.zip` sürüm varlığından tazelendi (satıcı damgası 154.1.98.28 → 160.1.104.1) ve güncel tutuluyor: `Scripts/Update-ADMX.ps1` varlığı yayınlayan en yeni brave-browser sürümünü bulur, yayınlanan SHA-256'yı doğrular, satıcı dosyalarını UTF-8/LF'e çevirir ve belgelenmiş politika çıkarmalarını yeniden uygular; haftalık `admx-refresh.yml` iş akışı damga değiştiğinde tek bir pull request açar. 177 politikanın tamamı artık ADMX'e (772 girdi) doğrudan karşı doğrulanıyor, böylece üç belgelenmiş istisna ortadan kalktı.
 
 ### Düzeltilenler
 

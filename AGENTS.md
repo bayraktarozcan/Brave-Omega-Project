@@ -444,7 +444,7 @@ All committed file and directory names are English.
 
 - **Policy and data edits.** Policy definitions live only in `Brave-Omega/config.json` plus `Brave-Omega/Profiles/*.json` (with `origin`/`platforms` tags and `Brave-Omega/Browsers/*.json` for browser targets), loaded at runtime via `Import-OmegaPolicyData` into `$OmegaState`. Deprecated policies are removed from the profile files; `ADMX/ADMX-Validate.ps1` enforces the cross-reference.
 - **Environment variables.** Never commit real secrets: `.env` stays out of Git, and there is no `.env.example` in this project because the script reads no environment configuration (all behavior comes from parameters and the data layer); variable names use `UPPER_SNAKE_CASE` where they appear.
-- **Testing quality bar.** The Pester suite (currently 460 tests) must pass before any commit — Invoke-Pester Tests/ -PassThru          # expected: 460/460 passing. Pre-commit gates: the local conformance gate (`Scripts/Invoke-CI.ps1`, 9 checks), secret scan, `.gitignore` compliance. Test levels in this project: unit plus integration under one `Tests/` suite and one CI job per host; each invariant gets its own file, and every guard is first seen to fail.
+- **Testing quality bar.** The Pester suite (currently 469 tests) must pass before any commit — Invoke-Pester Tests/ -PassThru          # expected: 469/469 passing. Pre-commit gates: the local conformance gate (`Scripts/Invoke-CI.ps1`, 9 checks), secret scan, `.gitignore` compliance. Test levels in this project: unit plus integration under one `Tests/` suite and one CI job per host; each invariant gets its own file, and every guard is first seen to fail.
 - **Setup & deployment.** Provisioning is one step: `Scripts/Deploy-Brave-Omega.ps1` applies the Enterprise `.reg` artifacts; runtime state is verified with `Scripts/Detect-Brave-Omega.ps1`. Production deployment runs through the CI/CD pipeline on both hosts.
 
 ### Local Human-Language Mirror
@@ -480,7 +480,7 @@ Facts this project states once, here. Nothing below restates a rule from §§1�
 | `Wiki/` | Source of truth for the GitHub Wiki (auto-synced by `wiki-sync.yml`) |
 | `index.html` | Single-page landing page (true black, dark theme, no external JS) |
 | Root governance set | `README.md`, `SECURITY.md`, `PRIVACY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `RELEASE-NOTE-TEMPLATE.md`, `CODEOWNERS`, `LICENSE`, `NOTICE` |
-| `.github/workflows/` | CI/CD (13 files): Quality, Pages, Wiki Sync, ADMX, Secret Scan, Link Check, Stale, Version Check, Hygiene, Dependabot Auto-Merge, Mirror Main to GitLab, Python Floor Currency, Text Audit |
+| `.github/workflows/` | CI/CD (14 files): Quality, Pages, Wiki Sync, ADMX, ADMX Refresh, Secret Scan, Link Check, Stale, Version Check, Hygiene, Dependabot Auto-Merge, Mirror Main to GitLab, Python Floor Currency, Text Audit |
 | `.gitlab-ci.yml` | Second gate — the same checks enforced on the second remote |
 
 ### Versions
@@ -512,7 +512,7 @@ Run from the repository root (PowerShell 7+ `pwsh` when present, otherwise Windo
 & "Scripts/Invoke-FreshGate.ps1"
 
 # Pester
-Invoke-Pester Tests/ -PassThru          # expected: 460/460 passing
+Invoke-Pester Tests/ -PassThru          # expected: 469/469 passing
 
 # ADMX cross-reference
 & "ADMX/ADMX-Validate.ps1"              # expected: PASS - 177/177
@@ -727,4 +727,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=71713c5c7fb89a64582d9957e63f9f102c2736ec -->
+<!-- mirror-sync: sync-sha=985f21a7c855141830138f3517392ad7cf327e93 -->

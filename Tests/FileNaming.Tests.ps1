@@ -502,6 +502,16 @@ BeforeAll {
             Anchor = '-Recurse -Filter "brave.admx"'
             Why    = "the second host compares the same vendor archive, so the filter must keep the vendor's lowercase name there too"
         }
+        @{
+            File   = "Scripts/Update-ADMX.ps1"
+            Anchor = "windows/admx/brave.admx'"
+            Why    = "the path is inside the vendor's published archive, where the directory and the file carry the vendor's own lowercase spelling"
+        }
+        @{
+            File   = "Scripts/Update-ADMX.ps1"
+            Anchor = "windows/admx/en-US/brave.adml'"
+            Why    = "the same vendor-side archive path, for the English ADML resource"
+        }
     )
 
     # Lines inside this file that have to name a retired spelling in order to
@@ -565,6 +575,16 @@ BeforeAll {
             File   = "Tests/FileNaming.Tests.ps1"
             Anchor = 'run: ./admx/admx-validate.ps1'
             Why    = "a local path in this repository's own workflow, held as the counter-example proving the vendor exemption does not widen to cover it"
+        }
+        @{
+            File   = "Tests/FileNaming.Tests.ps1"
+            Anchor = "windows/admx/brave.admx'"
+            Why    = "the vendor-side path declared for the refresh script, which cannot name the archive's lowercase directory and file without naming them"
+        }
+        @{
+            File   = "Tests/FileNaming.Tests.ps1"
+            Anchor = "windows/admx/en-US/brave.adml'"
+            Why    = "the same vendor-side path for the English ADML resource"
         }
     )
 

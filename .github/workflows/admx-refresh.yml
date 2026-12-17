@@ -1,0 +1,66 @@
+# Brave Omega Project - ADMX Refresh
+# Probes Brave's official policy_templates.zip release asset on a weekly
+# cadence. When the embedded vendor stamp differs from the committed snapshot,
+# the verified refresh is pushed to a branch and opened as one pull request.
+# Nothing is merged automatically: the Brave-only policy delta and any type
+# drift need a human read.
+
+name: "ADMX Refresh"
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: admx-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    name: Refresh Brave ADMX snapshot
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@main
+
+      - name: Probe and apply the vendor template refresh
+        id: refresh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: pwsh -NoProfile -File ./Scripts/Update-ADMX.ps1 -Apply
+
+      - name: Open refresh pull request
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          UPSTREAM: ${{ steps.refresh.outputs.upstream }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          VALIDATION=passed
+          pwsh -NoProfile -File ./ADMX/ADMX-Validate.ps1 > admx-validate.log 2>&1 || VALIDATION=failed
+          tail -n 25 admx-validate.log || true
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="chore/admx-${UPSTREAM}"
+          EXISTING=$(gh pr list --repo "$REPO" --state open --head "$BRANCH" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            echo "Pull request #${EXISTING} is already open for ${UPSTREAM}."
+          else
+            git checkout -b "$BRANCH"
+            git add ADMX/
+            git commit -m "chore(admx): refresh Brave policy templates to ${UPSTREAM}"
+            git push origin "$BRANCH"
+            gh pr create --repo "$REPO" --base main --head "$BRANCH" \
+              --title "chore(admx): refresh Brave policy templates to ${UPSTREAM}" \
+              --body "Brave published policy_templates.zip with vendor stamp ${UPSTREAM}. The files were downloaded from the official brave-browser release asset, checksum-verified, converted to UTF-8/LF, and the documented policy removals were re-applied. ADMX cross-reference: ${VALIDATION}. Triage wanted: the Brave-only policy delta and any type drift."
+          fi
+          [ "$VALIDATION" = "passed" ]

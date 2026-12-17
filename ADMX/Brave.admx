@@ -1,9 +1,9 @@
 <?xml version="1.0" ?>
 <policyDefinitions revision="1.0" schemaVersion="1.0">
-  <!--brave version: 154.1.98.28-->
+  <!--brave version: 160.1.104.1-->
   <!--Brave Omega: BraveLocalAIEnabled, PsstEnabled, and
   SafeBrowsingExtendedReportingEnabled are removed from this copy of the
-  upstream 154.1.98.28 template. The first two are inactive in Brave; the
+  upstream 160.1.104.1 template. The first two are inactive in Brave; the
   third was removed from Chromium in M145, so Brave ignores it. Shipping
   them produced unknown-policy entries in brave://policy/.
   Rationale: Wiki/Rejected-Policies.md. Re-verify before restoring.-->
@@ -1222,16 +1222,6 @@
         <list id="NotificationsBlockedForUrlsDesc" key="Software\Policies\BraveSoftware\Brave\NotificationsBlockedForUrls" valuePrefix=""/>
       </elements>
     </policy>
-    <policy class="Both" displayName="$(string.PartitionedBlobUrlUsage)" explainText="$(string.PartitionedBlobUrlUsage_Explain)" key="Software\Policies\BraveSoftware\Brave" name="PartitionedBlobUrlUsage" presentation="$(presentation.PartitionedBlobUrlUsage)" valueName="PartitionedBlobUrlUsage">
-      <parentCategory ref="ContentSettings"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <enabledValue>
-        <decimal value="1"/>
-      </enabledValue>
-      <disabledValue>
-        <decimal value="0"/>
-      </disabledValue>
-    </policy>
     <policy class="Both" displayName="$(string.PdfLocalFileAccessAllowedForDomains)" explainText="$(string.PdfLocalFileAccessAllowedForDomains_Explain)" key="Software\Policies\BraveSoftware\Brave" name="PdfLocalFileAccessAllowedForDomains" presentation="$(presentation.PdfLocalFileAccessAllowedForDomains)">
       <parentCategory ref="ContentSettings"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -1491,25 +1481,11 @@
         <text id="DefaultSearchProviderSearchURL" maxLength="1000000" valueName="DefaultSearchProviderSearchURL"/>
       </elements>
     </policy>
-    <policy class="Both" displayName="$(string.DefaultSearchProviderSearchURLPostParams)" explainText="$(string.DefaultSearchProviderSearchURLPostParams_Explain)" key="Software\Policies\BraveSoftware\Brave" name="DefaultSearchProviderSearchURLPostParams" presentation="$(presentation.DefaultSearchProviderSearchURLPostParams)">
-      <parentCategory ref="DefaultSearchProvider"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <elements>
-        <text id="DefaultSearchProviderSearchURLPostParams" maxLength="1000000" valueName="DefaultSearchProviderSearchURLPostParams"/>
-      </elements>
-    </policy>
     <policy class="Both" displayName="$(string.DefaultSearchProviderSuggestURL)" explainText="$(string.DefaultSearchProviderSuggestURL_Explain)" key="Software\Policies\BraveSoftware\Brave" name="DefaultSearchProviderSuggestURL" presentation="$(presentation.DefaultSearchProviderSuggestURL)">
       <parentCategory ref="DefaultSearchProvider"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <elements>
         <text id="DefaultSearchProviderSuggestURL" maxLength="1000000" valueName="DefaultSearchProviderSuggestURL"/>
-      </elements>
-    </policy>
-    <policy class="Both" displayName="$(string.DefaultSearchProviderSuggestURLPostParams)" explainText="$(string.DefaultSearchProviderSuggestURLPostParams_Explain)" key="Software\Policies\BraveSoftware\Brave" name="DefaultSearchProviderSuggestURLPostParams" presentation="$(presentation.DefaultSearchProviderSuggestURLPostParams)">
-      <parentCategory ref="DefaultSearchProvider"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <elements>
-        <text id="DefaultSearchProviderSuggestURLPostParams" maxLength="1000000" valueName="DefaultSearchProviderSuggestURLPostParams"/>
       </elements>
     </policy>
     <policy class="Both" displayName="$(string.DefaultSearchProviderAlternateURLs)" explainText="$(string.DefaultSearchProviderAlternateURLs_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="DefaultSearchProviderAlternateURLs_recommended" presentation="$(presentation.DefaultSearchProviderAlternateURLs)">
@@ -1578,25 +1554,11 @@
         <text id="DefaultSearchProviderSearchURL" maxLength="1000000" valueName="DefaultSearchProviderSearchURL"/>
       </elements>
     </policy>
-    <policy class="Both" displayName="$(string.DefaultSearchProviderSearchURLPostParams)" explainText="$(string.DefaultSearchProviderSearchURLPostParams_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="DefaultSearchProviderSearchURLPostParams_recommended" presentation="$(presentation.DefaultSearchProviderSearchURLPostParams)">
-      <parentCategory ref="DefaultSearchProvider_recommended"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <elements>
-        <text id="DefaultSearchProviderSearchURLPostParams" maxLength="1000000" valueName="DefaultSearchProviderSearchURLPostParams"/>
-      </elements>
-    </policy>
     <policy class="Both" displayName="$(string.DefaultSearchProviderSuggestURL)" explainText="$(string.DefaultSearchProviderSuggestURL_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="DefaultSearchProviderSuggestURL_recommended" presentation="$(presentation.DefaultSearchProviderSuggestURL)">
       <parentCategory ref="DefaultSearchProvider_recommended"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <elements>
         <text id="DefaultSearchProviderSuggestURL" maxLength="1000000" valueName="DefaultSearchProviderSuggestURL"/>
-      </elements>
-    </policy>
-    <policy class="Both" displayName="$(string.DefaultSearchProviderSuggestURLPostParams)" explainText="$(string.DefaultSearchProviderSuggestURLPostParams_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="DefaultSearchProviderSuggestURLPostParams_recommended" presentation="$(presentation.DefaultSearchProviderSuggestURLPostParams)">
-      <parentCategory ref="DefaultSearchProvider_recommended"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <elements>
-        <text id="DefaultSearchProviderSuggestURLPostParams" maxLength="1000000" valueName="DefaultSearchProviderSuggestURLPostParams"/>
       </elements>
     </policy>
     <policy class="Both" displayName="$(string.DefaultMediaStreamSetting)" explainText="$(string.DefaultMediaStreamSetting_Explain)" key="Software\Policies\BraveSoftware\Brave" name="DefaultMediaStreamSetting" presentation="$(presentation.DefaultMediaStreamSetting)">
@@ -1635,6 +1597,16 @@
         </enum>
       </elements>
     </policy>
+    <policy class="Both" displayName="$(string.PartitionedBlobUrlUsage)" explainText="$(string.PartitionedBlobUrlUsage_Explain)" key="Software\Policies\BraveSoftware\Brave" name="PartitionedBlobUrlUsage" presentation="$(presentation.PartitionedBlobUrlUsage)" valueName="PartitionedBlobUrlUsage">
+      <parentCategory ref="DeprecatedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
     <policy class="Both" displayName="$(string.WindowPlacementAllowedForUrls)" explainText="$(string.WindowPlacementAllowedForUrls_Explain)" key="Software\Policies\BraveSoftware\Brave" name="WindowPlacementAllowedForUrls" presentation="$(presentation.WindowPlacementAllowedForUrls)">
       <parentCategory ref="DeprecatedPolicies"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -1649,7 +1621,74 @@
         <list id="WindowPlacementBlockedForUrlsDesc" key="Software\Policies\BraveSoftware\Brave\WindowPlacementBlockedForUrls" valuePrefix=""/>
       </elements>
     </policy>
+    <policy class="Both" displayName="$(string.DefaultSearchProviderSearchURLPostParams)" explainText="$(string.DefaultSearchProviderSearchURLPostParams_Explain)" key="Software\Policies\BraveSoftware\Brave" name="DefaultSearchProviderSearchURLPostParams" presentation="$(presentation.DefaultSearchProviderSearchURLPostParams)">
+      <parentCategory ref="DeprecatedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <elements>
+        <text id="DefaultSearchProviderSearchURLPostParams" maxLength="1000000" valueName="DefaultSearchProviderSearchURLPostParams"/>
+      </elements>
+    </policy>
+    <policy class="Both" displayName="$(string.DefaultSearchProviderSuggestURLPostParams)" explainText="$(string.DefaultSearchProviderSuggestURLPostParams_Explain)" key="Software\Policies\BraveSoftware\Brave" name="DefaultSearchProviderSuggestURLPostParams" presentation="$(presentation.DefaultSearchProviderSuggestURLPostParams)">
+      <parentCategory ref="DeprecatedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <elements>
+        <text id="DefaultSearchProviderSuggestURLPostParams" maxLength="1000000" valueName="DefaultSearchProviderSuggestURLPostParams"/>
+      </elements>
+    </policy>
+    <policy class="Both" displayName="$(string.AutofillPredictionSettings)" explainText="$(string.AutofillPredictionSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AutofillPredictionSettings" presentation="$(presentation.AutofillPredictionSettings)">
+      <parentCategory ref="DeprecatedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <elements>
+        <enum id="AutofillPredictionSettings" valueName="AutofillPredictionSettings">
+          <item displayName="$(string.AutofillPredictionSettings_Allowed)">
+            <value>
+              <decimal value="0"/>
+            </value>
+          </item>
+          <item displayName="$(string.AutofillPredictionSettings_AllowedWithoutLogging)">
+            <value>
+              <decimal value="1"/>
+            </value>
+          </item>
+          <item displayName="$(string.AutofillPredictionSettings_Disabled)">
+            <value>
+              <decimal value="2"/>
+            </value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
     <policy class="Both" displayName="$(string.AutoFillEnabled)" explainText="$(string.AutoFillEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AutoFillEnabled" presentation="$(presentation.AutoFillEnabled)" valueName="AutoFillEnabled">
+      <parentCategory ref="DeprecatedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
+    <policy class="Both" displayName="$(string.AutofillAddressEnabled)" explainText="$(string.AutofillAddressEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AutofillAddressEnabled" presentation="$(presentation.AutofillAddressEnabled)" valueName="AutofillAddressEnabled">
+      <parentCategory ref="DeprecatedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
+    <policy class="Both" displayName="$(string.AutofillCreditCardEnabled)" explainText="$(string.AutofillCreditCardEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AutofillCreditCardEnabled" presentation="$(presentation.AutofillCreditCardEnabled)" valueName="AutofillCreditCardEnabled">
+      <parentCategory ref="DeprecatedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
+    <policy class="Both" displayName="$(string.BackForwardCacheForWebSocketsAllowed)" explainText="$(string.BackForwardCacheForWebSocketsAllowed_Explain)" key="Software\Policies\BraveSoftware\Brave" name="BackForwardCacheForWebSocketsAllowed" presentation="$(presentation.BackForwardCacheForWebSocketsAllowed)" valueName="BackForwardCacheForWebSocketsAllowed">
       <parentCategory ref="DeprecatedPolicies"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <enabledValue>
@@ -1806,16 +1845,6 @@
           </item>
         </enum>
       </elements>
-    </policy>
-    <policy class="Both" displayName="$(string.PdfViewerOutOfProcessIframeEnabled)" explainText="$(string.PdfViewerOutOfProcessIframeEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="PdfViewerOutOfProcessIframeEnabled" presentation="$(presentation.PdfViewerOutOfProcessIframeEnabled)" valueName="PdfViewerOutOfProcessIframeEnabled">
-      <parentCategory ref="DeprecatedPolicies"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <enabledValue>
-        <decimal value="1"/>
-      </enabledValue>
-      <disabledValue>
-        <decimal value="0"/>
-      </disabledValue>
     </policy>
     <policy class="Both" displayName="$(string.PromotionalTabsEnabled)" explainText="$(string.PromotionalTabsEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="PromotionalTabsEnabled" presentation="$(presentation.PromotionalTabsEnabled)" valueName="PromotionalTabsEnabled">
       <parentCategory ref="DeprecatedPolicies"/>
@@ -2017,7 +2046,41 @@
         <decimal value="0"/>
       </disabledValue>
     </policy>
+    <policy class="Both" displayName="$(string.DefaultSearchProviderSearchURLPostParams)" explainText="$(string.DefaultSearchProviderSearchURLPostParams_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="DefaultSearchProviderSearchURLPostParams_recommended" presentation="$(presentation.DefaultSearchProviderSearchURLPostParams)">
+      <parentCategory ref="DeprecatedPolicies_recommended"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <elements>
+        <text id="DefaultSearchProviderSearchURLPostParams" maxLength="1000000" valueName="DefaultSearchProviderSearchURLPostParams"/>
+      </elements>
+    </policy>
+    <policy class="Both" displayName="$(string.DefaultSearchProviderSuggestURLPostParams)" explainText="$(string.DefaultSearchProviderSuggestURLPostParams_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="DefaultSearchProviderSuggestURLPostParams_recommended" presentation="$(presentation.DefaultSearchProviderSuggestURLPostParams)">
+      <parentCategory ref="DeprecatedPolicies_recommended"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <elements>
+        <text id="DefaultSearchProviderSuggestURLPostParams" maxLength="1000000" valueName="DefaultSearchProviderSuggestURLPostParams"/>
+      </elements>
+    </policy>
     <policy class="Both" displayName="$(string.AutoFillEnabled)" explainText="$(string.AutoFillEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="AutoFillEnabled_recommended" presentation="$(presentation.AutoFillEnabled)" valueName="AutoFillEnabled">
+      <parentCategory ref="DeprecatedPolicies_recommended"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
+    <policy class="Both" displayName="$(string.AutofillAddressEnabled)" explainText="$(string.AutofillAddressEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="AutofillAddressEnabled_recommended" presentation="$(presentation.AutofillAddressEnabled)" valueName="AutofillAddressEnabled">
+      <parentCategory ref="DeprecatedPolicies_recommended"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
+    <policy class="Both" displayName="$(string.AutofillCreditCardEnabled)" explainText="$(string.AutofillCreditCardEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="AutofillCreditCardEnabled_recommended" presentation="$(presentation.AutofillCreditCardEnabled)" valueName="AutofillCreditCardEnabled">
       <parentCategory ref="DeprecatedPolicies_recommended"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <enabledValue>
@@ -2079,6 +2142,16 @@
         <list id="ExtensionExtendedBackgroundLifetimeForPortConnectionsToUrlsDesc" key="Software\Policies\BraveSoftware\Brave\ExtensionExtendedBackgroundLifetimeForPortConnectionsToUrls" valuePrefix=""/>
       </elements>
     </policy>
+    <policy class="Both" displayName="$(string.ExtensionForceInstallWithSearchOrNewTabOverridesEnabled)" explainText="$(string.ExtensionForceInstallWithSearchOrNewTabOverridesEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="ExtensionForceInstallWithSearchOrNewTabOverridesEnabled" presentation="$(presentation.ExtensionForceInstallWithSearchOrNewTabOverridesEnabled)" valueName="ExtensionForceInstallWithSearchOrNewTabOverridesEnabled">
+      <parentCategory ref="Extensions"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
     <policy class="Both" displayName="$(string.ExtensionInstallAllowlist)" explainText="$(string.ExtensionInstallAllowlist_Explain)" key="Software\Policies\BraveSoftware\Brave" name="ExtensionInstallAllowlist" presentation="$(presentation.ExtensionInstallAllowlist)">
       <parentCategory ref="Extensions"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -2113,6 +2186,16 @@
       <elements>
         <list id="ExtensionInstallTypeBlocklistDesc" key="Software\Policies\BraveSoftware\Brave\ExtensionInstallTypeBlocklist" valuePrefix=""/>
       </elements>
+    </policy>
+    <policy class="Both" displayName="$(string.ExtensionReviewPromptsEnabled)" explainText="$(string.ExtensionReviewPromptsEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="ExtensionReviewPromptsEnabled" presentation="$(presentation.ExtensionReviewPromptsEnabled)" valueName="ExtensionReviewPromptsEnabled">
+      <parentCategory ref="Extensions"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
     </policy>
     <policy class="Both" displayName="$(string.ExtensionSettings)" explainText="$(string.ExtensionSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="ExtensionSettings" presentation="$(presentation.ExtensionSettings)">
       <parentCategory ref="Extensions"/>
@@ -2157,22 +2240,22 @@
         </enum>
       </elements>
     </policy>
-    <policy class="Both" displayName="$(string.AutofillPredictionSettings)" explainText="$(string.AutofillPredictionSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AutofillPredictionSettings" presentation="$(presentation.AutofillPredictionSettings)">
+    <policy class="Both" displayName="$(string.AutofillGenAiSettings)" explainText="$(string.AutofillGenAiSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AutofillGenAiSettings" presentation="$(presentation.AutofillGenAiSettings)">
       <parentCategory ref="GenerativeAI"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <elements>
-        <enum id="AutofillPredictionSettings" valueName="AutofillPredictionSettings">
-          <item displayName="$(string.AutofillPredictionSettings_Allowed)">
+        <enum id="AutofillGenAiSettings" valueName="AutofillGenAiSettings">
+          <item displayName="$(string.AutofillGenAiSettings_Allowed)">
             <value>
               <decimal value="0"/>
             </value>
           </item>
-          <item displayName="$(string.AutofillPredictionSettings_AllowedWithoutLogging)">
+          <item displayName="$(string.AutofillGenAiSettings_AllowedWithoutLogging)">
             <value>
               <decimal value="1"/>
             </value>
           </item>
-          <item displayName="$(string.AutofillPredictionSettings_Disabled)">
+          <item displayName="$(string.AutofillGenAiSettings_Disabled)">
             <value>
               <decimal value="2"/>
             </value>
@@ -2265,6 +2348,24 @@
         </enum>
       </elements>
     </policy>
+    <policy class="Both" displayName="$(string.GeminiChromeFileUploadSettings)" explainText="$(string.GeminiChromeFileUploadSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="GeminiChromeFileUploadSettings" presentation="$(presentation.GeminiChromeFileUploadSettings)">
+      <parentCategory ref="GenerativeAI"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <elements>
+        <enum id="GeminiChromeFileUploadSettings" valueName="GeminiChromeFileUploadSettings">
+          <item displayName="$(string.GeminiChromeFileUploadSettings_Allowed)">
+            <value>
+              <decimal value="0"/>
+            </value>
+          </item>
+          <item displayName="$(string.GeminiChromeFileUploadSettings_Disabled)">
+            <value>
+              <decimal value="1"/>
+            </value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
     <policy class="Both" displayName="$(string.GeminiSettings)" explainText="$(string.GeminiSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="GeminiSettings" presentation="$(presentation.GeminiSettings)">
       <parentCategory ref="GenerativeAI"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -2335,29 +2436,6 @@
             </value>
           </item>
           <item displayName="$(string.HelpMeWriteSettings_Disabled)">
-            <value>
-              <decimal value="2"/>
-            </value>
-          </item>
-        </enum>
-      </elements>
-    </policy>
-    <policy class="Both" displayName="$(string.HistorySearchSettings)" explainText="$(string.HistorySearchSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="HistorySearchSettings" presentation="$(presentation.HistorySearchSettings)">
-      <parentCategory ref="GenerativeAI"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <elements>
-        <enum id="HistorySearchSettings" valueName="HistorySearchSettings">
-          <item displayName="$(string.HistorySearchSettings_Allowed)">
-            <value>
-              <decimal value="0"/>
-            </value>
-          </item>
-          <item displayName="$(string.HistorySearchSettings_AllowedWithoutLogging)">
-            <value>
-              <decimal value="1"/>
-            </value>
-          </item>
-          <item displayName="$(string.HistorySearchSettings_Disabled)">
             <value>
               <decimal value="2"/>
             </value>
@@ -2437,6 +2515,29 @@
           <item displayName="$(string.ThirdPartyAiChatSettings_Disabled)">
             <value>
               <decimal value="1"/>
+            </value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+    <policy class="Both" displayName="$(string.TryOnYouSettings)" explainText="$(string.TryOnYouSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="TryOnYouSettings" presentation="$(presentation.TryOnYouSettings)">
+      <parentCategory ref="GenerativeAI"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <elements>
+        <enum id="TryOnYouSettings" valueName="TryOnYouSettings">
+          <item displayName="$(string.TryOnYouSettings_Allowed)">
+            <value>
+              <decimal value="0"/>
+            </value>
+          </item>
+          <item displayName="$(string.TryOnYouSettings_AllowedWithoutDataCollection)">
+            <value>
+              <decimal value="1"/>
+            </value>
+          </item>
+          <item displayName="$(string.TryOnYouSettings_Disabled)">
+            <value>
+              <decimal value="2"/>
             </value>
           </item>
         </enum>
@@ -2527,6 +2628,13 @@
       <supportedOn ref="SUPPORTED_WIN7"/>
       <elements>
         <list id="AllHttpAuthSchemesAllowedForOriginsDesc" key="Software\Policies\BraveSoftware\Brave\AllHttpAuthSchemesAllowedForOrigins" valuePrefix=""/>
+      </elements>
+    </policy>
+    <policy class="Both" displayName="$(string.AllHttpAuthSchemesAllowedForProxies)" explainText="$(string.AllHttpAuthSchemesAllowedForProxies_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AllHttpAuthSchemesAllowedForProxies" presentation="$(presentation.AllHttpAuthSchemesAllowedForProxies)">
+      <parentCategory ref="HTTPAuthentication"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <elements>
+        <list id="AllHttpAuthSchemesAllowedForProxiesDesc" key="Software\Policies\BraveSoftware\Brave\AllHttpAuthSchemesAllowedForProxies" valuePrefix=""/>
       </elements>
     </policy>
     <policy class="Both" displayName="$(string.AllowCrossOriginAuthPrompt)" explainText="$(string.AllowCrossOriginAuthPrompt_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AllowCrossOriginAuthPrompt" presentation="$(presentation.AllowCrossOriginAuthPrompt)" valueName="AllowCrossOriginAuthPrompt">
@@ -3050,26 +3158,6 @@
         <list id="AutoOpenFileTypesDesc" key="Software\Policies\BraveSoftware\Brave\AutoOpenFileTypes" valuePrefix=""/>
       </elements>
     </policy>
-    <policy class="Both" displayName="$(string.AutofillAddressEnabled)" explainText="$(string.AutofillAddressEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AutofillAddressEnabled" presentation="$(presentation.AutofillAddressEnabled)" valueName="AutofillAddressEnabled">
-      <parentCategory ref="brave"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <enabledValue>
-        <decimal value="1"/>
-      </enabledValue>
-      <disabledValue>
-        <decimal value="0"/>
-      </disabledValue>
-    </policy>
-    <policy class="Both" displayName="$(string.AutofillCreditCardEnabled)" explainText="$(string.AutofillCreditCardEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AutofillCreditCardEnabled" presentation="$(presentation.AutofillCreditCardEnabled)" valueName="AutofillCreditCardEnabled">
-      <parentCategory ref="brave"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <enabledValue>
-        <decimal value="1"/>
-      </enabledValue>
-      <disabledValue>
-        <decimal value="0"/>
-      </disabledValue>
-    </policy>
     <policy class="Both" displayName="$(string.AutofillSettings)" explainText="$(string.AutofillSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="AutofillSettings" presentation="$(presentation.AutofillSettings)">
       <parentCategory ref="brave"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -3094,7 +3182,7 @@
         <list id="AutoplayAllowlistDesc" key="Software\Policies\BraveSoftware\Brave\AutoplayAllowlist" valuePrefix=""/>
       </elements>
     </policy>
-    <policy class="Both" displayName="$(string.BackForwardCacheForWebSocketsAllowed)" explainText="$(string.BackForwardCacheForWebSocketsAllowed_Explain)" key="Software\Policies\BraveSoftware\Brave" name="BackForwardCacheForWebSocketsAllowed" presentation="$(presentation.BackForwardCacheForWebSocketsAllowed)" valueName="BackForwardCacheForWebSocketsAllowed">
+    <policy class="Both" displayName="$(string.BackgroundModeEnabled)" explainText="$(string.BackgroundModeEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="BackgroundModeEnabled" presentation="$(presentation.BackgroundModeEnabled)" valueName="BackgroundModeEnabled">
       <parentCategory ref="brave"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <enabledValue>
@@ -3104,7 +3192,7 @@
         <decimal value="0"/>
       </disabledValue>
     </policy>
-    <policy class="Both" displayName="$(string.BackgroundModeEnabled)" explainText="$(string.BackgroundModeEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="BackgroundModeEnabled" presentation="$(presentation.BackgroundModeEnabled)" valueName="BackgroundModeEnabled">
+    <policy class="Both" displayName="$(string.BackgroundTabFreezingEnabled)" explainText="$(string.BackgroundTabFreezingEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="BackgroundTabFreezingEnabled" presentation="$(presentation.BackgroundTabFreezingEnabled)" valueName="BackgroundTabFreezingEnabled">
       <parentCategory ref="brave"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <enabledValue>
@@ -4316,16 +4404,6 @@
         <decimal value="0"/>
       </disabledValue>
     </policy>
-    <policy class="Both" displayName="$(string.NTPMiddleSlotAnnouncementVisible)" explainText="$(string.NTPMiddleSlotAnnouncementVisible_Explain)" key="Software\Policies\BraveSoftware\Brave" name="NTPMiddleSlotAnnouncementVisible" presentation="$(presentation.NTPMiddleSlotAnnouncementVisible)" valueName="NTPMiddleSlotAnnouncementVisible">
-      <parentCategory ref="brave"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <enabledValue>
-        <decimal value="1"/>
-      </enabledValue>
-      <disabledValue>
-        <decimal value="0"/>
-      </disabledValue>
-    </policy>
     <policy class="Both" displayName="$(string.NTPOutlookCardVisible)" explainText="$(string.NTPOutlookCardVisible_Explain)" key="Software\Policies\BraveSoftware\Brave" name="NTPOutlookCardVisible" presentation="$(presentation.NTPOutlookCardVisible)" valueName="NTPOutlookCardVisible">
       <parentCategory ref="brave"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -4583,16 +4661,6 @@
       </disabledValue>
     </policy>
     <policy class="Both" displayName="$(string.QuicAllowed)" explainText="$(string.QuicAllowed_Explain)" key="Software\Policies\BraveSoftware\Brave" name="QuicAllowed" presentation="$(presentation.QuicAllowed)" valueName="QuicAllowed">
-      <parentCategory ref="brave"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <enabledValue>
-        <decimal value="1"/>
-      </enabledValue>
-      <disabledValue>
-        <decimal value="0"/>
-      </disabledValue>
-    </policy>
-    <policy class="Both" displayName="$(string.ReduceAcceptLanguageEnabled)" explainText="$(string.ReduceAcceptLanguageEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="ReduceAcceptLanguageEnabled" presentation="$(presentation.ReduceAcceptLanguageEnabled)" valueName="ReduceAcceptLanguageEnabled">
       <parentCategory ref="brave"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <enabledValue>
@@ -5243,26 +5311,6 @@
       <elements>
         <text id="ApplicationLocaleValue" maxLength="1000000" valueName="ApplicationLocaleValue"/>
       </elements>
-    </policy>
-    <policy class="Both" displayName="$(string.AutofillAddressEnabled)" explainText="$(string.AutofillAddressEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="AutofillAddressEnabled_recommended" presentation="$(presentation.AutofillAddressEnabled)" valueName="AutofillAddressEnabled">
-      <parentCategory ref="brave_recommended"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <enabledValue>
-        <decimal value="1"/>
-      </enabledValue>
-      <disabledValue>
-        <decimal value="0"/>
-      </disabledValue>
-    </policy>
-    <policy class="Both" displayName="$(string.AutofillCreditCardEnabled)" explainText="$(string.AutofillCreditCardEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="AutofillCreditCardEnabled_recommended" presentation="$(presentation.AutofillCreditCardEnabled)" valueName="AutofillCreditCardEnabled">
-      <parentCategory ref="brave_recommended"/>
-      <supportedOn ref="SUPPORTED_WIN7"/>
-      <enabledValue>
-        <decimal value="1"/>
-      </enabledValue>
-      <disabledValue>
-        <decimal value="0"/>
-      </disabledValue>
     </policy>
     <policy class="Both" displayName="$(string.BackgroundModeEnabled)" explainText="$(string.BackgroundModeEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="BackgroundModeEnabled_recommended" presentation="$(presentation.BackgroundModeEnabled)" valueName="BackgroundModeEnabled">
       <parentCategory ref="brave_recommended"/>
@@ -6406,6 +6454,29 @@
         <text id="FirstPartySetsOverrides" maxLength="1000000" valueName="FirstPartySetsOverrides"/>
       </elements>
     </policy>
+    <policy class="Both" displayName="$(string.HistorySearchSettings)" explainText="$(string.HistorySearchSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="HistorySearchSettings" presentation="$(presentation.HistorySearchSettings)">
+      <parentCategory ref="RemovedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <elements>
+        <enum id="HistorySearchSettings" valueName="HistorySearchSettings">
+          <item displayName="$(string.HistorySearchSettings_Allowed)">
+            <value>
+              <decimal value="0"/>
+            </value>
+          </item>
+          <item displayName="$(string.HistorySearchSettings_AllowedWithoutLogging)">
+            <value>
+              <decimal value="1"/>
+            </value>
+          </item>
+          <item displayName="$(string.HistorySearchSettings_Disabled)">
+            <value>
+              <decimal value="2"/>
+            </value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
     <policy class="Both" displayName="$(string.TabOrganizerSettings)" explainText="$(string.TabOrganizerSettings_Explain)" key="Software\Policies\BraveSoftware\Brave" name="TabOrganizerSettings" presentation="$(presentation.TabOrganizerSettings)">
       <parentCategory ref="RemovedPolicies"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -7017,6 +7088,16 @@
         <decimal value="0"/>
       </disabledValue>
     </policy>
+    <policy class="Both" displayName="$(string.NTPMiddleSlotAnnouncementVisible)" explainText="$(string.NTPMiddleSlotAnnouncementVisible_Explain)" key="Software\Policies\BraveSoftware\Brave" name="NTPMiddleSlotAnnouncementVisible" presentation="$(presentation.NTPMiddleSlotAnnouncementVisible)" valueName="NTPMiddleSlotAnnouncementVisible">
+      <parentCategory ref="RemovedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
     <policy class="Both" displayName="$(string.NativeClientForceAllowed)" explainText="$(string.NativeClientForceAllowed_Explain)" key="Software\Policies\BraveSoftware\Brave" name="NativeClientForceAllowed" presentation="$(presentation.NativeClientForceAllowed)" valueName="NativeClientForceAllowed">
       <parentCategory ref="RemovedPolicies"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -7101,6 +7182,16 @@
         <decimal value="0"/>
       </disabledValue>
     </policy>
+    <policy class="Both" displayName="$(string.PdfViewerOutOfProcessIframeEnabled)" explainText="$(string.PdfViewerOutOfProcessIframeEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="PdfViewerOutOfProcessIframeEnabled" presentation="$(presentation.PdfViewerOutOfProcessIframeEnabled)" valueName="PdfViewerOutOfProcessIframeEnabled">
+      <parentCategory ref="RemovedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
     <policy class="Both" displayName="$(string.PersistentQuotaEnabled)" explainText="$(string.PersistentQuotaEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="PersistentQuotaEnabled" presentation="$(presentation.PersistentQuotaEnabled)" valueName="PersistentQuotaEnabled">
       <parentCategory ref="RemovedPolicies"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -7165,6 +7256,16 @@
       </disabledValue>
     </policy>
     <policy class="Both" displayName="$(string.RSAKeyUsageForLocalAnchorsEnabled)" explainText="$(string.RSAKeyUsageForLocalAnchorsEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="RSAKeyUsageForLocalAnchorsEnabled" presentation="$(presentation.RSAKeyUsageForLocalAnchorsEnabled)" valueName="RSAKeyUsageForLocalAnchorsEnabled">
+      <parentCategory ref="RemovedPolicies"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
+    <policy class="Both" displayName="$(string.ReduceAcceptLanguageEnabled)" explainText="$(string.ReduceAcceptLanguageEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="ReduceAcceptLanguageEnabled" presentation="$(presentation.ReduceAcceptLanguageEnabled)" valueName="ReduceAcceptLanguageEnabled">
       <parentCategory ref="RemovedPolicies"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <enabledValue>
@@ -7972,6 +8073,16 @@
         <text id="HomepageLocation" maxLength="1000000" valueName="HomepageLocation"/>
       </elements>
     </policy>
+    <policy class="Both" displayName="$(string.LaunchOnStartupEnabled)" explainText="$(string.LaunchOnStartupEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="LaunchOnStartupEnabled" presentation="$(presentation.LaunchOnStartupEnabled)" valueName="LaunchOnStartupEnabled">
+      <parentCategory ref="Startup"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
     <policy class="Both" displayName="$(string.NewTabPageLocation)" explainText="$(string.NewTabPageLocation_Explain)" key="Software\Policies\BraveSoftware\Brave" name="NewTabPageLocation" presentation="$(presentation.NewTabPageLocation)">
       <parentCategory ref="Startup"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
@@ -8040,6 +8151,16 @@
       <elements>
         <text id="HomepageLocation" maxLength="1000000" valueName="HomepageLocation"/>
       </elements>
+    </policy>
+    <policy class="Both" displayName="$(string.LaunchOnStartupEnabled)" explainText="$(string.LaunchOnStartupEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="LaunchOnStartupEnabled_recommended" presentation="$(presentation.LaunchOnStartupEnabled)" valueName="LaunchOnStartupEnabled">
+      <parentCategory ref="Startup_recommended"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
     </policy>
     <policy class="Both" displayName="$(string.RestoreOnStartup)" explainText="$(string.RestoreOnStartup_Explain)" key="Software\Policies\BraveSoftware\Brave\Recommended" name="RestoreOnStartup_recommended" presentation="$(presentation.RestoreOnStartup)">
       <parentCategory ref="Startup_recommended"/>

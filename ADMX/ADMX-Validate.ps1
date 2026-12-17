@@ -118,21 +118,18 @@ if ($duplicateTypes.Count -gt 0) { $ExitCode = 1 }
 
 Write-Result "Script policies loaded: $($scriptPolicyMap.Count) unique policy names (auto-discovered from Profiles)" -Level "Info"
 
-# ─── Known exceptions: valid Chromium policies intentionally absent from Brave's ADMX ───
-# Brave's ADMX bundle is generated from Chromium's Windows GPO policy templates. A few
-# policies this script applies can be absent from Brave.admx for a documented reason:
-# they may only ship for non-Windows surfaces (e.g. ChromeOS web-capability / IWA
-# policies), or they may exist only in a newer Brave template than the vendor snapshot
-# preserved in this repository. Each entry is verified against the current Brave
+# ─── Known exceptions: valid policies intentionally absent from Brave's ADMX ───
+# Brave's ADMX bundle is generated from Chromium's Windows GPO policy templates. A
+# policy this script applies can be absent from Brave.admx for a documented reason,
+# e.g. it may only ship for non-Windows surfaces (ChromeOS web-capability / IWA
+# policies). Each entry must be verified against the current Brave
 # policy_templates.zip and cross-referenced in CHANGELOG.md / README.md. Do not add
 # entries here to silence typos.
-# NOTE: v2.6.1.0 removed the ChromeOS-only DeviceAttributesAllowedForOrigins entry;
-# v3.3.0.0 added three policies that the Brave 154 snapshot predates.
-$knownAdmxExceptions = @{
-    'AutofillGenAiSettings'          = 'present in Brave 160 policy templates; the preserved ADMX snapshot is Brave 154 and is not regenerated'
-    'GeminiChromeFileUploadSettings' = 'present in Brave 160 policy templates; the preserved ADMX snapshot is Brave 154 and is not regenerated'
-    'TryOnYouSettings'               = 'present in Brave 160 policy templates; the preserved ADMX snapshot is Brave 154 and is not regenerated'
-}
+# NOTE: v2.6.1.0 removed the ChromeOS-only DeviceAttributesAllowedForOrigins entry.
+# The vendored ADMX now comes from the official policy_templates.zip asset
+# (stamp 160.1.104.1) and Scripts/Update-ADMX.ps1 keeps it current, so the three
+# policies it formerly predated are validated directly and no exceptions remain.
+$knownAdmxExceptions = @{}
 
 # ─── Cross-Reference: Check each script policy against ADMX ───
 Write-Host ""
