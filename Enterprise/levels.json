@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-17T18:33:51Z",
+  "generatedAtUtc": "2026-12-17T19:43:45Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.3.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -15,14 +15,14 @@
   "perLevelIncremental": {
     "BraveOnly": 25,
     "Essential": 47,
-    "Balanced": 32,
-    "Advanced": 45,
+    "Balanced": 38,
+    "Advanced": 39,
     "Strict": 29
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
     "Essential": 72,
-    "Balanced": 104,
+    "Balanced": 110,
     "Advanced": 149,
     "Strict": 177
   },
@@ -531,9 +531,19 @@
       ]
     },
     "Balanced": {
-      "policyCount": 104,
-      "cumulativeCount": 104,
+      "policyCount": 110,
+      "cumulativeCount": 110,
       "policies": [
+        {
+          "name": "AccessCodeCastDeviceDuration",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "AccessCodeCastEnabled",
+          "type": "DWord",
+          "value": 0
+        },
         {
           "name": "AlternateErrorPagesEnabled",
           "type": "DWord",
@@ -830,6 +840,11 @@
           "value": 0
         },
         {
+          "name": "EnableMediaRouter",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "EnableOnlineRevocationChecks",
           "type": "DWord",
           "value": 1
@@ -886,6 +901,11 @@
         },
         {
           "name": "LocalNetworkAccessPermissionsPolicyDefaultEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "MediaRouterCastAllowAllIPs",
           "type": "DWord",
           "value": 0
         },
@@ -973,6 +993,16 @@
         },
         {
           "name": "SearchSuggestEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "ShowCastIconInToolbar",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "ShowCastSessionsStartedByOtherDevices",
           "type": "DWord",
           "value": 0
         },

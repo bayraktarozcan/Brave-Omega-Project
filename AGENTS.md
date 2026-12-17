@@ -491,7 +491,7 @@ Facts this project states once, here. Nothing below restates a rule from §§1�
 | Brave | _(unpinned — detected at runtime)_ | `$ValidatedBrave` (populated from install; V3 never blocks) |
 | Chromium | _(unpinned — detected at runtime)_ | `$ValidatedChromium` (populated from install; V3 never blocks) |
 
-Policy totals: 177 across 5 tiers; cumulative chain `25 → 72 → 104 → 149 → 177` (Brave; Chrome keeps the 150 chromium-origin policies).
+Policy totals: 177 across 5 tiers; cumulative chain `25 → 72 → 110 → 149 → 177` (Brave; Chrome keeps the 150 chromium-origin policies).
 
 Versions follow `v{Version}.{Major}.{Minor}.{Revision}`. Bump scope: Revision = bug fixes, Minor = security patches and improvements, Major = features, Version = major additions. Every runtime, build and dev dependency uses the latest version; no pinned version is kept.
 
@@ -727,4 +727,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=0d801ba434f0b2a02447a14125a5fcfd4efd5c71 -->
+<!-- mirror-sync: sync-sha=71713c5c7fb89a64582d9957e63f9f102c2736ec -->

@@ -1,6 +1,8 @@
 Windows Registry Editor Version 5.00
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave]
+"AccessCodeCastDeviceDuration"=dword:00000000
+"AccessCodeCastEnabled"=dword:00000000
 "AlternateErrorPagesEnabled"=dword:00000000
 "AlternativeBrowserPath"=""
 "AudioCaptureAllowed"=dword:00000000
@@ -54,6 +56,7 @@ Windows Registry Editor Version 5.00
 "DownloadDirectory"=hex(2):25,00,55,00,53,00,45,00,52,00,50,00,52,00,4f,00,46,00,49,00,4c,00,45,00,25,00,5c,00,44,00,6f,00,77,00,6e,00,6c,00,6f,00,61,00,64,00,73,00,5c,00,00,00
 "DownloadRestrictions"=dword:00000004
 "EmailAliasesEnabled"=dword:00000000
+"EnableMediaRouter"=dword:00000000
 "EnableOnlineRevocationChecks"=dword:00000001
 "EncryptedClientHelloEnabled"=dword:00000001
 "GeminiChromeFileUploadSettings"=dword:00000001
@@ -61,6 +64,7 @@ Windows Registry Editor Version 5.00
 "HttpsOnlyMode"="force_enabled"
 "IntensiveWakeUpThrottlingEnabled"=dword:00000001
 "LocalNetworkAccessPermissionsPolicyDefaultEnabled"=dword:00000000
+"MediaRouterCastAllowAllIPs"=dword:00000000
 "MetricsReportingEnabled"=dword:00000000
 "NetworkPredictionOptions"=dword:00000002
 "NetworkServiceSandboxEnabled"=dword:00000001
@@ -77,6 +81,8 @@ Windows Registry Editor Version 5.00
 "SafeBrowsingSurveysEnabled"=dword:00000000
 "ScreenCaptureAllowed"=dword:00000000
 "SearchSuggestEnabled"=dword:00000000
+"ShowCastIconInToolbar"=dword:00000000
+"ShowCastSessionsStartedByOtherDevices"=dword:00000000
 "ShowFullUrlsInAddressBar"=dword:00000001
 "SitePerProcess"=dword:00000001
 "SpellcheckEnabled"=dword:00000001

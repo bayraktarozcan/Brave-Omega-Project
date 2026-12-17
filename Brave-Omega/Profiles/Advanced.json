@@ -285,48 +285,6 @@
                          "platforms":  ["windows", "linux"]
                      },
                      {
-                         "name":  "AccessCodeCastDeviceDuration",
-                         "type":  "DWord",
-                         "value":  0,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "AccessCodeCastEnabled",
-                         "type":  "DWord",
-                         "value":  0,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "EnableMediaRouter",
-                         "type":  "DWord",
-                         "value":  0,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "MediaRouterCastAllowAllIPs",
-                         "type":  "DWord",
-                         "value":  0,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "ShowCastIconInToolbar",
-                         "type":  "DWord",
-                         "value":  0,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "ShowCastSessionsStartedByOtherDevices",
-                         "type":  "DWord",
-                         "value":  0,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
                          "name":  "WebRtcIPHandlingUrl",
                          "type":  "String",
                          "value":  "[{\"url\":\"*\",\"handling\":\"disable_non_proxied_udp\"}]",

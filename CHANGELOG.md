@@ -259,7 +259,7 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ### Summary
 
-**Feature release - AI, Cast, Legacy Browser Support and WebRTC lockdown.** The four vendor categories are hardened end to end: 29 policies are added (21 in Essential, 1 in Balanced, 7 in Advanced), so every Generative AI, Google Cast, Legacy Browser Support and WebRTC control holds its strictest value from Advanced upward. Total unique policies 148 → 177 (178 declarations); cumulative chain `25 → 72 → 104 → 149 → 177`; Chrome chromium-origin total 121 → 150. The ADMX vendor snapshot stays preserved at 763 entries; three policies are documented exceptions because the Brave 160 template postdates it.
+**Feature release - AI, Cast, Legacy Browser Support and WebRTC lockdown.** The four vendor categories are hardened end to end: 29 policies are added (21 in Essential, 7 in Balanced, 1 in Advanced), so every Generative AI, Google Cast, Legacy Browser Support and WebRTC control holds its strictest value, Cast from Balanced upward and the rest from Advanced upward. Total unique policies 148 → 177 (178 declarations); cumulative chain `25 → 72 → 110 → 149 → 177`; Chrome chromium-origin total 121 → 150. The ADMX vendor snapshot stays preserved at 763 entries; three policies are documented exceptions because the Brave 160 template postdates it.
 
 <a id="en-v3300-added"></a>
 
@@ -268,13 +268,13 @@ All notable changes to this project are documented below, following the [Keep a 
 - **Generative AI (Essential).** `AutofillGenAiSettings=2`, `GeminiActOnWebAllowedForURLs=@()`, `GeminiActOnWebBlockedForURLs=@("*")`, `GeminiChromeFileUploadSettings=1`, `ThirdPartyAiChatSettings=1`, `TryOnYouSettings=2`, `VoiceTypingSettings=2`. With the twelve AI policies already in the set, every generative AI feature is off.
 - **Legacy Browser Support (Essential).** `BrowserSwitcherEnabled=0`, and every parameter is left inert: browser paths are empty, URL lists empty, delay `0`, parsing mode `0`, `BrowserSwitcherUseIeSitelist=0`, `BrowserSwitcherKeepLastChromeTab=1` so a switching run can never terminate Brave.
 - **WebRTC.** `WebRtcDiagnosticLogCollectionAllowedForOrigins=@()` (Essential), `WebRtcPostQuantumKeyAgreement=1` (Balanced), and `WebRtcIPHandlingUrl` pinning `disable_non_proxied_udp` for `*` (Advanced) on top of the existing `WebRtcIPHandling`.
-- **Google Cast (Advanced).** `EnableMediaRouter=0` disables Cast end to end, with `AccessCodeCastEnabled=0`, `AccessCodeCastDeviceDuration=0`, `MediaRouterCastAllowAllIPs=0`, `ShowCastIconInToolbar=0` and `ShowCastSessionsStartedByOtherDevices=0`.
+- **Google Cast (Balanced).** `EnableMediaRouter=0` disables Cast end to end, with `AccessCodeCastEnabled=0`, `AccessCodeCastDeviceDuration=0`, `MediaRouterCastAllowAllIPs=0`, `ShowCastIconInToolbar=0` and `ShowCastSessionsStartedByOtherDevices=0`.
 
 <a id="en-v3300-changed"></a>
 
 ### Changed
 
-- Totals 148 → 177 unique policies (178 declarations); tier chain `25 → 72 → 104 → 149 → 177`. `Enterprise/*.reg` and `levels.json` are regenerated from the data layer; the policy catalog, README, landing page, Wiki pages and test expectations are realigned, and the script is versioned as v3.3.0.0.
+- Totals 148 → 177 unique policies (178 declarations); tier chain `25 → 72 → 110 → 149 → 177`. `Enterprise/*.reg` and `levels.json` are regenerated from the data layer; the policy catalog, README, landing page, Wiki pages and test expectations are realigned, and the script is versioned as v3.3.0.0.
 - `ADMX/ADMX-Validate.ps1` records three documented exceptions (`AutofillGenAiSettings`, `GeminiChromeFileUploadSettings`, `TryOnYouSettings`): they exist in the current Brave 160 templates but not in the preserved Brave 154 snapshot, which is not regenerated.
 
 ---
@@ -2927,7 +2927,7 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 
 ### Özet
 
-**Özellik sürümü — yapay zeka, Cast, Legacy Browser Support ve WebRTC kilidi.** Dört vendor kategorisi uçtan uca sıkılaştırıldı: 29 politika eklendi (Temel'de 21, Dengeli'de 1, Gelişmiş'te 7), böylece Üretken Yapay Zeka, Google Cast, Legacy Browser Support ve WebRTC kontrollerinin her biri Gelişmiş'ten itibaren en sıkı değerinde. Benzersiz politika toplamı 148 → 177 (178 tanım); kümülatif zincir `25 → 72 → 104 → 149 → 177`; Chrome chromium-kökenli toplam 121 → 150. ADMX vendor anlık görüntüsü 763 girdide korunur; üç politika belgelenmiş istisnadır çünkü Brave 160 şablonu ondan sonradır.
+**Özellik sürümü — yapay zeka, Cast, Legacy Browser Support ve WebRTC kilidi.** Dört vendor kategorisi uçtan uca sıkılaştırıldı: 29 politika eklendi (Temel'de 21, Dengeli'de 7, Gelişmiş'te 1), böylece Üretken Yapay Zeka, Google Cast, Legacy Browser Support ve WebRTC kontrollerinin her biri en sıkı değerinde; Cast Dengeli'den, diğerleri Gelişmiş'ten itibaren. Benzersiz politika toplamı 148 → 177 (178 tanım); kümülatif zincir `25 → 72 → 110 → 149 → 177`; Chrome chromium-kökenli toplam 121 → 150. ADMX vendor anlık görüntüsü 763 girdide korunur; üç politika belgelenmiş istisnadır çünkü Brave 160 şablonu ondan sonradır.
 
 <a id="tr-v3300-eklenenler"></a>
 
@@ -2936,13 +2936,13 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 - **Üretken Yapay Zeka (Temel).** `AutofillGenAiSettings=2`, `GeminiActOnWebAllowedForURLs=@()`, `GeminiActOnWebBlockedForURLs=@("*")`, `GeminiChromeFileUploadSettings=1`, `ThirdPartyAiChatSettings=1`, `TryOnYouSettings=2`, `VoiceTypingSettings=2`. Set içindeki on iki yapay zeka politikasıyla birlikte her üretken yapay zeka özelliği kapalı.
 - **Legacy Browser Support (Temel).** `BrowserSwitcherEnabled=0` ve tüm parametreler etkisiz: tarayıcı yolları boş, URL listeleri boş, gecikme `0`, ayrıştırma modu `0`, `BrowserSwitcherUseIeSitelist=0`, `BrowserSwitcherKeepLastChromeTab=1` (böylece bir geçiş Brave'i asla sonlandıramaz).
 - **WebRTC.** `WebRtcDiagnosticLogCollectionAllowedForOrigins=@()` (Temel), `WebRtcPostQuantumKeyAgreement=1` (Dengeli) ve mevcut `WebRtcIPHandling`'in üzerine `WebRtcIPHandlingUrl` ile `*` için `disable_non_proxied_udp` sabitlemesi (Gelişmiş).
-- **Google Cast (Gelişmiş).** `EnableMediaRouter=0` Cast'i uçtan uca kapatır; `AccessCodeCastEnabled=0`, `AccessCodeCastDeviceDuration=0`, `MediaRouterCastAllowAllIPs=0`, `ShowCastIconInToolbar=0` ve `ShowCastSessionsStartedByOtherDevices=0`.
+- **Google Cast (Dengeli).** `EnableMediaRouter=0` Cast'i uçtan uca kapatır; `AccessCodeCastEnabled=0`, `AccessCodeCastDeviceDuration=0`, `MediaRouterCastAllowAllIPs=0`, `ShowCastIconInToolbar=0` ve `ShowCastSessionsStartedByOtherDevices=0`.
 
 <a id="tr-v3300-degisiklik"></a>
 
 ### Değişiklik
 
-- Toplam 148 → 177 benzersiz politika (178 tanım); kademe zinciri `25 → 72 → 104 → 149 → 177`. `Enterprise/*.reg` ve `levels.json` veri katmanından yeniden üretildi; politika kataloğu, README, açılış sayfası, Wiki sayfaları ve test beklentileri hizalandı, betik v3.3.0.0 olarak sürümlendi.
+- Toplam 148 → 177 benzersiz politika (178 tanım); kademe zinciri `25 → 72 → 110 → 149 → 177`. `Enterprise/*.reg` ve `levels.json` veri katmanından yeniden üretildi; politika kataloğu, README, açılış sayfası, Wiki sayfaları ve test beklentileri hizalandı, betik v3.3.0.0 olarak sürümlendi.
 - `ADMX/ADMX-Validate.ps1` üç belgelenmiş istisna kaydeder (`AutofillGenAiSettings`, `GeminiChromeFileUploadSettings`, `TryOnYouSettings`): bunlar güncel Brave 160 şablonunda var, korunan Brave 154 anlık görüntüsünde yok ve anlık görüntü yeniden üretilmiyor.
 
 ---

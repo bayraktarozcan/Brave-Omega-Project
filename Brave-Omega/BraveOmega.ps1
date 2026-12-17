@@ -40,7 +40,7 @@
 #                   preserved Brave 154 snapshot predates them.
 #
 #     [CHANGED]      Totals 148 → 177 unique (178 declarations); cumulative
-#                   chain 25 → 72 → 104 → 149 → 177.
+#                   chain 25 → 72 → 110 → 149 → 177.
 #
 #     [UNCHANGED]    ADMX vendor snapshot preserved (763 entries).
 #

@@ -38,8 +38,8 @@ Describe "Policy Definitions" -Tag "Unit" {
         $expectedCounts = @{
             "BraveOnly" = 25
             "Essential" = 47
-            "Balanced"  = 32
-            "Advanced"  = 45
+            "Balanced"  = 38
+            "Advanced"  = 39
             "Strict"    = 29
         }
         foreach ($tier in @("BraveOnly","Essential","Balanced","Advanced","Strict")) {

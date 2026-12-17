@@ -159,7 +159,7 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Version | Policies | Coverage | New Policies |
 | --------- | ---------- | ---------- | -------------- |
-| v3.3.0.0 | 177 | 100% | Feature release — AI, Cast, Legacy Browser Support and WebRTC lockdown (2026-12-17). 29 policies added across four vendor categories; totals 148 → 177, chain 25 / 72 / 104 / 149 / 177. No regressions across all 5 tiers |
+| v3.3.0.0 | 177 | 100% | Feature release — AI, Cast, Legacy Browser Support and WebRTC lockdown (2026-12-17). 29 policies added across four vendor categories; totals 148 → 177, chain 25 / 72 / 110 / 149 / 177. No regressions across all 5 tiers |
 | v3.2.0.0 | 148 | 100% | Feature release — double-click launcher (2026-12-17). `BraveOmega.bat` beside the script: PowerShell 7 preference, UAC elevation for a real run, argument forwarding, exit-code propagation; no policy change. No regressions across all 5 tiers |
 | v3.1.0.7 | 148 | 100% | Patch release — Brave-retired policy removal (2026-12-16). `HistorySearchSettings` dropped from Advanced (Brave marks it removed in the current ADMX package, so `brave://policy/` reported it as unknown); Advanced 39 → 38, totals 149 → 148, chain 25 / 51 / 82 / 120 / 148. No regressions across all 5 tiers |
 | v3.1.0.6 | 149 | 100% | Feature release — Brave Playlist enabled in every tier and all release channels supported; policy set unchanged. No regressions across all 5 tiers |
@@ -413,7 +413,7 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Sürüm | Politika | Kapsam | Yeni Politikalar |
 | --------- | ---------- | ---------- | -------------- |
-| v3.3.0.0 | 177 | 100% | Özellik sürümü — yapay zeka, Cast, Legacy Browser Support ve WebRTC kilidi (2026-12-17). Dört vendor kategorisinde 29 politika eklendi; toplam 148 → 177, zincir 25 / 72 / 104 / 149 / 177. 5 seviyede de gerileme yok |
+| v3.3.0.0 | 177 | 100% | Özellik sürümü — yapay zeka, Cast, Legacy Browser Support ve WebRTC kilidi (2026-12-17). Dört vendor kategorisinde 29 politika eklendi; toplam 148 → 177, zincir 25 / 72 / 110 / 149 / 177. 5 seviyede de gerileme yok |
 | v3.2.0.0 | 148 | 100% | Özellik sürümü — çift tık başlatıcı (2026-12-17). Betiğin yanında `BraveOmega.bat`: PowerShell 7 tercihi, gerçek çalıştırma için UAC yükseltmesi, argüman aktarımı, çıkış kodu iletimi; politika değişikliği yok. 5 seviyede de gerileme yok |
 | v3.1.0.7 | 148 | 100% | Yama sürümü — Brave tarafından kaldırılan politika temizliği (2026-12-16). `HistorySearchSettings` İleri katmandan çıkarıldı (Brave güncel ADMX paketinde kaldırılmış olarak işaretliyor, bu yüzden `brave://policy/` onu bilinmeyen politika olarak gösteriyordu); İleri 39 → 38, toplam 149 → 148, zincir 25 / 51 / 82 / 120 / 148. 5 seviyede de gerileme yok |
 | v3.1.0.6 | 149 | 100% | Özellik sürümü — Brave Playlist tüm kademelerde etkin ve tüm yayın kanalları destekleniyor; politika seti değişmedi. 5 seviyede de gerileme yok |
