@@ -338,7 +338,8 @@ no longer have any effect.
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 |-------------|---------------|----------|---------|--------|
-| **v3.3.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.4.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.3.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.2.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.7** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.1** | all | all | 11 26H2 | 📦 Previous |
@@ -634,7 +635,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projection sync
 │   ├── Release.ps1                        Release automation
 │   └── Mojibake-Scan.py                   Character-integrity scanner
-├── Tests/                                 Pester suite (latest release; 54 test files + 2 helpers)
+├── Tests/                                 Pester suite (latest release; 55 test files + 2 helpers)
 ├── Wiki/                                  Wiki source of truth (15 pages)
 ├── index.html                             Landing page (GitHub Pages)
 ├── AGENTS.md                              Agent and contributor rules
@@ -704,7 +705,7 @@ BRAVE OMEGA PROJECT/
 - [x] **Reset/uninstall mode** via `-Reset` parameter — remove all applied policies cleanly (v2.1)
 - [x] **CONTRIBUTING.md** and GitHub issue templates (v2.1)
 - [x] **GitHub Actions ADMX validation pipeline** — weekly automated policy diff validation (v2.1)
-- [x] **Quality & Test Infrastructure** — 469 Pester tests (54 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
+- [x] **Quality & Test Infrastructure** — 474 Pester tests (55 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
 - [ ] Additional language editions (community contributions welcome — see CONTRIBUTING.md)
 - [ ] Per-policy override support — explicitly include/exclude individual policies from any level
 - [ ] PowerShell help system (`Get-Help BraveOmega.ps1 -Detailed`)
@@ -1085,7 +1086,8 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 |-------------|--------------|----------|---------|-------|
-| **v3.3.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.4.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.3.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.2.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.7** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
@@ -1382,7 +1384,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projeksiyonu eşitleme
 │   ├── Release.ps1                        Sürüm otomasyonu
 │   └── Mojibake-Scan.py                   Karakter bütünlüğü tarayıcı
-├── Tests/                                 Pester paketi (en güncel sürüm; 54 test dosyası + 2 yardımcı)
+├── Tests/                                 Pester paketi (en güncel sürüm; 55 test dosyası + 2 yardımcı)
 ├── Wiki/                                  Wiki kaynağı (15 sayfa)
 ├── index.html                             Açılış sayfası (GitHub Pages)
 ├── AGENTS.md                              Ajan ve katkıcı kuralları
@@ -1469,7 +1471,7 @@ BRAVE OMEGA PROJECT/
 
 #### ✅ Aşama 3 — Kalite & Test
 
-- [x] **Pester test takımı** — 54 birim + entegrasyon test dosyası, 469 test
+- [x] **Pester test takımı** — 55 birim + entegrasyon test dosyası, 474 test
 - [x] **PSScriptAnalyzer** — statik analiz CI entegrasyonu
 - [x] **Politika bütünlük CI** — ADMX çapraz referans doğrulama
 - [x] **Platform matrisi** — ubuntu + windows CI

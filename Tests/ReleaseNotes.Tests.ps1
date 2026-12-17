@@ -14,15 +14,19 @@ BeforeAll {
         return @{ Title = $title; Body = $body }
     }
 
-    $script:Current = Get-ReleaseMetadata -Version 'v3.3.0.0' -Current
+    $script:Version = [regex]::Match(
+        (Get-Content -LiteralPath (Join-Path $script:RepoRoot 'Brave-Omega\BraveOmega.ps1') -Raw),
+        '\$ScriptVersion\s*=\s*"(v\d+\.\d+\.\d+\.\d+)"'
+    ).Groups[1].Value
+    $script:Current = Get-ReleaseMetadata -Version $script:Version -Current
     $script:Older = Get-ReleaseMetadata -Version 'v3.1.0.5'
 }
 
 Describe 'Release notes invariants' -Tag 'Unit' {
     It 'derives a canonical current title without a DEPRECATED prefix' {
-        $script:Current.Title | Should -Match '^v3\.3\.0\.0 — \S'
+        $script:Current.Title | Should -Match ('^' + [regex]::Escape($script:Version) + ' — \S')
         $script:Current.Title | Should -Not -Match '\[DEPRECATED\]'
-        ([regex]::Matches($script:Current.Title, 'v3\.3\.0\.0')).Count | Should -Be 1
+        ([regex]::Matches($script:Current.Title, [regex]::Escape($script:Version))).Count | Should -Be 1
     }
 
     It 'prefixes older release titles at the start' {
@@ -31,7 +35,7 @@ Describe 'Release notes invariants' -Tag 'Unit' {
     }
 
     It 'emits a clean bilingual body with no bare issue links or embedded TOC' {
-        $script:Current.Body | Should -Match '(?m)^## v3\.3\.0\.0 — '
+        $script:Current.Body | Should -Match ('(?m)^## ' + [regex]::Escape($script:Version) + ' — ')
         $script:Current.Body | Should -Match '(?m)^### Summary\s*$'
         $script:Current.Body | Should -Match '(?m)^### Özet\s*$'
         $script:Current.Body | Should -Match '(?m)^### Documentation\s*$'

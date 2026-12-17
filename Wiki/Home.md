@@ -28,7 +28,7 @@
 
 ---
 
-> **Latest Release:** [v3.3.0.0 - AI, Cast, Legacy Browser Support and WebRTC Lockdown](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Latest Release:** [v3.4.0.0 - Policy Expansion and ADMX Currency](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 
@@ -71,7 +71,7 @@
 
 ---
 
-> **Son Sürüm:** [v3.3.0.0 - Yapay Zeka, Cast, Legacy Browser Support ve WebRTC Kilidi](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Son Sürüm:** [v3.4.0.0 - Policy Expansion and ADMX Currency](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 

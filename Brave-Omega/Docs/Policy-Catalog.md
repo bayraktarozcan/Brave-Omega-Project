@@ -17,7 +17,7 @@
 
 # Brave Omega — Policy Catalog
 
-> **Source:** `BraveOmega.ps1` v3.3.0.0 (bilingual EN/TR)\
+> **Source:** `BraveOmega.ps1` v3.4.0.0 (bilingual EN/TR)\
 > **Date:** 2026-12-17\
 > **Total unique policies:** 209 (211 declarations; two intentional Strict overrides)\
 > **Type distribution:** 157 DWord · 17 String · 34 MultiString · 1 ExpandString\
@@ -314,7 +314,7 @@ All 25 BraveOnly policies are also applied on Linux through the managed JSON ins
 
 # Brave Omega — Politika Kataloğu
 
-> **Kaynak:** `BraveOmega.ps1` v3.3.0.0 (iki dilli EN/TR)\
+> **Kaynak:** `BraveOmega.ps1` v3.4.0.0 (iki dilli EN/TR)\
 > **Tarih:** 2026-12-17\
 > **Toplam benzersiz politika:** 209 (211 tanım; iki kasıtlı Katı geçersiz kılma)\
 > **Tür dağılımı:** 157 DWord · 17 String · 34 MultiString · 1 ExpandString\

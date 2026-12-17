@@ -11,7 +11,7 @@ Brave Omega's development roadmap — community-driven, lifecycle-first, organiz
 
 ## Current Version
 
-**v3.3.0.0** — *AI, Cast, Legacy Browser Support and WebRTC lockdown* (2026-12-17)
+**v3.4.0.0** — *Policy expansion and ADMX currency* (2026-12-18)
 
 Current release: 209 policies across 5 hardening tiers (Brave Only 25 / Essential 48 / Balanced 41 / Advanced 67 / Strict 30); generative AI, Google Cast, Legacy Browser Support and WebRTC controls are locked to their strictest values, with the ADMX snapshot current and no documented exceptions. Cumulative chain: 25→73→114→181→209.
 
@@ -19,9 +19,9 @@ Current release: 209 policies across 5 hardening tiers (Brave Only 25 / Essentia
 
 ## Previous Version
 
-**v3.2.0.0** — *Double-click launcher* (2026-12-17)
+**v3.3.0.0** — *AI, Cast, Legacy Browser Support and WebRTC lockdown* (2026-12-17)
 
-Previous release: 148 policies across 5 hardening tiers; `BraveOmega.bat` runs the script from a double-click with UAC elevation, PowerShell 7 preference and full argument forwarding. Cumulative chain: 25→51→82→120→148.
+Previous release: 177 policies across 5 hardening tiers; AI, Cast, Legacy Browser Support and WebRTC controls locked to their strictest values. Cumulative chain: 25→72→110→149→177.
 
 ---
 
@@ -262,7 +262,7 @@ Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü ö
 
 ## Güncel Sürüm
 
-**v3.3.0.0** — *Yapay zeka, Cast, Legacy Browser Support ve WebRTC kilidi* (2026-12-17)
+**v3.4.0.0** — *Politika genişlemesi ve ADMX güncelliği* (2026-12-18)
 
 Güncel sürüm: 5 sıkılaştırma katmanında 209 politika (Brave Yalnız 25 / Temel 48 / Dengeli 41 / Gelişmiş 67 / Katı 30); üretken yapay zeka, Google Cast, Legacy Browser Support ve WebRTC kontrolleri en sıkı değerlerine kilitlendi, ADMX anlık görüntüsü güncel ve belgelenmiş istisna yok. Kümülatif zincir: 25→73→114→181→209.
 
@@ -270,9 +270,9 @@ Güncel sürüm: 5 sıkılaştırma katmanında 209 politika (Brave Yalnız 25 /
 
 ## Önceki Sürüm
 
-**v3.2.0.0** — *Çift tık başlatıcı* (2026-12-17)
+**v3.3.0.0** — *Yapay zeka, Cast, Legacy Browser Support ve WebRTC kilidi* (2026-12-17)
 
-Önceki sürüm: 5 sıkılaştırma katmanında 148 politika; `BraveOmega.bat` betiği çift tıklamayla UAC yükseltmesi, PowerShell 7 tercihi ve tam argüman aktarımıyla çalıştırır. Kümülatif zincir: 25→51→82→120→148.
+Önceki sürüm: 5 sıkılaştırma katmanında 177 politika; yapay zeka, Cast, Legacy Browser Support ve WebRTC kontrolleri en sıkı değerlerine kilitlendi. Kümülatif zincir: 25→72→110→149→177.
 
 ---
 

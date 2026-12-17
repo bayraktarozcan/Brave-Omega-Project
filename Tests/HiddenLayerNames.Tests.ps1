@@ -13,6 +13,7 @@ BeforeAll {
         'Wiki/Changelog.md'             = 'historical record projection'
         'Scripts/Release.ps1'           = 'tooling that stages the package'
         'Scripts/Update-ADMX.ps1'       = 'tooling that stages the vendor template refresh'
+        'Scripts/Sync-ProjectFacts.ps1' = 'tooling that writes the generated release-notes title'
         'Tests/ReleaseNotes.Tests.ps1'  = 'tooling that writes generated notes'
         'Tests/DocCounts.Tests.ps1'     = 'verifies the mirror count'
         'Tests/CI-Parity.Tests.ps1'     = 'verifies the mirrored workflow inventory'

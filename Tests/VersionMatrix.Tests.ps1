@@ -328,7 +328,7 @@ Describe "Version compatibility matrix" -Tag "Unit" {
             $table = @(
                 '| Brave Omega | Brave Version | Chromium | Windows | Status |',
                 '| ------------- | --------------- | ---------- | --------- | -------- |',
-                '| **v3.3.0.0** *(current)* | all | all | 11 | Current |'
+                ('| **{0}** *(current)* | all | all | 11 | Current |' -f $script:VersionOfRecord)
             )
             $versions = Get-MatrixRowVersions -Table $table
 

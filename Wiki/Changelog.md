@@ -23,6 +23,21 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v3.4.0.0 - 2026-12-18
+
+**Feature Release — Policy Expansion and ADMX Currency**
+
+**Added:**
+
+- 32 policies harden HTTP authentication, local network access, the password manager, printing and remote access (177 → 209 unique; chain 25→73→114→181→209). Local network device web UIs keep working at every tier, remote access is disabled end to end, and at Advanced only the built-in PDF print destination remains.
+- The vendored ADMX snapshot is refreshed from Brave's official `policy_templates.zip` (160.1.104.1, 772 entries) and kept current by `Scripts/Update-ADMX.ps1` and the weekly `admx-refresh.yml`; the three documented exceptions are gone.
+
+**Fixed:**
+
+- Release tags are proven signed before they are published.
+
+---
+
 ### v3.3.0.0 - 2026-12-17
 
 **Feature Release — AI, Cast, Legacy Browser Support and WebRTC Lockdown**
@@ -34,6 +49,21 @@ Complete version history for Brave Omega.
 **Changed:**
 
 - Total policies 148 → 177 (178 declarations, one intentional Strict override); chain 25→72→104→149→177; Chrome chromium-origin total 121 → 150. `Enterprise/*.reg` and `levels.json` regenerated from the data layer; three policies are documented ADMX exceptions because the preserved Brave 154 snapshot predates them.
+
+---
+
+### v3.4.0.0 - 2026-12-18
+
+**Özellik Sürümü — Politika Genişlemesi ve ADMX Güncelliği**
+
+**Eklenenler:**
+
+- 32 politika HTTP kimlik doğrulaması, yerel ağ erişimi, şifre yöneticisi, yazdırma ve uzaktan erişimi sıkılaştırır (177 → 209 benzersiz; zincir 25→73→114→181→209). Yerel ağdaki ağ cihazlarının web arayüzleri her katmanda çalışmaya devam eder, uzaktan erişim uçtan uca kapatılır ve Gelişmiş'te yalnız yerleşik PDF yazdırma hedefi kalır.
+- Satıcı ADMX anlık görüntüsü Brave'in resmî `policy_templates.zip` dosyasından tazelendi (160.1.104.1, 772 girdi) ve `Scripts/Update-ADMX.ps1` ile haftalık `admx-refresh.yml` tarafından güncel tutuluyor; üç belgelenmiş istisna ortadan kalktı.
+
+**Düzeltilenler:**
+
+- Yayın etiketlerinin imzalı olduğu yayından önce kanıtlanır.
 
 ---
 
@@ -986,7 +1016,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.3.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.4.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.3.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.2.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.7** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.6** | all | all | 11 26H2 | 📦 Previous |
@@ -2030,7 +2061,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.3.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.4.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.3.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.2.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.7** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.6** | tümü | tümü | 11 26H2 | 📦 Önceki |

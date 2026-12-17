@@ -21,7 +21,30 @@
 #                    runtime detection alone is not a guarantee that a policy
 #                    is still honored by a future browser build.
 #
-# CHANGELOG (v3.3.0.0)
+# CHANGELOG (v3.4.0.0)
+# ─────────────────────────────────────────────────────────────────────────────
+# v3.4.0.0             Feature release — policy expansion and ADMX currency:
+#
+#     [ADDED]       32 policies hardening HTTP authentication, local network
+#                   access, the password manager, printing and remote access
+#                   (177 → 209 unique). Kerberos delegation, CNAME SPN lookup,
+#                   non-standard SPN ports and cross-origin auth prompts are
+#                   closed while AuthSchemes, AuthServerAllowlist and
+#                   BasicAuthOverHttpEnabled stay untouched, so local network
+#                   device web UIs keep working at every tier. The IANA
+#                   non-globally-reachable ranges are classified for Local
+#                   Network Access. Remote access is disabled end to end. At
+#                   Advanced only the built-in PDF print destination remains;
+#                   Strict denies every printer type.
+#
+#     [CHANGED]     Totals 177 → 209 unique (211 declarations); cumulative
+#                   chain 25 → 73 → 114 → 181 → 209. The ADMX snapshot is
+#                   refreshed to the official 160.1.104.1 templates (772
+#                   entries, zero documented exceptions) and kept current by
+#                   Scripts/Update-ADMX.ps1 and the weekly admx-refresh.yml.
+#
+#     [FIXED]       Release tags are proven signed before they are pushed.
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.3.0.0             Feature release — AI, Cast, LBS and WebRTC lockdown:
 #
@@ -40,7 +63,7 @@
 #                   preserved Brave 154 snapshot predates them.
 #
 #     [CHANGED]      Totals 148 → 177 unique (178 declarations); cumulative
-#                   chain 25 → 73 → 114 → 181 → 209.
+#                   chain 25 → 72 → 110 → 149 → 177.
 #
 #     [UNCHANGED]    ADMX vendor snapshot preserved (763 entries).
 #
@@ -667,7 +690,7 @@ param(
 # ─────────────────────────────────────────────────────────────────────────────
 # SCRIPT VERSION CONSTANTS
 # ─────────────────────────────────────────────────────────────────────────────
-$ScriptVersion   = "v3.3.0.0"
+$ScriptVersion   = "v3.4.0.0"
 # V3 DESIGN: Validated versions are no longer hardcoded.
 # The script detects the installed Brave version at runtime and adapts policies
 # globally — no future version update of this script is required for new Brave releases.

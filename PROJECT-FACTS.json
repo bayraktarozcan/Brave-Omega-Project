@@ -1,0 +1,11 @@
+{
+  "version": "v3.4.0.0",
+  "releaseDate": "2026-12-18",
+  "policyTotal": 209,
+  "chain": [25, 73, 114, 181, 209],
+  "chromeTotal": 182,
+  "admxEntries": 772,
+  "pesterTotal": 474,
+  "testFiles": 55,
+  "workflowCount": 14
+}
