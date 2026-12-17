@@ -23,6 +23,20 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v3.4.1.0 - 2026-12-18
+
+**Minor Release — BraveLocalAIEnabled and Single-Key Menus**
+
+**Added:**
+
+- `BraveLocalAIEnabled=0` (Essential): Brave's local AI master switch is disabled for every tier from Essential upward. Totals 210 → 211 (213 declarations); chain 25→75→116→183→211.
+
+**Changed:**
+
+- The language, browser and level menus accept one key press; Ctrl+C cancels.
+
+---
+
 ### v3.4.0.1 - 2026-12-18
 
 **Patch Release — PsstEnabled at Essential**
@@ -63,6 +77,20 @@ Complete version history for Brave Omega.
 **Changed:**
 
 - Total policies 148 → 177 (178 declarations, one intentional Strict override); chain 25→72→104→149→177; Chrome chromium-origin total 121 → 150. `Enterprise/*.reg` and `levels.json` regenerated from the data layer; three policies are documented ADMX exceptions because the preserved Brave 154 snapshot predates them.
+
+---
+
+### v3.4.1.0 - 2026-12-18
+
+**Alt Sürüm — BraveLocalAIEnabled ve Tek Tuşlu Menüler**
+
+**Eklenenler:**
+
+- `BraveLocalAIEnabled=0` (Temel): Brave'in yerel yapay zekâ ana anahtarı Temel'den itibaren her katmanda kapatıldı. Toplam 210 → 211 (213 tanım); zincir 25→75→116→183→211.
+
+**Değişiklik:**
+
+- Dil, tarayıcı ve seviye menüleri tek tuşla ilerler; Ctrl+C iptal eder.
 
 ---
 
@@ -1044,7 +1072,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.4.0.1** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.4.1.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.4.0.1** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.3.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.2.0.0** | all | all | 11 26H2 | 📦 Previous |
@@ -2090,7 +2119,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.4.0.1** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.4.1.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.4.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.3.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.2.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |

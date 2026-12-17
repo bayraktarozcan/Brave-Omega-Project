@@ -136,11 +136,11 @@ Describe "Detect Script" -Tag "Unit" {
         }
     }
 
-    It "embedded tier data totals 210 unique policies" {
+    It "embedded tier data totals 211 unique policies" {
         $tiers = Get-OmegaTierPolicyNames
         $all = @()
         foreach ($tier in $script:Order) { $all += @($tiers[$tier]) }
-        @($all | Sort-Object -Unique).Count | Should -BeExactly 210
+        @($all | Sort-Object -Unique).Count | Should -BeExactly 211
     }
 
     It "embedded tier data is fully covered by existing catalog names" {
@@ -279,7 +279,7 @@ Describe "Detect Script - Browser Target" -Tag "Unit" {
 
     It "embedded Brave roster matches the data-layer brave set" {
         $roster = @(Get-OmegaBraveOriginNames)
-        $roster.Count | Should -BeExactly 28
+        $roster.Count | Should -BeExactly 29
         $tagged = @()
         foreach ($tier in @('BraveOnly', 'Essential', 'Balanced', 'Advanced', 'Strict')) {
             $prof = Get-Content -LiteralPath (Join-Path $ProjectRoot "Brave-Omega/Profiles/$tier.json") -Raw |
@@ -301,7 +301,7 @@ Describe "Detect Script - Browser Target" -Tag "Unit" {
     }
 
     It "Brave cumulative names keep the full set" {
-        @(Get-OmegaLevelNames -Level 'Strict' -Browser 'Brave').Count | Should -BeExactly 210
-        @(Get-OmegaLevelNames -Level 'Strict').Count | Should -BeExactly 210
+        @(Get-OmegaLevelNames -Level 'Strict' -Browser 'Brave').Count | Should -BeExactly 211
+        @(Get-OmegaLevelNames -Level 'Strict').Count | Should -BeExactly 211
     }
 }

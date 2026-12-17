@@ -21,7 +21,18 @@
 #                    runtime detection alone is not a guarantee that a policy
 #                    is still honored by a future browser build.
 #
-# CHANGELOG (v3.4.0.1)
+# CHANGELOG (v3.4.1.0)
+# ─────────────────────────────────────────────────────────────────────────────
+# v3.4.1.0             Minor release — BraveLocalAIEnabled applied at Essential:
+#
+#     [ADDED]       BraveLocalAIEnabled=0 disables Brave's local AI master
+#                   switch (history embeddings and on-device AI surfaces) at
+#                   Essential. A live test proved Brave honors the policy, so
+#                   the vendored ADMX keeps it again.
+#
+#     [CHANGED]     Totals 210 → 211 unique (213 declarations); cumulative
+#                   chain 25 → 75 → 116 → 183 → 211.
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.4.0.1             Patch release — PsstEnabled applied at Essential:
 #
@@ -700,7 +711,7 @@ param(
 # ─────────────────────────────────────────────────────────────────────────────
 # SCRIPT VERSION CONSTANTS
 # ─────────────────────────────────────────────────────────────────────────────
-$ScriptVersion   = "v3.4.0.1"
+$ScriptVersion   = "v3.4.1.0"
 # V3 DESIGN: Validated versions are no longer hardcoded.
 # The script detects the installed Brave version at runtime and adapts policies
 # globally — no future version update of this script is required for new Brave releases.

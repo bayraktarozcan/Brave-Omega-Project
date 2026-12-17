@@ -359,6 +359,13 @@
                          "value":  0,
                          "origin":  "brave",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BraveLocalAIEnabled",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "brave",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

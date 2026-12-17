@@ -86,7 +86,7 @@ function Get-OmegaLevelOrder {
 function Get-OmegaBraveOriginNames {
     return @(
         "BraveAIChatEnabled", "BraveDeAmpEnabled", "BraveDebouncingEnabled",
-        "BraveGlobalPrivacyControlEnabled", "BraveNewsDisabled",
+        "BraveGlobalPrivacyControlEnabled", "BraveLocalAIEnabled", "BraveNewsDisabled",
         "BraveP3AEnabled", "BravePlaylistEnabled",
         "BraveReduceLanguageEnabled", "BraveRewardsDisabled",
         "BraveShieldsDisabledForUrls", "BraveShieldsEnabledForUrls",
@@ -139,6 +139,7 @@ function Get-OmegaTierPolicyNames {
             "AutomatedPasswordChangeSettings"
             "BackgroundModeEnabled"
             "BraveGlobalPrivacyControlEnabled"
+            "BraveLocalAIEnabled"
             "BrowserNetworkTimeQueriesEnabled"
             "BrowserSwitcherChromeParameters"
             "BrowserSwitcherChromePath"

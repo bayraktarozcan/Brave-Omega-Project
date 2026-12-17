@@ -11,17 +11,17 @@ Brave Omega's development roadmap — community-driven, lifecycle-first, organiz
 
 ## Current Version
 
-**v3.4.0.1** — *PsstEnabled at Essential* (2026-12-18)
+**v3.4.1.0** — *BraveLocalAIEnabled and single-key menus* (2026-12-18)
 
-Current release: 210 policies across 5 hardening tiers (Brave Only 25 / Essential 49 / Balanced 41 / Advanced 67 / Strict 30); generative AI, Google Cast, Legacy Browser Support, WebRTC, remote access and privacy-tuning controls are locked to their strictest values, with the ADMX snapshot current and no documented exceptions. Cumulative chain: 25→74→115→182→210.
+Current release: 211 policies across 5 hardening tiers (Brave Only 25 / Essential 50 / Balanced 41 / Advanced 67 / Strict 30); generative AI, Google Cast, Legacy Browser Support, WebRTC, remote access and privacy-tuning controls are locked to their strictest values, with the ADMX snapshot current and no documented exceptions. Cumulative chain: 25→75→116→183→211.
 
 ---
 
 ## Previous Version
 
-**v3.4.0.0** — *Policy expansion and ADMX currency* (2026-12-18)
+**v3.4.0.1** — *PsstEnabled at Essential* (2026-12-18)
 
-Previous release: 209 policies across 5 hardening tiers; HTTP authentication, local network access, password manager, printing and remote access hardened, and the ADMX snapshot refreshed. Cumulative chain: 25→73→114→181→209.
+Previous release: 210 policies across 5 hardening tiers; the Privacy Settings Tuning Tool is disabled at Essential, and the menus accept a single key press. Cumulative chain: 25→74→115→182→210.
 
 ---
 
@@ -262,17 +262,17 @@ Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü ö
 
 ## Güncel Sürüm
 
-**v3.4.0.1** — *PsstEnabled, Temel'de* (2026-12-18)
+**v3.4.1.0** — *BraveLocalAIEnabled ve tek tuşlu menüler* (2026-12-18)
 
-Güncel sürüm: 5 sıkılaştırma katmanında 210 politika (Brave Yalnız 25 / Temel 49 / Dengeli 41 / Gelişmiş 67 / Katı 30); üretken yapay zeka, Google Cast, Legacy Browser Support, WebRTC, uzaktan erişim ve gizlilik ayar aracı kontrolleri en sıkı değerlerine kilitlendi, ADMX anlık görüntüsü güncel ve belgelenmiş istisna yok. Kümülatif zincir: 25→74→115→182→210.
+Güncel sürüm: 5 sıkılaştırma katmanında 211 politika (Brave Yalnız 25 / Temel 50 / Dengeli 41 / Gelişmiş 67 / Katı 30); üretken yapay zeka, Google Cast, Legacy Browser Support, WebRTC, uzaktan erişim ve gizlilik ayar aracı kontrolleri en sıkı değerlerine kilitlendi, ADMX anlık görüntüsü güncel ve belgelenmiş istisna yok. Kümülatif zincir: 25→75→116→183→211.
 
 ---
 
 ## Önceki Sürüm
 
-**v3.4.0.0** — *Politika genişlemesi ve ADMX güncelliği* (2026-12-18)
+**v3.4.0.1** — *PsstEnabled, Temel'de* (2026-12-18)
 
-Önceki sürüm: 5 sıkılaştırma katmanında 209 politika; HTTP kimlik doğrulaması, yerel ağ erişimi, şifre yöneticisi, yazdırma ve uzaktan erişim sıkılaştırıldı ve ADMX anlık görüntüsü tazelendi. Kümülatif zincir: 25→73→114→181→209.
+Önceki sürüm: 5 sıkılaştırma katmanında 210 politika; Gizlilik Ayarları Ayar Aracı Temel'de kapatıldı ve menüler tek tuşla ilerliyor. Kümülatif zincir: 25→74→115→182→210.
 
 ---
 

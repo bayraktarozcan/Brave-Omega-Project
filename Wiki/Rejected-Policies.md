@@ -1256,10 +1256,10 @@ Brave Tarayıcı Bulut Yönetimi altyapısı gerektiren politikalar; yerel HKLM 
 
 ---
 
-*Last updated: v3.4.0.1 (2026-12-18)*
+*Last updated: v3.4.1.0 (2026-12-18)*
 *Total policies ever rejected/removed: 38*
-*Current active policies: 210 (v3.4.0.1)*
+*Current active policies: 211 (v3.4.1.0)*
 
-*Son güncelleme: v3.4.0.1 (2026-12-18)*
+*Son güncelleme: v3.4.1.0 (2026-12-18)*
 *Toplam reddedilen/kaldırılan politika: 38*
-*Mevcut aktif politikalar: 210 (v3.4.0.1)*
+*Mevcut aktif politikalar: 211 (v3.4.1.0)*

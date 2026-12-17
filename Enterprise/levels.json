@@ -1,8 +1,8 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-17T22:43:04Z",
+  "generatedAtUtc": "2026-12-17T23:23:40Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
-  "scriptVersion": "v3.4.0.0",
+  "scriptVersion": "v3.4.0.1",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "registryTargetPs": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "levelOrder": [
@@ -14,17 +14,17 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 25,
-    "Essential": 49,
+    "Essential": 50,
     "Balanced": 41,
     "Advanced": 67,
     "Strict": 30
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
-    "Essential": 74,
-    "Balanced": 115,
-    "Advanced": 182,
-    "Strict": 210
+    "Essential": 75,
+    "Balanced": 116,
+    "Advanced": 183,
+    "Strict": 211
   },
   "levels": {
     "BraveOnly": {
@@ -161,8 +161,8 @@
       ]
     },
     "Essential": {
-      "policyCount": 74,
-      "cumulativeCount": 74,
+      "policyCount": 75,
+      "cumulativeCount": 75,
       "policies": [
         {
           "name": "AlternateErrorPagesEnabled",
@@ -218,6 +218,11 @@
           "name": "BraveGlobalPrivacyControlEnabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "BraveLocalAIEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "BraveNewsDisabled",
@@ -541,8 +546,8 @@
       ]
     },
     "Balanced": {
-      "policyCount": 115,
-      "cumulativeCount": 115,
+      "policyCount": 116,
+      "cumulativeCount": 116,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -623,6 +628,11 @@
           "name": "BraveGlobalPrivacyControlEnabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "BraveLocalAIEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "BraveNewsDisabled",
@@ -1129,8 +1139,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 182,
-      "cumulativeCount": 182,
+      "policyCount": 183,
+      "cumulativeCount": 183,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1236,6 +1246,11 @@
           "name": "BraveGlobalPrivacyControlEnabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "BraveLocalAIEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "BraveNewsDisabled",
@@ -2093,8 +2108,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 210,
-      "cumulativeCount": 210,
+      "policyCount": 211,
+      "cumulativeCount": 211,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -2205,6 +2220,11 @@
           "name": "BraveGlobalPrivacyControlEnabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "BraveLocalAIEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "BraveNewsDisabled",

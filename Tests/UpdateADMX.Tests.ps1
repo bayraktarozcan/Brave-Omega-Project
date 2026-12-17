@@ -43,10 +43,12 @@ Describe "ADMX refresh helpers" -Tag "Unit" {
 
     It "removes exactly the documented policies and keeps the rest" {
         $result = Remove-OmegaAdmxPolicies -Xml $script:Fixture
-        @($result.Removed | Sort-Object) | Should -BeExactly @('BraveLocalAIEnabled', 'SafeBrowsingExtendedReportingEnabled')
+        @($result.Removed | Sort-Object) | Should -BeExactly @('SafeBrowsingExtendedReportingEnabled')
         @($result.Missing).Count | Should -BeExactly 0
         $result.Xml -match 'name="KeepMe"' | Should -Be $true
-        $result.Xml -match 'name="PsstEnabled"' | Should -Be $true -Because "Brave honors it and it is applied at Essential, so the refresh must keep it"
+        foreach ($kept in 'PsstEnabled', 'BraveLocalAIEnabled') {
+            $result.Xml -match ('name="' + $kept + '"') | Should -Be $true -Because "Brave honors it and it is applied at Essential, so the refresh must keep it"
+        }
         foreach ($name in $result.Removed) {
             $result.Xml -match ('name="' + $name + '"') | Should -Be $false
         }

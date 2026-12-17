@@ -28,7 +28,7 @@
 
 ---
 
-> **Latest Release:** [v3.4.0.1 - PsstEnabled at Essential](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Latest Release:** [v3.4.1.0 - BraveLocalAIEnabled and Single-Key Menus](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 
@@ -71,7 +71,7 @@
 
 ---
 
-> **Son Sürüm:** [v3.4.0.1 - PsstEnabled at Essential](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Son Sürüm:** [v3.4.1.0 - BraveLocalAIEnabled and Single-Key Menus](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 
