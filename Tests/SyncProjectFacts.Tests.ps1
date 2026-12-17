@@ -33,6 +33,7 @@ Describe "Project facts" -Tag "Unit" {
 
     It "agrees with the checked-in enterprise catalog" {
         $catalog = Get-Content -LiteralPath (Join-Path $ProjectRoot 'Enterprise\levels.json') -Raw | ConvertFrom-Json
+        $catalog.scriptVersion | Should -BeExactly $script:Facts.Version
         $script:Facts.PolicyTotal | Should -BeExactly $catalog.cumulativeTotals.Strict
         $script:Facts.Chain.Count | Should -BeExactly 5
         $script:Facts.Chain[-1] | Should -BeExactly $script:Facts.PolicyTotal
