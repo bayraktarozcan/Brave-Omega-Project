@@ -491,7 +491,23 @@ function Install-PrePushHook {    $hooks = Join-Path (git rev-parse --git-dir) '
         '#!/bin/sh',
         '# Installed by Scripts/Invoke-CI.ps1 -InstallHook.',
         '# Refuses a push whose Quality-workflow checks do not pass here first.',
+        '# A tag push adds no code when its commit is already on the remote',
+        '# branch: that commit was gated on its own push, so re-running the',
+        '# whole suite for it is pure wait. Anything else still runs the gate.',
         'root=$(git rev-parse --show-toplevel) || exit 1',
+        'skip=1',
+        'seen=0',
+        'while read local_ref local_sha remote_ref remote_sha; do',
+        '    seen=1',
+        '    case "$local_ref" in',
+        '        refs/tags/*)',
+        '            commit=$(git rev-parse --verify --quiet "$local_sha^{commit}") || { skip=0; break; }',
+        '            git merge-base --is-ancestor "$commit" refs/remotes/origin/main 2>/dev/null || { skip=0; break; }',
+        '            ;;',
+        '        *) skip=0; break ;;',
+        '    esac',
+        'done',
+        '[ "$seen" -eq 1 ] && [ "$skip" -eq 1 ] && exit 0',
         'if command -v pwsh >/dev/null 2>&1; then pwsh -NoProfile -File "$root/Scripts/Invoke-CI.ps1"; else powershell -NoProfile -ExecutionPolicy Bypass -File "$root/Scripts/Invoke-CI.ps1"; fi'
     )
     $body = ($lines -join "`n") + "`n"

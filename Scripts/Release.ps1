@@ -215,7 +215,7 @@ if ($existingTag) {
 } else {
     Write-Host "  Creating tag $Version..." -ForegroundColor White
     if (-not $DryRun) {
-        git tag $Version
+        git tag -m $Title $Version
         git push origin $Version 2>&1
         if ($LASTEXITCODE -ne 0) { throw "Failed to push tag $Version" }
     }

@@ -29,6 +29,7 @@
 2. [v3.2.0.0 — 2026-12-17](#en-v3200)
     * [Summary](#en-v3200-summary)
     * [Added](#en-v3200-added)
+    * [Fixed](#en-v3200-fixed)
 3. [v3.1.0.7 — 2026-12-16](#en-v3107)
     * [Summary](#en-v3107-summary)
     * [Removed](#en-v3107-removed)
@@ -257,6 +258,12 @@ All notable changes to this project are documented below, following the [Keep a 
 ### Added
 
 - `BraveOmega.bat` launcher beside the unified script: double-click it to run Brave Omega without typing a command. It prefers PowerShell 7, passes `-NoProfile -ExecutionPolicy Bypass` as launch flags only, requests administrator rights through UAC for a real run (a `-WhatIf` preview stays unelevated), forwards every argument, and returns the script's exit code. `Tests/Launcher.Tests.ps1` pins the file format (ASCII, CRLF), the invocation contract, and a runtime check from a path with spaces; `Scripts/Release.ps1` ships it inside the `Brave-Omega` folder of the Windows package.
+
+<a id="en-v3200-fixed"></a>
+
+### Fixed
+
+- Tag creation no longer stalls a release: `Scripts/Release.ps1` passes the release title as the tag message (`git tag -m`), so a signed annotated tag never opens an editor in an unattended shell. The pre-push hook skips the conformance gate for a tag whose commit is already on the remote branch, because that commit was gated on its own push; branch pushes still run the full gate.
 
 ---
 
@@ -2639,6 +2646,7 @@ Initial community release. Stable, tested hardening automation for Brave Browser
 2. [v3.2.0.0 — 2026-12-17](#tr-v3200)
     * [Özet](#tr-v3200-ozet)
     * [Eklenenler](#tr-v3200-eklenenler)
+    * [Düzeltilenler](#tr-v3200-duzeltilen)
 3. [v3.1.0.7 — 2026-12-16](#tr-v3107)
     * [Özet](#tr-v3107-ozet)
     * [Kaldırıldı](#tr-v3107-kaldirildi)
@@ -2882,6 +2890,12 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 ### Eklenenler
 
 - Birleşik betiğin yanına `BraveOmega.bat` başlatıcısı: komut yazmadan çift tıklayarak çalıştırın. PowerShell 7'yi tercih eder, `-NoProfile -ExecutionPolicy Bypass` yalnızca başlatma bayrağı olarak geçer, gerçek çalıştırma için UAC üzerinden yönetici hakları ister (`-WhatIf` önizlemesi yükseltilmez), tüm argümanları iletir ve betiğin çıkış kodunu döndürür. `Tests/Launcher.Tests.ps1` dosya biçimini (ASCII, CRLF), çağırma sözleşmesini ve boşluklu bir yoldan çalışma anı kontrolünü sabitler; `Scripts/Release.ps1` onu Windows paketinin `Brave-Omega` klasöründe yayınlar.
+
+<a id="tr-v3200-duzeltilen"></a>
+
+### Düzeltilenler
+
+- Etiket oluşturma artık bir yayını kilitlemez: `Scripts/Release.ps1` yayın başlığını etiket mesajı olarak geçirir (`git tag -m`), böylece imzalı açıklamalı etiket gözetimsiz bir kabukta düzenleyici açmaz. Pre-push kancası, commit'i uzak dalda zaten bulunan bir etiket için uygunluk kapısını atlar; o commit kendi push'unda denetlenmişti. Dal push'ları tam kapıyı çalıştırmaya devam eder.
 
 ---
 
