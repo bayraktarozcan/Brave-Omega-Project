@@ -263,7 +263,7 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ### Fixed
 
-- Tag creation no longer stalls a release: `Scripts/Release.ps1` passes the release title as the tag message (`git tag -m`), so a signed annotated tag never opens an editor in an unattended shell. The pre-push hook skips the conformance gate for a tag whose commit is already on the remote branch, because that commit was gated on its own push; branch pushes still run the full gate.
+- Tag creation no longer stalls a release: `Scripts/Release.ps1` passes the release title as the tag message (`git tag -m`), so a signed annotated tag never opens an editor in an unattended shell.
 
 ---
 
@@ -2895,7 +2895,7 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 
 ### Düzeltilenler
 
-- Etiket oluşturma artık bir yayını kilitlemez: `Scripts/Release.ps1` yayın başlığını etiket mesajı olarak geçirir (`git tag -m`), böylece imzalı açıklamalı etiket gözetimsiz bir kabukta düzenleyici açmaz. Pre-push kancası, commit'i uzak dalda zaten bulunan bir etiket için uygunluk kapısını atlar; o commit kendi push'unda denetlenmişti. Dal push'ları tam kapıyı çalıştırmaya devam eder.
+- Etiket oluşturma artık bir yayını kilitlemez: `Scripts/Release.ps1` yayın başlığını etiket mesajı olarak geçirir (`git tag -m`), böylece imzalı açıklamalı etiket gözetimsiz bir kabukta düzenleyici açmaz.
 
 ---
 

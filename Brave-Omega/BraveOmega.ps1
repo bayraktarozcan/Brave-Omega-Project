@@ -34,8 +34,7 @@
 #                   package; Tests/Launcher.Tests.ps1 pins it.
 #
 #     [FIXED]       Release.ps1 creates the signed tag with a message (-m),
-#                   so an unattended release cannot stall in an editor; the
-#                   pre-push hook skips the gate for a tag already on origin.
+#                   so an unattended release cannot stall in an editor.
 #
 #     [UNCHANGED]   No policy change: 148 policies, chain 25 → 51 → 82 →
 #                   120 → 148, ADMX 148/148.
