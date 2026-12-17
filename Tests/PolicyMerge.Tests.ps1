@@ -57,7 +57,7 @@ Describe "Policy Merge" -Tag "Unit" {
         $MergedPolicies.Count | Should -Be 5
     }
 
-    It "should produce 148 unique policies after cumulative merge from data layer" {
+    It "should produce 177 unique policies after cumulative merge from data layer" {
         $LevelOrder = Get-OmegaLevelOrder -ScriptPath $ScriptMain
         $MergedPolicies = @{}
         foreach ($tier in $LevelOrder) {
@@ -65,7 +65,7 @@ Describe "Policy Merge" -Tag "Unit" {
                 $MergedPolicies[$p.name] = $tier
             }
         }
-        $MergedPolicies.Count | Should -BeExactly 148
+        $MergedPolicies.Count | Should -BeExactly 177
     }
 
     It "DownloadRestrictions should live in Essential only (smart value, not a blanket block)" {

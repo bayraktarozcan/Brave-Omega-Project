@@ -2,8 +2,10 @@ Windows Registry Editor Version 5.00
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave]
 "AlternateErrorPagesEnabled"=dword:00000000
+"AlternativeBrowserPath"=""
 "AudioCaptureAllowed"=dword:00000000
 "AudioSandboxEnabled"=dword:00000001
+"AutofillGenAiSettings"=dword:00000002
 "AutofillSettings"="[{\"url_pattern\":\"*\",\"blocked_types\":[\"all\"]}]"
 "BackgroundModeEnabled"=dword:00000000
 "BlockThirdPartyCookies"=dword:00000001
@@ -26,6 +28,14 @@ Windows Registry Editor Version 5.00
 "BraveWaybackMachineEnabled"=dword:00000000
 "BraveWebDiscoveryEnabled"=dword:00000000
 "BrowserNetworkTimeQueriesEnabled"=dword:00000000
+"BrowserSwitcherChromePath"=""
+"BrowserSwitcherDelay"=dword:00000000
+"BrowserSwitcherEnabled"=dword:00000000
+"BrowserSwitcherExternalGreylistUrl"=""
+"BrowserSwitcherExternalSitelistUrl"=""
+"BrowserSwitcherKeepLastChromeTab"=dword:00000001
+"BrowserSwitcherParsingMode"=dword:00000000
+"BrowserSwitcherUseIeSitelist"=dword:00000000
 "ChromeVariations"=dword:00000001
 "DefaultBraveAdblockSetting"=dword:00000002
 "DefaultBraveFingerprintingV2Setting"=dword:00000003
@@ -46,6 +56,7 @@ Windows Registry Editor Version 5.00
 "EmailAliasesEnabled"=dword:00000000
 "EnableOnlineRevocationChecks"=dword:00000001
 "EncryptedClientHelloEnabled"=dword:00000001
+"GeminiChromeFileUploadSettings"=dword:00000001
 "GenAILocalFoundationalModelSettings"=dword:00000001
 "HttpsOnlyMode"="force_enabled"
 "IntensiveWakeUpThrottlingEnabled"=dword:00000001
@@ -70,19 +81,35 @@ Windows Registry Editor Version 5.00
 "SitePerProcess"=dword:00000001
 "SpellcheckEnabled"=dword:00000001
 "SuppressDifferentOriginSubframeDialogs"=dword:00000001
+"ThirdPartyAiChatSettings"=dword:00000001
 "TorDisabled"=dword:00000001
+"TryOnYouSettings"=dword:00000002
 "UrlKeyedAnonymizedDataCollectionEnabled"=dword:00000000
 "UserFeedbackAllowed"=dword:00000000
 "VideoCaptureAllowed"=dword:00000000
+"VoiceTypingSettings"=dword:00000002
 "WebRtcEventLogCollectionAllowed"=dword:00000000
 "WebRtcIPHandling"="disable_non_proxied_udp"
+"WebRtcPostQuantumKeyAgreement"=dword:00000001
 "WebRtcTextLogCollectionAllowed"=dword:00000000
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AlternativeBrowserParameters]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AlternativeBrowserParameters]
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsDisabledForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsDisabledForUrls]
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsEnabledForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsEnabledForUrls]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BrowserSwitcherChromeParameters]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BrowserSwitcherChromeParameters]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BrowserSwitcherUrlGreylist]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BrowserSwitcherUrlGreylist]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BrowserSwitcherUrlList]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BrowserSwitcherUrlList]
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallForcelist]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallForcelist]
@@ -92,9 +119,19 @@ Windows Registry Editor Version 5.00
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallSources]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallSources]
 
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\GeminiActOnWebAllowedForURLs]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\GeminiActOnWebAllowedForURLs]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\GeminiActOnWebBlockedForURLs]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\GeminiActOnWebBlockedForURLs]
+"1"="*"
+
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\NotificationsAllowedForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\NotificationsAllowedForUrls]
 "1"="https://web.whatsapp.com"
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcLocalIpsAllowedUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcLocalIpsAllowedUrls]

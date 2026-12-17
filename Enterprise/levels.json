@@ -1,8 +1,8 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-16T22:56:49Z",
+  "generatedAtUtc": "2026-12-17T18:33:51Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
-  "scriptVersion": "v3.2.0.0",
+  "scriptVersion": "v3.3.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "registryTargetPs": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "levelOrder": [
@@ -14,17 +14,17 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 25,
-    "Essential": 26,
-    "Balanced": 31,
-    "Advanced": 38,
+    "Essential": 47,
+    "Balanced": 32,
+    "Advanced": 45,
     "Strict": 29
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
-    "Essential": 51,
-    "Balanced": 82,
-    "Advanced": 120,
-    "Strict": 148
+    "Essential": 72,
+    "Balanced": 104,
+    "Advanced": 149,
+    "Strict": 177
   },
   "levels": {
     "BraveOnly": {
@@ -161,8 +161,8 @@
       ]
     },
     "Essential": {
-      "policyCount": 51,
-      "cumulativeCount": 51,
+      "policyCount": 72,
+      "cumulativeCount": 72,
       "policies": [
         {
           "name": "AlternateErrorPagesEnabled",
@@ -170,9 +170,24 @@
           "value": 0
         },
         {
+          "name": "AlternativeBrowserParameters",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "AlternativeBrowserPath",
+          "type": "String",
+          "value": ""
+        },
+        {
           "name": "AudioCaptureAllowed",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "AutofillGenAiSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "BackgroundModeEnabled",
@@ -280,6 +295,61 @@
           "value": 0
         },
         {
+          "name": "BrowserSwitcherChromeParameters",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherChromePath",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherDelay",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherExternalGreylistUrl",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherExternalSitelistUrl",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherKeepLastChromeTab",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "BrowserSwitcherParsingMode",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherUrlGreylist",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherUrlList",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherUseIeSitelist",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "DefaultBraveAdblockSetting",
           "type": "DWord",
           "value": 2
@@ -333,6 +403,23 @@
           "name": "ExtensionInstallSources",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "GeminiActOnWebAllowedForURLs",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "GeminiActOnWebBlockedForURLs",
+          "type": "MultiString",
+          "value": [
+            "*"
+          ]
+        },
+        {
+          "name": "GeminiChromeFileUploadSettings",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "MetricsReportingEnabled",
@@ -397,9 +484,19 @@
           "value": 1
         },
         {
+          "name": "ThirdPartyAiChatSettings",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "TorDisabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "TryOnYouSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "UrlKeyedAnonymizedDataCollectionEnabled",
@@ -410,6 +507,16 @@
           "name": "VideoCaptureAllowed",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "VoiceTypingSettings",
+          "type": "DWord",
+          "value": 2
+        },
+        {
+          "name": "WebRtcDiagnosticLogCollectionAllowedForOrigins",
+          "type": "MultiString",
+          "value": []
         },
         {
           "name": "WebRtcEventLogCollectionAllowed",
@@ -424,13 +531,23 @@
       ]
     },
     "Balanced": {
-      "policyCount": 82,
-      "cumulativeCount": 82,
+      "policyCount": 104,
+      "cumulativeCount": 104,
       "policies": [
         {
           "name": "AlternateErrorPagesEnabled",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "AlternativeBrowserParameters",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "AlternativeBrowserPath",
+          "type": "String",
+          "value": ""
         },
         {
           "name": "AudioCaptureAllowed",
@@ -441,6 +558,11 @@
           "name": "AudioSandboxEnabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "AutofillGenAiSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "AutofillSettings",
@@ -563,6 +685,61 @@
           "value": 0
         },
         {
+          "name": "BrowserSwitcherChromeParameters",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherChromePath",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherDelay",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherExternalGreylistUrl",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherExternalSitelistUrl",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherKeepLastChromeTab",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "BrowserSwitcherParsingMode",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherUrlGreylist",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherUrlList",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherUseIeSitelist",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "ChromeVariations",
           "type": "DWord",
           "value": 1
@@ -674,6 +851,23 @@
           "name": "ExtensionInstallSources",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "GeminiActOnWebAllowedForURLs",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "GeminiActOnWebBlockedForURLs",
+          "type": "MultiString",
+          "value": [
+            "*"
+          ]
+        },
+        {
+          "name": "GeminiChromeFileUploadSettings",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "GenAILocalFoundationalModelSettings",
@@ -803,9 +997,19 @@
           "value": 1
         },
         {
+          "name": "ThirdPartyAiChatSettings",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "TorDisabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "TryOnYouSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "UrlKeyedAnonymizedDataCollectionEnabled",
@@ -823,6 +1027,16 @@
           "value": 0
         },
         {
+          "name": "VoiceTypingSettings",
+          "type": "DWord",
+          "value": 2
+        },
+        {
+          "name": "WebRtcDiagnosticLogCollectionAllowedForOrigins",
+          "type": "MultiString",
+          "value": []
+        },
+        {
           "name": "WebRtcEventLogCollectionAllowed",
           "type": "DWord",
           "value": 0
@@ -838,6 +1052,11 @@
           "value": []
         },
         {
+          "name": "WebRtcPostQuantumKeyAgreement",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "WebRtcTextLogCollectionAllowed",
           "type": "DWord",
           "value": 0
@@ -845,9 +1064,19 @@
       ]
     },
     "Advanced": {
-      "policyCount": 120,
-      "cumulativeCount": 120,
+      "policyCount": 149,
+      "cumulativeCount": 149,
       "policies": [
+        {
+          "name": "AccessCodeCastDeviceDuration",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "AccessCodeCastEnabled",
+          "type": "DWord",
+          "value": 0
+        },
         {
           "name": "AIModeSettings",
           "type": "DWord",
@@ -859,6 +1088,16 @@
           "value": 0
         },
         {
+          "name": "AlternativeBrowserParameters",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "AlternativeBrowserPath",
+          "type": "String",
+          "value": ""
+        },
+        {
           "name": "AudioCaptureAllowed",
           "type": "DWord",
           "value": 0
@@ -867,6 +1106,11 @@
           "name": "AudioSandboxEnabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "AutofillGenAiSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "AutofillSettings",
@@ -1000,6 +1244,61 @@
         },
         {
           "name": "BrowserNetworkTimeQueriesEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherChromeParameters",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherChromePath",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherDelay",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherExternalGreylistUrl",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherExternalSitelistUrl",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherKeepLastChromeTab",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "BrowserSwitcherParsingMode",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherUrlGreylist",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherUrlList",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherUseIeSitelist",
           "type": "DWord",
           "value": 0
         },
@@ -1139,6 +1438,11 @@
           "value": 0
         },
         {
+          "name": "EnableMediaRouter",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "EnableOnlineRevocationChecks",
           "type": "DWord",
           "value": 1
@@ -1191,7 +1495,24 @@
           "value": "{\"*\":{\"installation_mode\":\"blocked\"},\"eimadpbcbfnmbkopoojfekhnkhdbieeh\":{\"installation_mode\":\"allowed\"},\"maafgiompdekodanheihhgilkjchcakm\":{\"installation_mode\":\"allowed\",\"override_update_url\":true},\"jcokkipkhhgiakinbnnplhkdbjbgcgpe\":{\"installation_mode\":\"allowed\"},\"ejoelgckfgogkoppbgkklbbjdkjdbmen\":{\"installation_mode\":\"allowed\"}}"
         },
         {
+          "name": "GeminiActOnWebAllowedForURLs",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "GeminiActOnWebBlockedForURLs",
+          "type": "MultiString",
+          "value": [
+            "*"
+          ]
+        },
+        {
           "name": "GeminiActOnWebSettings",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "GeminiChromeFileUploadSettings",
           "type": "DWord",
           "value": 1
         },
@@ -1277,6 +1598,11 @@
         },
         {
           "name": "LocalNetworkAccessRestrictionsTemporaryOptOut",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "MediaRouterCastAllowAllIPs",
           "type": "DWord",
           "value": 0
         },
@@ -1390,6 +1716,16 @@
           "value": 0
         },
         {
+          "name": "ShowCastIconInToolbar",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "ShowCastSessionsStartedByOtherDevices",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "ShowFullUrlsInAddressBar",
           "type": "DWord",
           "value": 1
@@ -1425,9 +1761,19 @@
           "value": 2
         },
         {
+          "name": "ThirdPartyAiChatSettings",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "TorDisabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "TryOnYouSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "UrlKeyedAnonymizedDataCollectionEnabled",
@@ -1445,6 +1791,16 @@
           "value": 0
         },
         {
+          "name": "VoiceTypingSettings",
+          "type": "DWord",
+          "value": 2
+        },
+        {
+          "name": "WebRtcDiagnosticLogCollectionAllowedForOrigins",
+          "type": "MultiString",
+          "value": []
+        },
+        {
           "name": "WebRtcEventLogCollectionAllowed",
           "type": "DWord",
           "value": 0
@@ -1455,9 +1811,19 @@
           "value": "disable_non_proxied_udp"
         },
         {
+          "name": "WebRtcIPHandlingUrl",
+          "type": "String",
+          "value": "[{\"url\":\"*\",\"handling\":\"disable_non_proxied_udp\"}]"
+        },
+        {
           "name": "WebRtcLocalIpsAllowedUrls",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "WebRtcPostQuantumKeyAgreement",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "WebRtcTextLogCollectionAllowed",
@@ -1467,9 +1833,19 @@
       ]
     },
     "Strict": {
-      "policyCount": 148,
-      "cumulativeCount": 148,
+      "policyCount": 177,
+      "cumulativeCount": 177,
       "policies": [
+        {
+          "name": "AccessCodeCastDeviceDuration",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "AccessCodeCastEnabled",
+          "type": "DWord",
+          "value": 0
+        },
         {
           "name": "AIModeSettings",
           "type": "DWord",
@@ -1479,6 +1855,16 @@
           "name": "AlternateErrorPagesEnabled",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "AlternativeBrowserParameters",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "AlternativeBrowserPath",
+          "type": "String",
+          "value": ""
         },
         {
           "name": "AlwaysOpenPdfExternally",
@@ -1494,6 +1880,11 @@
           "name": "AudioSandboxEnabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "AutofillGenAiSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "AutofillSettings",
@@ -1632,6 +2023,61 @@
         },
         {
           "name": "BrowserSignin",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherChromeParameters",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherChromePath",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherDelay",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherExternalGreylistUrl",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherExternalSitelistUrl",
+          "type": "String",
+          "value": ""
+        },
+        {
+          "name": "BrowserSwitcherKeepLastChromeTab",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "BrowserSwitcherParsingMode",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "BrowserSwitcherUrlGreylist",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherUrlList",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "BrowserSwitcherUseIeSitelist",
           "type": "DWord",
           "value": 0
         },
@@ -1826,6 +2272,11 @@
           "value": 0
         },
         {
+          "name": "EnableMediaRouter",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "EnableOnlineRevocationChecks",
           "type": "DWord",
           "value": 1
@@ -1878,7 +2329,24 @@
           "value": "{\"*\":{\"installation_mode\":\"blocked\"},\"eimadpbcbfnmbkopoojfekhnkhdbieeh\":{\"installation_mode\":\"allowed\"},\"maafgiompdekodanheihhgilkjchcakm\":{\"installation_mode\":\"allowed\",\"override_update_url\":true},\"jcokkipkhhgiakinbnnplhkdbjbgcgpe\":{\"installation_mode\":\"allowed\"},\"ejoelgckfgogkoppbgkklbbjdkjdbmen\":{\"installation_mode\":\"allowed\"}}"
         },
         {
+          "name": "GeminiActOnWebAllowedForURLs",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "GeminiActOnWebBlockedForURLs",
+          "type": "MultiString",
+          "value": [
+            "*"
+          ]
+        },
+        {
           "name": "GeminiActOnWebSettings",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "GeminiChromeFileUploadSettings",
           "type": "DWord",
           "value": 1
         },
@@ -1986,6 +2454,11 @@
           "name": "LocalNetworkBlockedForUrls",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "MediaRouterCastAllowAllIPs",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "MetricsReportingEnabled",
@@ -2120,6 +2593,16 @@
           "value": 0
         },
         {
+          "name": "ShowCastIconInToolbar",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "ShowCastSessionsStartedByOtherDevices",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "ShowFullUrlsInAddressBar",
           "type": "DWord",
           "value": 1
@@ -2175,6 +2658,11 @@
           "value": 0
         },
         {
+          "name": "ThirdPartyAiChatSettings",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "TorDisabled",
           "type": "DWord",
           "value": 1
@@ -2183,6 +2671,11 @@
           "name": "TranslateEnabled",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "TryOnYouSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "UrlKeyedAnonymizedDataCollectionEnabled",
@@ -2200,6 +2693,16 @@
           "value": 0
         },
         {
+          "name": "VoiceTypingSettings",
+          "type": "DWord",
+          "value": 2
+        },
+        {
+          "name": "WebRtcDiagnosticLogCollectionAllowedForOrigins",
+          "type": "MultiString",
+          "value": []
+        },
+        {
           "name": "WebRtcEventLogCollectionAllowed",
           "type": "DWord",
           "value": 0
@@ -2210,9 +2713,19 @@
           "value": "disable_non_proxied_udp"
         },
         {
+          "name": "WebRtcIPHandlingUrl",
+          "type": "String",
+          "value": "[{\"url\":\"*\",\"handling\":\"disable_non_proxied_udp\"}]"
+        },
+        {
           "name": "WebRtcLocalIpsAllowedUrls",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "WebRtcPostQuantumKeyAgreement",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "WebRtcTextLogCollectionAllowed",

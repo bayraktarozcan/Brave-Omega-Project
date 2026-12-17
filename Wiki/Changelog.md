@@ -23,6 +23,34 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v3.3.0.0 - 2026-12-17
+
+**Feature Release — AI, Cast, Legacy Browser Support and WebRTC Lockdown**
+
+**Added:**
+
+- 29 policies across four vendor categories (21 Essential, 1 Balanced, 7 Advanced): generative AI features off, Legacy Browser Support disabled with every parameter inert, WebRTC diagnostic logs off plus post-quantum key agreement and a pinned per-URL IP handling, and Google Cast disabled end to end.
+
+**Changed:**
+
+- Total policies 148 → 177 (178 declarations, one intentional Strict override); chain 25→72→104→149→177; Chrome chromium-origin total 121 → 150. `Enterprise/*.reg` and `levels.json` regenerated from the data layer; three policies are documented ADMX exceptions because the preserved Brave 154 snapshot predates them.
+
+---
+
+### v3.3.0.0 - 2026-12-17
+
+**Özellik Sürümü — Yapay Zeka, Cast, Legacy Browser Support ve WebRTC Kilidi**
+
+**Eklenenler:**
+
+- Dört vendor kategorisinde 29 politika (Temel 21, Dengeli 1, Gelişmiş 7): üretken yapay zeka özellikleri kapalı, Legacy Browser Support her parametresi etkisiz olacak şekilde devre dışı, WebRTC tanılama günlükleri kapalı ve kuantum sonrası anahtar anlaşması ile URL bazlı IP işlemesi sabit, Google Cast uçtan uca kapalı.
+
+**Değişiklik:**
+
+- Toplam politika 148 → 177 (178 tanım, bir kasıtlı Katı geçersiz kılma); zincir 25→72→104→149→177; Chrome chromium-kökenli toplam 121 → 150. `Enterprise/*.reg` ve `levels.json` veri katmanından yeniden üretildi; üç politika belgelenmiş ADMX istisnasıdır çünkü korunan Brave 154 anlık görüntüsü onlardan öncedir.
+
+---
+
 ### v3.2.0.0 - 2026-12-17
 
 **Feature Release — Double-Click Launcher**
@@ -958,7 +986,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.2.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.3.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.2.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.7** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.6** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.5** | all | all | 11 26H2 | 📦 Previous |
@@ -2001,7 +2030,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.2.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.3.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.2.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.7** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.6** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.5** | tümü | tümü | 11 26H2 | 📦 Önceki |

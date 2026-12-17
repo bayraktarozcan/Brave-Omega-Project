@@ -79,7 +79,7 @@ monetization features, and other privacy-eroding components — all without touc
 browser's internals or requiring any third-party tools.
 
 Brave Omega uses a **five-tier hardening model** — Brave Only (25 policies),
-Essential ⭐ (51), Balanced (82), Advanced (120), and Strict (148) — giving users precise control over
+Essential ⭐ (72), Balanced (104), Advanced (149), and Strict (177) — giving users precise control over
 their privacy posture, from minimal Brave-specific tweaks to comprehensive enterprise-grade
 hardening. Levels are cumulative: each tier includes all policies from previous tiers.
 
@@ -87,7 +87,7 @@ hardening. Levels are cumulative: each tier includes all policies from previous 
 >
 > `BraveOmega.ps1` — The single unified bilingual script. On first launch it asks
 > `Press 1 for English / Türkçe için 2'ye basın`, or pin the language with
-> `-Language EN|TR`. One file, both languages, all 148 policies.
+> `-Language EN|TR`. One file, both languages, all 177 policies.
 
 ---
 
@@ -111,7 +111,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 | Feature | Description |
 |---------|-------------|
-| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (51 policies), **Balanced** (82), **Advanced** (120), or **Strict** (148) |
+| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (72 policies), **Balanced** (104), **Advanced** (149), or **Strict** (177) |
 | 🌐 **Multi-Type Registry Engine** | Supports DWord, String, MultiString, and ExpandString registry types — MultiString uses .NET API (`[Microsoft.Win32.Registry]`) natively since PowerShell lacks `REG_MULTI_SZ` cmdlets, and ExpandString is written as `REG_EXPAND_SZ` so environment variables such as `%USERPROFILE%` resolve |
 | 📋 **ADMX-Validated Policies** | Every policy entry sourced and verified against Brave's official ADMX templates and Chromium's policy documentation |
 | 🔄 **Idempotent Execution** | Run the script any number of times — same safe, consistent result every time |
@@ -212,10 +212,10 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN -Level 
 | Parameter Value (EN) | Parameter Value (TR) | Level | Policies |
 |---------------------|---------------------|-------|----------|
 | `-Level BraveOnly` | `-Level "Brave Yalnız"` | Brave Only | 25 |
-| `-Level Essential` | `-Level Temel` | Essential ⭐ | 51 |
-| `-Level Balanced` | `-Level Dengeli` | Balanced | 82 |
-| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 120 |
-| `-Level Strict` | `-Level Katı` | Strict | 148 |
+| `-Level Essential` | `-Level Temel` | Essential ⭐ | 72 |
+| `-Level Balanced` | `-Level Dengeli` | Balanced | 104 |
+| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 149 |
+| `-Level Strict` | `-Level Katı` | Strict | 177 |
 
 > The `-ExecutionPolicy Bypass` flag applies only to this single command. No permanent execution policy change is made — close the window and everything resets.
 
@@ -250,7 +250,7 @@ and offers **five hardening levels** that determine how many policies are applie
 ├─────────────────────────────────────────────────────────────┤
 │  TIER 2 — HKLM (Enterprise Policy Layer / ADMX)            │
 │  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
-│  ↳  25–148 ADMX-validated enterprise policies (level-based).     │
+│  ↳  25–177 ADMX-validated enterprise policies (level-based).     │
 │     Appear gray and locked in browser Settings UI.         │
 │     Cannot be overridden by user interaction.              │
 ├─────────────────────────────────────────────────────────────┤
@@ -267,10 +267,10 @@ and offers **five hardening levels** that determine how many policies are applie
 | Level | Total Policies | Brave-Specific | Chromium (Data) | Chromium (Security) | Usability Impact |
 |-------|---------------|----------------|-----------------|---------------------|-----------------|
 | **Brave Only** | 25 | 25 | 0 | 0 | None |
-| **Essential ⭐** | 51 | 25 | 26 | 0 | None |
-| **Balanced** | 82 | 25 | 26 | 31 | Low |
-| **Advanced** | 120 | 25 | 26 | 70 | Low |
-| **Strict** | 148 | 25 | 26 | 98 | High |
+| **Essential ⭐** | 72 | 25 | 26 | 21 | None |
+| **Balanced** | 104 | 25 | 26 | 53 | Low |
+| **Advanced** | 149 | 25 | 26 | 98 | Low |
+| **Strict** | 177 | 25 | 26 | 126 | High |
 
 #### 6.2 Policy Sources & Methodology
 
@@ -338,7 +338,8 @@ no longer have any effect.
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 |-------------|---------------|----------|---------|--------|
-| **v3.2.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.3.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.2.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.7** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.1** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.0** | all | all | 11 26H2 | 📦 Previous |
@@ -397,7 +398,7 @@ no longer have any effect.
 
 ### 9. Policy Reference
 
-> Brave Omega offers **5 hardening levels** with **148 enterprise policies** total. The policy reference below is organized by registry hive and level.
+> Brave Omega offers **5 hardening levels** with **177 enterprise policies** total. The policy reference below is organized by registry hive and level.
 
 #### 9.1 HKCU — User-Level Preferences (All Levels)
 
@@ -582,7 +583,7 @@ no longer have any effect.
 
 > The Strict profile also clears the inherited `NotificationsAllowedForUrls`
 > allowlist with an empty override. This changes a policy that is already counted
-> in Brave Only, so the unique total remains 148 rather than 149.
+> in Brave Only, so the unique total remains 177 rather than 178.
 
 ---
 
@@ -694,7 +695,7 @@ BRAVE OMEGA PROJECT/
 - [x] **Multi-type registry engine** — DWord, String, MultiString, ExpandString type-aware dispatching (v2.0)
 - [x] **`-Level` parameter** — silent/automated deployment without interactive menu (v2.0)
 - [x] **SECURITY.md** — comprehensive security policy with vulnerability disclosure process (v2.0)
-- [x] **148 total policies** — expanded from 17 to 150 across 5 levels (v2.0–v2.5.0.0), reduced to 149 in v3.1.0.3 and to 148 in v3.1.0.7. Shipped as v3.2.0.0.
+- [x] **177 total policies** — expanded from 17 to 150 across 5 levels (v2.0–v2.5.0.0), reduced to 149 in v3.1.0.3, to 148 in v3.1.0.7, and raised to 177 in v3.3.0.0 (AI, Cast, Legacy Browser Support and WebRTC lockdown). Shipped as v3.3.0.0.
 - [x] **v2.2.1.0 — Policy Expansion** — 12 new Chromium security/data policies added across Essential and Balanced levels (v2.2.1.0)
 - [x] **v2.3.0.0 — Phase 8 Expansion** — 19 new enterprise policies added across all 5 levels: Safe Browsing protection, extension lockdown (block all + forcelist), Incognito disable, developer tools disable, proxy configuration, printing disable, and more
 - [x] **5-tier hardening model** — Advanced level added between Balanced and Strict (v2.2.0)
@@ -823,14 +824,14 @@ ve gizliliği aşındıran diğer özellikler sistematik biçimde devre dışı 
 yapısına hiç dokunulmaz; herhangi bir üçüncü taraf araç gerekmez.
 
 Brave Omega **beş katmanlı bir sıkılaştırma modeli** sunar — Brave Yalnız (25 politika),
-Temel ⭐ (51), Dengeli (82), Gelişmiş (120) ve Katı (148) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
+Temel ⭐ (72), Dengeli (104), Gelişmiş (149) ve Katı (177) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
 sağlar. Seviyeler kümülatiftir: her katman bir öncekinin tüm politikalarını içerir.
 
 > **Tek betik. İki dil. Sıfır maliyet.**
 >
 > `BraveOmega.ps1` — Tek birleşik iki dilli betik. İlk açılışta
 > `Press 1 for English / Türkçe için 2'ye basın` diye sorar; `-Language EN|TR`
-> ile dil sabitlenebilir. Tek dosya, iki dil, 148 politikanın tamamı.
+> ile dil sabitlenebilir. Tek dosya, iki dil, 177 politikanın tamamı.
 
 ---
 
@@ -854,7 +855,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 | Özellik | Açıklama |
 |---------|----------|
-| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (51), **Dengeli** (82), **Gelişmiş** (120) veya **Katı** (148) |
+| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (72), **Dengeli** (104), **Gelişmiş** (149) veya **Katı** (177) |
 | 🌐 **Çoklu Tür Kayıt Defteri Motoru** | DWord, String, MultiString ve ExpandString kayıt türlerini otomatik dağıtır — MultiString için .NET API (`[Microsoft.Win32.Registry]`) kullanılır (PowerShell'de `REG_MULTI_SZ` cmdlet'i yoktur), ExpandString ise `REG_EXPAND_SZ` olarak yazılır; böylece `%USERPROFILE%` gibi ortam değişkenleri genişletilir |
 | 📋 **ADMX Doğrulamalı İlkeler** | Her politika girişi Brave'in resmî ADMX şablonları ve Chromium politika belgelendirmesi ile doğrulanmıştır |
 | 🔄 **Kararsız Olmayan Çalışma** | Betiği istediğiniz kadar çalıştırın — her seferinde aynı güvenli, tutarlı sonuç |
@@ -956,10 +957,10 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language TR -Level 
 | Parametre Değeri (TR) | Parametre Değeri (EN) | Seviye | Politika |
 |----------------------|----------------------|--------|----------|
 | `-Level "Brave Yalnız"` | `-Level BraveOnly` | Brave Yalnız | 25 |
-| `-Level Temel` | `-Level Essential` | Temel ⭐ | 51 |
-| `-Level Dengeli` | `-Level Balanced` | Dengeli | 82 |
-| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 120 |
-| `-Level Katı` | `-Level Strict` | Katı | 148 |
+| `-Level Temel` | `-Level Essential` | Temel ⭐ | 72 |
+| `-Level Dengeli` | `-Level Balanced` | Dengeli | 104 |
+| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 149 |
+| `-Level Katı` | `-Level Strict` | Katı | 177 |
 
 > `-ExecutionPolicy Bypass` bayrağı yalnızca bu tek komut için geçerlidir. Kalıcı bir çalıştırma ilkesi değişikliği yapılmaz — pencereyi kapatın, her şey sıfırlanır.
 
@@ -992,7 +993,7 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 ├─────────────────────────────────────────────────────────────┤
 │  KATMAN 2 — HKLM (Kurumsal İlke Katmanı / ADMX)           │
 │  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
-│  ↳  25–148 ADMX doğrulamalı kurumsal ilke (seviye bazlı).  │
+│  ↳  25–177 ADMX doğrulamalı kurumsal ilke (seviye bazlı).  │
 │     Tarayıcı Ayarlar arayüzünde gri/kilitli görünür.      │
 │     Kullanıcı etkileşimiyle değiştirilemez.               │
 ├─────────────────────────────────────────────────────────────┤
@@ -1009,10 +1010,10 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 | Seviye | Toplam Politika | Brave'e Özgü | Chromium (Veri) | Chromium (Güvenlik) | Kullanım Etkisi |
 |--------|----------------|--------------|-----------------|---------------------|-----------------|
 | **Brave Yalnız** | 25 | 25 | 0 | 0 | Yok |
-| **Temel ⭐** | 51 | 25 | 26 | 0 | Yok |
-| **Dengeli** | 82 | 25 | 26 | 31 | Düşük |
-| **Gelişmiş** \| 120 \| 25 \| 26 \| 70 | Düşük |
-| **Katı** \| 148 \| 25 \| 26 \| 98 | Yüksek |
+| **Temel ⭐** | 72 | 25 | 26 | 21 | Yok |
+| **Dengeli** | 104 | 25 | 26 | 53 | Düşük |
+| **Gelişmiş** \| 149 \| 25 \| 26 \| 98 | Düşük |
+| **Katı** \| 177 \| 25 \| 26 \| 126 | Yüksek |
 
 #### 6.2 Politika Kaynakları ve Yöntem
 
@@ -1084,7 +1085,8 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 |-------------|--------------|----------|---------|-------|
-| **v3.2.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.3.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.2.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.7** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
@@ -1143,7 +1145,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 
 ### 9. Politika Başvuru Tablosu
 
-> Brave Omega **5 sıkılaştırma seviyesi** ve **148 kurumsal politika** sunmaktadır. Aşağıdaki politika başvuru tablosu kayıt defteri kovanı ve seviyeye göre düzenlenmiştir.
+> Brave Omega **5 sıkılaştırma seviyesi** ve **177 kurumsal politika** sunmaktadır. Aşağıdaki politika başvuru tablosu kayıt defteri kovanı ve seviyeye göre düzenlenmiştir.
 
 #### 9.1 HKCU — Kullanıcı Düzeyi Tercihleri (Tüm Seviyeler)
 
@@ -1328,7 +1330,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 
 > Katı profili ayrıca devralınan `NotificationsAllowedForUrls` izin listesini boş
 > bir geçersiz kılmayla temizler. Bu, Brave Yalnız altında zaten sayılan bir
-> politikayı değiştirdiği için benzersiz toplam 149 değil 148 olarak kalır.
+> politikayı değiştirdiği için benzersiz toplam 178 değil 177 olarak kalır.
 
 ---
 
@@ -1445,7 +1447,7 @@ BRAVE OMEGA PROJECT/
 - [x] **Çok katmanlı sıkılaştırma sistemi** — Brave Yalnız / Temel / Dengeli / Katı
 - [x] **Çoklu tür kayıt defteri motoru** — DWord, String, MultiString, ExpandString
 - [x] **`-Level` parametresi** — sessiz/otomatik dağıtım
-- [x] **148 toplam politika** — 17'den 150'e genişletildi, v3.1.0.3'te 149'a, v3.1.0.7'de 148'e indirildi; güncel sürüm v3.2.0.0
+- [x] **177 toplam politika** — 17'den 150'e genişletildi, v3.1.0.3'te 149'a, v3.1.0.7'de 148'e indirildi ve v3.3.0.0'da 177'ye çıkarıldı (yapay zeka, Cast, Legacy Browser Support ve WebRTC kilidi); güncel sürüm v3.3.0.0
 - [x] **Otomatik Brave sürüm tespiti** — yüklü sürüm doğrulanmış hedeften farklıysa uyar
 - [x] **`-WhatIf` parametresiyle kuru çalıştırma kipi**
 - [x] **Sıfırlama/kaldırma kipi** — `-Sıfırla` parametresiyle tüm politikaları temizle

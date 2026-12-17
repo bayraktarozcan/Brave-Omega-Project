@@ -184,6 +184,167 @@
                          "value":  4,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "AutofillGenAiSettings",
+                         "type":  "DWord",
+                         "value":  2,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "GeminiActOnWebAllowedForURLs",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                 ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "GeminiActOnWebBlockedForURLs",
+                         "type":  "MultiString",
+                         "value":  [
+                                     "*"
+                                 ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "GeminiChromeFileUploadSettings",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "ThirdPartyAiChatSettings",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "TryOnYouSettings",
+                         "type":  "DWord",
+                         "value":  2,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "VoiceTypingSettings",
+                         "type":  "DWord",
+                         "value":  2,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "AlternativeBrowserParameters",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                 ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "AlternativeBrowserPath",
+                         "type":  "String",
+                         "value":  "",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherChromeParameters",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                 ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherChromePath",
+                         "type":  "String",
+                         "value":  "",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherDelay",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherEnabled",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherExternalGreylistUrl",
+                         "type":  "String",
+                         "value":  "",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherExternalSitelistUrl",
+                         "type":  "String",
+                         "value":  "",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherKeepLastChromeTab",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherParsingMode",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherUrlGreylist",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                 ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherUrlList",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                 ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserSwitcherUseIeSitelist",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "WebRtcDiagnosticLogCollectionAllowedForOrigins",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                 ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

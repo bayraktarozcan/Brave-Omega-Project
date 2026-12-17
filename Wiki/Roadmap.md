@@ -11,17 +11,17 @@ Brave Omega's development roadmap — community-driven, lifecycle-first, organiz
 
 ## Current Version
 
-**v3.2.0.0** — *Double-click launcher* (2026-12-17)
+**v3.3.0.0** — *AI, Cast, Legacy Browser Support and WebRTC lockdown* (2026-12-17)
 
-Current release: 148 policies across 5 hardening tiers (Brave Only 25 / Essential 26 / Balanced 31 / Advanced 38 / Strict 28); `BraveOmega.bat` runs the script from a double-click with UAC elevation, PowerShell 7 preference and full argument forwarding. Cumulative chain: 25→51→82→120→148.
+Current release: 177 policies across 5 hardening tiers (Brave Only 25 / Essential 47 / Balanced 32 / Advanced 45 / Strict 29); generative AI, Google Cast, Legacy Browser Support and WebRTC controls are locked to their strictest values, with three documented ADMX exceptions. Cumulative chain: 25→72→104→149→177.
 
 ---
 
 ## Previous Version
 
-**v3.1.0.7** — *Brave-retired policy removal* (2026-12-16)
+**v3.2.0.0** — *Double-click launcher* (2026-12-17)
 
-Previous release: 148 policies across 5 hardening tiers; `HistorySearchSettings` is removed because Brave marks it removed in its current ADMX package, so `brave://policy/` reported it as unknown. Cumulative chain: 25→51→82→120→148.
+Previous release: 148 policies across 5 hardening tiers; `BraveOmega.bat` runs the script from a double-click with UAC elevation, PowerShell 7 preference and full argument forwarding. Cumulative chain: 25→51→82→120→148.
 
 ---
 
@@ -262,17 +262,17 @@ Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü ö
 
 ## Güncel Sürüm
 
-**v3.2.0.0** — *Çift tık başlatıcı* (2026-12-17)
+**v3.3.0.0** — *Yapay zeka, Cast, Legacy Browser Support ve WebRTC kilidi* (2026-12-17)
 
-Güncel sürüm: 5 sıkılaştırma katmanında 148 politika (Brave Yalnız 25 / Temel 26 / Dengeli 31 / Gelişmiş 38 / Katı 28); `BraveOmega.bat` betiği çift tıklamayla UAC yükseltmesi, PowerShell 7 tercihi ve tam argüman aktarımıyla çalıştırır. Kümülatif zincir: 25→51→82→120→148.
+Güncel sürüm: 5 sıkılaştırma katmanında 177 politika (Brave Yalnız 25 / Temel 47 / Dengeli 32 / Gelişmiş 45 / Katı 29); üretken yapay zeka, Google Cast, Legacy Browser Support ve WebRTC kontrolleri en sıkı değerlerine kilitlendi, üç belgelenmiş ADMX istisnasıyla. Kümülatif zincir: 25→72→104→149→177.
 
 ---
 
 ## Önceki Sürüm
 
-**v3.1.0.7** — *Brave tarafından kaldırılan politika temizliği* (2026-12-16)
+**v3.2.0.0** — *Çift tık başlatıcı* (2026-12-17)
 
-Önceki sürüm: 5 sıkılaştırma katmanında 148 politika; `HistorySearchSettings` kaldırıldı çünkü Brave güncel ADMX paketinde onu kaldırılmış olarak işaretliyor ve `brave://policy/` onu bilinmeyen politika olarak gösteriyordu. Kümülatif zincir: 25→51→82→120→148.
+Önceki sürüm: 5 sıkılaştırma katmanında 148 politika; `BraveOmega.bat` betiği çift tıklamayla UAC yükseltmesi, PowerShell 7 tercihi ve tam argüman aktarımıyla çalıştırır. Kümülatif zincir: 25→51→82→120→148.
 
 ---
 

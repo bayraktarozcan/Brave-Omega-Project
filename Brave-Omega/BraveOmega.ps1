@@ -21,7 +21,29 @@
 #                    runtime detection alone is not a guarantee that a policy
 #                    is still honored by a future browser build.
 #
-# CHANGELOG (v3.2.0.0)
+# CHANGELOG (v3.3.0.0)
+# ─────────────────────────────────────────────────────────────────────────────
+# v3.3.0.0             Feature release — AI, Cast, LBS and WebRTC lockdown:
+#
+#     [ADDED]       29 policies across four vendor categories.
+#                   Generative AI: AutofillGenAiSettings=2,
+#                   GeminiActOnWebAllowedForURLs=[], GeminiActOnWebBlockedForURLs=[*],
+#                   GeminiChromeFileUploadSettings=1, ThirdPartyAiChatSettings=1,
+#                   TryOnYouSettings=2, VoiceTypingSettings=2 (Essential).
+#                   Legacy Browser Support: the feature is disabled and every
+#                   parameter left inert (Essential, 13 policies).
+#                   WebRTC: WebRtcDiagnosticLogCollectionAllowedForOrigins=[]
+#                   (Essential), WebRtcPostQuantumKeyAgreement=1 (Balanced),
+#                   WebRtcIPHandlingUrl pins disable_non_proxied_udp for * (Advanced).
+#                   Google Cast: disabled end to end, 6 policies (Advanced).
+#                   Three policies are documented ADMX exceptions: the
+#                   preserved Brave 154 snapshot predates them.
+#
+#     [CHANGED]      Totals 148 → 177 unique (178 declarations); cumulative
+#                   chain 25 → 72 → 104 → 149 → 177.
+#
+#     [UNCHANGED]    ADMX vendor snapshot preserved (763 entries).
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.2.0.0             Feature release — double-click launcher:
 #
@@ -645,7 +667,7 @@ param(
 # ─────────────────────────────────────────────────────────────────────────────
 # SCRIPT VERSION CONSTANTS
 # ─────────────────────────────────────────────────────────────────────────────
-$ScriptVersion   = "v3.2.0.0"
+$ScriptVersion   = "v3.3.0.0"
 # V3 DESIGN: Validated versions are no longer hardcoded.
 # The script detects the installed Brave version at runtime and adapts policies
 # globally — no future version update of this script is required for new Brave releases.

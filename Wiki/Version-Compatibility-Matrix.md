@@ -13,7 +13,8 @@ Complete compatibility reference for Brave Omega versions.
 
 | Brave Omega | Brave Version | Chromium | Windows | Status | Release Date |
 | ------------- | --------------- | ---------- | --------- | -------- | -------------- |
-| **v3.2.0.0** ✅ | all | all | Windows 11 26H2 | ✅ Active | 2026-12-17 |
+| **v3.3.0.0** ✅ | all | all | Windows 11 26H2 | ✅ Active | 2026-12-17 |
+| **v3.2.0.0** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-12-17 |
 | **v3.1.0.7** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-12-16 |
 | **v3.1.0.6** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-12-05 |
 | **v3.1.0.5** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-11-21 |
@@ -97,15 +98,15 @@ every future browser build:
 
 ## Version Selection Guide
 
-### Use Current (V3.2.0.0) If
+### Use Current (V3.3.0.0) If
 
 - Running a Brave release detected at runtime (no pinned version; review policy validity on new stable builds)
 - Want the latest 5-tier hardening model (Brave Only/Essential/Balanced/Advanced/Strict)
 - Need full extension lockdown, proxy enforcement, and 148 total policies
 
-### Use Previous (V3.1.0.7) If
+### Use Previous (V3.2.0.0) If
 
-- Cannot update to v3.2.0.0 immediately
+- Cannot update to v3.3.0.0 immediately
 - Do not need Windows Chrome support
 
 ### Use Legacy (V2.2.1.0) If
@@ -148,8 +149,8 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Scenario | Recommendation |
 | ---------- | ---------------- |
-| Any Brave release (V3) | Use v3.2.0.0 — runtime detection, no version pin; review new stable builds |
-| Staying on an older release | Update to v3.2.0.0 for the latest policy set |
+| Any Brave release (V3) | Use v3.3.0.0 — runtime detection, no version pin; review new stable builds |
+| Staying on an older release | Update to v3.3.0.0 for the latest policy set |
 | Windows build differs | Windows 11 recommended; other builds likely compatible |
 
 ---
@@ -158,6 +159,7 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Version | Policies | Coverage | New Policies |
 | --------- | ---------- | ---------- | -------------- |
+| v3.3.0.0 | 177 | 100% | Feature release — AI, Cast, Legacy Browser Support and WebRTC lockdown (2026-12-17). 29 policies added across four vendor categories; totals 148 → 177, chain 25 / 72 / 104 / 149 / 177. No regressions across all 5 tiers |
 | v3.2.0.0 | 148 | 100% | Feature release — double-click launcher (2026-12-17). `BraveOmega.bat` beside the script: PowerShell 7 preference, UAC elevation for a real run, argument forwarding, exit-code propagation; no policy change. No regressions across all 5 tiers |
 | v3.1.0.7 | 148 | 100% | Patch release — Brave-retired policy removal (2026-12-16). `HistorySearchSettings` dropped from Advanced (Brave marks it removed in the current ADMX package, so `brave://policy/` reported it as unknown); Advanced 39 → 38, totals 149 → 148, chain 25 / 51 / 82 / 120 / 148. No regressions across all 5 tiers |
 | v3.1.0.6 | 149 | 100% | Feature release — Brave Playlist enabled in every tier and all release channels supported; policy set unchanged. No regressions across all 5 tiers |
@@ -265,7 +267,8 @@ Brave Omega sürümleri için tam uyumluluk referansı.
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum | Yayın Tarihi |
 | ------------- | -------------- | ---------- | --------- | ------- | -------------- |
-| **v3.2.0.0** ✅ | tümü | tümü | Windows 11 26H2 | ✅ Etkin | 2026-12-17 |
+| **v3.3.0.0** ✅ | tümü | tümü | Windows 11 26H2 | ✅ Etkin | 2026-12-17 |
+| **v3.2.0.0** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-12-17 |
 | **v3.1.0.7** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-12-16 |
 | **v3.1.0.6** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-12-05 |
 | **v3.1.0.5** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-11-21 |
@@ -349,15 +352,15 @@ sürümünde geçerli olduğu garantisi değildir:
 
 ## Sürüm Seçim Kılavuzu
 
-### Güncel (V3.2.0.0) Kullan Eğer
+### Güncel (V3.3.0.0) Kullan Eğer
 
 - Çalışma anında algılanagelen bir Brave sürümü varsa (sabit sürüm yok; yeni kararlı sürümlerde politika geçerliliğini gözden geçirin)
 - En son 5 katmanlı sıkılaştırma modelini istiyorsanız (Brave Yalnız/Temel/Dengeli/Gelişmiş/Katı)
 - Tam uzantı kilitleme, proxy zorunlu kılma ve 148 toplam politika
 
-### Önceki (V3.1.0.7) Kullan Eğer
+### Önceki (V3.2.0.0) Kullan Eğer
 
-- Hemen v3.2.0.0'a güncelleyemiyorsanız
+- Hemen v3.3.0.0'a güncelleyemiyorsanız
 - Windows Chrome desteğine ihtiyacınız yoksa
 
 ### Eski (V2.2.1.0) Kullan Eğer
@@ -400,8 +403,8 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Senaryo | Öneri |
 | --------- | ------- |
-| Herhangi bir Brave sürümü (V3) | v3.2.0.0 kullanın — çalışma anında algılama, sürüm sabitlemesi yok; yeni kararlı sürümleri gözden geçirin |
-| Eski bir sürümde kalınıyorsa | En güncel politika seti için v3.2.0.0'a geçin |
+| Herhangi bir Brave sürümü (V3) | v3.3.0.0 kullanın — çalışma anında algılama, sürüm sabitlemesi yok; yeni kararlı sürümleri gözden geçirin |
+| Eski bir sürümde kalınıyorsa | En güncel politika seti için v3.3.0.0'a geçin |
 | Windows derlemesi farklı | Windows 11 önerilir; diğer derlemeler muhtemelen uyumludur |
 
 ---
@@ -410,6 +413,7 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Sürüm | Politika | Kapsam | Yeni Politikalar |
 | --------- | ---------- | ---------- | -------------- |
+| v3.3.0.0 | 177 | 100% | Özellik sürümü — yapay zeka, Cast, Legacy Browser Support ve WebRTC kilidi (2026-12-17). Dört vendor kategorisinde 29 politika eklendi; toplam 148 → 177, zincir 25 / 72 / 104 / 149 / 177. 5 seviyede de gerileme yok |
 | v3.2.0.0 | 148 | 100% | Özellik sürümü — çift tık başlatıcı (2026-12-17). Betiğin yanında `BraveOmega.bat`: PowerShell 7 tercihi, gerçek çalıştırma için UAC yükseltmesi, argüman aktarımı, çıkış kodu iletimi; politika değişikliği yok. 5 seviyede de gerileme yok |
 | v3.1.0.7 | 148 | 100% | Yama sürümü — Brave tarafından kaldırılan politika temizliği (2026-12-16). `HistorySearchSettings` İleri katmandan çıkarıldı (Brave güncel ADMX paketinde kaldırılmış olarak işaretliyor, bu yüzden `brave://policy/` onu bilinmeyen politika olarak gösteriyordu); İleri 39 → 38, toplam 149 → 148, zincir 25 / 51 / 82 / 120 / 148. 5 seviyede de gerileme yok |
 | v3.1.0.6 | 149 | 100% | Özellik sürümü — Brave Playlist tüm kademelerde etkin ve tüm yayın kanalları destekleniyor; politika seti değişmedi. 5 seviyede de gerileme yok |
