@@ -36,6 +36,8 @@ Describe "Project facts" -Tag "Unit" {
         $script:Facts.PolicyTotal | Should -BeExactly $catalog.cumulativeTotals.Strict
         $script:Facts.Chain.Count | Should -BeExactly 5
         $script:Facts.Chain[-1] | Should -BeExactly $script:Facts.PolicyTotal
+        $admxDocument = [xml](Get-Content -LiteralPath (Join-Path $ProjectRoot 'ADMX\Brave.admx') -Raw)
+        $script:Facts.AdmxEntries | Should -BeExactly @($admxDocument.policyDefinitions.policies.policy).Count
     }
 
     It "expands every declared placeholder" {

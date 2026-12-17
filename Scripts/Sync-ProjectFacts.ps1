@@ -157,7 +157,7 @@ function Get-ProjectFacts {
     $chromeTotal = @($seen.Values | Where-Object { $_.origin -eq 'chromium' }).Count
 
     $admxDocument = [xml](Get-Content -LiteralPath (Join-Path $Root 'ADMX/Brave.admx') -Raw)
-    $admxEntries = @($admxDocumentDocument.policyDefinitions.policies.policy).Count
+    $admxEntries = @($admxDocument.policyDefinitions.policies.policy).Count
 
     $pesterTotal = 0
     $testFiles = @(Get-ChildItem -Path (Join-Path $Root 'Tests') -Filter '*.Tests.ps1')
