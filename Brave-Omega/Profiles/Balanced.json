@@ -275,6 +275,27 @@
                          "value":  0,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PasswordDismissCompromisedAlertEnabled",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PrintHeaderFooter",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PrintingLPACSandboxEnabled",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

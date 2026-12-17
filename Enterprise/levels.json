@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-17T19:43:45Z",
+  "generatedAtUtc": "2026-12-17T21:06:24Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.3.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -14,17 +14,17 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 25,
-    "Essential": 47,
-    "Balanced": 38,
-    "Advanced": 39,
-    "Strict": 29
+    "Essential": 48,
+    "Balanced": 41,
+    "Advanced": 67,
+    "Strict": 30
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
-    "Essential": 72,
-    "Balanced": 110,
-    "Advanced": 149,
-    "Strict": 177
+    "Essential": 73,
+    "Balanced": 114,
+    "Advanced": 181,
+    "Strict": 209
   },
   "levels": {
     "BraveOnly": {
@@ -161,8 +161,8 @@
       ]
     },
     "Essential": {
-      "policyCount": 72,
-      "cumulativeCount": 72,
+      "policyCount": 73,
+      "cumulativeCount": 73,
       "policies": [
         {
           "name": "AlternateErrorPagesEnabled",
@@ -186,6 +186,11 @@
         },
         {
           "name": "AutofillGenAiSettings",
+          "type": "DWord",
+          "value": 2
+        },
+        {
+          "name": "AutomatedPasswordChangeSettings",
           "type": "DWord",
           "value": 2
         },
@@ -531,8 +536,8 @@
       ]
     },
     "Balanced": {
-      "policyCount": 110,
-      "cumulativeCount": 110,
+      "policyCount": 114,
+      "cumulativeCount": 114,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -578,6 +583,11 @@
           "name": "AutofillSettings",
           "type": "String",
           "value": "[{\"url_pattern\":\"*\",\"blocked_types\":[\"all\"]}]"
+        },
+        {
+          "name": "AutomatedPasswordChangeSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "BackgroundModeEnabled",
@@ -932,6 +942,11 @@
           ]
         },
         {
+          "name": "PasswordDismissCompromisedAlertEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "PasswordManagerEnabled",
           "type": "DWord",
           "value": 0
@@ -950,6 +965,16 @@
           "name": "PaymentMethodQueryEnabled",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "PrintHeaderFooter",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "PrintingLPACSandboxEnabled",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "PromptForDownloadLocation",
@@ -1094,8 +1119,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 149,
-      "cumulativeCount": 149,
+      "policyCount": 181,
+      "cumulativeCount": 181,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1111,6 +1136,16 @@
           "name": "AIModeSettings",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "AllHttpAuthSchemesAllowedForOrigins",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "AllowCrossOriginAuthPrompt",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "AlternateErrorPagesEnabled",
@@ -1138,6 +1173,11 @@
           "value": 1
         },
         {
+          "name": "AuthNegotiateDelegateAllowlist",
+          "type": "String",
+          "value": ""
+        },
+        {
           "name": "AutofillGenAiSettings",
           "type": "DWord",
           "value": 2
@@ -1146,6 +1186,11 @@
           "name": "AutofillSettings",
           "type": "String",
           "value": "[{\"url_pattern\":\"*\",\"blocked_types\":[\"all\"]}]"
+        },
+        {
+          "name": "AutomatedPasswordChangeSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "BackgroundModeEnabled",
@@ -1438,6 +1483,11 @@
           "value": 2
         },
         {
+          "name": "DisableAuthNegotiateCnameLookup",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "DisableSafeBrowsingProceedAnyway",
           "type": "DWord",
           "value": 1
@@ -1464,6 +1514,11 @@
         },
         {
           "name": "EmailAliasesEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "EnableAuthNegotiatePort",
           "type": "DWord",
           "value": 0
         },
@@ -1619,7 +1674,33 @@
         {
           "name": "LocalNetworkAccessIpAddressSpaceOverrides",
           "type": "MultiString",
-          "value": []
+          "value": [
+            "0.0.0.0/8=local",
+            "10.0.0.0/8=local",
+            "100.64.0.0/10=local",
+            "127.0.0.0/8=loopback",
+            "169.254.0.0/16=local",
+            "172.16.0.0/12=local",
+            "192.0.0.0/24=local",
+            "192.0.2.0/24=local",
+            "192.88.99.2/32=local",
+            "192.168.0.0/16=local",
+            "198.18.0.0/15=local",
+            "198.51.100.0/24=local",
+            "203.0.113.0/24=local",
+            "240.0.0.0/4=local",
+            "255.255.255.255/32=local",
+            "[::]/128=local",
+            "[::1]/128=loopback",
+            "[64:ff9b:1::]/48=local",
+            "[100::]/64=local",
+            "[100:0:0:1::]/64=local",
+            "[2001:db8::]/32=local",
+            "[3fff::]/20=local",
+            "[5f00::]/16=local",
+            "[fc00::]/7=local",
+            "[fe80::]/10=local"
+          ]
         },
         {
           "name": "LocalNetworkAccessPermissionsPolicyDefaultEnabled",
@@ -1630,6 +1711,16 @@
           "name": "LocalNetworkAccessRestrictionsTemporaryOptOut",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "LoopbackNetworkAllowedForUrls",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "LoopbackNetworkBlockedForUrls",
+          "type": "MultiString",
+          "value": []
         },
         {
           "name": "MediaRouterCastAllowAllIPs",
@@ -1671,6 +1762,18 @@
           ]
         },
         {
+          "name": "PasswordDismissCompromisedAlertEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "PasswordManagerBlocklist",
+          "type": "MultiString",
+          "value": [
+            "*"
+          ]
+        },
+        {
           "name": "PasswordManagerEnabled",
           "type": "DWord",
           "value": 0
@@ -1686,7 +1789,44 @@
           "value": 3
         },
         {
+          "name": "PasswordSharingEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "PaymentMethodQueryEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "PrinterTypeDenyList",
+          "type": "MultiString",
+          "value": [
+            "local"
+          ]
+        },
+        {
+          "name": "PrintHeaderFooter",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "PrintingAllowedBackgroundGraphicsModes",
+          "type": "String",
+          "value": "disabled"
+        },
+        {
+          "name": "PrintingBackgroundGraphicsDefault",
+          "type": "String",
+          "value": "disabled"
+        },
+        {
+          "name": "PrintingLPACSandboxEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "PrintPreviewUseSystemDefaultPrinter",
           "type": "DWord",
           "value": 0
         },
@@ -1714,6 +1854,81 @@
           "name": "RelaunchNotificationPeriod",
           "type": "DWord",
           "value": 3600000
+        },
+        {
+          "name": "RemoteAccessHostAllowClientPairing",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowFileTransfer",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowPinAuthentication",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowRelayedConnection",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowRemoteAccessConnections",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowRemoteSupportConnections",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowUiAccessForRemoteAssistance",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowUrlForwarding",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostClientDomainList",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "RemoteAccessHostClipboardSizeBytes",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostDomainList",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "RemoteAccessHostFirewallTraversal",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostMaximumSessionDurationMinutes",
+          "type": "DWord",
+          "value": 30
+        },
+        {
+          "name": "RemoteAccessHostRequireCurtain",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "RemoteAccessHostUdpPortRange",
+          "type": "String",
+          "value": "12400-12409"
         },
         {
           "name": "RendererAppContainerEnabled",
@@ -1863,8 +2078,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 177,
-      "cumulativeCount": 177,
+      "policyCount": 209,
+      "cumulativeCount": 209,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1880,6 +2095,16 @@
           "name": "AIModeSettings",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "AllHttpAuthSchemesAllowedForOrigins",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "AllowCrossOriginAuthPrompt",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "AlternateErrorPagesEnabled",
@@ -1912,6 +2137,11 @@
           "value": 1
         },
         {
+          "name": "AuthNegotiateDelegateAllowlist",
+          "type": "String",
+          "value": ""
+        },
+        {
           "name": "AutofillGenAiSettings",
           "type": "DWord",
           "value": 2
@@ -1920,6 +2150,11 @@
           "name": "AutofillSettings",
           "type": "String",
           "value": "[{\"url_pattern\":\"*\",\"blocked_types\":[\"all\"]}]"
+        },
+        {
+          "name": "AutomatedPasswordChangeSettings",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "BackgroundModeEnabled",
@@ -2267,6 +2502,11 @@
           "value": 2
         },
         {
+          "name": "DisableAuthNegotiateCnameLookup",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "DisablePrintPreview",
           "type": "DWord",
           "value": 1
@@ -2298,6 +2538,11 @@
         },
         {
           "name": "EmailAliasesEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "EnableAuthNegotiatePort",
           "type": "DWord",
           "value": 0
         },
@@ -2463,7 +2708,33 @@
         {
           "name": "LocalNetworkAccessIpAddressSpaceOverrides",
           "type": "MultiString",
-          "value": []
+          "value": [
+            "0.0.0.0/8=local",
+            "10.0.0.0/8=local",
+            "100.64.0.0/10=local",
+            "127.0.0.0/8=loopback",
+            "169.254.0.0/16=local",
+            "172.16.0.0/12=local",
+            "192.0.0.0/24=local",
+            "192.0.2.0/24=local",
+            "192.88.99.2/32=local",
+            "192.168.0.0/16=local",
+            "198.18.0.0/15=local",
+            "198.51.100.0/24=local",
+            "203.0.113.0/24=local",
+            "240.0.0.0/4=local",
+            "255.255.255.255/32=local",
+            "[::]/128=local",
+            "[::1]/128=loopback",
+            "[64:ff9b:1::]/48=local",
+            "[100::]/64=local",
+            "[100:0:0:1::]/64=local",
+            "[2001:db8::]/32=local",
+            "[3fff::]/20=local",
+            "[5f00::]/16=local",
+            "[fc00::]/7=local",
+            "[fe80::]/10=local"
+          ]
         },
         {
           "name": "LocalNetworkAccessPermissionsPolicyDefaultEnabled",
@@ -2482,6 +2753,16 @@
         },
         {
           "name": "LocalNetworkBlockedForUrls",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "LoopbackNetworkAllowedForUrls",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "LoopbackNetworkBlockedForUrls",
           "type": "MultiString",
           "value": []
         },
@@ -2523,9 +2804,21 @@
           "value": []
         },
         {
+          "name": "PasswordDismissCompromisedAlertEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "PasswordLeakDetectionEnabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "PasswordManagerBlocklist",
+          "type": "MultiString",
+          "value": [
+            "*"
+          ]
         },
         {
           "name": "PasswordManagerEnabled",
@@ -2543,12 +2836,52 @@
           "value": 3
         },
         {
+          "name": "PasswordSharingEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "PaymentMethodQueryEnabled",
           "type": "DWord",
           "value": 0
         },
         {
+          "name": "PrinterTypeDenyList",
+          "type": "MultiString",
+          "value": [
+            "local",
+            "cloud",
+            "extension",
+            "pdf"
+          ]
+        },
+        {
+          "name": "PrintHeaderFooter",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "PrintingAllowedBackgroundGraphicsModes",
+          "type": "String",
+          "value": "disabled"
+        },
+        {
+          "name": "PrintingBackgroundGraphicsDefault",
+          "type": "String",
+          "value": "disabled"
+        },
+        {
           "name": "PrintingEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "PrintingLPACSandboxEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "PrintPreviewUseSystemDefaultPrinter",
           "type": "DWord",
           "value": 0
         },
@@ -2576,6 +2909,81 @@
           "name": "RelaunchNotificationPeriod",
           "type": "DWord",
           "value": 3600000
+        },
+        {
+          "name": "RemoteAccessHostAllowClientPairing",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowFileTransfer",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowPinAuthentication",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowRelayedConnection",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowRemoteAccessConnections",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowRemoteSupportConnections",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowUiAccessForRemoteAssistance",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostAllowUrlForwarding",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostClientDomainList",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "RemoteAccessHostClipboardSizeBytes",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostDomainList",
+          "type": "MultiString",
+          "value": []
+        },
+        {
+          "name": "RemoteAccessHostFirewallTraversal",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "RemoteAccessHostMaximumSessionDurationMinutes",
+          "type": "DWord",
+          "value": 30
+        },
+        {
+          "name": "RemoteAccessHostRequireCurtain",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "RemoteAccessHostUdpPortRange",
+          "type": "String",
+          "value": "12400-12409"
         },
         {
           "name": "RendererAppContainerEnabled",

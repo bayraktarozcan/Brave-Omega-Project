@@ -226,6 +226,18 @@
                                    ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PrinterTypeDenyList",
+                         "type":  "MultiString",
+                         "value":  [
+                                       "local",
+                                       "cloud",
+                                       "extension",
+                                       "pdf"
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

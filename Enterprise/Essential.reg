@@ -5,6 +5,7 @@ Windows Registry Editor Version 5.00
 "AlternativeBrowserPath"=""
 "AudioCaptureAllowed"=dword:00000000
 "AutofillGenAiSettings"=dword:00000002
+"AutomatedPasswordChangeSettings"=dword:00000002
 "BackgroundModeEnabled"=dword:00000000
 "BraveAIChatEnabled"=dword:00000000
 "BraveDeAmpEnabled"=dword:00000001

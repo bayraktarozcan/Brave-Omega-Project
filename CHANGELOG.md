@@ -245,6 +245,10 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- 32 policies harden HTTP authentication, local network access, the password manager, printing and remote access with their strictest safe values. Kerberos delegation, CNAME-based SPN lookup, non-standard SPN ports and cross-origin auth prompts are closed, while `AuthSchemes`, `AuthServerAllowlist` and `BasicAuthOverHttpEnabled` stay untouched so local network device web UIs keep working at every tier. The IANA non-globally-reachable blocks are classified for Local Network Access as `local`/`loopback` (the IPv4-mapped `::ffff:0:0/96` and the `2001::/23` aggregate are excluded: classifying them would hide real global targets). Remote access is disabled end to end (both connection types, relay, pairing, PIN, file transfer, clipboard, URL forwarding, firewall traversal, with a 30-minute cap and curtain). At Advanced the printer type deny list leaves only the built-in PDF destination and blocks native printers, including Microsoft Print to PDF; Strict denies every printer type and keeps printing disabled. Totals 177 → 209 unique policies (211 declarations, two intentional Strict overrides); cumulative chain `25 → 73 → 114 → 181 → 209`.
+
 ### Changed
 
 - The vendored Brave ADMX snapshot is refreshed from Brave's official `policy_templates.zip` release asset (vendor stamp 154.1.98.28 → 160.1.104.1) and kept current: `Scripts/Update-ADMX.ps1` resolves the newest brave-browser release that publishes the asset, verifies the published SHA-256, converts the vendor files to UTF-8/LF and re-applies the documented policy removals; the weekly `admx-refresh.yml` workflow opens one pull request when the stamp changes. All 177 policies now validate directly against the ADMX (772 entries), so the three documented exceptions are gone.
@@ -2916,6 +2920,10 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 <a id="tr-unreleased"></a>
 
 ## [Yayınlanmadı]
+
+### Eklendi
+
+- 32 politika HTTP kimlik doğrulaması, yerel ağ erişimi, şifre yöneticisi, yazdırma ve uzaktan erişimi en sıkı güvenli değerlerle sıkılaştırır. Kerberos devri, CNAME tabanlı SPN sorgusu, standart dışı SPN portu ve kökenler arası kimlik istemleri kapatılır; `AuthSchemes`, `AuthServerAllowlist` ve `BasicAuthOverHttpEnabled` dokunulmadan bırakılır, böylece yerel ağdaki ağ cihazlarının web arayüzleri her katmanda çalışmaya devam eder. IANA global erişilemez blokları yerel ağ erişimi için `local`/`loopback` olarak sınıflandırılır (IPv4-eşlenmiş `::ffff:0:0/96` ve `2001::/23` toplu bloğu hariç: sınıflandırılmaları gerçek global hedefleri gizlerdi). Uzaktan erişim uçtan uca kapatılır (iki bağlantı türü, aktarım, eşleştirme, PIN, dosya aktarımı, pano, URL yönlendirme, güvenlik duvarı aşımı; 30 dakika sınırı ve perde ile). Gelişmiş'te yazıcı tip engel listesi yalnız yerleşik PDF hedefini bırakır ve Microsoft Print to PDF dahil yerel yazıcıları engeller; Katı tüm yazıcı tiplerini engeller ve yazdırmayı kapalı tutar. Toplam 177 → 209 benzersiz politika (211 tanım, iki kasıtlı Katı geçersiz kılma); kümülatif zincir `25 → 73 → 114 → 181 → 209`.
 
 ### Değişti
 

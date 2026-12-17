@@ -272,7 +272,31 @@
                          "name":  "LocalNetworkAccessIpAddressSpaceOverrides",
                          "type":  "MultiString",
                          "value":  [
-
+                                       "0.0.0.0/8=local",
+                                       "10.0.0.0/8=local",
+                                       "100.64.0.0/10=local",
+                                       "127.0.0.0/8=loopback",
+                                       "169.254.0.0/16=local",
+                                       "172.16.0.0/12=local",
+                                       "192.0.0.0/24=local",
+                                       "192.0.2.0/24=local",
+                                       "192.88.99.2/32=local",
+                                       "192.168.0.0/16=local",
+                                       "198.18.0.0/15=local",
+                                       "198.51.100.0/24=local",
+                                       "203.0.113.0/24=local",
+                                       "240.0.0.0/4=local",
+                                       "255.255.255.255/32=local",
+                                       "[::]/128=local",
+                                       "[::1]/128=loopback",
+                                       "[64:ff9b:1::]/48=local",
+                                       "[100::]/64=local",
+                                       "[100:0:0:1::]/64=local",
+                                       "[2001:db8::]/32=local",
+                                       "[3fff::]/20=local",
+                                       "[5f00::]/16=local",
+                                       "[fc00::]/7=local",
+                                       "[fe80::]/10=local"
                                    ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
@@ -288,6 +312,216 @@
                          "name":  "WebRtcIPHandlingUrl",
                          "type":  "String",
                          "value":  "[{\"url\":\"*\",\"handling\":\"disable_non_proxied_udp\"}]",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "AllHttpAuthSchemesAllowedForOrigins",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "AllowCrossOriginAuthPrompt",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "AuthNegotiateDelegateAllowlist",
+                         "type":  "String",
+                         "value":  "",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "DisableAuthNegotiateCnameLookup",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "EnableAuthNegotiatePort",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "LoopbackNetworkAllowedForUrls",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "LoopbackNetworkBlockedForUrls",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PasswordManagerBlocklist",
+                         "type":  "MultiString",
+                         "value":  [
+                                       "*"
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PasswordSharingEnabled",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PrinterTypeDenyList",
+                         "type":  "MultiString",
+                         "value":  [
+                                       "local"
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PrintingAllowedBackgroundGraphicsModes",
+                         "type":  "String",
+                         "value":  "disabled",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PrintingBackgroundGraphicsDefault",
+                         "type":  "String",
+                         "value":  "disabled",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PrintPreviewUseSystemDefaultPrinter",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostAllowClientPairing",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostAllowFileTransfer",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostAllowPinAuthentication",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostAllowRelayedConnection",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostAllowRemoteAccessConnections",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostAllowRemoteSupportConnections",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostAllowUiAccessForRemoteAssistance",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostAllowUrlForwarding",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostClientDomainList",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostClipboardSizeBytes",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostDomainList",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostFirewallTraversal",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostMaximumSessionDurationMinutes",
+                         "type":  "DWord",
+                         "value":  30,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostRequireCurtain",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "RemoteAccessHostUdpPortRange",
+                         "type":  "String",
+                         "value":  "12400-12409",
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      }

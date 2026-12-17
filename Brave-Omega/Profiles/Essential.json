@@ -345,6 +345,13 @@
                                  ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "AutomatedPasswordChangeSettings",
+                         "type":  "DWord",
+                         "value":  2,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

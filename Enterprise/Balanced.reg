@@ -9,6 +9,7 @@ Windows Registry Editor Version 5.00
 "AudioSandboxEnabled"=dword:00000001
 "AutofillGenAiSettings"=dword:00000002
 "AutofillSettings"="[{\"url_pattern\":\"*\",\"blocked_types\":[\"all\"]}]"
+"AutomatedPasswordChangeSettings"=dword:00000002
 "BackgroundModeEnabled"=dword:00000000
 "BlockThirdPartyCookies"=dword:00000001
 "BraveAIChatEnabled"=dword:00000000
@@ -68,10 +69,13 @@ Windows Registry Editor Version 5.00
 "MetricsReportingEnabled"=dword:00000000
 "NetworkPredictionOptions"=dword:00000002
 "NetworkServiceSandboxEnabled"=dword:00000001
+"PasswordDismissCompromisedAlertEnabled"=dword:00000000
 "PasswordManagerEnabled"=dword:00000000
 "PasswordManagerPasskeysEnabled"=dword:00000000
 "PasswordProtectionWarningTrigger"=dword:00000003
 "PaymentMethodQueryEnabled"=dword:00000000
+"PrintHeaderFooter"=dword:00000000
+"PrintingLPACSandboxEnabled"=dword:00000001
 "PromptForDownloadLocation"=dword:00000000
 "ProxySettings"="{\"ProxyMode\":\"system\"}"
 "QuicAllowed"=dword:00000000

@@ -491,7 +491,7 @@ Facts this project states once, here. Nothing below restates a rule from §§1�
 | Brave | _(unpinned — detected at runtime)_ | `$ValidatedBrave` (populated from install; V3 never blocks) |
 | Chromium | _(unpinned — detected at runtime)_ | `$ValidatedChromium` (populated from install; V3 never blocks) |
 
-Policy totals: 177 across 5 tiers; cumulative chain `25 → 72 → 110 → 149 → 177` (Brave; Chrome keeps the 150 chromium-origin policies).
+Policy totals: 209 across 5 tiers; cumulative chain `25 → 73 → 114 → 181 → 209` (Brave; Chrome keeps the 182 chromium-origin policies).
 
 Versions follow `v{Version}.{Major}.{Minor}.{Revision}`. Bump scope: Revision = bug fixes, Minor = security patches and improvements, Major = features, Version = major additions. Every runtime, build and dev dependency uses the latest version; no pinned version is kept.
 
@@ -515,7 +515,7 @@ Run from the repository root (PowerShell 7+ `pwsh` when present, otherwise Windo
 Invoke-Pester Tests/ -PassThru          # expected: 469/469 passing
 
 # ADMX cross-reference
-& "ADMX/ADMX-Validate.ps1"              # expected: PASS - 177/177
+& "ADMX/ADMX-Validate.ps1"              # expected: PASS - 209/209
 
 # PSScriptAnalyzer (exclude list is an array; a comma-joined string is silently
 # accepted and then ignored, so pass a real array)
@@ -727,4 +727,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=985f21a7c855141830138f3517392ad7cf327e93 -->
+<!-- mirror-sync: sync-sha=26a47de9a971df4bccbbd72070a472f754d3a308 -->
