@@ -715,6 +715,24 @@ $ValidatedChromium = ""  # Populated dynamically at runtime from detected instal
 $OutputEncoding           = [System.Text.Encoding]::UTF8
 
 # ─────────────────────────────────────────────
+# SINGLE-KEY INPUT
+# ─────────────────────────────────────────────
+function Read-OmegaChoice {
+    # Tek tuş seçimi: sayı yazılır, Enter beklenmez. Etkileşimli bir konsol
+    # yoksa (yönlendirilmiş girdi, ISE, CI) Read-Host'a düşer.
+    param([string]$Prompt)
+    if ($Prompt) { Write-Host $Prompt -NoNewline }
+    try {
+        if (-not [Console]::IsInputRedirected) {
+            $key = [Console]::ReadKey($true)
+            Write-Host ([string]$key.KeyChar)
+            return [string]$key.KeyChar
+        }
+    } catch { }
+    return (Read-Host)
+}
+
+# ─────────────────────────────────────────────
 # LANGUAGE SELECTION (EN/TR)
 # ─────────────────────────────────────────────
 # -Language EN/TR pins the interface language (automation-friendly).
@@ -729,7 +747,7 @@ if ($Language -eq "EN" -or $Language -eq "TR") {
     if ($langInteractive) {
         Write-Host ""
         Write-Host "Press 1 for English / Türkçe için 2'ye basın [1]: " -NoNewline
-        $langChoice = Read-Host
+        $langChoice = Read-OmegaChoice
         if ($langChoice -eq "2") { $script:Lang = "TR" }
     }
 }
@@ -1138,7 +1156,7 @@ if (-not $Browser -or $Browser -eq "") {
     Write-Host "  1. Brave" -ForegroundColor Gray
     Write-Host "  2. Chrome" -ForegroundColor Gray
     Write-Host ""
-    $BrowserChoice = Read-Host (Get-LocalizedString 'BrowserChoice')
+    $BrowserChoice = Read-OmegaChoice (Get-LocalizedString 'BrowserChoice')
 
     $Browser = switch ($BrowserChoice) {
         "1" { "Brave" }
@@ -1557,7 +1575,7 @@ if (-not $Level -or $Level -eq "") {
     Write-Host "  4. Advanced / Gelişmiş" -ForegroundColor DarkYellow
     Write-Host "  5. Strict / Katı" -ForegroundColor Red
     Write-Host ""
-    $Choice = Read-Host (Get-LocalizedString 'LevelChoice')
+    $Choice = Read-OmegaChoice (Get-LocalizedString 'LevelChoice')
 
     $Level = switch ($Choice) {
         "1" { "BraveOnly" }

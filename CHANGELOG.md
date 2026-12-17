@@ -254,6 +254,10 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- The interactive language, browser and level menus accept a single key press: the number is echoed and the menu continues without Enter. The confirmation prompt keeps `Read-Host` because it accepts whole words (`Evet`, `Devam`). Redirected input, ISE and CI still fall back to `Read-Host`.
+
 ---
 
 <a id="en-v3401"></a>
@@ -2980,6 +2984,10 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 <a id="tr-unreleased"></a>
 
 ## [Yayınlanmadı]
+
+### Değişti
+
+- Etkileşimli dil, tarayıcı ve seviye menüleri tek tuşla ilerler: sayı ekrana yazılır ve Enter beklenmeden devam edilir. Onay istemi `Read-Host` olarak kalır çünkü tam kelimeleri (`Evet`, `Devam`) kabul eder. Yönlendirilmiş girdi, ISE ve CI yine `Read-Host`'a düşer.
 
 ---
 
