@@ -63,7 +63,7 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > **Run the script from inside the `Brave-Omega` folder, with its data files
-> next to it.** `BraveOmega.ps1` is the entry point, but the 148 policies are
+> next to it.** `BraveOmega.ps1` is the entry point, but the 209 policies are
 > not written inside the script — they are read at startup from
 > `BraveOmega.ps1`'s own folder:
 >
@@ -343,7 +343,7 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > **Betigi, veri dosyaları yanında olacak şekilde `Brave-Omega` klasörünün
-> içinden çalıştırın.** `BraveOmega.ps1` giriş noktasıdır, ancak 148 politika
+> içinden çalıştırın.** `BraveOmega.ps1` giriş noktasıdır, ancak 209 politika
 > betiğin içine gömülü değildir — çalışma anında betiğin kendi klasöründeki
 > dosyalardan okunur:
 >
