@@ -21,7 +21,17 @@
 #                    runtime detection alone is not a guarantee that a policy
 #                    is still honored by a future browser build.
 #
-# CHANGELOG (v3.4.0.0)
+# CHANGELOG (v3.4.0.1)
+# ─────────────────────────────────────────────────────────────────────────────
+# v3.4.0.1             Patch release — PsstEnabled applied at Essential:
+#
+#     [ADDED]       PsstEnabled=0 disables Brave's Privacy Settings Tuning
+#                   Tool (Essential). A live test proved Brave honors the
+#                   policy, so the vendored ADMX keeps it again.
+#
+#     [CHANGED]     Totals 209 → 210 unique (212 declarations); cumulative
+#                   chain 25 → 74 → 115 → 182 → 210.
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.4.0.0             Feature release — policy expansion and ADMX currency:
 #
@@ -690,7 +700,7 @@ param(
 # ─────────────────────────────────────────────────────────────────────────────
 # SCRIPT VERSION CONSTANTS
 # ─────────────────────────────────────────────────────────────────────────────
-$ScriptVersion   = "v3.4.0.0"
+$ScriptVersion   = "v3.4.0.1"
 # V3 DESIGN: Validated versions are no longer hardcoded.
 # The script detects the installed Brave version at runtime and adapts policies
 # globally — no future version update of this script is required for new Brave releases.

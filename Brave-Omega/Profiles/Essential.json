@@ -352,6 +352,13 @@
                          "value":  2,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PsstEnabled",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "brave",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

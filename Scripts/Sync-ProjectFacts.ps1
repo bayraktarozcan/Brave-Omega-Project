@@ -172,6 +172,27 @@ function Get-ProjectFacts {
 
     $title = Get-OmegaCanonicalTitle -Root $Root -Version $version
 
+    $declarations = 0
+    foreach ($tier in $tiers) { $declarations += @($definitions[$tier]).Count }
+    $typeCount = @{}
+    foreach ($p in $seen.Values) { $typeCount[[string]$p.type] = 1 + [int]$typeCount[[string]$p.type] }
+    $tokens = @{
+        DECLARATIONS = [string]$declarations
+        DWORD        = [string]$typeCount['DWord']
+        STRING       = [string]$typeCount['String']
+        MULTISTRING  = [string]$typeCount['MultiString']
+        EXPANDSTRING = [string]$typeCount['ExpandString']
+    }
+    foreach ($tier in @('Essential', 'Balanced', 'Advanced', 'Strict')) {
+        $tokens[('{0}_COUNT' -f $tier.ToUpperInvariant())] = [string]@($definitions[$tier]).Count
+        $tokens[('{0}_CUM' -f $tier.ToUpperInvariant())] = [string]$cumulative[$tier]
+    }
+    foreach ($type in @('DWord', 'String', 'MultiString', 'ExpandString')) {
+        $share = [string]::Format([System.Globalization.CultureInfo]::InvariantCulture, '{0:N1}', (100.0 * [int]$typeCount[$type] / $seen.Count))
+        $tokens[('{0}_EN_PCT' -f $type.ToUpperInvariant())] = $share
+        $tokens[('{0}_TR_PCT' -f $type.ToUpperInvariant())] = $share.Replace('.', ',')
+    }
+
     return [pscustomobject]@{
         Version       = $version
         VersionBare   = $version.TrimStart('v')
@@ -188,6 +209,7 @@ function Get-ProjectFacts {
         TestFiles     = $testFiles.Count
         WorkflowCount = $workflowCount
         Title         = $title
+        Tokens        = $tokens
     }
 }
 
@@ -212,6 +234,9 @@ function Expand-OmegaSurfaceTemplate {
     }
     $result = $Template
     foreach ($key in $map.Keys) { $result = $result.Replace($key, [string]$map[$key]) }
+    if ($Facts.Tokens) {
+        foreach ($key in $Facts.Tokens.Keys) { $result = $result.Replace('{' + $key + '}', [string]$Facts.Tokens[$key]) }
+    }
     return $result
 }
 
@@ -330,7 +355,12 @@ function Get-OmegaFactsSurfaces {
         @{ File = 'AGENTS.md'; Kind = 'Set'; Count = 1
            Pattern = '\| Script \| `v[\d.]+` \|'; Template = '| Script | `{VERSION}` |' }
         @{ File = 'AGENTS.md'; Kind = 'Set'; Count = 1
+           Pattern = 'Policy totals: \d+ across 5 tiers; cumulative chain `[\d →]+` \(Brave; Chrome keeps the \d+ chromium-origin policies\)\.'
+           Template = 'Policy totals: {POLICY_TOTAL} across 5 tiers; cumulative chain `{CHAIN_ARROW}` (Brave; Chrome keeps the {CHROME_TOTAL} chromium-origin policies).' }
+        @{ File = 'AGENTS.md'; Kind = 'Set'; Count = 1
            Pattern = 'currently \d+ tests'; Template = 'currently {PESTER_TOTAL} tests' }
+        @{ File = 'AGENTS.md'; Kind = 'Set'; Count = 1
+           Pattern = '# expected: PASS - \d+/\d+'; Template = '# expected: PASS - {POLICY_TOTAL}/{POLICY_TOTAL}' }
         @{ File = 'AGENTS.md'; Kind = 'Set'; Count = 2
            Pattern = 'expected: \d+/\d+ passing'; Template = 'expected: {PESTER_TOTAL}/{PESTER_TOTAL} passing' }
         @{ File = 'README.md'; Kind = 'Set'; Count = 1
@@ -346,6 +376,51 @@ function Get-OmegaFactsSurfaces {
            Pattern = '`BraveOmega\.ps1` v[\d.]+ \(bilingual EN/TR\)'; Template = '`BraveOmega.ps1` {VERSION} (bilingual EN/TR)' }
         @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
            Pattern = '`BraveOmega\.ps1` v[\d.]+ \(iki dilli EN/TR\)'; Template = '`BraveOmega.ps1` {VERSION} (iki dilli EN/TR)' }
+        # Policy catalog counts
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '### Essential — \d+ policies \(\+\d+ = \d+ cumulative\)'; Template = '### Essential — {ESSENTIAL_COUNT} policies (+{ESSENTIAL_COUNT} = {ESSENTIAL_CUM} cumulative)' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '### Balanced — \d+ policies \(\+\d+ = \d+ cumulative\)'; Template = '### Balanced — {BALANCED_COUNT} policies (+{BALANCED_COUNT} = {BALANCED_CUM} cumulative)' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '### Advanced — \d+ policies \(\+\d+ = \d+ cumulative\)'; Template = '### Advanced — {ADVANCED_COUNT} policies (+{ADVANCED_COUNT} = {ADVANCED_CUM} cumulative)' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '### Strict — \d+ policies \(\+\d+ = \d+ cumulative\)'; Template = '### Strict — {STRICT_COUNT} policies (+{STRICT_COUNT} = {STRICT_CUM} cumulative)' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '### Temel — \d+ politika \(\+\d+ = \d+ kümülatif\)'; Template = '### Temel — {ESSENTIAL_COUNT} politika (+{ESSENTIAL_COUNT} = {ESSENTIAL_CUM} kümülatif)' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '### Dengeli — \d+ politika \(\+\d+ = \d+ kümülatif\)'; Template = '### Dengeli — {BALANCED_COUNT} politika (+{BALANCED_COUNT} = {BALANCED_CUM} kümülatif)' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '### İleri — \d+ politika \(\+\d+ = \d+ kümülatif\)'; Template = '### İleri — {ADVANCED_COUNT} politika (+{ADVANCED_COUNT} = {ADVANCED_CUM} kümülatif)' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '### Katı — \d+ politika \(\+\d+ = \d+ kümülatif\)'; Template = '### Katı — {STRICT_COUNT} politika (+{STRICT_COUNT} = {STRICT_CUM} kümülatif)' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '> \*\*Total unique policies:\*\* \d+ \(\d+ declarations; two intentional Strict overrides\)\\'; Template = '> **Total unique policies:** {POLICY_TOTAL} ({DECLARATIONS} declarations; two intentional Strict overrides)\' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '> \*\*Toplam benzersiz politika:\*\* \d+ \(\d+ tanım; iki kasıtlı Katı geçersiz kılma\)\\'; Template = '> **Toplam benzersiz politika:** {POLICY_TOTAL} ({DECLARATIONS} tanım; iki kasıtlı Katı geçersiz kılma)\' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '> \*\*Type distribution:\*\* \d+ DWord · \d+ String · \d+ MultiString · \d+ ExpandString\\'; Template = '> **Type distribution:** {DWORD} DWord · {STRING} String · {MULTISTRING} MultiString · {EXPANDSTRING} ExpandString\' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '> \*\*Tür dağılımı:\*\* \d+ DWord · \d+ String · \d+ MultiString · \d+ ExpandString\\'; Template = '> **Tür dağılımı:** {DWORD} DWord · {STRING} String · {MULTISTRING} MultiString · {EXPANDSTRING} ExpandString\' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '\| DWord \| \d+ \| [\d.]+% \|'; Template = '| DWord | {DWORD} | {DWORD_EN_PCT}% |' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '\| String \| \d+ \| [\d.]+% \|'; Template = '| String | {STRING} | {STRING_EN_PCT}% |' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '\| MultiString \| \d+ \| [\d.]+% \|'; Template = '| MultiString | {MULTISTRING} | {MULTISTRING_EN_PCT}% |' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '\| ExpandString \| \d+ \| [\d.]+% \|'; Template = '| ExpandString | {EXPANDSTRING} | {EXPANDSTRING_EN_PCT}% |' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
+           Pattern = '\| \*\*Total \(unique\)\*\* \| \*\*\d+\*\* \| \*\*100%\*\* \|'; Template = '| **Total (unique)** | **{POLICY_TOTAL}** | **100%** |' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+           Pattern = '\| DWord \| \d+ \| %[\d,]+ \|'; Template = '| DWord | {DWORD} | %{DWORD_TR_PCT} |' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+           Pattern = '\| String \| \d+ \| %[\d,]+ \|'; Template = '| String | {STRING} | %{STRING_TR_PCT} |' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+           Pattern = '\| MultiString \| \d+ \| %[\d,]+ \|'; Template = '| MultiString | {MULTISTRING} | %{MULTISTRING_TR_PCT} |' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+           Pattern = '\| ExpandString \| \d+ \| %[\d,]+ \|'; Template = '| ExpandString | {EXPANDSTRING} | %{EXPANDSTRING_TR_PCT} |' }
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+           Pattern = '\| \*\*Toplam \(benzersiz\)\*\* \| \*\*\d+\*\* \| \*\*%100\*\* \|'; Template = '| **Toplam (benzersiz)** | **{POLICY_TOTAL}** | **%100** |' }
     )
 }
 

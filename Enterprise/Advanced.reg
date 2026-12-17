@@ -112,6 +112,7 @@ Windows Registry Editor Version 5.00
 "PrintPreviewUseSystemDefaultPrinter"=dword:00000000
 "PromptForDownloadLocation"=dword:00000000
 "ProxySettings"="{\"ProxyMode\":\"system\"}"
+"PsstEnabled"=dword:00000000
 "QuicAllowed"=dword:00000000
 "RelaunchNotification"=dword:00000002
 "RelaunchNotificationPeriod"=dword:0036ee80

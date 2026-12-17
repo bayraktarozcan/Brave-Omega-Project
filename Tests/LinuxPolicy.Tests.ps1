@@ -22,12 +22,12 @@ Describe 'Linux managed-JSON renderer' -Tag 'Unit' {
         $r.ExitCode | Should -Not -Be 0 -Because 'an unknown browser has no profile and no policy directory'
     }
 
-    It 'renders 209 keys for brave Strict on linux' {
+    It 'renders 210 keys for brave Strict on linux' {
         $r = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'Strict', '--platform', 'linux')
         $r.ExitCode | Should -Be 0
         ($r.Output | ConvertFrom-Json).PSObject.Properties |
             Measure-Object | Select-Object -ExpandProperty Count |
-            Should -Be 209
+            Should -Be 210
     }
 
     It 'renders exactly the chromium-origin set for chrome' {

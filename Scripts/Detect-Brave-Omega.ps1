@@ -97,7 +97,7 @@ function Get-OmegaBraveOriginNames {
         "DefaultBraveAdblockSetting", "DefaultBraveFingerprintingV2Setting",
         "DefaultBraveHttpsUpgradeSetting", "DefaultBraveReferrersSetting",
         "DefaultBraveRemember1PStorageSetting", "EmailAliasesEnabled",
-        "TorDisabled"
+        "PsstEnabled", "TorDisabled"
     )
 }
 
@@ -166,6 +166,7 @@ function Get-OmegaTierPolicyNames {
             "NetworkPredictionOptions"
             "PaymentMethodQueryEnabled"
             "ProxySettings"
+            "PsstEnabled"
             "SafeBrowsingSurveysEnabled"
             "ScreenCaptureAllowed"
             "SearchSuggestEnabled"

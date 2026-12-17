@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-17T21:48:36Z",
+  "generatedAtUtc": "2026-12-17T22:43:04Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.4.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -14,17 +14,17 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 25,
-    "Essential": 48,
+    "Essential": 49,
     "Balanced": 41,
     "Advanced": 67,
     "Strict": 30
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
-    "Essential": 73,
-    "Balanced": 114,
-    "Advanced": 181,
-    "Strict": 209
+    "Essential": 74,
+    "Balanced": 115,
+    "Advanced": 182,
+    "Strict": 210
   },
   "levels": {
     "BraveOnly": {
@@ -161,8 +161,8 @@
       ]
     },
     "Essential": {
-      "policyCount": 73,
-      "cumulativeCount": 73,
+      "policyCount": 74,
+      "cumulativeCount": 74,
       "policies": [
         {
           "name": "AlternateErrorPagesEnabled",
@@ -459,6 +459,11 @@
           "value": "{\"ProxyMode\":\"system\"}"
         },
         {
+          "name": "PsstEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "SafeBrowsingProtectionLevel",
           "type": "DWord",
           "value": 2
@@ -536,8 +541,8 @@
       ]
     },
     "Balanced": {
-      "policyCount": 114,
-      "cumulativeCount": 114,
+      "policyCount": 115,
+      "cumulativeCount": 115,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -987,6 +992,11 @@
           "value": "{\"ProxyMode\":\"system\"}"
         },
         {
+          "name": "PsstEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "QuicAllowed",
           "type": "DWord",
           "value": 0
@@ -1119,8 +1129,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 181,
-      "cumulativeCount": 181,
+      "policyCount": 182,
+      "cumulativeCount": 182,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1841,6 +1851,11 @@
           "value": "{\"ProxyMode\":\"system\"}"
         },
         {
+          "name": "PsstEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "QuicAllowed",
           "type": "DWord",
           "value": 0
@@ -2078,8 +2093,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 209,
-      "cumulativeCount": 209,
+      "policyCount": 210,
+      "cumulativeCount": 210,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -2894,6 +2909,11 @@
           "name": "ProxySettings",
           "type": "String",
           "value": "{\"ProxyMode\":\"system\"}"
+        },
+        {
+          "name": "PsstEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "QuicAllowed",

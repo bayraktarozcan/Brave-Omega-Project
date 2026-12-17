@@ -1,10 +1,16 @@
 {
-  "version": "v3.4.0.0",
+  "version": "v3.4.0.1",
   "releaseDate": "2026-12-18",
-  "policyTotal": 209,
-  "chain": [25, 73, 114, 181, 209],
+  "policyTotal": 210,
+  "chain": [
+    25,
+    74,
+    115,
+    182,
+    210
+  ],
   "chromeTotal": 182,
-  "admxEntries": 772,
+  "admxEntries": 773,
   "pesterTotal": 474,
   "testFiles": 55,
   "workflowCount": 14

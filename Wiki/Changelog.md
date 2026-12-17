@@ -1,4 +1,4 @@
-﻿> **Language / Dil** &nbsp;
+> **Language / Dil** &nbsp;
 > [EN English](#-english) &nbsp;·&nbsp; [TR Türkçe](#-türkçe)
 
 <a id="-english"></a>
@@ -22,6 +22,20 @@ Complete version history for Brave Omega.
 ---
 
 ## Release History
+
+### v3.4.0.1 - 2026-12-18
+
+**Patch Release — PsstEnabled at Essential**
+
+**Added:**
+
+- `PsstEnabled=0` (Essential): Brave's Privacy Settings Tuning Tool is disabled for every tier from Essential upward. Totals 209 → 210 (212 declarations); chain 25→74→115→182→210.
+
+**Changed:**
+
+- `ADMX/Brave.admx` keeps `PsstEnabled` from the official template (Brave honors it); `Scripts/Update-ADMX.ps1` no longer removes it.
+
+---
 
 ### v3.4.0.0 - 2026-12-18
 
@@ -49,6 +63,20 @@ Complete version history for Brave Omega.
 **Changed:**
 
 - Total policies 148 → 177 (178 declarations, one intentional Strict override); chain 25→72→104→149→177; Chrome chromium-origin total 121 → 150. `Enterprise/*.reg` and `levels.json` regenerated from the data layer; three policies are documented ADMX exceptions because the preserved Brave 154 snapshot predates them.
+
+---
+
+### v3.4.0.1 - 2026-12-18
+
+**Yama Sürümü — PsstEnabled, Temel'de**
+
+**Eklenenler:**
+
+- `PsstEnabled=0` (Temel): Brave'in Gizlilik Ayarları Ayar Aracı, Temel'den itibaren her katmanda kapatıldı. Toplam 209 → 210 (212 tanım); zincir 25→74→115→182→210.
+
+**Değişiklik:**
+
+- `ADMX/Brave.admx`, `PsstEnabled` politikasını resmî şablondan korur (Brave onu uyguluyor); `Scripts/Update-ADMX.ps1` onu artık çıkarmaz.
 
 ---
 
@@ -1016,7 +1044,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.4.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.4.0.1** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.4.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.3.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.2.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.1.0.7** | all | all | 11 26H2 | 📦 Previous |
@@ -2061,7 +2090,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.4.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.4.0.1** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.4.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.3.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.2.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.1.0.7** | tümü | tümü | 11 26H2 | 📦 Önceki |

@@ -37,7 +37,7 @@ Describe "Policy Definitions" -Tag "Unit" {
     It "should have correct policy counts per tier from data layer" {
         $expectedCounts = @{
             "BraveOnly" = 25
-            "Essential" = 48
+            "Essential" = 49
             "Balanced"  = 41
             "Advanced"  = 67
             "Strict"    = 30
@@ -48,7 +48,7 @@ Describe "Policy Definitions" -Tag "Unit" {
         }
     }
 
-    It "should have 209 unique policy definitions (data layer)" {
-        @(Get-OmegaAllPolicyNames -ScriptPath $ScriptMain).Count | Should -BeExactly 209
+    It "should have 210 unique policy definitions (data layer)" {
+        @(Get-OmegaAllPolicyNames -ScriptPath $ScriptMain).Count | Should -BeExactly 210
     }
 }

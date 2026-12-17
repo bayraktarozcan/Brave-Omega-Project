@@ -43,9 +43,10 @@ Describe "ADMX refresh helpers" -Tag "Unit" {
 
     It "removes exactly the documented policies and keeps the rest" {
         $result = Remove-OmegaAdmxPolicies -Xml $script:Fixture
-        @($result.Removed | Sort-Object) | Should -BeExactly @('BraveLocalAIEnabled', 'PsstEnabled', 'SafeBrowsingExtendedReportingEnabled')
+        @($result.Removed | Sort-Object) | Should -BeExactly @('BraveLocalAIEnabled', 'SafeBrowsingExtendedReportingEnabled')
         @($result.Missing).Count | Should -BeExactly 0
         $result.Xml -match 'name="KeepMe"' | Should -Be $true
+        $result.Xml -match 'name="PsstEnabled"' | Should -Be $true -Because "Brave honors it and it is applied at Essential, so the refresh must keep it"
         foreach ($name in $result.Removed) {
             $result.Xml -match ('name="' + $name + '"') | Should -Be $false
         }
@@ -53,9 +54,9 @@ Describe "ADMX refresh helpers" -Tag "Unit" {
 
     It "refuses an ambiguous duplicate instead of guessing" {
         $dup = $script:Fixture.Replace(
-            '<policy class="Both" name="PsstEnabled">',
-            '<policy class="Both" name="PsstEnabled"></policy>
-    <policy class="Both" name="PsstEnabled">'
+            '<policy class="Both" name="SafeBrowsingExtendedReportingEnabled">',
+            '<policy class="Both" name="SafeBrowsingExtendedReportingEnabled"></policy>
+    <policy class="Both" name="SafeBrowsingExtendedReportingEnabled">'
         )
         { Remove-OmegaAdmxPolicies -Xml $dup } | Should -Throw
     }

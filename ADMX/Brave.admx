@@ -1,11 +1,13 @@
 <?xml version="1.0" ?>
 <policyDefinitions revision="1.0" schemaVersion="1.0">
   <!--brave version: 160.1.104.1-->
-  <!--Brave Omega: BraveLocalAIEnabled, PsstEnabled, and
+  <!--Brave Omega: BraveLocalAIEnabled and
   SafeBrowsingExtendedReportingEnabled are removed from this copy of the
-  upstream 160.1.104.1 template. The first two are inactive in Brave; the
-  third was removed from Chromium in M145, so Brave ignores it. Shipping
+  upstream 160.1.104.1 template. The first is inactive in Brave; the
+  second was removed from Chromium in M145, so Brave ignores it. Shipping
   them produced unknown-policy entries in brave://policy/.
+  PsstEnabled is kept: a live test showed Brave honors it, and it is applied
+  at the Essential tier.
   Rationale: Wiki/Rejected-Policies.md. Re-verify before restoring.-->
   <policyNamespaces>
     <target namespace="BraveSoftware.Policies.Brave" prefix="brave"/>
@@ -507,6 +509,16 @@
       </elements>
     </policy>
     <policy class="Both" displayName="$(string.EmailAliasesEnabled)" explainText="$(string.EmailAliasesEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="EmailAliasesEnabled" presentation="$(presentation.EmailAliasesEnabled)" valueName="EmailAliasesEnabled">
+      <parentCategory ref="BraveSoftware"/>
+      <supportedOn ref="SUPPORTED_WIN7"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
+    <policy class="Both" displayName="$(string.PsstEnabled)" explainText="$(string.PsstEnabled_Explain)" key="Software\Policies\BraveSoftware\Brave" name="PsstEnabled" presentation="$(presentation.PsstEnabled)" valueName="PsstEnabled">
       <parentCategory ref="BraveSoftware"/>
       <supportedOn ref="SUPPORTED_WIN7"/>
       <enabledValue>

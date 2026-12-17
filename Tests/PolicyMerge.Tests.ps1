@@ -65,7 +65,7 @@ Describe "Policy Merge" -Tag "Unit" {
                 $MergedPolicies[$p.name] = $tier
             }
         }
-        $MergedPolicies.Count | Should -BeExactly 209
+        $MergedPolicies.Count | Should -BeExactly 210
     }
 
     It "DownloadRestrictions should live in Essential only (smart value, not a blanket block)" {

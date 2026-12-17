@@ -41,6 +41,7 @@ BeforeAll {
         'DefaultBraveFingerprintingV2Setting',
         'DefaultBraveHttpsUpgradeSetting', 'DefaultBraveReferrersSetting',
         'DefaultBraveRemember1PStorageSetting', 'EmailAliasesEnabled',
+        'PsstEnabled',
         'TorDisabled'
     )
 }
@@ -82,7 +83,7 @@ Describe 'Browser profiles' -Tag 'Unit' {
         $chromium = @($all | Where-Object { $_.Origin -ceq 'chromium' })
         $chromium.Count | Should -BeGreaterThan 0
         $prof.origins | Should -BeExactly @('chromium')
-        $chromium.Count | Should -Be ($all.Count - 27) -Because 'the roster above fixes the Brave set, so the generic set is whatever remains'
+        $chromium.Count | Should -Be ($all.Count - 28) -Because 'the roster above fixes the Brave set, so the generic set is whatever remains'
     }
 
     It 'brave profile carries every policy directory variant' {

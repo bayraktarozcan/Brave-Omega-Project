@@ -45,7 +45,7 @@ $script:AdmxRepo = 'brave/brave-browser'
 $script:TemplateAsset = 'policy_templates.zip'
 # Policies removed from the vendored copy on purpose; rationale in
 # Wiki/Rejected-Policies.md. Re-verify upstream behavior before restoring.
-$script:RemovedPolicies = @('BraveLocalAIEnabled', 'PsstEnabled', 'SafeBrowsingExtendedReportingEnabled')
+$script:RemovedPolicies = @('BraveLocalAIEnabled', 'SafeBrowsingExtendedReportingEnabled')
 
 function Get-OmegaAdmxStamp {
     <#
