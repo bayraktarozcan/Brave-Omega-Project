@@ -23,7 +23,11 @@
 
 ---
 
-## One-Line Execution
+## Double-Click Start (Windows)
+
+Open the `Brave-Omega` folder and double-click `BraveOmega.bat` - no code to write. It asks for administrator approval through UAC and forwards arguments (`BraveOmega.bat -Language EN -Level Essential -WhatIf`).
+
+## One-Line Execution (Command Line)
 
 The unified script asks for your language on first launch (`Press 1 for English / Türkçe için 2'ye basın`), or pin it up front:
 
@@ -210,7 +214,11 @@ Each file carries a timestamp (e.g. `HKLM_BravePolicy_20260613_120000.reg`).
 
 ---
 
-## Tek Satırda Çalıştırma
+## Çift Tıkla Başlat (Windows)
+
+`Brave-Omega` klasörünü açıp `BraveOmega.bat` dosyasına çift tıklayın - kod yazmaya gerek yok. UAC üzerinden yönetici onayı ister ve argümanları iletir (`BraveOmega.bat -Language TR -Level Temel -WhatIf`).
+
+## Tek Satırda Çalıştırma (Komut Satırı)
 
 Birleşik betik ilk açılışta dilinizi sorar (`Press 1 for English / Türkçe için 2'ye basın`) veya önden sabitleyin:
 

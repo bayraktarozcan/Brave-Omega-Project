@@ -153,7 +153,9 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 ### 5. Quick Start
 
-**Shortcut (Windows):** open the `Brave-Omega` folder and double-click `BraveOmega.bat` instead of steps 1–3. It requests administrator approval through UAC, runs the script with the same launch-flag execution policy, and forwards every argument (`BraveOmega.bat -Language EN -Level Essential -WhatIf`).
+**Recommended start (Windows):** open the `Brave-Omega` folder and double-click `BraveOmega.bat` — no code to write. It requests administrator approval through UAC, runs the script with the same launch-flag execution policy, and forwards every argument (`BraveOmega.bat -Language EN -Level Essential -WhatIf`).
+
+**Or run it from the command line:**
 
 **Step 1 — Open PowerShell as Administrator**
 Right-click the PowerShell icon → **Run as Administrator**
@@ -901,7 +903,9 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 ### 5. Hızlı Başlangıç
 
-**Kısayol (Windows):** `Brave-Omega` klasörünü açıp 1–3. adımlar yerine `BraveOmega.bat` dosyasına çift tıklayın. UAC üzerinden yönetici onayı ister, betiği aynı oturumluk çalıştırma ilkesiyle çalıştırır ve tüm argümanları iletir (`BraveOmega.bat -Language TR -Level Temel -WhatIf`).
+**Önerilen başlangıç (Windows):** `Brave-Omega` klasörünü açıp `BraveOmega.bat` dosyasına çift tıklayın — kod yazmaya gerek yok. UAC üzerinden yönetici onayı ister, betiği aynı oturumluk çalıştırma ilkesiyle çalıştırır ve tüm argümanları iletir (`BraveOmega.bat -Language TR -Level Temel -WhatIf`).
+
+**Veya komut satırından çalıştırın:**
 
 **Adım 1 — PowerShell'i Yönetici olarak aç**
 PowerShell simgesine sağ tıkla → **Yönetici olarak çalıştır**

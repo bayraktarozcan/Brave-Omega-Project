@@ -87,6 +87,10 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 ### 3. Run the Script
 
+**Recommended (Windows):** double-click `BraveOmega.bat` in the same folder. It asks for administrator approval through UAC, keeps the same launch-flag policy, and forwards arguments (`BraveOmega.bat -Language EN -Level Essential -WhatIf`). No code to write.
+
+**Or from the command line:**
+
 ```powershell
 # Bilingual entry point — first asks: Press 1 for English / Türkçe için 2'ye basın
 PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1"
@@ -97,8 +101,6 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN
 ```
 
 > The `-ExecutionPolicy Bypass` flag applies **only to this single command** — no permanent execution policy change.
-
-> **Shortcut:** double-click `BraveOmega.bat` in the same folder instead of typing the command. It asks for administrator approval through UAC, keeps the same launch-flag policy, and forwards arguments (`BraveOmega.bat -Language EN -Level Essential -WhatIf`).
 
 ### 4. Follow On-Screen Prompts
 
@@ -368,6 +370,10 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 ### 3. Betiği Çalıştır
 
+**Önerilen (Windows):** aynı klasördeki `BraveOmega.bat` dosyasına çift tıklayın. UAC üzerinden yönetici onayı ister, aynı oturumluk ilkeyi korur ve argümanları iletir (`BraveOmega.bat -Language TR -Level Temel -WhatIf`). Kod yazmaya gerek yok.
+
+**Veya komut satırından:**
+
 ```powershell
 # İki dilli giriş noktası — önce dil sorar
 PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1"
@@ -375,10 +381,9 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1"
 # ...veya dili önden sabitleyin (soru sorulmaz):
 PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language TR
 PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN
+```
 
 > `-ExecutionPolicy Bypass` bayrağı **yalnızca bu tek komut için** geçerlidir — kalıcı çalıştırma ilkesi değişikliği yok.
-
-> **Kısayol:** komut yazmak yerine aynı klasördeki `BraveOmega.bat` dosyasına çift tıklayın. UAC üzerinden yönetici onayı ister, aynı oturumluk ilkeyi korur ve argümanları iletir (`BraveOmega.bat -Language TR -Level Temel -WhatIf`).
 
 ### 4. Ekran İstemlerini Takip Et
 
@@ -441,7 +446,7 @@ Yedek dosyası oluşturuldu: `HKLM_BravePolicy_YYYYMMDD_HHMMSS.reg`,
 
 ## Geri Alma / Kaldırma
 
-### Yedek Dosyası ile
+### Yedekten Geri Alma
 
 ```powershell
 reg import "$env:TEMP\BravePolicyBackup\HKLM_BravePolicy_20260613_120000.reg"
