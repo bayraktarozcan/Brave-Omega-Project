@@ -14,14 +14,14 @@ Complete policy reference for Brave Omega v3.5.0.1 — **231 enterprise policies
 | Level | Additional Policies | HKCU | HKLM | Cumulative Total |
 | ------- | ---------- | ------ | ------ | ------------ |
 | **1. Brave Only** | 25 | — | 25 | Base |
-| **2. Essential** ⭐ | 26 | UsageStatsInSample | 51 | Includes Level 1 |
-| **3. Balanced** | 31 | UsageStatsInSample | 82 | Includes Levels 1-2 |
-| **4. Advanced** | 38 | UsageStatsInSample | 120 | Includes Levels 1-3 |
-| **5. Strict** | 28 | UsageStatsInSample | 148 | Includes Levels 1-4 |
+| **2. Essential** ⭐ | 54 | UsageStatsInSample | 79 | Includes Level 1 |
+| **3. Balanced** | 48 | UsageStatsInSample | 127 | Includes Levels 1-2 |
+| **4. Advanced** | 68 | UsageStatsInSample | 195 | Includes Levels 1-3 |
+| **5. Strict** | 36 | UsageStatsInSample | 231 | Includes Levels 1-4 |
 
 ## Policy Reference by Level
 
-> All 148 enterprise policies are listed below (plus 2 legacy HKCU keys marked as such) — no need to consult the script. Policies are organized by registry hive and hardening level.
+> All 231 enterprise policies are listed below (plus 2 legacy HKCU keys marked as such) — no need to consult the script. Policies are organized by registry hive and hardening level.
 
 ### HKCU — User-Level Preferences (All Levels)
 
@@ -35,178 +35,262 @@ Complete policy reference for Brave Omega v3.5.0.1 — **231 enterprise policies
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
-| `BraveRewardsDisabled` | `1` | DWord | Removes Rewards ad system, BAT token earning |
-| `BraveWalletDisabled` | `1` | DWord | Removes integrated crypto wallet, Web3, dDNS |
-| `BraveVPNDisabled` | `1` | DWord | Removes VPN button, blocks VPN background service |
-| `BraveAIChatEnabled` | `0` | DWord | Disables Leo AI Chat engine |
-| `BraveTalkDisabled` | `1` | DWord | Disables Brave Talk video conferencing |
-| `BraveNewsDisabled` | `1` | DWord | Disables Brave News feed on New Tab Page |
-| `BravePlaylistEnabled` | `1` | DWord | Enables Brave Playlist offline media (users cannot disable it) |
-| `BraveSpeedreaderEnabled` | `0` | DWord | Disables Speedreader mode |
-| `BraveWaybackMachineEnabled` | `0` | DWord | Disables Wayback Machine integration |
-| `BraveP3AEnabled` | `0` | DWord | Disables P3A data transmission |
-| `BraveStatsPingEnabled` | `0` | DWord | Stops status/authentication pings to Brave |
-| `BraveWebDiscoveryEnabled` | `0` | DWord | Disables Web Discovery Project contribution |
-| `TorDisabled` | `1` | DWord | Disables Tor integration |
-| `SafeBrowsingProtectionLevel` | `2` | DWord | Enforces standard Safe Browsing protection |
-| `PasswordProtectionWarningTrigger` | `3` | DWord | Enables password reuse warning |
-| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | Allows WhatsApp Web notifications; every other origin remains blocked |
-| `BraveDeAmpEnabled` | `1` | DWord | Disables Brave De-AMP |
-| `BraveDebouncingEnabled` | `1` | DWord | Disables Brave Debouncing |
-| `BraveReduceLanguageEnabled` | `1` | DWord | Disables language header reduction |
-| `BraveTrackingQueryParametersFilteringEnabled` | `1` | DWord | Disables tracking query parameter filtering |
-| `DefaultBraveAdblockSetting` | `2` | DWord | Sets aggressive ad blocking |
-| `DefaultBraveFingerprintingV2Setting` | `2` | DWord | Sets aggressive fingerprinting protection |
-| `BraveShieldsDisabledForUrls` | `@()` | MultiString | No URLs excluded from Shields |
-| `BraveShieldsEnabledForUrls` | `@()` | MultiString | No URLs force-enabled for Shields |
-| `EmailAliasesEnabled` | `0` | DWord | Disables Brave email aliases |
+| `BraveRewardsDisabled` | `1` | DWord | Brave Rewards data collection |
+| `BraveWalletDisabled` | `1` | DWord | Crypto wallet exposes addresses |
+| `BraveVPNDisabled` | `1` | DWord | VPN service metadata leaks |
+| `BraveAIChatEnabled` | `0` | DWord | Leo AI sends prompts to Brave servers |
+| `BraveTalkDisabled` | `1` | DWord | Video conferencing metadata |
+| `BraveNewsDisabled` | `1` | DWord | News feed network requests |
+| `BravePlaylistEnabled` | `1` | DWord | Playlist enabled; user cannot disable |
+| `BraveSpeedreaderEnabled` | `0` | DWord | Reader mode page analysis |
+| `BraveWaybackMachineEnabled` | `0` | DWord | Internet Archive queries |
+| `BraveP3AEnabled` | `0` | DWord | P3A telemetry data |
+| `BraveStatsPingEnabled` | `0` | DWord | Authentication / status ping |
+| `BraveWebDiscoveryEnabled` | `0` | DWord | Search index contribution |
+| `TorDisabled` | `1` | DWord | Tor integration code path |
+| `BraveDeAmpEnabled` | `1` | DWord | AMP circumvention |
+| `BraveDebouncingEnabled` | `1` | DWord | Bounce tracking |
+| `BraveReduceLanguageEnabled` | `1` | DWord | Language fingerprint |
+| `BraveTrackingQueryParametersFilteringEnabled` | `1` | DWord | URL tracking params |
+| `DefaultBraveAdblockSetting` | `2` | DWord | Shields ad block level |
+| `DefaultBraveFingerprintingV2Setting` | `3` | DWord | Shields fingerprinting level |
+| `BraveShieldsDisabledForUrls` | `@()` | MultiString | Shields bypass list |
+| `BraveShieldsEnabledForUrls` | `@()` | MultiString | Shields force list |
+| `EmailAliasesEnabled` | `0` | DWord | Anonymous email aliases |
+| `SafeBrowsingProtectionLevel` | `2` | DWord | Safe Browsing protection level |
+| `PasswordProtectionWarningTrigger` | `3` | DWord | Password leak warning trigger |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | Allows WhatsApp Web notifications while every other origin stays blocked; Strict clears this list |
 
-### Essential Level — Brave Only + Data Leak Prevention (26 Total)
-
-| Registry Key | Value | Type | Effect |
-| -------------- | ------- | ------ | -------- |
-| `MetricsReportingEnabled` | `0` | DWord | Disables Chromium core metrics collection |
-| `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Stops URL data collection to Google |
-| `SearchSuggestEnabled` | `0` | DWord | Stops search suggestions data leakage |
-| `EnableOnlineRevocationChecks` | `1` | DWord | Enables online OCSP/CRL revocation checks |
-| `NetworkPredictionOptions` | `2` | DWord | Stops DNS prefetching and pre-connection |
-| `SpellcheckEnabled` | `1` | DWord | Enables local Hunspell spellcheck (offline-only, no data sent) |
-| `AlternateErrorPagesEnabled` | `0` | DWord | Stops error page network requests |
-| `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Stops time sync to Google |
-| `DomainReliabilityAllowed` | `0` | DWord | Stops diagnostic data reporting |
-| `BackgroundModeEnabled` | `0` | DWord | Prevents Brave running when all windows closed |
-| `SafeBrowsingSurveysEnabled` | `0` | DWord | Disables post-browsing surveys |
-| `WebRtcEventLogCollectionAllowed` | `0` | DWord | Stops WebRTC event log upload |
-| `WebRtcTextLogCollectionAllowed` | `0` | DWord | Stops WebRTC text log upload |
-| `AudioCaptureAllowed` | `0` | DWord | Blocks microphone by default |
-| `VideoCaptureAllowed` | `0` | DWord | Blocks camera by default |
-| `BraveGlobalPrivacyControlEnabled` | `1` | DWord | Enables Global Privacy Control |
-| `DefaultWebUsbGuardSetting` | `2` | DWord | Blocks WebUSB by default |
-| `DefaultWebBluetoothGuardSetting` | `2` | DWord | Blocks WebBluetooth by default |
-| `DefaultWebHidGuardSetting` | `2` | DWord | Blocks WebHID by default |
-| `EncryptedClientHelloEnabled` | `1` | DWord | Enables Encrypted Client Hello |
-| `PaymentMethodQueryEnabled` | `0` | DWord | Blocks payment method queries |
-| `SuppressDifferentOriginSubframeDialogs` | `1` | DWord | Suppresses cross-origin subframe dialogs |
-| `ProxySettings` | `{"mode":"direct"}` | String | Disables proxy (direct connection) |
-| `ExtensionInstallSources` | `@()` | MultiString | **[Phase 9]** Blocks all non-store extension sources |
-| `ScreenCaptureAllowed` | `0` | DWord | Blocks web capture APIs (getDisplayMedia, etc.); Windows native tools still work |
-| `DownloadRestrictions` | `4` | DWord | Blocks only downloads verified as malicious; all other downloads proceed |
-
-### Balanced Level — Essential + Security Baseline (31 Total)
+### Essential Level — Brave Only + Data Leak Prevention (54 Total)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
-| `WebRtcIPHandling` | `"disable_non_proxied_udp"` | String | Proxies all WebRTC traffic |
-| `WebRtcLocalIpsAllowedUrls` | `@()` | MultiString | Prevents local IP disclosure via ICE |
-| `HttpsOnlyMode` | `"force_enabled"` | String | Forces all navigations to HTTPS |
-| `DnsOverHttpsMode` | `"automatic"` | String | Encrypts DNS queries |
-| `BlockThirdPartyCookies` | `1` | DWord | Blocks cross-site tracking cookies |
-| `PasswordManagerEnabled` | `0` | DWord | Disables built-in password saving |
-| `PasswordManagerPasskeysEnabled` | `0` | DWord | Disables passkey saving |
+| `MetricsReportingEnabled` | `0` | DWord | Chromium usage/crash metrics |
+| `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Visited URLs to Google |
+| `SearchSuggestEnabled` | `0` | DWord | Keystroke data leak |
+| `NetworkPredictionOptions` | `2` | DWord | DNS prefetch / pre-connect |
+| `SpellcheckEnabled` | `1` | DWord | Spellcheck (local engine) |
+| `AlternateErrorPagesEnabled` | `0` | DWord | DNS failure network requests |
+| `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Time sync to Google |
+| `DomainReliabilityAllowed` | `0` | DWord | Diagnostic data to Google |
+| `BackgroundModeEnabled` | `0` | DWord | Background process tracking |
+| `SafeBrowsingSurveysEnabled` | `0` | DWord | Post-browsing surveys |
+| `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC event logs to Google |
+| `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC text logs to Google |
+| `AudioCaptureAllowed` | `0` | DWord | Microphone access |
+| `VideoCaptureAllowed` | `0` | DWord | Camera access |
+| `BraveGlobalPrivacyControlEnabled` | `1` | DWord | GPC header |
+| `DefaultWebUsbGuardSetting` | `2` | DWord | USB device access |
+| `DefaultWebBluetoothGuardSetting` | `2` | DWord | Bluetooth device access |
+| `DefaultWebHidGuardSetting` | `2` | DWord | HID device access |
+| `EncryptedClientHelloEnabled` | `1` | DWord | TLS ClientHello encryption |
+| `PaymentMethodQueryEnabled` | `0` | DWord | Payment method fingerprint |
+| `SuppressDifferentOriginSubframeDialogs` | `1` | DWord | Cross-origin dialog abuse |
+| `EnableOnlineRevocationChecks` | `1` | DWord | Certificate revocation checks |
+| `ProxySettings` | `{"ProxyMode":"system"}` | String | Proxy configuration |
+| `ExtensionInstallSources` | `@()` | MultiString | Extension install sources |
+| `ScreenCaptureAllowed` | `0` | DWord | Screen capture API |
+| `DownloadRestrictions` | `4` | DWord | Dangerous download warnings suppressed |
+| `AutofillGenAiSettings` | `2` | DWord | AI autofill sends form structure to a model server |
+| `GeminiActOnWebAllowedForURLs` | `@()` | MultiString | An allowlist can re-enable Gemini acting on sites |
+| `GeminiActOnWebBlockedForURLs` | `@("*")` | MultiString | Gemini integrations act on page content |
+| `GeminiChromeFileUploadSettings` | `1` | DWord | File uploads hand documents to Gemini |
+| `ThirdPartyAiChatSettings` | `1` | DWord | Third-party AI chat receives page context |
+| `TryOnYouSettings` | `2` | DWord | Try-on AI sends images to a model server |
+| `VoiceTypingSettings` | `2` | DWord | AI voice typing sends audio to a model server |
+| `AlternativeBrowserParameters` | `@()` | MultiString | Extra parameters reach an external browser |
+| `AlternativeBrowserPath` | `(empty)` | String | Launching an external browser widens the attack surface |
+| `BrowserSwitcherChromeParameters` | `@()` | MultiString | External-browser parameters reach Brave |
+| `BrowserSwitcherChromePath` | `(empty)` | String | A configured path can redirect the switch |
+| `BrowserSwitcherDelay` | `0` | DWord | Only varies the switch timing |
+| `BrowserSwitcherEnabled` | `0` | DWord | Switching hands URLs to a legacy browser |
+| `BrowserSwitcherExternalGreylistUrl` | `(empty)` | String | A remote list rewrites switch rules |
+| `BrowserSwitcherExternalSitelistUrl` | `(empty)` | String | A remote list redirects traffic to another browser |
+| `BrowserSwitcherKeepLastChromeTab` | `1` | DWord | Keeps Brave alive after a switch |
+| `BrowserSwitcherParsingMode` | `0` | DWord | Parsing mode changes which rules match |
+| `BrowserSwitcherUrlGreylist` | `@()` | MultiString | Greylist rules can leave URLs in the wrong browser |
+| `BrowserSwitcherUrlList` | `@()` | MultiString | Listed sites open outside Brave's protections |
+| `BrowserSwitcherUseIeSitelist` | `0` | DWord | Reads IE's site list from the registry |
+| `WebRtcDiagnosticLogCollectionAllowedForOrigins` | `@()` | MultiString | Diagnostic logs expose network details |
+| `AutomatedPasswordChangeSettings` | `2` | DWord | AI-driven password change can rewrite site credentials |
+| `PsstEnabled` | `0` | DWord | Auto-tunes site privacy settings |
+| `BraveLocalAIEnabled` | `0` | DWord | Local AI surfaces stay available |
+| `BrowserLegacyExtensionPointsBlocked` | `1` | DWord | Legacy extension points stay open |
+| `ComponentUpdatesEnabled` | `1` | DWord | Component security updates can be turned off |
+| `EnableExperimentalPolicies` | `@()` | MultiString | Experimental policies load |
+| `FeedbackSurveysEnabled` | `0` | DWord | In-product surveys collect feedback |
+
+### Balanced Level — Essential + Security Baseline (48 Total)
+
+| Registry Key | Value | Type | Effect |
+| -------------- | ------- | ------ | -------- |
+| `WebRtcIPHandling` | `disable_non_proxied_udp` | String | WebRTC IP exposure |
+| `WebRtcLocalIpsAllowedUrls` | `@()` | MultiString | Local IP via ICE |
+| `HttpsOnlyMode` | `force_enabled` | String | HTTPS enforcement |
+| `DnsOverHttpsMode` | `automatic` | String | Encrypted DNS |
+| `BlockThirdPartyCookies` | `1` | DWord | Cross-site tracking |
+| `PasswordManagerEnabled` | `0` | DWord | Built-in password storage |
+| `PasswordManagerPasskeysEnabled` | `0` | DWord | Passkey storage |
 | `AutofillSettings` | `[{"url_pattern":"*","blocked_types":["all"]}]` | String | Blocks all autofill data types |
-| `ShowFullUrlsInAddressBar` | `1` | DWord | Shows full URLs (anti-phishing) |
-| `QuicAllowed` | `0` | DWord | Disables QUIC, falls back to TCP/TLS |
+| `ShowFullUrlsInAddressBar` | `1` | DWord | Anti-phishing URL display |
+| `QuicAllowed` | `0` | DWord | QUIC protocol |
 | `ChromeVariations` | `1` | DWord | Critical field trials only |
-| `NetworkServiceSandboxEnabled` | `1` | DWord | Sandboxes network service |
-| `AudioSandboxEnabled` | `1` | DWord | Sandboxes audio service |
-| `DefaultGeolocationSetting` | `2` | DWord | Blocks location by default |
-| `DefaultNotificationsSetting` | `2` | DWord | Blocks notifications by default |
-| `DefaultPopupsSetting` | `2` | DWord | Blocks pop-ups by default |
-| `DefaultBraveHttpsUpgradeSetting` | `2` | DWord | Forces HTTPS upgrades |
-| `DefaultBraveReferrersSetting` | `2` | DWord | Blocks referrer headers |
-| `BraveSyncUrl` | `"https://sync-v2.brave.com/v2"` | String | Sets Brave sync server endpoint |
-| `DefaultWindowManagementSetting` | `2` | DWord | Blocks window management API |
-| `SitePerProcess` | `1` | DWord | Forces site-per-process isolation |
-| `IntensiveWakeUpThrottlingEnabled` | `1` | DWord | Enables intensive wake-up throttling |
-| `UserFeedbackAllowed` | `0` | DWord | Disables user feedback |
-| `ExtensionInstallForcelist` | `@("eimadpbcbfnmbkopoojfekhnkhdbieeh","maafgiompdekodanheihhgilkjchcakm")` | MultiString | Force-installs Dark Reader + Microsoft S/MIME (Brave blocks silent CRX force-install from outside the Chrome Web Store — manual acceptance required) |
-| `DownloadDirectory` | `"${env:USERPROFILE}\Downloads\"` | String | Sets default download directory |
-| `PromptForDownloadLocation` | `0` | DWord | Uses default download directory without prompting |
-| `RelaunchNotification` | `2` | DWord | **[Phase 9]** Mandatory relaunch after update |
-| `RelaunchNotificationPeriod` | `3600000` | DWord | **[Phase 9]** 1-hour delay before forced relaunch |
-| `LocalNetworkAccessPermissionsPolicyDefaultEnabled` | `0` | DWord | Disables auto-approval of local network permission requests in sub-frames |
-| `GenAILocalFoundationalModelSettings` | `1` | DWord | Disables local AI model download (moved from Advanced) |
-| `DisableSafeBrowsingProceedAnyway` | `1` | DWord | Prevents bypassing malware/phishing warnings (moved from Strict) |
+| `NetworkServiceSandboxEnabled` | `1` | DWord | Network sandbox |
+| `AudioSandboxEnabled` | `1` | DWord | Audio sandbox |
+| `DefaultGeolocationSetting` | `2` | DWord | Device location access |
+| `DefaultNotificationsSetting` | `2` | DWord | Notification prompts |
+| `DefaultPopupsSetting` | `2` | DWord | Pop-up windows |
+| `DefaultBraveHttpsUpgradeSetting` | `2` | DWord | Brave HTTPS upgrade |
+| `DefaultBraveReferrersSetting` | `2` | DWord | Brave referrer cap |
+| `BraveSyncUrl` | `https://sync-v2.brave.com/v2` | String | Sync server URL |
+| `DefaultWindowManagementSetting` | `2` | DWord | Window management permission |
+| `SitePerProcess` | `1` | DWord | Site isolation |
+| `IntensiveWakeUpThrottlingEnabled` | `1` | DWord | Background timer throttling |
+| `UserFeedbackAllowed` | `0` | DWord | User feedback prompts |
+| `ExtensionInstallForcelist` | `eimadpbcbfnmbkopoojfekhnkhdbieeh;…, maafgiompdekodanheihhgilkjchcakm;https://outlook.office.com/owa/SmimeCrxUpdate.ashx` | MultiString | Force-installed extension |
+| `DownloadDirectory` | `%USERPROFILE%\Downloads\` | ExpandString | Download path |
+| `PromptForDownloadLocation` | `0` | DWord | Download location prompt |
+| `RelaunchNotification` | `2` | DWord | Browser relaunch notification |
+| `RelaunchNotificationPeriod` | `3600000` | DWord | Relaunch timer (1 hour) |
+| `LocalNetworkAccessPermissionsPolicyDefaultEnabled` | `0` | DWord | Local network permission default |
+| `GenAILocalFoundationalModelSettings` | `1` | DWord | On-device AI model |
+| `DisableSafeBrowsingProceedAnyway` | `1` | DWord | Malware warning bypass |
+| `WebRtcPostQuantumKeyAgreement` | `1` | DWord | Without PQ key agreement, WebRTC keys are quantum-exposed |
+| `AccessCodeCastDeviceDuration` | `0` | DWord | A long-lived entry keeps a cast device visible |
+| `AccessCodeCastEnabled` | `0` | DWord | Access-code casting reaches unknown devices |
+| `EnableMediaRouter` | `0` | DWord | Google Cast opens an unmanaged media channel |
+| `MediaRouterCastAllowAllIPs` | `0` | DWord | Cast can reach devices outside private ranges |
+| `ShowCastIconInToolbar` | `0` | DWord | A permanent cast entry point invites use |
+| `ShowCastSessionsStartedByOtherDevices` | `0` | DWord | Other devices' sessions get media controls |
+| `PasswordDismissCompromisedAlertEnabled` | `0` | DWord | A dismissible alert hides a leaked credential |
+| `PrintHeaderFooter` | `0` | DWord | Printed headers leak URLs and page metadata |
+| `PrintingLPACSandboxEnabled` | `1` | DWord | A weak printing sandbox exposes privileged services |
+| `NTPCardsVisible` | `0` | DWord | Behavior-based cards on the new tab page |
+| `NTPCustomBackgroundEnabled` | `0` | DWord | Custom backgrounds override the black theme |
+| `NTPOutlookCardVisible` | `0` | DWord | Outlook calendar card on the new tab page |
+| `NTPSharepointCardVisible` | `0` | DWord | SharePoint/OneDrive card on the new tab page |
+| `PromotionsEnabled` | `0` | DWord | Promotional content and welcome pages |
+| `ShoppingListEnabled` | `0` | DWord | Shopping list and price tracking |
+| `DeletingUndecryptablePasswordsEnabled` | `1` | DWord | Undecryptable passwords stay and break the manager |
 
-### Advanced Level — Balanced + Enhanced Privacy (40 Total)
-
-| Registry Key | Value | Type | Effect |
-| -------------- | ------- | ------ | -------- |
-| `DefaultSensorsSetting` | `2` | DWord | Blocks sensor access by default |
-| `DefaultLocalFontsSetting` | `2` | DWord | Blocks font enumeration |
-| `DefaultSerialGuardSetting` | `2` | DWord | Blocks Serial API |
-| `DefaultIdleDetectionSetting` | `2` | DWord | Blocks idle detection |
-| `BrowserGuestModeEnabled` | `0` | DWord | Prevents guest profiles |
-| `BrowserAddPersonEnabled` | `0` | DWord | Prevents new profiles |
-| `ImportAutofillFormData` | `0` | DWord | Disables autofill import |
-| `ImportHistory` | `0` | DWord | Disables history import |
-| `ImportSavedPasswords` | `0` | DWord | Disables password import |
-| `ImportSearchEngine` | `0` | DWord | Disables search engine import |
-| `ImportHomepage` | `0` | DWord | Disables homepage import |
-| `ExtensionInstallBlocklist` | `@("*")` | MultiString | Blocks all extensions except allowlist |
-| `ExtensionInstallAllowlist` | `@("eimadpbcbfnmbkopoojfekhnkhdbieeh","maafgiompdekodanheihhgilkjchcakm")` | MultiString | Allows Dark Reader + Microsoft S/MIME |
-| `ExtensionAllowedTypes` | `@("extension")` | MultiString | Restricts extension types |
-| `BlockExternalExtensions` | `1` | DWord | Prevents sideloaded extensions |
-| `ExtensionSettings` | `{"*":{"installation_mode":"blocked"},"eimadpbcbfnmbkopoojfekhnkhdbieeh":{"installation_mode":"allowed"},"maafgiompdekodanheihhgilkjchcakm":{"installation_mode":"allowed","override_update_url":true}}` | String | JSON backup layer for extension control |
-| `NativeMessagingAllowlist` | `@("com.microsoft.outlook.smime.chromenativeapp")` | MultiString | Allows the Microsoft native messaging host for OWA S/MIME signing/encryption |
-| `NativeMessagingUserLevelHosts` | `1` | DWord | Keeps user-level native messaging hosts active (required by Microsoft OWA S/MIME guidance) |
-| `BuiltInDnsClientEnabled` | `0` | DWord | Disables built-in DNS client (uses system DNS) |
-| `ShowHomeButton` | `0` | DWord | **[Phase 9]** Hides home button from toolbar |
-| `HideWebStoreIcon` | `1` | DWord | **[Phase 9]** Hides Chrome Web Store icon |
-| `DefaultJavaScriptSetting` | `0` | DWord | **[Phase 9]** Allows JavaScript by default |
-| `GeminiSettings` | `1` | DWord | **[Phase 9]** Disables Gemini AI integration |
-| `AIModeSettings` | `1` | DWord | Blocks Chrome AI Mode entirely |
-| `ChromeSuggestionsSettings` | `1` | DWord | Disables AI-powered suggestions |
-| `CreateThemesSettings` | `2` | DWord | Disables AI theme creation |
-| `DevToolsGenAiSettings` | `2` | DWord | Disables AI in DevTools |
-| `HelpMeWriteSettings` | `2` | DWord | Disables AI writing assistant |
-| `SearchContentSharingSettings` | `1` | DWord | Disables AI content sharing |
-| `SmartTabSharingSettings` | `1` | DWord | Disables AI tab sharing |
-| `TabCompareSettings` | `2` | DWord | Disables AI tab comparison |
-| `GeminiActOnWebSettings` | `1` | DWord | Disables Gemini integration on web pages |
-| `GeminiSparkSettings` | `1` | DWord | Disables Gemini Spark features |
-| `RendererAppContainerEnabled` | `1` | DWord | Enables renderer process sandbox |
-| `LocalNetworkAccessAllowedForUrls` | `@()` | MultiString | Exempt certain URLs from LNA checks |
-| `LocalNetworkAccessBlockedForUrls` | `@()` | MultiString | Block certain URLs from local network access |
-| `LocalNetworkAccessIpAddressSpaceOverrides` | `@()` | MultiString | Empty list uses default IP mappings |
-| `LocalNetworkAccessRestrictionsTemporaryOptOut` | `0` | DWord | Disables temporary opt-out from LNA restrictions |
-
-### Strict Level — Advanced + Maximum Privacy (28 Additional)
+### Advanced Level — Balanced + Enhanced Privacy (68 Total)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
-| `TranslateEnabled` | `0` | DWord | Disables built-in translation |
-| `DeveloperToolsAvailability` | `2` | DWord | Disables developer tools in all contexts |
-| `DefaultClipboardSetting` | `2` | DWord | Blocks clipboard by default |
-| `DefaultFileSystemReadGuardSetting` | `2` | DWord | Blocks file system read |
-| `DefaultFileSystemWriteGuardSetting` | `2` | DWord | Blocks file system write |
-| `DefaultInsecureContentSetting` | `2` | DWord | Blocks mixed content |
-| `DefaultJavaScriptJitSetting` | `2` | DWord | Disables JIT compilation |
-| `DefaultCookiesSetting` | `2` | DWord | Blocks all cookies by default |
-| `ImportBookmarks` | `0` | DWord | Disables bookmark import |
-| `DefaultBraveRemember1PStorageSetting` | `2` | DWord | Forgets first-party storage on tab/nav end |
-| `IncognitoModeAvailability` | `1` | DWord | Forces incognito mode off |
-| `TaskManagerEndProcessEnabled` | `0` | DWord | Disables task manager process ending |
-| `PrintingEnabled` | `0` | DWord | Disables printing entirely |
-| `DisablePrintPreview` | `1` | DWord | Disables print preview system dialog |
-| `SafeBrowsingDeepScanningEnabled` | `1` | DWord | Enables server-side download scanning (moved from Essential) |
-| `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Empty list blocks all origins from screen capture |
-| `SameOriginTabCaptureAllowedByOrigins` | `@()` | MultiString | Empty list blocks all same-origin tab capture |
-| `TabCaptureAllowedByOrigins` | `@()` | MultiString | Empty list blocks all tab capture |
-| `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Empty list blocks all window capture |
-| `LocalNetworkAllowedForUrls` | `@()` | MultiString | Exempt certain URLs from local network blocking |
-| `LocalNetworkBlockedForUrls` | `@()` | MultiString | Block certain URLs from local network access |
-| `BrowsingDataLifetime` | `{"data_types":["browsing_history","download_history","cached_images_and_files"],"time_to_live_in_hours":24}` | String | **[Phase 9]** Auto-clears browsing data every 24h |
-| `AlwaysOpenPdfExternally` | `1` | DWord | **[Phase 9]** Opens PDFs externally (exploit mitigation) |
-| `CertificateTransparencyEnforcementDisabledForUrls` | `@()` | MultiString | **[Phase 9]** Enforces CT for all sites (no exemptions) |
-| `PasswordLeakDetectionEnabled` | `1` | DWord | **[Phase 9]** Checks leaked passwords against breach DB |
-| `SpellCheckServiceEnabled` | `0` | DWord | **[Phase 9]** Disables online Google spellcheck service |
-| `BrowserSignin` | `0` | DWord | **[Phase 9]** Disables Google browser sign-in. Applied only at Strict tier; **excluded by `-AllowSync`** to keep Brave Sync usable |
-| `SyncDisabled` | `1` | DWord | **[Phase 9]** Disables Chrome Sync. Applied only at Strict tier; **excluded by `-AllowSync`** to keep Brave Sync usable |
+| `DefaultSensorsSetting` | `2` | DWord | Device motion/light sensors |
+| `DefaultLocalFontsSetting` | `2` | DWord | Font fingerprinting |
+| `DefaultSerialGuardSetting` | `2` | DWord | Serial API access |
+| `DefaultIdleDetectionSetting` | `2` | DWord | Idle state detection |
+| `BrowserGuestModeEnabled` | `0` | DWord | Guest profile |
+| `BrowserAddPersonEnabled` | `0` | DWord | New profile creation |
+| `ImportAutofillFormData` | `0` | DWord | Cross-browser autofill |
+| `ImportHistory` | `0` | DWord | Cross-browser history |
+| `ImportSavedPasswords` | `0` | DWord | Cross-browser passwords |
+| `ImportSearchEngine` | `0` | DWord | Cross-browser search engine |
+| `ImportHomepage` | `0` | DWord | Cross-browser homepage |
+| `ExtensionInstallBlocklist` | `*` | MultiString | Extension blocklist |
+| `ExtensionInstallAllowlist` | `eimadpbcbfnmbkopoojfekhnkhdbieeh, maafgiompdekodanheihhgilkjchcakm` | MultiString | Extension allowlist |
+| `ExtensionAllowedTypes` | `extension` | MultiString | Allowed extension types |
+| `BlockExternalExtensions` | `1` | DWord | External extension install |
+| `ExtensionSettings` | `{"*":{"installation_mode":"blocked"},…,"maafgiompdekodanheihhgilkjchcakm":{"installation_mode":"allowed","override_update_url":true}}` | String | Extension policy matrix |
+| `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | Native messaging host allowlist |
+| `NativeMessagingUserLevelHosts` | `1` | DWord | User-level native messaging hosts |
+| `BuiltInDnsClientEnabled` | `0` | DWord | Built-in DNS client |
+| `ShowHomeButton` | `0` | DWord | Home button visibility |
+| `HideWebStoreIcon` | `1` | DWord | Web Store icon |
+| `DefaultJavaScriptSetting` | `0` | DWord | JavaScript execution |
+| `GeminiSettings` | `1` | DWord | Gemini AI suggestions |
+| `AIModeSettings` | `1` | DWord | AI Mode in Search |
+| `ChromeSuggestionsSettings` | `1` | DWord | Chrome suggestions |
+| `CreateThemesSettings` | `2` | DWord | Theme creation |
+| `DevToolsGenAiSettings` | `2` | DWord | DevTools AI assistant |
+| `HelpMeWriteSettings` | `2` | DWord | Help Me Write |
+| `SearchContentSharingSettings` | `1` | DWord | Search content sharing |
+| `SmartTabSharingSettings` | `1` | DWord | Smart tab sharing |
+| `TabCompareSettings` | `2` | DWord | Tab comparison |
+| `GeminiActOnWebSettings` | `1` | DWord | Gemini web actions |
+| `GeminiSparkSettings` | `1` | DWord | Gemini page spark |
+| `RendererAppContainerEnabled` | `1` | DWord | Renderer sandbox |
+| `LocalNetworkAccessAllowedForUrls` | `@()` | MultiString | Local network allowlist |
+| `LocalNetworkAccessBlockedForUrls` | `@()` | MultiString | Local network blocklist |
+| `LocalNetworkAccessIpAddressSpaceOverrides` | `@(25 CIDR)` | MultiString | Local network IP overrides |
+| `LocalNetworkAccessRestrictionsTemporaryOptOut` | `0` | DWord | Local network opt-out |
+| `WebRtcIPHandlingUrl` | `[{"url":"*","handling":"disable_non_proxied_udp"}]` | String | Per-URL handling can override the strict global value |
+| `AllHttpAuthSchemesAllowedForOrigins` | `@()` | MultiString | An origin allowed every auth scheme can force credential prompts |
+| `AllowCrossOriginAuthPrompt` | `0` | DWord | Third-party images can phish credentials across origins |
+| `AuthNegotiateDelegateAllowlist` | `(empty)` | String | Delegated Kerberos credentials reach a server |
+| `DisableAuthNegotiateCnameLookup` | `1` | DWord | DNS canonical-name lookup feeds the Kerberos SPN |
+| `EnableAuthNegotiatePort` | `0` | DWord | A non-standard port enters the Kerberos SPN |
+| `LoopbackNetworkAllowedForUrls` | `@()` | MultiString | An allowlist can bypass loopback protections |
+| `LoopbackNetworkBlockedForUrls` | `@()` | MultiString | A blocklist entry can cut off a local UI |
+| `PasswordManagerBlocklist` | `*` | MultiString | The manager can fill passwords on any site |
+| `PasswordSharingEnabled` | `0` | DWord | Passwords leave the device through family sharing |
+| `PrinterTypeDenyList` | `local` | MultiString | Native printers expose more than the PDF destination |
+| `PrintingAllowedBackgroundGraphicsModes` | `disabled` | String | Background graphics print hidden content |
+| `PrintingBackgroundGraphicsDefault` | `disabled` | String | Background graphics default to on |
+| `PrintPreviewUseSystemDefaultPrinter` | `0` | DWord | The OS default printer displaces the PDF destination |
+| `RemoteAccessHostAllowClientPairing` | `0` | DWord | Pairing removes the per-connection PIN |
+| `RemoteAccessHostAllowFileTransfer` | `0` | DWord | Files move over a remote session |
+| `RemoteAccessHostAllowPinAuthentication` | `0` | DWord | PIN authentication accepts remote clients |
+| `RemoteAccessHostAllowRelayedConnection` | `0` | DWord | Relayed connections traverse NAT and firewalls |
+| `RemoteAccessHostAllowRemoteAccessConnections` | `0` | DWord | Unattended remote access can start |
+| `RemoteAccessHostAllowRemoteSupportConnections` | `0` | DWord | Remote support sessions can start |
+| `RemoteAccessHostAllowUiAccessForRemoteAssistance` | `0` | DWord | A remote user reaches elevated windows |
+| `RemoteAccessHostAllowUrlForwarding` | `0` | DWord | Host URLs open in the client browser |
+| `RemoteAccessHostClientDomainList` | `@()` | MultiString | Unrestricted client domains can connect |
+| `RemoteAccessHostClipboardSizeBytes` | `0` | DWord | The clipboard syncs into a remote session |
+| `RemoteAccessHostDomainList` | `@()` | MultiString | Hosts can be shared with any account |
+| `RemoteAccessHostFirewallTraversal` | `0` | DWord | STUN discloses the host across firewalls |
+| `RemoteAccessHostMaximumSessionDurationMinutes` | `30` | DWord | An unbounded session can last indefinitely |
+| `RemoteAccessHostRequireCurtain` | `1` | DWord | Local input stays live during a remote session |
+| `RemoteAccessHostUdpPortRange` | `12400-12409` | String | An open UDP range widens the host surface |
+| `SyncTypesListDisabled` | `@(12 tür)` | MultiString | Every sync type except bookmarks stays off |
 
-> The Strict profile also sets `NotificationsAllowedForUrls` to an empty list,
-> clearing the Brave Only allowlist. Because it overrides an existing policy
-> rather than adding one, the unique total stays at 148.
+### Strict Level — Advanced + Maximum Privacy (36 Additional)
+
+| Registry Key | Value | Type | Effect |
+| -------------- | ------- | ------ | -------- |
+| `TranslateEnabled` | `0` | DWord | Text to Google for translation |
+| `DefaultClipboardSetting` | `2` | DWord | Clipboard read/write |
+| `DefaultFileSystemReadGuardSetting` | `2` | DWord | File system read |
+| `DefaultFileSystemWriteGuardSetting` | `2` | DWord | File system write |
+| `DefaultInsecureContentSetting` | `2` | DWord | Mixed content |
+| `DefaultJavaScriptJitSetting` | `2` | DWord | JIT compilation |
+| `DefaultCookiesSetting` | `2` | DWord | All cookies |
+| `ImportBookmarks` | `0` | DWord | Cross-browser bookmarks |
+| `DefaultBraveRemember1PStorageSetting` | `2` | DWord | First-party storage |
+| `IncognitoModeAvailability` | `1` | DWord | Incognito mode |
+| `TaskManagerEndProcessEnabled` | `0` | DWord | Task Manager |
+| `PrintingEnabled` | `0` | DWord | Print function |
+| `DisablePrintPreview` | `1` | DWord | Print preview |
+| `SafeBrowsingDeepScanningEnabled` | `1` | DWord | Server-side download scan |
+| `DeveloperToolsAvailability` | `2` | DWord | Developer Tools |
+| `BrowsingDataLifetime` | `{"data_types"=@(…);"time_to_live…"=24}` | String | Auto-clear browsing data |
+| `AlwaysOpenPdfExternally` | `1` | DWord | Built-in PDF viewer |
+| `CertificateTransparencyEnforcementDisabledForUrls` | `@()` | MultiString | Certificate Transparency |
+| `PasswordLeakDetectionEnabled` | `1` | DWord | Password leak detection |
+| `SpellCheckServiceEnabled` | `0` | DWord | Spell check network service |
+| `BrowserSignin` | `0` | DWord | Chrome sign-in prompt |
+| `SyncDisabled` | `1` | DWord | Brave Sync |
+| `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Screen capture allowlist |
+| `SameOriginTabCaptureAllowedByOrigins` | `@()` | MultiString | Same-origin tab capture |
+| `TabCaptureAllowedByOrigins` | `@()` | MultiString | Tab capture allowlist |
+| `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Window capture allowlist |
+| `LocalNetworkAllowedForUrls` | `@()` | MultiString | Local network capture allowlist |
+| `LocalNetworkBlockedForUrls` | `@()` | MultiString | Local network capture blocklist |
+| `CACertificateManagementAllowed` | `0` | DWord | Users can edit or remove trusted CAs |
+| `CACertificates` | `@()` | MultiString | An extra trusted CA extends the trust store |
+| `CACertificatesWithConstraints` | `(empty)` | String | Constrained CAs can still be added |
+| `CADistrustedCertificates` | `@()` | MultiString | A distrusted certificate is still trusted |
+| `CAHintCertificates` | `@()` | MultiString | Hint certificates aid path building |
+| `CAPlatformIntegrationEnabled` | `1` | DWord | Platform certificates stop being trusted |
+| `DisableScreenshots` | `1` | DWord | In-browser screenshots stay available |
+| `VideoCaptureAllowedUrls` | `@()` | MultiString | Listed URLs bypass the camera prompt |
+
+> The Strict profile also overrides two inherited policies: it sets
+> `NotificationsAllowedForUrls` to an empty list and extends
+> `PrinterTypeDenyList`. Because both override existing policies rather than
+> adding new ones, the unique total stays at 231.
 
 ---
 
@@ -228,7 +312,7 @@ After running Brave Omega, verify all policies at:
 brave://policy
 ```
 
-All 148 policies should show as **Active** (green checkmark).
+All 231 policies should show as **Active** (green checkmark).
 
 ---
 
@@ -274,14 +358,14 @@ Brave Omega v3.5.0.1 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | Seviye | Ek Politikalar | HKCU | HKLM | Kümülatif Toplam |
 | -------- | ---------- | ------ | ------ | ----------- |
 | **1. Brave Yalnız** | 25 Brave'e özgü | — | 25 | Temel |
-| **2. Temel** ⭐ | 26 | UsageStatsInSample | 51 | 1. Seviyeyi kapsar |
-| **3. Dengeli** | 31 | UsageStatsInSample | 82 | 1-2. Seviyeleri kapsar |
-| **4. Gelişmiş** | 38 | UsageStatsInSample | 120 | 1-3. Seviyeleri kapsar |
-| **5. Katı** | 28 | UsageStatsInSample | 148 | 1-4. Seviyeleri kapsar |
+| **2. Temel** ⭐ | 54 | UsageStatsInSample | 79 | 1. Seviyeyi kapsar |
+| **3. Dengeli** | 48 | UsageStatsInSample | 127 | 1-2. Seviyeleri kapsar |
+| **4. Gelişmiş** | 68 | UsageStatsInSample | 195 | 1-3. Seviyeleri kapsar |
+| **5. Katı** | 36 | UsageStatsInSample | 231 | 1-4. Seviyeleri kapsar |
 
 ## Seviyelere göre Politika Başvurusu
 
-> 148 kurumsal politikanın tamamı (artık eski olarak işaretlenmiş 2 HKCU anahtarı) aşağıda listelenmiştir — betik kaynağına bakmanıza gerek yok. Politikalar kayıt defteri kovanı ve sıkılaştırma seviyesine göre düzenlenmiştir.
+> 231 kurumsal politikanın tamamı (artık eski olarak işaretlenmiş 2 HKCU anahtarı) aşağıda listelenmiştir — betik kaynağına bakmanıza gerek yok. Politikalar kayıt defteri kovanı ve sıkılaştırma seviyesine göre düzenlenmiştir.
 
 ### HKCU — Kullanıcı Düzeyi Tercihleri (Tüm Seviyeler)
 
@@ -295,178 +379,262 @@ Brave Omega v3.5.0.1 için tam politika başvurusu — 5 kademeli ilerleyici kı
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
-| `BraveRewardsDisabled` | `1` | DWord | Rewards reklam sistemini, BAT jeton kazancını kaldırır |
-| `BraveWalletDisabled` | `1` | DWord | Tümleşik kripto cüzdan, Web3, dDNS'yi kaldırır |
-| `BraveVPNDisabled` | `1` | DWord | VPN düğmesini kaldırır, VPN arka plan hizmetini engeller |
-| `BraveAIChatEnabled` | `0` | DWord | Leo AI Chat motorunu devre dışı bırakır |
-| `BraveTalkDisabled` | `1` | DWord | Brave Talk video konferansını devre dışı bırakır |
-| `BraveNewsDisabled` | `1` | DWord | Yeni Sekme Sayfasında Brave News beslemesini devre dışı bırakır |
-| `BravePlaylistEnabled` | `1` | DWord | Brave Playlist çevrimdışı ortamını etkinleştirir (kullanıcılar devre dışı bırakamaz) |
-| `BraveSpeedreaderEnabled` | `0` | DWord | Speedreader modunu devre dışı bırakır |
-| `BraveWaybackMachineEnabled` | `0` | DWord | Wayback Machine entegrasyonunu devre dışı bırakır |
-| `BraveP3AEnabled` | `0` | DWord | P3A veri iletimini devre dışı bırakır |
-| `BraveStatsPingEnabled` | `0` | DWord | Brave sunucularına durum/kimlik doğrulama pinglerini durdurur |
-| `BraveWebDiscoveryEnabled` | `0` | DWord | Web Discovery Project katkısını devre dışı bırakır |
-| `TorDisabled` | `1` | DWord | Tor entegrasyonunu devre dışı bırakır |
-| `SafeBrowsingProtectionLevel` | `2` | DWord | Standart Güvenli Gezinti korumasını zorunlu kılar |
-| `PasswordProtectionWarningTrigger` | `3` | DWord | Parola tekrar kullanım uyarısını etkinleştirir |
-| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | WhatsApp Web bildirimlerine izin verir; diğer tüm kaynaklar engelli kalır |
-| `BraveDeAmpEnabled` | `1` | DWord | Brave De-AMP'yi devre dışı bırakır |
-| `BraveDebouncingEnabled` | `1` | DWord | Brave Debouncing'i devre dışı bırakır |
-| `BraveReduceLanguageEnabled` | `1` | DWord | Dil başlığı azaltmayı devre dışı bırakır |
-| `BraveTrackingQueryParametersFilteringEnabled` | `1` | DWord | İzleme sorgu parametresi filtrelemeyi devre dışı bırakır |
-| `DefaultBraveAdblockSetting` | `2` | DWord | Agresif reklam engellemeyi ayarlar |
-| `DefaultBraveFingerprintingV2Setting` | `2` | DWord | Agresif parmak izi korumasını ayarlar |
-| `BraveShieldsDisabledForUrls` | `@()` | MultiString | Kalkanlardan hariç tutulan URL yok |
-| `BraveShieldsEnabledForUrls` | `@()` | MultiString | Kalkanları zorla etkinleştirilen URL yok |
-| `EmailAliasesEnabled` | `0` | DWord | Brave e-posta takma adlarını devre dışı bırakır |
+| `BraveRewardsDisabled` | `1` | DWord | Brave Rewards veri toplama |
+| `BraveWalletDisabled` | `1` | DWord | Kripto cüzdan adres ifşası |
+| `BraveVPNDisabled` | `1` | DWord | VPN hizmeti meta veri sızıntısı |
+| `BraveAIChatEnabled` | `0` | DWord | Leo AI, Brave sunucularına prompt gönderir |
+| `BraveTalkDisabled` | `1` | DWord | Video konferans meta verileri |
+| `BraveNewsDisabled` | `1` | DWord | Haber akışı ağ istekleri |
+| `BravePlaylistEnabled` | `1` | DWord | Playlist etkin; kullanıcı devre dışı bırakamaz |
+| `BraveSpeedreaderEnabled` | `0` | DWord | Okuma modu sayfa analizi |
+| `BraveWaybackMachineEnabled` | `0` | DWord | İnternet Arşivi sorguları |
+| `BraveP3AEnabled` | `0` | DWord | P3A telemetri verileri |
+| `BraveStatsPingEnabled` | `0` | DWord | Kimlik doğrulama / durum pingi |
+| `BraveWebDiscoveryEnabled` | `0` | DWord | Arama dizini katkısı |
+| `TorDisabled` | `1` | DWord | Tor entegrasyon kod yolu |
+| `BraveDeAmpEnabled` | `1` | DWord | AMP atlatma |
+| `BraveDebouncingEnabled` | `1` | DWord | Sıçrama izleme |
+| `BraveReduceLanguageEnabled` | `1` | DWord | Dil parmak izi |
+| `BraveTrackingQueryParametersFilteringEnabled` | `1` | DWord | URL izleme parametreleri |
+| `DefaultBraveAdblockSetting` | `2` | DWord | Kalkan reklam engelleme düzeyi |
+| `DefaultBraveFingerprintingV2Setting` | `3` | DWord | Kalkan parmak izi düzeyi |
+| `BraveShieldsDisabledForUrls` | `@()` | MultiString | Kalkan atlama listesi |
+| `BraveShieldsEnabledForUrls` | `@()` | MultiString | Kalkan zorlama listesi |
+| `EmailAliasesEnabled` | `0` | DWord | Anonim e-posta takma adları |
+| `SafeBrowsingProtectionLevel` | `2` | DWord | Safe Browsing koruma düzeyi |
+| `PasswordProtectionWarningTrigger` | `3` | DWord | Parola sızıntısı uyarı tetikleyici |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | WhatsApp Web bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
 
-### Temel Seviye — Brave Yalnız + Veri Sızıntısı Önleme (26 Toplam)
-
-| Kayıt Defteri Anahtarı | Değer | Tür | Etki |
-| ------------------------ | ------- | ----- | ------ |
-| `MetricsReportingEnabled` | `0` | DWord | Chromium temel ölçüm toplamayı devre dışı bırakır |
-| `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Google'a URL verisi toplamayı durdurur |
-| `SearchSuggestEnabled` | `0` | DWord | Arama önerileri veri sızıntısını durdurur |
-| `EnableOnlineRevocationChecks` | `1` | DWord | Çevrimiçi OCSP/CRL iptal kontrollerini etkinleştirir |
-| `NetworkPredictionOptions` | `2` | DWord | DNS ön getirmeyi ve ön bağlantıyı durdurur |
-| `SpellcheckEnabled` | `1` | DWord | Yerel Hunspell yazım denetimini etkinleştirir (çevrimdışı, veri gönderilmez) |
-| `AlternateErrorPagesEnabled` | `0` | DWord | Hata sayfası ağ isteklerini durdurur |
-| `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Google'a saat senkronizasyonunu durdurur |
-| `DomainReliabilityAllowed` | `0` | DWord | Tanılama verisi raporlamasını durdurur |
-| `BackgroundModeEnabled` | `0` | DWord | Tüm pencereler kapandığında Brave'in çalışmasını engeller |
-| `SafeBrowsingSurveysEnabled` | `0` | DWord | Gezinti sonrası anketleri devre dışı bırakır |
-| `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC olay günlüğü yüklemeyi durdurur |
-| `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC metin günlüğü yüklemeyi durdurur |
-| `AudioCaptureAllowed` | `0` | DWord | Varsayılan olarak mikrofona izin vermez |
-| `VideoCaptureAllowed` | `0` | DWord | Varsayılan olarak kameraya izin vermez |
-| `BraveGlobalPrivacyControlEnabled` | `1` | DWord | Global Privacy Control'u etkinleştirir |
-| `DefaultWebUsbGuardSetting` | `2` | DWord | Varsayılan olarak WebUSB'yi engeller |
-| `DefaultWebBluetoothGuardSetting` | `2` | DWord | Varsayılan olarak WebBluetooth'u engeller |
-| `DefaultWebHidGuardSetting` | `2` | DWord | Varsayılan olarak WebHID'i engeller |
-| `EncryptedClientHelloEnabled` | `1` | DWord | Encrypted Client Hello'yu etkinleştirir |
-| `PaymentMethodQueryEnabled` | `0` | DWord | Ödeme yöntemi sorgularını engeller |
-| `SuppressDifferentOriginSubframeDialogs` | `1` | DWord | Farklı kaynaklı alt çerçeve iletişim kutularını bastırır |
-| `ProxySettings` | `{"mode":"direct"}` | String | Proxy'yi devre dışı bırakır (doğrudan bağlantı) |
-| `ExtensionInstallSources` | `@()` | MultiString | **[Faz 9]** Mağaza dışı tüm uzantı kaynaklarını engeller |
-| `ScreenCaptureAllowed` | `0` | DWord | Web yakalama API'lerini engeller (getDisplayMedia vb.); Windows yerel araçları hâlâ çalışır |
-| `DownloadRestrictions` | `4` | DWord | Yalnızca kötü amaçlı olduğu doğrulanan indirmeleri engeller; diğer tüm indirmeler ilerler |
-
-### Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (31 Toplam)
+### Temel Seviye — Brave Yalnız + Veri Sızıntısı Önleme (54 Toplam)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
-| `WebRtcIPHandling` | `"disable_non_proxied_udp"` | String | Tüm WebRTC trafiğini proxy üzerinden yönlendirir |
-| `WebRtcLocalIpsAllowedUrls` | `@()` | MultiString | ICE yoluyla yerel IP ifşasını engeller |
-| `HttpsOnlyMode` | `"force_enabled"` | String | Tüm gezintileri HTTPS'ye zorlar |
-| `DnsOverHttpsMode` | `"automatic"` | String | DNS sorgularını şifreler |
-| `BlockThirdPartyCookies` | `1` | DWord | Siteler arası izleme çerezlerini engeller |
-| `PasswordManagerEnabled` | `0` | DWord | Yerleşik parola kaydetmeyi devre dışı bırakır |
-| `PasswordManagerPasskeysEnabled` | `0` | DWord | Passkey kaydetmeyi devre dışı bırakır |
+| `MetricsReportingEnabled` | `0` | DWord | Chromium kullanım/çökme metrikleri |
+| `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Ziyaret edilen URL'ler Google'a |
+| `SearchSuggestEnabled` | `0` | DWord | Tuş vuruşu veri sızıntısı |
+| `NetworkPredictionOptions` | `2` | DWord | DNS ön getirme / ön bağlantı |
+| `SpellcheckEnabled` | `1` | DWord | Yazım denetimi (yerel motor) |
+| `AlternateErrorPagesEnabled` | `0` | DWord | DNS hatasında ağ istekleri |
+| `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Google'a zaman senkronizasyonu |
+| `DomainReliabilityAllowed` | `0` | DWord | Google'a tanı verisi |
+| `BackgroundModeEnabled` | `0` | DWord | Arka plan işlem izleme |
+| `SafeBrowsingSurveysEnabled` | `0` | DWord | Gezinti sonrası anketler |
+| `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC olay günlükleri Google'a |
+| `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC metin günlükleri Google'a |
+| `AudioCaptureAllowed` | `0` | DWord | Mikrofon erişimi |
+| `VideoCaptureAllowed` | `0` | DWord | Kamera erişimi |
+| `BraveGlobalPrivacyControlEnabled` | `1` | DWord | GPC başlığı |
+| `DefaultWebUsbGuardSetting` | `2` | DWord | USB cihaz erişimi |
+| `DefaultWebBluetoothGuardSetting` | `2` | DWord | Bluetooth cihaz erişimi |
+| `DefaultWebHidGuardSetting` | `2` | DWord | HID cihaz erişimi |
+| `EncryptedClientHelloEnabled` | `1` | DWord | TLS ClientHello şifreleme |
+| `PaymentMethodQueryEnabled` | `0` | DWord | Ödeme yöntemi parmak izi |
+| `SuppressDifferentOriginSubframeDialogs` | `1` | DWord | Farklı köken alt çerçeve diyalogları |
+| `EnableOnlineRevocationChecks` | `1` | DWord | Sertifika iptal kontrolleri |
+| `ProxySettings` | `{"ProxyMode":"system"}` | String | Vekil sunucu yapılandırması |
+| `ExtensionInstallSources` | `@()` | MultiString | Eklenti yükleme kaynakları |
+| `ScreenCaptureAllowed` | `0` | DWord | Ekran yakalama API'si |
+| `DownloadRestrictions` | `4` | DWord | Tehlikeli indirme uyarıları bastırılır |
+| `AutofillGenAiSettings` | `2` | DWord | Otomatik doldurmadaki yapay zeka, form yapısını model sunucusuna gönderir |
+| `GeminiActOnWebAllowedForURLs` | `@()` | MultiString | İzin listesi, Gemini'nin sitelerde eyleme geçmesini yeniden açabilir |
+| `GeminiActOnWebBlockedForURLs` | `@("*")` | MultiString | Gemini entegrasyonları sayfa içeriği üzerinde eylem yapar |
+| `GeminiChromeFileUploadSettings` | `1` | DWord | Dosya yükleme, belgeleri Gemini'ye verir |
+| `ThirdPartyAiChatSettings` | `1` | DWord | Üçüncü taraf yapay zeka sohbeti sayfa bağlamını alır |
+| `TryOnYouSettings` | `2` | DWord | Deneme yapay zekası görselleri model sunucusuna gönderir |
+| `VoiceTypingSettings` | `2` | DWord | Yapay zeka sesle yazma, sesi model sunucusuna gönderir |
+| `AlternativeBrowserParameters` | `@()` | MultiString | Ek parametreler harici tarayıcıya ulaşır |
+| `AlternativeBrowserPath` | `(empty)` | String | Harici tarayıcı başlatmak saldırı yüzeyini genişletir |
+| `BrowserSwitcherChromeParameters` | `@()` | MultiString | Harici tarayıcı parametreleri Brave'e ulaşır |
+| `BrowserSwitcherChromePath` | `(empty)` | String | Yapılandırılmış bir yol geçişi saptırabilir |
+| `BrowserSwitcherDelay` | `0` | DWord | Yalnızca geçiş zamanlamasını değiştirir |
+| `BrowserSwitcherEnabled` | `0` | DWord | Geçiş, URL'leri eski tarayıcıya devreder |
+| `BrowserSwitcherExternalGreylistUrl` | `(empty)` | String | Uzak liste geçiş kurallarını yeniden yazar |
+| `BrowserSwitcherExternalSitelistUrl` | `(empty)` | String | Uzak liste trafiği başka bir tarayıcıya yönlendirir |
+| `BrowserSwitcherKeepLastChromeTab` | `1` | DWord | Geçişten sonra Brave'i açık tutar |
+| `BrowserSwitcherParsingMode` | `0` | DWord | Ayrıştırma modu hangi kuralların eşleştiğini değiştirir |
+| `BrowserSwitcherUrlGreylist` | `@()` | MultiString | Gri liste kuralları URL'leri yanlış tarayıcıda bırakabilir |
+| `BrowserSwitcherUrlList` | `@()` | MultiString | Listedeki siteler Brave korumalarının dışında açılır |
+| `BrowserSwitcherUseIeSitelist` | `0` | DWord | IE'nin site listesini kayıt defterinden okur |
+| `WebRtcDiagnosticLogCollectionAllowedForOrigins` | `@()` | MultiString | Tanılama günlükleri ağ ayrıntılarını ifşa eder |
+| `AutomatedPasswordChangeSettings` | `2` | DWord | Yapay zekâ destekli şifre değiştirme, sitedeki kimlik bilgilerini yeniden yazabilir |
+| `PsstEnabled` | `0` | DWord | Site gizlilik ayarlarını otomatik ayarlar |
+| `BraveLocalAIEnabled` | `0` | DWord | Yerel yapay zekâ yüzeyleri açık kalır |
+| `BrowserLegacyExtensionPointsBlocked` | `1` | DWord | Eski uzantı noktaları açık kalır |
+| `ComponentUpdatesEnabled` | `1` | DWord | Bileşen güvenlik güncellemeleri kapatılabilir |
+| `EnableExperimentalPolicies` | `@()` | MultiString | Deneysel politikalar yüklenir |
+| `FeedbackSurveysEnabled` | `0` | DWord | Ürün içi anketler geri bildirim toplar |
+
+### Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (48 Toplam)
+
+| Kayıt Defteri Anahtarı | Değer | Tür | Etki |
+| ------------------------ | ------- | ----- | ------ |
+| `WebRtcIPHandling` | `disable_non_proxied_udp` | String | WebRTC IP ifşası |
+| `WebRtcLocalIpsAllowedUrls` | `@()` | MultiString | ICE yoluyla yerel IP |
+| `HttpsOnlyMode` | `force_enabled` | String | HTTPS zorlaması |
+| `DnsOverHttpsMode` | `automatic` | String | Şifreli DNS |
+| `BlockThirdPartyCookies` | `1` | DWord | Siteler arası izleme |
+| `PasswordManagerEnabled` | `0` | DWord | Yerleşik parola depolama |
+| `PasswordManagerPasskeysEnabled` | `0` | DWord | Passkey depolama |
 | `AutofillSettings` | `[{"url_pattern":"*","blocked_types":["all"]}]` | String | Tüm otomatik doldurma veri türlerini engeller |
-| `ShowFullUrlsInAddressBar` | `1` | DWord | Tam URL'leri gösterir (oltalamaya karşı) |
-| `QuicAllowed` | `0` | DWord | QUIC'i devre dışı bırakır, TCP/TLS'ye döner |
+| `ShowFullUrlsInAddressBar` | `1` | DWord | Oltalama önleme URL gösterimi |
+| `QuicAllowed` | `0` | DWord | QUIC protokolü |
 | `ChromeVariations` | `1` | DWord | Yalnızca kritik alan denemeleri |
-| `NetworkServiceSandboxEnabled` | `1` | DWord | Ağ hizmetini kum havuzuna alır |
-| `AudioSandboxEnabled` | `1` | DWord | Ses hizmetini kum havuzuna alır |
-| `DefaultGeolocationSetting` | `2` | DWord | Varsayılan olarak konumu engeller |
-| `DefaultNotificationsSetting` | `2` | DWord | Varsayılan olarak bildirimleri engeller |
-| `DefaultPopupsSetting` | `2` | DWord | Varsayılan olarak açılır pencereleri engeller |
-| `DefaultBraveHttpsUpgradeSetting` | `2` | DWord | HTTPS yükseltmelerini zorlar |
-| `DefaultBraveReferrersSetting` | `2` | DWord | Referans başlıklarını engeller |
-| `BraveSyncUrl` | `"https://sync-v2.brave.com/v2"` | String | Brave Sync sunucu uç noktasını belirler |
-| `DefaultWindowManagementSetting` | `2` | DWord | Pencere yönetimini engeller |
-| `SitePerProcess` | `1` | DWord | Site başına süreç izolasyonunu zorlar |
-| `IntensiveWakeUpThrottlingEnabled` | `1` | DWord | Yoğun uyanma kısıtlamasını etkinleştirir |
-| `UserFeedbackAllowed` | `0` | DWord | Kullanıcı geri bildirimini devre dışı bırakır |
-| `ExtensionInstallForcelist` | `@("eimadpbcbfnmbkopoojfekhnkhdbieeh","maafgiompdekodanheihhgilkjchcakm")` | MultiString | Dark Reader ve Microsoft S/MIME'i listeler (Brave, Chrome Web Mağazası dışındaki CRX zorla-yüklemesini sessizce engeller — manuel onay gerekir) |
-| `DownloadDirectory` | `"${env:USERPROFILE}\Downloads\"` | String | Varsayılan indirme dizinini ayarlar |
-| `PromptForDownloadLocation` | `0` | DWord | Sormadan varsayılan indirme dizinini kullanır |
-| `RelaunchNotification` | `2` | DWord | **[Faz 9]** Güncelleme sonrası zorunlu yeniden başlatma |
-| `RelaunchNotificationPeriod` | `3600000` | DWord | **[Faz 9]** Zorunlu yeniden başlatma öncesi 1 saat gecikme |
-| `LocalNetworkAccessPermissionsPolicyDefaultEnabled` | `0` | DWord | Alt çerçevelerde yerel ağ izin isteklerinin otomatik onayını devre dışı bırakır |
-| `GenAILocalFoundationalModelSettings` | `1` | DWord | Yerel yapay zeka modeli indirmeyi devre dışı bırakır (Gelişmiş'ten taşındı) |
-| `DisableSafeBrowsingProceedAnyway` | `1` | DWord | Kötü amaçlı yazılım/oltalama uyarılarını atlamayı engeller (Katı'dan taşındı) |
+| `NetworkServiceSandboxEnabled` | `1` | DWord | Ağ kum havuzu |
+| `AudioSandboxEnabled` | `1` | DWord | Ses kum havuzu |
+| `DefaultGeolocationSetting` | `2` | DWord | Cihaz konumu erişimi |
+| `DefaultNotificationsSetting` | `2` | DWord | Bildirim istemleri |
+| `DefaultPopupsSetting` | `2` | DWord | Açılır pencereler |
+| `DefaultBraveHttpsUpgradeSetting` | `2` | DWord | Brave HTTPS yükseltme |
+| `DefaultBraveReferrersSetting` | `2` | DWord | Brave yönlendiren sınırı |
+| `BraveSyncUrl` | `https://sync-v2.brave.com/v2` | String | Senkronizasyon sunucu URL'si |
+| `DefaultWindowManagementSetting` | `2` | DWord | Pencere yönetimi izni |
+| `SitePerProcess` | `1` | DWord | Site izolasyonu |
+| `IntensiveWakeUpThrottlingEnabled` | `1` | DWord | Arka plan zamanlayıcı kısıtlaması |
+| `UserFeedbackAllowed` | `0` | DWord | Kullanıcı geri bildirim istemleri |
+| `ExtensionInstallForcelist` | `eimadpbcbfnmbkopoojfekhnkhdbieeh;…, maafgiompdekodanheihhgilkjchcakm;https://outlook.office.com/owa/SmimeCrxUpdate.ashx` | MultiString | Zorunlu eklenti |
+| `DownloadDirectory` | `%USERPROFILE%\Downloads\` | ExpandString | İndirme yolu |
+| `PromptForDownloadLocation` | `0` | DWord | İndirme konumu istemi |
+| `RelaunchNotification` | `2` | DWord | Tarayıcı yeniden başlatma bildirimi |
+| `RelaunchNotificationPeriod` | `3600000` | DWord | Yeniden başlatma zamanlayıcı (1 saat) |
+| `LocalNetworkAccessPermissionsPolicyDefaultEnabled` | `0` | DWord | Yerel ağ izin varsayılanı |
+| `GenAILocalFoundationalModelSettings` | `1` | DWord | Cihaz içi yapay zeka modeli |
+| `DisableSafeBrowsingProceedAnyway` | `1` | DWord | Kötü amaçlı yazılım uyarı atlama |
+| `WebRtcPostQuantumKeyAgreement` | `1` | DWord | PQ anahtar anlaşması olmadan WebRTC anahtarları kuantuma açık |
+| `AccessCodeCastDeviceDuration` | `0` | DWord | Uzun ömürlü kayıt yayın cihazını görünür tutar |
+| `AccessCodeCastEnabled` | `0` | DWord | Erişim kodlu yayın bilinmeyen cihazlara ulaşır |
+| `EnableMediaRouter` | `0` | DWord | Google Cast yönetilmeyen bir medya kanalı açar |
+| `MediaRouterCastAllowAllIPs` | `0` | DWord | Cast özel aralık dışındaki cihazlara ulaşabilir |
+| `ShowCastIconInToolbar` | `0` | DWord | Kalıcı yayın girişi kullanımı davet eder |
+| `ShowCastSessionsStartedByOtherDevices` | `0` | DWord | Diğer cihazların oturumları medya denetimi alır |
+| `PasswordDismissCompromisedAlertEnabled` | `0` | DWord | Kapatılabilir uyarı, sızmış kimlik bilgisini gizler |
+| `PrintHeaderFooter` | `0` | DWord | Yazdırılan üstbilgi URL ve sayfa üst-verisini sızdırır |
+| `PrintingLPACSandboxEnabled` | `1` | DWord | Zayıf yazdırma sandbox'ı ayrıcalıklı servisleri açar |
+| `NTPCardsVisible` | `0` | DWord | Yeni sekmede davranış tabanlı kartlar |
+| `NTPCustomBackgroundEnabled` | `0` | DWord | Özel arka planlar siyah temayı ezer |
+| `NTPOutlookCardVisible` | `0` | DWord | Yeni sekmede Outlook takvim kartı |
+| `NTPSharepointCardVisible` | `0` | DWord | Yeni sekmede SharePoint/OneDrive kartı |
+| `PromotionsEnabled` | `0` | DWord | Tanıtım içeriği ve karşılama sayfaları |
+| `ShoppingListEnabled` | `0` | DWord | Alışveriş listesi ve fiyat izleme |
+| `DeletingUndecryptablePasswordsEnabled` | `1` | DWord | Çözülemeyen parolalar kalır ve yöneticiyi bozar |
 
-### Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (40 Toplam)
-
-| Kayıt Defteri Anahtarı | Değer | Tür | Etki |
-| ------------------------ | ------- | ----- | ------ |
-| `DefaultSensorsSetting` | `2` | DWord | Varsayılan olarak sensör erişimini engeller |
-| `DefaultLocalFontsSetting` | `2` | DWord | Yazı tipi numaralandırmayı engeller |
-| `DefaultSerialGuardSetting` | `2` | DWord | Serial API'yi engeller |
-| `DefaultIdleDetectionSetting` | `2` | DWord | Boşta algılamayı engeller |
-| `BrowserGuestModeEnabled` | `0` | DWord | Misafir profillerini engeller |
-| `BrowserAddPersonEnabled` | `0` | DWord | Yeni profilleri engeller |
-| `ImportAutofillFormData` | `0` | DWord | Otomatik doldurma verisi içe aktarmayı devre dışı bırakır |
-| `ImportHistory` | `0` | DWord | Geçmiş içe aktarmayı devre dışı bırakır |
-| `ImportSavedPasswords` | `0` | DWord | Parola içe aktarmayı devre dışı bırakır |
-| `ImportSearchEngine` | `0` | DWord | Arama motoru içe aktarmayı devre dışı bırakır |
-| `ImportHomepage` | `0` | DWord | Ana sayfa içe aktarmayı devre dışı bırakır |
-| `ExtensionInstallBlocklist` | `@("*")` | MultiString | Beyaz listedekiler hariç tüm uzantıları engeller |
-| `ExtensionInstallAllowlist` | `@("eimadpbcbfnmbkopoojfekhnkhdbieeh","maafgiompdekodanheihhgilkjchcakm")` | MultiString | Dark Reader ve Microsoft S/MIME'e izin verir |
-| `ExtensionAllowedTypes` | `@("extension")` | MultiString | Uzantı türlerini kısıtlar |
-| `BlockExternalExtensions` | `1` | DWord | Kenardan yüklenen uzantıları engeller |
-| `ExtensionSettings` | `{"*":{"installation_mode":"blocked"},"eimadpbcbfnmbkopoojfekhnkhdbieeh":{"installation_mode":"allowed"},"maafgiompdekodanheihhgilkjchcakm":{"installation_mode":"allowed","override_update_url":true}}` | String | Uzantı kontrolü için JSON yedek katmanı |
-| `NativeMessagingAllowlist` | `@("com.microsoft.outlook.smime.chromenativeapp")` | MultiString | OWA S/MIME imzalama/şifreleme için Microsoft yerel mesajlaşma ana bilgisayarına izin verir |
-| `NativeMessagingUserLevelHosts` | `1` | DWord | Kullanıcı düzeyi yerel mesajlaşma ana bilgisayarlarını etkin tutar (Microsoft OWA S/MIME yönergesi gereği) |
-| `BuiltInDnsClientEnabled` | `0` | DWord | Yerleşik DNS istemcisini devre dışı bırakır (sistem DNS kullanır) |
-| `ShowHomeButton` | `0` | DWord | **[Faz 9]** Araç çubuğundaki ana sayfa düğmesini gizler |
-| `HideWebStoreIcon` | `1` | DWord | **[Faz 9]** Chrome Web Mağazası simgesini gizler |
-| `DefaultJavaScriptSetting` | `0` | DWord | **[Faz 9]** Varsayılan olarak JavaScript'e izin verir |
-| `GeminiSettings` | `1` | DWord | **[Faz 9]** Gemini AI entegrasyonunu devre dışı bırakır |
-| `AIModeSettings` | `1` | DWord | Chrome AI Modunu tamamen engeller |
-| `ChromeSuggestionsSettings` | `1` | DWord | Yapay zeka destekli önerileri devre dışı bırakır |
-| `CreateThemesSettings` | `2` | DWord | Yapay zeka tema oluşturmayı devre dışı bırakır |
-| `DevToolsGenAiSettings` | `2` | DWord | Geliştirici araçlarındaki yapay zekayı devre dışı bırakır |
-| `HelpMeWriteSettings` | `2` | DWord | Yapay zeka yazma asistanını devre dışı bırakır |
-| `SearchContentSharingSettings` | `1` | DWord | Yapay zeka içerik paylaşımını devre dışı bırakır |
-| `SmartTabSharingSettings` | `1` | DWord | Yapay zeka sekme paylaşımını devre dışı bırakır |
-| `TabCompareSettings` | `2` | DWord | Yapay zeka sekme karşılaştırmayı devre dışı bırakır |
-| `GeminiActOnWebSettings` | `1` | DWord | Web sayfalarında Gemini entegrasyonunu devre dışı bırakır |
-| `GeminiSparkSettings` | `1` | DWord | Gemini Spark özelliklerini devre dışı bırakır |
-| `RendererAppContainerEnabled` | `1` | DWord | İşleyici süreci kum havuzunu etkinleştirir |
-| `LocalNetworkAccessAllowedForUrls` | `@()` | MultiString | Belirli URL'leri yerel ağ kontrollerinden muaf tutar |
-| `LocalNetworkAccessBlockedForUrls` | `@()` | MultiString | Belirli URL'leri yerel ağ erişiminden engeller |
-| `LocalNetworkAccessIpAddressSpaceOverrides` | `@()` | MultiString | Boş liste varsayılan IP eşlemelerini kullanır |
-| `LocalNetworkAccessRestrictionsTemporaryOptOut` | `0` | DWord | Yerel ağ erişimi kısıtlamalarından geçici çıkış devre dışı |
-
-### Katı Seviye — Gelişmiş + Azami Gizlilik (28 Ek)
+### Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (68 Toplam)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
-| `TranslateEnabled` | `0` | DWord | Yerleşik çeviyi devre dışı bırakır |
-| `DeveloperToolsAvailability` | `2` | DWord | Geliştirici araçlarını her bağlamda devre dışı bırakır |
-| `DefaultClipboardSetting` | `2` | DWord | Varsayılan olarak panoyu engeller |
-| `DefaultFileSystemReadGuardSetting` | `2` | DWord | Dosya sistemi okumayı engeller |
-| `DefaultFileSystemWriteGuardSetting` | `2` | DWord | Dosya sistemi yazmayı engeller |
-| `DefaultInsecureContentSetting` | `2` | DWord | Karma içeriği engeller |
-| `DefaultJavaScriptJitSetting` | `2` | DWord | JIT derlemeyi devre dışı bırakır |
-| `DefaultCookiesSetting` | `2` | DWord | Varsayılan olarak tüm çerezleri engeller |
-| `ImportBookmarks` | `0` | DWord | Yer imi içe aktarmayı devre dışı bırakır |
-| `DefaultBraveRemember1PStorageSetting` | `2` | DWord | Sekme/gezinti sonunda birinci taraf deposunu unutur |
-| `IncognitoModeAvailability` | `1` | DWord | Gizli modu kapatır |
-| `TaskManagerEndProcessEnabled` | `0` | DWord | Görev yöneticisi işlem sonlandırmayı devre dışı bırakır |
-| `PrintingEnabled` | `0` | DWord | Yazdırmayı tamamen devre dışı bırakır |
-| `DisablePrintPreview` | `1` | DWord | Baskı ön izleme sistem iletişim kutusunu devre dışı bırakır |
-| `SafeBrowsingDeepScanningEnabled` | `1` | DWord | Sunucu tarafı indirme taramasını etkinleştirir (Temel'den taşındı) |
-| `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Boş liste tüm kaynaklardan ekran yakalamayı engeller |
-| `SameOriginTabCaptureAllowedByOrigins` | `@()` | MultiString | Boşliste tüm aynı kaynak sekme yakalamayı engeller |
-| `TabCaptureAllowedByOrigins` | `@()` | MultiString | Boş liste tüm sekme yakalamayı engeller |
-| `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Boş liste tüm pencere yakalamayı engeller |
-| `LocalNetworkAllowedForUrls` | `@()` | MultiString | Belirli URL'leri yerel ağ engellemesinden muaf tutar |
-| `LocalNetworkBlockedForUrls` | `@()` | MultiString | Belirli URL'leri yerel ağ erişiminden engeller |
-| `BrowsingDataLifetime` | `{"data_types":["browsing_history","download_history","cached_images_and_files"],"time_to_live_in_hours":24}` | String | **[Faz 9]** Tarama verilerini 24 saatte bir otomatik temizler |
-| `AlwaysOpenPdfExternally` | `1` | DWord | **[Faz 9]** PDF'leri harici olarak açar (saldırı azaltma) |
-| `CertificateTransparencyEnforcementDisabledForUrls` | `@()` | MultiString | **[Faz 9]** Tüm sitelerde CT'yi zorlar (hariç tutma yok) |
-| `PasswordLeakDetectionEnabled` | `1` | DWord | **[Faz 9]** Sızdırılmış parolaları ihlal veritabanıyla kontrol eder |
-| `SpellCheckServiceEnabled` | `0` | DWord | **[Faz 9]** Çevrimiçi Google yazım denetimi hizmetini devre dışı bırakır |
-| `BrowserSignin` | `0` | DWord | **[Faz 9]** Brave tarayıcı girişini devre dışı bırakır. Yalnızca Katı kademesinde uygulanır; Brave Sync'i açık tutmak için `-SenkronizasyonaIzinVer` ile hariç tutulur |
-| `SyncDisabled` | `1` | DWord | **[Faz 9]** Chrome Sync'i devre dışı bırakır. Yalnızca Katı kademesinde uygulanır; Brave Sync'i açık tutmak için `-SenkronizasyonaIzinVer` ile hariç tutulur |
+| `DefaultSensorsSetting` | `2` | DWord | Hareket/ışık sensörleri |
+| `DefaultLocalFontsSetting` | `2` | DWord | Yazı tipi parmak izi |
+| `DefaultSerialGuardSetting` | `2` | DWord | Serial API erişimi |
+| `DefaultIdleDetectionSetting` | `2` | DWord | Boşta algılama |
+| `BrowserGuestModeEnabled` | `0` | DWord | Misafir profili |
+| `BrowserAddPersonEnabled` | `0` | DWord | Yeni profil oluşturma |
+| `ImportAutofillFormData` | `0` | DWord | Tarayıcılar arası otomatik doldurma |
+| `ImportHistory` | `0` | DWord | Tarayıcılar arası geçmiş |
+| `ImportSavedPasswords` | `0` | DWord | Tarayıcılar arası parolalar |
+| `ImportSearchEngine` | `0` | DWord | Tarayıcılar arası arama motoru |
+| `ImportHomepage` | `0` | DWord | Tarayıcılar arası ana sayfa |
+| `ExtensionInstallBlocklist` | `*` | MultiString | Eklenti engelleme listesi |
+| `ExtensionInstallAllowlist` | `eimadpbcbfnmbkopoojfekhnkhdbieeh, maafgiompdekodanheihhgilkjchcakm` | MultiString | Eklenti izin listesi |
+| `ExtensionAllowedTypes` | `extension` | MultiString | İzin verilen eklenti türleri |
+| `BlockExternalExtensions` | `1` | DWord | Harici eklenti yükleme |
+| `ExtensionSettings` | `{"*":{"installation_mode":"blocked"},…,"maafgiompdekodanheihhgilkjchcakm":{"installation_mode":"allowed","override_update_url":true}}` | String | Eklenti politika matrisi |
+| `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | S/MIME yerel mesajlaşma ana bilgisayarı |
+| `NativeMessagingUserLevelHosts` | `1` | DWord | Kullanıcı düzeyi yerel mesajlaşma ana bilgisayarları |
+| `BuiltInDnsClientEnabled` | `0` | DWord | Yerleşik DNS istemcisi |
+| `ShowHomeButton` | `0` | DWord | Ana sayfa düğmesi görünürlüğü |
+| `HideWebStoreIcon` | `1` | DWord | Web Mağazası simgesi |
+| `DefaultJavaScriptSetting` | `0` | DWord | JavaScript çalıştırma |
+| `GeminiSettings` | `1` | DWord | Gemini AI önerileri |
+| `AIModeSettings` | `1` | DWord | Arama'da AI Modu |
+| `ChromeSuggestionsSettings` | `1` | DWord | Chrome önerileri |
+| `CreateThemesSettings` | `2` | DWord | Tema oluşturma |
+| `DevToolsGenAiSettings` | `2` | DWord | Geliştirici araçları AI asistanı |
+| `HelpMeWriteSettings` | `2` | DWord | Yazmaya Yardım Et |
+| `SearchContentSharingSettings` | `1` | DWord | Arama içeriği paylaşma |
+| `SmartTabSharingSettings` | `1` | DWord | Akıllı sekme paylaşma |
+| `TabCompareSettings` | `2` | DWord | Sekme karşılaştırma |
+| `GeminiActOnWebSettings` | `1` | DWord | Gemini web işlemleri |
+| `GeminiSparkSettings` | `1` | DWord | Gemini sayfa kıvılcımı |
+| `RendererAppContainerEnabled` | `1` | DWord | İşleyici kum havuzu |
+| `LocalNetworkAccessAllowedForUrls` | `@()` | MultiString | Yerel ağ izin listesi |
+| `LocalNetworkAccessBlockedForUrls` | `@()` | MultiString | Yerel ağ engelleme listesi |
+| `LocalNetworkAccessIpAddressSpaceOverrides` | `@(25 CIDR)` | MultiString | Yerel ağ IP overrides |
+| `LocalNetworkAccessRestrictionsTemporaryOptOut` | `0` | DWord | Yerel ağ çıkış seçeneği |
+| `WebRtcIPHandlingUrl` | `[{"url":"*","handling":"disable_non_proxied_udp"}]` | String | URL bazlı işleme sıkı genel değeri geçersiz kılabilir |
+| `AllHttpAuthSchemesAllowedForOrigins` | `@()` | MultiString | Her şemaya izin verilen kaynak kimlik istemini zorlayabilir |
+| `AllowCrossOriginAuthPrompt` | `0` | DWord | Üçüncü taraf görseller kökenler arası kimlik avı yapabilir |
+| `AuthNegotiateDelegateAllowlist` | `(empty)` | String | Devredilen Kerberos kimlik bilgileri sunucuya ulaşır |
+| `DisableAuthNegotiateCnameLookup` | `1` | DWord | DNS kanonik ad sorgusu Kerberos SPN'sini besler |
+| `EnableAuthNegotiatePort` | `0` | DWord | Standart dışı port Kerberos SPN'sine girer |
+| `LoopbackNetworkAllowedForUrls` | `@()` | MultiString | İzin listesi geri döngü korumalarını atlayabilir |
+| `LoopbackNetworkBlockedForUrls` | `@()` | MultiString | Engel girdisi yerel arayüzü kesebilir |
+| `PasswordManagerBlocklist` | `*` | MultiString | Yönetici her sitede şifre doldurabilir |
+| `PasswordSharingEnabled` | `0` | DWord | Şifreler aile paylaşımıyla cihazdan çıkar |
+| `PrinterTypeDenyList` | `local` | MultiString | Yerel yazıcılar PDF hedefinden fazlasını açar |
+| `PrintingAllowedBackgroundGraphicsModes` | `disabled` | String | Arka plan grafikleri gizli içeriği yazdırır |
+| `PrintingBackgroundGraphicsDefault` | `disabled` | String | Arka plan grafikleri varsayılan olarak açık |
+| `PrintPreviewUseSystemDefaultPrinter` | `0` | DWord | İşletim sistemi varsayılan yazıcısı PDF hedefinin yerini alır |
+| `RemoteAccessHostAllowClientPairing` | `0` | DWord | Eşleştirme her bağlantıdaki PIN'i kaldırır |
+| `RemoteAccessHostAllowFileTransfer` | `0` | DWord | Dosyalar uzaktan oturumla taşınır |
+| `RemoteAccessHostAllowPinAuthentication` | `0` | DWord | PIN kimlik doğrulaması uzak istemcileri kabul eder |
+| `RemoteAccessHostAllowRelayedConnection` | `0` | DWord | Aktarımlı bağlantılar NAT ve güvenlik duvarını aşar |
+| `RemoteAccessHostAllowRemoteAccessConnections` | `0` | DWord | Denetimsiz uzaktan erişim başlayabilir |
+| `RemoteAccessHostAllowRemoteSupportConnections` | `0` | DWord | Uzaktan destek oturumları başlayabilir |
+| `RemoteAccessHostAllowUiAccessForRemoteAssistance` | `0` | DWord | Uzak kullanıcı yükseltilmiş pencerelere ulaşır |
+| `RemoteAccessHostAllowUrlForwarding` | `0` | DWord | Host URL'leri istemci tarayıcısında açılır |
+| `RemoteAccessHostClientDomainList` | `@()` | MultiString | Kısıtsız istemci alanları bağlanabilir |
+| `RemoteAccessHostClipboardSizeBytes` | `0` | DWord | Pano uzaktan oturuma eşitlenir |
+| `RemoteAccessHostDomainList` | `@()` | MultiString | Host'lar her hesapla paylaşılabilir |
+| `RemoteAccessHostFirewallTraversal` | `0` | DWord | STUN host'u güvenlik duvarları ötesinde ifşa eder |
+| `RemoteAccessHostMaximumSessionDurationMinutes` | `30` | DWord | Sınırsız oturum süresiz sürebilir |
+| `RemoteAccessHostRequireCurtain` | `1` | DWord | Uzaktan oturumda yerel giriş canlı kalır |
+| `RemoteAccessHostUdpPortRange` | `12400-12409` | String | Açık UDP aralığı host yüzeyini genişletir |
+| `SyncTypesListDisabled` | `@(12 tür)` | MultiString | Yer imleri dışındaki tüm senkron türleri kapalı |
 
-> Katı profili ayrıca `NotificationsAllowedForUrls` politikasını boş bir listeyle
-> ayarlayarak Brave Yalnız izin listesini temizler. Yeni bir politika eklemek
-> yerine mevcut olanı geçersiz kıldığı için benzersiz toplam 148 olarak kalır.
+### Katı Seviye — Gelişmiş + Azami Gizlilik (36 Ek)
+
+| Kayıt Defteri Anahtarı | Değer | Tür | Etki |
+| ------------------------ | ------- | ----- | ------ |
+| `TranslateEnabled` | `0` | DWord | Google'a çeviri için metin |
+| `DefaultClipboardSetting` | `2` | DWord | Pano okuma/yazma |
+| `DefaultFileSystemReadGuardSetting` | `2` | DWord | Dosya sistemi okuma |
+| `DefaultFileSystemWriteGuardSetting` | `2` | DWord | Dosya sistemi yazma |
+| `DefaultInsecureContentSetting` | `2` | DWord | Karma içerik |
+| `DefaultJavaScriptJitSetting` | `2` | DWord | JIT derleme |
+| `DefaultCookiesSetting` | `2` | DWord | Tüm çerezler |
+| `ImportBookmarks` | `0` | DWord | Tarayıcılar arası yer imleri |
+| `DefaultBraveRemember1PStorageSetting` | `2` | DWord | Birinci taraf depolama |
+| `IncognitoModeAvailability` | `1` | DWord | Gizli mod |
+| `TaskManagerEndProcessEnabled` | `0` | DWord | Görev Yöneticisi |
+| `PrintingEnabled` | `0` | DWord | Yazdırma işlevi |
+| `DisablePrintPreview` | `1` | DWord | Yazdırma önizleme |
+| `SafeBrowsingDeepScanningEnabled` | `1` | DWord | Sunucu tarafı indirme taraması |
+| `DeveloperToolsAvailability` | `2` | DWord | Geliştirici araçları |
+| `BrowsingDataLifetime` | `{"data_types"=@(…);"time_to_live…"=24}` | String | Otomatik gezinti verisi temizleme |
+| `AlwaysOpenPdfExternally` | `1` | DWord | Yerleşik PDF görüntüleyici |
+| `CertificateTransparencyEnforcementDisabledForUrls` | `@()` | MultiString | Sertifika Saydamlığı |
+| `PasswordLeakDetectionEnabled` | `1` | DWord | Parola sızıntısı algılama |
+| `SpellCheckServiceEnabled` | `0` | DWord | Yazım denetimi ağ hizmeti |
+| `BrowserSignin` | `0` | DWord | Chrome giriş istemi |
+| `SyncDisabled` | `1` | DWord | Brave Sync |
+| `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Ekran yakalama izin listesi |
+| `SameOriginTabCaptureAllowedByOrigins` | `@()` | MultiString | Aynı köken sekme yakalama |
+| `TabCaptureAllowedByOrigins` | `@()` | MultiString | Sekme yakalama izin listesi |
+| `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Pencere yakalama izin listesi |
+| `LocalNetworkAllowedForUrls` | `@()` | MultiString | Yerel ağ yakalama izin listesi |
+| `LocalNetworkBlockedForUrls` | `@()` | MultiString | Yerel ağ yakalama engelleme listesi |
+| `CACertificateManagementAllowed` | `0` | DWord | Kullanıcılar güvenilen CA'ları düzenleyip kaldırabilir |
+| `CACertificates` | `@()` | MultiString | Ek güvenilen CA, güven deposunu genişletir |
+| `CACertificatesWithConstraints` | `(empty)` | String | Kısıtlı CA'lar yine eklenebilir |
+| `CADistrustedCertificates` | `@()` | MultiString | Güvenilmeyen sertifika hâlâ güvenilir |
+| `CAHintCertificates` | `@()` | MultiString | İpucu sertifikaları yol inşasına yardım eder |
+| `CAPlatformIntegrationEnabled` | `1` | DWord | Platform sertifikaları güvenilmez hale gelir |
+| `DisableScreenshots` | `1` | DWord | Tarayıcı içi ekran görüntüsü açık kalır |
+| `VideoCaptureAllowedUrls` | `@()` | MultiString | Listelenen URL'ler kamera istemini atlar |
+
+> Katı profili ayrıca devralınan iki politikayı geçersiz kılar:
+> `NotificationsAllowedForUrls` listesini boşaltır ve `PrinterTypeDenyList`
+> listesini genişletir. İkisi de yeni politika eklemek yerine mevcut olanı
+> geçersiz kıldığı için benzersiz toplam 231 olarak kalır.
 
 ---
 
@@ -488,7 +656,7 @@ Brave Omega'yı çalıştırdıktan sonra tüm politikaları şu adreste doğrul
 brave://policy
 ```
 
-148 politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
+231 politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
 
 ---
 
