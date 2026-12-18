@@ -50,6 +50,9 @@ Windows Registry Editor Version 5.00
 "BrowserSwitcherUseIeSitelist"=dword:00000000
 "BrowsingDataLifetime"="{\"data_types\":[\"browsing_history\",\"download_history\",\"cached_images_and_files\"],\"time_to_live_in_hours\":24}"
 "BuiltInDnsClientEnabled"=dword:00000000
+"CACertificateManagementAllowed"=dword:00000000
+"CACertificatesWithConstraints"=""
+"CAPlatformIntegrationEnabled"=dword:00000001
 "ChromeSuggestionsSettings"=dword:00000001
 "ChromeVariations"=dword:00000001
 "CreateThemesSettings"=dword:00000002
@@ -70,6 +73,10 @@ Windows Registry Editor Version 5.00
 "DefaultLocalFontsSetting"=dword:00000002
 "DefaultNotificationsSetting"=dword:00000002
 "DefaultPopupsSetting"=dword:00000002
+"DefaultSearchProviderEnabled"=dword:00000001
+"DefaultSearchProviderKeyword"="noai"
+"DefaultSearchProviderName"="DuckDuckGo (No AI)"
+"DefaultSearchProviderSearchURL"="https://noai.duckduckgo.com/?q={searchTerms}"
 "DefaultSensorsSetting"=dword:00000002
 "DefaultSerialGuardSetting"=dword:00000002
 "DefaultWebBluetoothGuardSetting"=dword:00000002
@@ -199,6 +206,15 @@ Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BrowserSwitcherUrlList]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BrowserSwitcherUrlList]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CACertificates]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CACertificates]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CADistrustedCertificates]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CADistrustedCertificates]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CAHintCertificates]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CAHintCertificates]
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CertificateTransparencyEnforcementDisabledForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CertificateTransparencyEnforcementDisabledForUrls]

@@ -238,6 +238,54 @@
                                    ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "CACertificateManagementAllowed",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "CACertificates",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "CACertificatesWithConstraints",
+                         "type":  "String",
+                         "value":  "",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "CADistrustedCertificates",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "CAHintCertificates",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "CAPlatformIntegrationEnabled",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

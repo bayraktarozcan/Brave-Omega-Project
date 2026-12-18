@@ -38,7 +38,7 @@ BeforeAll {
 
 Describe "Registry Type Distribution" -Tag "Integration" {
     It "resolves 211 unique policies from the data layer" {
-        $script:Effective.Count | Should -BeExactly 211
+        $script:Effective.Count | Should -BeExactly 221
     }
 
     It "uses only registry types the writer supports" {
@@ -100,12 +100,12 @@ Describe "Registry Type Reporting" -Tag "Integration" {
 
 Describe "Catalog Type Distribution Documentation" -Tag "Integration" {
     It "states the real distribution in the EN header" {
-        $expected = '159 DWord ' + [char]0x00B7 + ' 17 String ' + [char]0x00B7 + ' 34 MultiString ' + [char]0x00B7 + ' 1 ExpandString'
+        $expected = '162 DWord ' + [char]0x00B7 + ' 21 String ' + [char]0x00B7 + ' 37 MultiString ' + [char]0x00B7 + ' 1 ExpandString'
         $script:Catalog -match [regex]::Escape('**Type distribution:** ' + $expected) | Should -Be $true
     }
 
     It "states the real distribution in the TR header" {
-        $expected = '159 DWord ' + [char]0x00B7 + ' 17 String ' + [char]0x00B7 + ' 34 MultiString ' + [char]0x00B7 + ' 1 ExpandString'
+        $expected = '162 DWord ' + [char]0x00B7 + ' 21 String ' + [char]0x00B7 + ' 37 MultiString ' + [char]0x00B7 + ' 1 ExpandString'
         $label = '**T' + [char]0x00FC + 'r da' + [char]0x011F + [char]0x0131 + 'l' + [char]0x0131 + 'm' + [char]0x0131 + ':** '
         $script:Catalog -match [regex]::Escape($label + $expected) | Should -Be $true
     }
@@ -119,9 +119,9 @@ Describe "Catalog Type Distribution Documentation" -Tag "Integration" {
     }
 
     It "does not fold ExpandString into the String count" {
-        $script:Actual['String'] | Should -BeExactly 17
+        $script:Actual['String'] | Should -BeExactly 21
         $script:Actual['ExpandString'] | Should -BeExactly 1
-        $script:Catalog -match '159 DWord ' + [regex]::Escape([string][char]0x00B7) + ' 18 String' | Should -Be $false
+        $script:Catalog -match '162 DWord ' + [regex]::Escape([string][char]0x00B7) + ' 22 String' | Should -Be $false
     }
 
     It "types every catalog policy row the way the data layer does" {

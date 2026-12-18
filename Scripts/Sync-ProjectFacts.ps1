@@ -411,15 +411,15 @@ function Get-OmegaFactsSurfaces {
            Pattern = '\| ExpandString \| \d+ \| [\d.]+% \|'; Template = '| ExpandString | {EXPANDSTRING} | {EXPANDSTRING_EN_PCT}% |' }
         @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
            Pattern = '\| \*\*Total \(unique\)\*\* \| \*\*\d+\*\* \| \*\*100%\*\* \|'; Template = '| **Total (unique)** | **{POLICY_TOTAL}** | **100%** |' }
-        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
            Pattern = '\| DWord \| \d+ \| %[\d,]+ \|'; Template = '| DWord | {DWORD} | %{DWORD_TR_PCT} |' }
-        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
            Pattern = '\| String \| \d+ \| %[\d,]+ \|'; Template = '| String | {STRING} | %{STRING_TR_PCT} |' }
-        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
            Pattern = '\| MultiString \| \d+ \| %[\d,]+ \|'; Template = '| MultiString | {MULTISTRING} | %{MULTISTRING_TR_PCT} |' }
-        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
            Pattern = '\| ExpandString \| \d+ \| %[\d,]+ \|'; Template = '| ExpandString | {EXPANDSTRING} | %{EXPANDSTRING_TR_PCT} |' }
-        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 2
+        @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
            Pattern = '\| \*\*Toplam \(benzersiz\)\*\* \| \*\*\d+\*\* \| \*\*%100\*\* \|'; Template = '| **Toplam (benzersiz)** | **{POLICY_TOTAL}** | **%100** |' }
     )
 }
