@@ -12,7 +12,7 @@
 
 | Metric | Count |
 |--------|-------|
-| Total policies ever removed/rejected | 38 |
+| Total policies ever removed/rejected | 39 |
 | Deprecated by Chromium/Chrome | 12 |
 | Blocked by Brave | 3 |
 | Unrecognized by Brave | 12 |
@@ -21,6 +21,7 @@
 | ChromeOS-only / not applicable | 1 |
 | Future/unreleased | 1 |
 | Cloud-only (not local) | 3 |
+| Startup breakage | 1 |
 | Deprecated function (not a policy) | 1 |
 | Never shipped (planned only) | 2 |
 
@@ -28,7 +29,7 @@
 >
 > | Metrik | Sayı |
 > |--------|------|
-> | Toplam kaldırılan/reddedilen politika | 38 |
+> | Toplam kaldırılan/reddedilen politika | 39 |
 > | Chromium/Chrome tarafından kademeli olarak kaldırılan | 12 |
 > | Brave tarafından engellenen | 3 |
 > | Brave tarafından tanınmayan | 12 |
@@ -37,6 +38,7 @@
 > | Yalnızca ChromeOS / uygulanamaz | 1 |
 > | Gelecek/yayınlanmamış | 1 |
 > | Yalnızca bulut tabanlı (yerel olmayan) | 3 |
+> | Açılış çökmesi | 1 |
 > | Kaldırılmış işlev (politika değil) | 1 |
 > | Hiç üretime geçmeyen (yalnızca planlanan) | 2 |
 
@@ -1204,6 +1206,25 @@ Brave Tarayıcı Bulut Yönetimi altyapısı gerektiren politikalar; yerel HKLM 
 > | `CacheEncryptionEnabled` | "Yalnızca bulut kullanıcı politikası olarak ayarlanabileceği için politika yoksayıldı" |
 > | `CloudReportingEnabled` | "Makine, Brave Tarayıcı Bulut Yönetimi'ne kayıtlı olmadığı için yok sayıldı" |
 
+> Note: `CacheEncryptionEnabled` was tried again in v3.6.0.0 and dropped again for the same reason.
+>
+> Not: `CacheEncryptionEnabled` v3.6.0.0'da yeniden denendi ve aynı gerekçeyle tekrar çıkarıldı.
+
+### Startup Breakage (1 Policy)
+### Açılış Çökmesi (1 Politika)
+Policies removed because Brave failed to start with the policy applied.
+Brave politika uygulanmışken açılmadığı için kaldırılan politikalar.
+
+| Policy | Symptom |
+|--------|---------|
+| `ProcessIsolationEnabled` | BEX64 / 0xc0000409 fail-fast at startup (shipped in v3.5.0.0, removed in v3.5.0.1) |
+
+> 🇹🇷 **Türkçe:**
+>
+> | Politika | Belirti |
+> |----------|---------|
+> | `ProcessIsolationEnabled` | Açılışta BEX64 / 0xc0000409 fail-fast (v3.5.0.0'da yayınlandı, v3.5.0.1'de kaldırıldı) |
+
 ### Other (5 Policies)
 ### Diğer (5 Politika)
 
@@ -1279,10 +1300,36 @@ Brave Tarayıcı Bulut Yönetimi altyapısı gerektiren politikalar; yerel HKLM 
 > | **Kategori** | Platformla sınırlı (yalnızca yönetilen cihazlar) |
 > | **Üretimdeydi** | Hayır (yayın öncesi geri alındı) |
 > | **Notlar** | Brave'in kendi ADMX metni politikanın yalnızca Active Directory veya Azure AD etki alanına katılmış ya da Chrome Enterprise Core'a kayıtlı Windows makinelerinde kullanılabildiğini belirtir. Yazılan değerler doğruydudur (`dword:1`, anahtar kelime `noai`, ad `DuckDuckGo (No AI)`, URL `https://noai.duckduckgo.com/?q={searchTerms}`); tarayıcı onları tanıdı ve uygulamayı reddetti. Yönetilmeyen makinelerde Brave ayarlarında elle tanımlanan motor çalışan yoldur. |
+## ProcessIsolationEnabled
+
+| Field | Value |
+|-------|-------|
+| **Policy Name** | `ProcessIsolationEnabled` |
+| **Version Removed** | v3.5.0.1 (2026-12-18) |
+| **Tier at Removal** | Balanced (inherited by Advanced and Strict) |
+| **Reason** | Brave failed to start with the policy applied (BEX64 / 0xc0000409 fail-fast) |
+| **Category** | Startup breakage |
+| **Was in Production** | Yes (v3.5.0.0 only) |
+| **Notes** | Removed from the data layer and the detection roster. Kept in `retiredPolicies` so the stale-cleanup and reset loops remove any value v3.5.0.0 wrote. |
+
+> 🇹🇷 **Türkçe:**
+>
+> | Alan | Değer |
+> |------|-------|
+> | **Politika Adı** | `ProcessIsolationEnabled` |
+> | **Kaldırıldığı Sürüm** | v3.5.0.1 (2026-12-18) |
+> | **Kaldırıldığı Katman** | Dengeli (Gelişmiş ve Katı devralır) |
+> | **Neden** | Politika uygulanmışken Brave açılmadı (BEX64 / 0xc0000409 fail-fast) |
+> | **Kategori** | Açılış çökmesi |
+> | **Üretimdeydi** | Evet (yalnızca v3.5.0.0) |
+> | **Notlar** | Veri katmanından ve tespit listesinden çıkarıldı. v3.5.0.0'ın yazdığı değeri bayat temizlik ve sıfırlama döngüleri kaldırsın diye `retiredPolicies` içinde tutulur. |
+
+---
+
 *Last updated: v3.6.0.0 (2026-12-18)*
-*Total policies ever rejected/removed: 38*
+*Total policies ever rejected/removed: 39*
 *Current active policies: 244 (v3.6.0.0)*
 
 *Son güncelleme: v3.6.0.0 (2026-12-18)*
-*Toplam reddedilen/kaldırılan politika: 38*
+*Toplam reddedilen/kaldırılan politika: 39*
 *Mevcut aktif politikalar: 244 (v3.6.0.0)*
