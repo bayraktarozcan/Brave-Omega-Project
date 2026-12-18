@@ -23,6 +23,16 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v3.6.0.0 - 2026-12-18
+
+**Feature Release — 14 Additional Hardening Policies**
+
+**Added:**
+
+- 14 policies: built-in AI APIs, the Google search side panel, intrusive ads and ServiceWorker prefetch controlled (Essential); extension search/new-tab override guard, media recommendations off, SharedArrayBuffer and app-bound encryption pinned (Balanced); external-protocol always-open checkbox off, no-store pages kept out of the back/forward cache, cache encryption on, renderer core sharing restricted (Windows 11 24H2+), unsafe SwiftShader fallback off (Advanced). Totals 231 → 245 (247 declarations); chain 25→84→136→209→245.
+
+---
+
 ### v3.5.0.1 - 2026-12-18
 
 **Patch Release — ProcessIsolationEnabled Removed**
@@ -100,72 +110,6 @@ Complete version history for Brave Omega.
 
 ---
 
-### v3.5.0.0 - 2026-12-18
-
-**Özellik Sürümü — 15 Ek Sıkılaştırma Politikası**
-
-**Eklenenler:**
-
-- 15 politika: uzantı noktaları engellendi, bileşen güncellemeleri ve deneysel politikalar kilitlendi, anketler kapandı (Temel); NTP temizliği, tanıtımlar ve alışveriş listesi kapandı, parola temizliği, işlem yalıtımı (Dengeli); yalnız yer imleri senkronu (Gelişmiş); ekran görüntüsü engellendi ve kamera URL istisnası yok (Katı). Toplam 217 → 232; zincir 25→79→128→196→232.
-
----
-
-### v3.4.1.0 - 2026-12-18
-
-**Alt Sürüm — BraveLocalAIEnabled ve Tek Tuşlu Menüler**
-
-**Eklenenler:**
-
-- `BraveLocalAIEnabled=0` (Temel): Brave'in yerel yapay zekâ ana anahtarı Temel'den itibaren her katmanda kapatıldı. Toplam 210 → 211 (213 tanım); zincir 25→75→116→183→211.
-
-**Değişiklik:**
-
-- Dil, tarayıcı ve seviye menüleri tek tuşla ilerler; Ctrl+C iptal eder.
-
----
-
-### v3.4.0.1 - 2026-12-18
-
-**Yama Sürümü — PsstEnabled, Temel'de**
-
-**Eklenenler:**
-
-- `PsstEnabled=0` (Temel): Brave'in Gizlilik Ayarları Ayar Aracı, Temel'den itibaren her katmanda kapatıldı. Toplam 209 → 210 (212 tanım); zincir 25→74→115→182→210.
-
-**Değişiklik:**
-
-- `ADMX/Brave.admx`, `PsstEnabled` politikasını resmî şablondan korur (Brave onu uyguluyor); `Scripts/Update-ADMX.ps1` onu artık çıkarmaz.
-
----
-
-### v3.4.0.0 - 2026-12-18
-
-**Özellik Sürümü — Politika Genişlemesi ve ADMX Güncelliği**
-
-**Eklenenler:**
-
-- 32 politika HTTP kimlik doğrulaması, yerel ağ erişimi, şifre yöneticisi, yazdırma ve uzaktan erişimi sıkılaştırır (177 → 209 benzersiz; zincir 25→73→114→181→209). Yerel ağdaki ağ cihazlarının web arayüzleri her katmanda çalışmaya devam eder, uzaktan erişim uçtan uca kapatılır ve Gelişmiş'te yalnız yerleşik PDF yazdırma hedefi kalır.
-- Satıcı ADMX anlık görüntüsü Brave'in resmî `policy_templates.zip` dosyasından tazelendi (160.1.104.1, 772 girdi) ve `Scripts/Update-ADMX.ps1` ile haftalık `admx-refresh.yml` tarafından güncel tutuluyor; üç belgelenmiş istisna ortadan kalktı.
-
-**Düzeltilenler:**
-
-- Yayın etiketlerinin imzalı olduğu yayından önce kanıtlanır.
-
----
-
-### v3.3.0.0 - 2026-12-17
-
-**Özellik Sürümü — Yapay Zeka, Cast, Legacy Browser Support ve WebRTC Kilidi**
-
-**Eklenenler:**
-
-- Dört vendor kategorisinde 29 politika (Temel 21, Dengeli 1, Gelişmiş 7): üretken yapay zeka özellikleri kapalı, Legacy Browser Support her parametresi etkisiz olacak şekilde devre dışı, WebRTC tanılama günlükleri kapalı ve kuantum sonrası anahtar anlaşması ile URL bazlı IP işlemesi sabit, Google Cast uçtan uca kapalı.
-
-**Değişiklik:**
-
-- Toplam politika 148 → 177 (178 tanım, bir kasıtlı Katı geçersiz kılma); zincir 25→72→104→149→177; Chrome chromium-kökenli toplam 121 → 150. `Enterprise/*.reg` ve `levels.json` veri katmanından yeniden üretildi; üç politika belgelenmiş ADMX istisnasıdır çünkü korunan Brave 154 anlık görüntüsü onlardan öncedir.
-
----
 
 ### v3.2.0.0 - 2026-12-17
 
@@ -1102,7 +1046,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.5.0.1** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.6.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.5.0.1** | all | all | 11 26H2 | 📦 Previous |
 | **v3.5.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.1.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.0.1** | all | all | 11 26H2 | 📦 Previous |
@@ -1214,6 +1159,93 @@ Brave Omega için tam sürüm geçmişi.
 ---
 
 ## Sürüm Geçmişi
+
+### v3.6.0.0 - 2026-12-18
+
+**Özellik Sürümü — 14 Ek Sıkılaştırma Politikası**
+
+**Eklenenler:**
+
+- 14 politika: yerleşik yapay zekâ API'leri, Google arama yan paneli, rahatsız edici reklamlar ve ServiceWorker ön getirmesi kontrol altına alındı (Temel); uzantıların arama/yeni sekme ezmesini engelleyen koruma, medya önerileri kapalı, SharedArrayBuffer ve uygulamaya bağlı şifreleme sabitlendi (Dengeli); harici protokolde her zaman aç onay kutusu kapalı, no-store sayfaları geri-ileri önbelleğine alınmaz, önbellek şifrelemesi açık, oluşturucu çekirdek paylaşımı kısıtlandı (Windows 11 24H2+), güvensiz SwiftShader yedeği kapalı (Katı). Toplam 231 → 245 (247 tanım); zincir 25→84→136→209→245.
+
+---
+
+### v3.5.0.1 - 2026-12-18
+
+**Yama Sürümü — ProcessIsolationEnabled Kaldırıldı**
+
+**Kaldırılanlar:**
+
+- `ProcessIsolationEnabled=1` (Dengeli): politika uygulanmışken Brave açılışta çöktü (BEX64 / 0xc0000409). Toplam 232 → 231; zincir 25→79→127→195→231.
+
+---
+
+### v3.5.0.0 - 2026-12-18
+
+**Özellik Sürümü — 15 Ek Sıkılaştırma Politikası**
+
+**Eklenenler:**
+
+- 15 politika: uzantı noktaları engellendi, bileşen güncellemeleri ve deneysel politikalar kilitlendi, anketler kapandı (Temel); NTP temizliği, tanıtımlar ve alışveriş listesi kapandı, parola temizliği, işlem yalıtımı (Dengeli); yalnız yer imleri senkronu (Gelişmiş); ekran görüntüsü engellendi ve kamera URL istisnası yok (Katı). Toplam 217 → 232; zincir 25→79→128→196→232.
+
+---
+
+### v3.4.1.0 - 2026-12-18
+
+**Alt Sürüm — BraveLocalAIEnabled ve Tek Tuşlu Menüler**
+
+**Eklenenler:**
+
+- `BraveLocalAIEnabled=0` (Temel): Brave'in yerel yapay zekâ ana anahtarı Temel'den itibaren her katmanda kapatıldı. Toplam 210 → 211 (213 tanım); zincir 25→75→116→183→211.
+
+**Değişiklik:**
+
+- Dil, tarayıcı ve seviye menüleri tek tuşla ilerler; Ctrl+C iptal eder.
+
+---
+
+### v3.4.0.1 - 2026-12-18
+
+**Yama Sürümü — PsstEnabled, Temel'de**
+
+**Eklenenler:**
+
+- `PsstEnabled=0` (Temel): Brave'in Gizlilik Ayarları Ayar Aracı, Temel'den itibaren her katmanda kapatıldı. Toplam 209 → 210 (212 tanım); zincir 25→74→115→182→210.
+
+**Değişiklik:**
+
+- `ADMX/Brave.admx`, `PsstEnabled` politikasını resmî şablondan korur (Brave onu uyguluyor); `Scripts/Update-ADMX.ps1` onu artık çıkarmaz.
+
+---
+
+### v3.4.0.0 - 2026-12-18
+
+**Özellik Sürümü — Politika Genişlemesi ve ADMX Güncelliği**
+
+**Eklenenler:**
+
+- 32 politika HTTP kimlik doğrulaması, yerel ağ erişimi, şifre yöneticisi, yazdırma ve uzaktan erişimi sıkılaştırır (177 → 209 benzersiz; zincir 25→73→114→181→209). Yerel ağdaki ağ cihazlarının web arayüzleri her katmanda çalışmaya devam eder, uzaktan erişim uçtan uca kapatılır ve Gelişmiş'te yalnız yerleşik PDF yazdırma hedefi kalır.
+- Satıcı ADMX anlık görüntüsü Brave'in resmî `policy_templates.zip` dosyasından tazelendi (160.1.104.1, 772 girdi) ve `Scripts/Update-ADMX.ps1` ile haftalık `admx-refresh.yml` tarafından güncel tutuluyor; üç belgelenmiş istisna ortadan kalktı.
+
+**Düzeltilenler:**
+
+- Yayın etiketlerinin imzalı olduğu yayından önce kanıtlanır.
+
+---
+
+### v3.3.0.0 - 2026-12-17
+
+**Özellik Sürümü — Yapay Zeka, Cast, Legacy Browser Support ve WebRTC Kilidi**
+
+**Eklenenler:**
+
+- Dört vendor kategorisinde 29 politika (Temel 21, Dengeli 1, Gelişmiş 7): üretken yapay zeka özellikleri kapalı, Legacy Browser Support her parametresi etkisiz olacak şekilde devre dışı, WebRTC tanılama günlükleri kapalı ve kuantum sonrası anahtar anlaşması ile URL bazlı IP işlemesi sabit, Google Cast uçtan uca kapalı.
+
+**Değişiklik:**
+
+- Toplam politika 148 → 177 (178 tanım, bir kasıtlı Katı geçersiz kılma); zincir 25→72→104→149→177; Chrome chromium-kökenli toplam 121 → 150. `Enterprise/*.reg` ve `levels.json` veri katmanından yeniden üretildi; üç politika belgelenmiş ADMX istisnasıdır çünkü korunan Brave 154 anlık görüntüsü onlardan öncedir.
+
+---
 
 ### v3.2.0.0 - 2026-12-17
 
@@ -2151,7 +2183,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.5.0.1** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.6.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.5.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.5.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.1.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |

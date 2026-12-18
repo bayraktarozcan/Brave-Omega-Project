@@ -3,10 +3,13 @@ Windows Registry Editor Version 5.00
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave]
 "AccessCodeCastDeviceDuration"=dword:00000000
 "AccessCodeCastEnabled"=dword:00000000
+"AdsSettingForIntrusiveAdsSites"=dword:00000002
 "AIModeSettings"=dword:00000001
+"AllowBackForwardCacheForCacheControlNoStorePageEnabled"=dword:00000000
 "AllowCrossOriginAuthPrompt"=dword:00000000
 "AlternateErrorPagesEnabled"=dword:00000000
 "AlternativeBrowserPath"=""
+"ApplicationBoundEncryptionEnabled"=dword:00000001
 "AudioCaptureAllowed"=dword:00000000
 "AudioSandboxEnabled"=dword:00000001
 "AuthNegotiateDelegateAllowlist"=""
@@ -47,7 +50,9 @@ Windows Registry Editor Version 5.00
 "BrowserSwitcherKeepLastChromeTab"=dword:00000001
 "BrowserSwitcherParsingMode"=dword:00000000
 "BrowserSwitcherUseIeSitelist"=dword:00000000
+"BuiltInAIAPIsEnabled"=dword:00000000
 "BuiltInDnsClientEnabled"=dword:00000000
+"CacheEncryptionEnabled"=dword:00000001
 "ChromeSuggestionsSettings"=dword:00000001
 "ChromeVariations"=dword:00000001
 "ComponentUpdatesEnabled"=dword:00000001
@@ -80,14 +85,18 @@ Windows Registry Editor Version 5.00
 "EnableAuthNegotiatePort"=dword:00000000
 "EnableMediaRouter"=dword:00000000
 "EnableOnlineRevocationChecks"=dword:00000001
+"EnableUnsafeSwiftShader"=dword:00000000
 "EncryptedClientHelloEnabled"=dword:00000001
+"ExtensionForceInstallWithSearchOrNewTabOverridesEnabled"=dword:00000000
 "ExtensionSettings"="{\"*\":{\"installation_mode\":\"blocked\"},\"eimadpbcbfnmbkopoojfekhnkhdbieeh\":{\"installation_mode\":\"allowed\"},\"maafgiompdekodanheihhgilkjchcakm\":{\"installation_mode\":\"allowed\",\"override_update_url\":true},\"jcokkipkhhgiakinbnnplhkdbjbgcgpe\":{\"installation_mode\":\"allowed\"},\"ejoelgckfgogkoppbgkklbbjdkjdbmen\":{\"installation_mode\":\"allowed\"}}"
+"ExternalProtocolDialogShowAlwaysOpenCheckbox"=dword:00000000
 "FeedbackSurveysEnabled"=dword:00000000
 "GeminiActOnWebSettings"=dword:00000001
 "GeminiChromeFileUploadSettings"=dword:00000001
 "GeminiSettings"=dword:00000001
 "GeminiSparkSettings"=dword:00000001
 "GenAILocalFoundationalModelSettings"=dword:00000001
+"GoogleSearchSidePanelEnabled"=dword:00000000
 "HelpMeWriteSettings"=dword:00000002
 "HideWebStoreIcon"=dword:00000001
 "HttpsOnlyMode"="force_enabled"
@@ -99,6 +108,7 @@ Windows Registry Editor Version 5.00
 "IntensiveWakeUpThrottlingEnabled"=dword:00000001
 "LocalNetworkAccessPermissionsPolicyDefaultEnabled"=dword:00000000
 "LocalNetworkAccessRestrictionsTemporaryOptOut"=dword:00000000
+"MediaRecommendationsEnabled"=dword:00000000
 "MediaRouterCastAllowAllIPs"=dword:00000000
 "MetricsReportingEnabled"=dword:00000000
 "NativeMessagingUserLevelHosts"=dword:00000001
@@ -114,6 +124,7 @@ Windows Registry Editor Version 5.00
 "PasswordProtectionWarningTrigger"=dword:00000003
 "PasswordSharingEnabled"=dword:00000000
 "PaymentMethodQueryEnabled"=dword:00000000
+"PrefetchWithServiceWorkerEnabled"=dword:00000000
 "PrintHeaderFooter"=dword:00000000
 "PrintingAllowedBackgroundGraphicsModes"="disabled"
 "PrintingBackgroundGraphicsDefault"="disabled"
@@ -140,11 +151,13 @@ Windows Registry Editor Version 5.00
 "RemoteAccessHostRequireCurtain"=dword:00000001
 "RemoteAccessHostUdpPortRange"="12400-12409"
 "RendererAppContainerEnabled"=dword:00000001
+"RestrictCoreSharingOnRenderer"=dword:00000001
 "SafeBrowsingProtectionLevel"=dword:00000002
 "SafeBrowsingSurveysEnabled"=dword:00000000
 "ScreenCaptureAllowed"=dword:00000000
 "SearchContentSharingSettings"=dword:00000001
 "SearchSuggestEnabled"=dword:00000000
+"SharedArrayBufferUnrestrictedAccessAllowed"=dword:00000000
 "ShoppingListEnabled"=dword:00000000
 "ShowCastIconInToolbar"=dword:00000000
 "ShowCastSessionsStartedByOtherDevices"=dword:00000000
@@ -214,6 +227,10 @@ Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallSources]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallSources]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallTypeBlocklist]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallTypeBlocklist]
+"1"="command_line"
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\GeminiActOnWebAllowedForURLs]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\GeminiActOnWebAllowedForURLs]

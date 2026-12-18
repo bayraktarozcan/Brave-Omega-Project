@@ -1,6 +1,7 @@
 Windows Registry Editor Version 5.00
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave]
+"AdsSettingForIntrusiveAdsSites"=dword:00000002
 "AlternateErrorPagesEnabled"=dword:00000000
 "AlternativeBrowserPath"=""
 "AudioCaptureAllowed"=dword:00000000
@@ -35,6 +36,7 @@ Windows Registry Editor Version 5.00
 "BrowserSwitcherKeepLastChromeTab"=dword:00000001
 "BrowserSwitcherParsingMode"=dword:00000000
 "BrowserSwitcherUseIeSitelist"=dword:00000000
+"BuiltInAIAPIsEnabled"=dword:00000000
 "ComponentUpdatesEnabled"=dword:00000001
 "DefaultBraveAdblockSetting"=dword:00000002
 "DefaultBraveFingerprintingV2Setting"=dword:00000003
@@ -48,10 +50,12 @@ Windows Registry Editor Version 5.00
 "EncryptedClientHelloEnabled"=dword:00000001
 "FeedbackSurveysEnabled"=dword:00000000
 "GeminiChromeFileUploadSettings"=dword:00000001
+"GoogleSearchSidePanelEnabled"=dword:00000000
 "MetricsReportingEnabled"=dword:00000000
 "NetworkPredictionOptions"=dword:00000002
 "PasswordProtectionWarningTrigger"=dword:00000003
 "PaymentMethodQueryEnabled"=dword:00000000
+"PrefetchWithServiceWorkerEnabled"=dword:00000000
 "ProxySettings"="{\"ProxyMode\":\"system\"}"
 "PsstEnabled"=dword:00000000
 "SafeBrowsingProtectionLevel"=dword:00000002
@@ -92,6 +96,10 @@ Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallSources]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallSources]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallTypeBlocklist]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallTypeBlocklist]
+"1"="command_line"
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\GeminiActOnWebAllowedForURLs]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\GeminiActOnWebAllowedForURLs]

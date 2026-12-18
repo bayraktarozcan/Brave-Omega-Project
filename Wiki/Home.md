@@ -28,7 +28,7 @@
 
 ---
 
-> **Latest Release:** [v3.5.0.1 - ProcessIsolationEnabled Removed](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Latest Release:** [v3.6.0.0 - 14 Additional Hardening Policies](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 
@@ -71,7 +71,7 @@
 
 ---
 
-> **Son Sürüm:** [v3.5.0.1 - ProcessIsolationEnabled Removed](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Son Sürüm:** [v3.6.0.0 - 14 Additional Hardening Policies](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 ---
 

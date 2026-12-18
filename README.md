@@ -79,7 +79,7 @@ monetization features, and other privacy-eroding components — all without touc
 browser's internals or requiring any third-party tools.
 
 Brave Omega uses a **five-tier hardening model** — Brave Only (25 policies),
-Essential ⭐ (79), Balanced (127), Advanced (195), and Strict (231) — giving users precise control over
+Essential ⭐ (84), Balanced (136), Advanced (209), and Strict (245) — giving users precise control over
 their privacy posture, from minimal Brave-specific tweaks to comprehensive enterprise-grade
 hardening. Levels are cumulative: each tier includes all policies from previous tiers.
 
@@ -87,7 +87,7 @@ hardening. Levels are cumulative: each tier includes all policies from previous 
 >
 > `BraveOmega.ps1` — The single unified bilingual script. On first launch it asks
 > `Press 1 for English / Türkçe için 2'ye basın`, or pin the language with
-> `-Language EN|TR`. One file, both languages, all 231 policies.
+> `-Language EN|TR`. One file, both languages, all 245 policies.
 
 ---
 
@@ -111,7 +111,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 | Feature | Description |
 |---------|-------------|
-| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (79 policies), **Balanced** (127), **Advanced** (195), or **Strict** (231) |
+| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (84 policies), **Balanced** (136), **Advanced** (209), or **Strict** (245) |
 | 🌐 **Multi-Type Registry Engine** | Supports DWord, String, MultiString, and ExpandString registry types — MultiString uses .NET API (`[Microsoft.Win32.Registry]`) natively since PowerShell lacks `REG_MULTI_SZ` cmdlets, and ExpandString is written as `REG_EXPAND_SZ` so environment variables such as `%USERPROFILE%` resolve |
 | 📋 **ADMX-Validated Policies** | Every policy entry sourced and verified against Brave's official ADMX templates and Chromium's policy documentation |
 | 🔄 **Idempotent Execution** | Run the script any number of times — same safe, consistent result every time |
@@ -215,9 +215,9 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN -Level 
 |---------------------|---------------------|-------|----------|
 | `-Level BraveOnly` | `-Level "Brave Yalnız"` | Brave Only | 25 |
 | `-Level Essential` | `-Level Temel` | Essential ⭐ | 79 |
-| `-Level Balanced` | `-Level Dengeli` | Balanced | 127 |
-| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 195 |
-| `-Level Strict` | `-Level Katı` | Strict | 231 |
+| `-Level Balanced` | `-Level Dengeli` | Balanced | 136 |
+| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 209 |
+| `-Level Strict` | `-Level Katı` | Strict | 245 |
 
 > The `-ExecutionPolicy Bypass` flag applies only to this single command. No permanent execution policy change is made — close the window and everything resets.
 
@@ -252,7 +252,7 @@ and offers **five hardening levels** that determine how many policies are applie
 ├─────────────────────────────────────────────────────────────┤
 │  TIER 2 — HKLM (Enterprise Policy Layer / ADMX)            │
 │  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
-│  ↳  25–231 ADMX-validated enterprise policies (level-based).     │
+│  ↳  25–245 ADMX-validated enterprise policies (level-based).     │
 │     Appear gray and locked in browser Settings UI.         │
 │     Cannot be overridden by user interaction.              │
 ├─────────────────────────────────────────────────────────────┤
@@ -270,9 +270,9 @@ and offers **five hardening levels** that determine how many policies are applie
 |-------|---------------|----------------|-----------------|---------------------|-----------------|
 | **Brave Only** | 25 | 25 | 0 | 0 | None |
 | **Essential ⭐** | 79 | 27 | 26 | 26 | None |
-| **Balanced** | 127 | 27 | 26 | 74 | Low |
-| **Advanced** | 195 | 27 | 26 | 142 | Low |
-| **Strict** | 231 | 27 | 26 | 178 | High |
+| **Balanced** | 136 | 27 | 26 | 83 | Low |
+| **Advanced** | 209 | 27 | 26 | 156 | Low |
+| **Strict** | 245 | 27 | 26 | 192 | High |
 
 #### 6.2 Policy Sources & Methodology
 
@@ -340,7 +340,8 @@ no longer have any effect.
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 |-------------|---------------|----------|---------|--------|
-| **v3.5.0.1** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.6.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.5.0.1** | all | all | 11 26H2 | 📦 Previous |
 | **v3.5.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.1.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.0.1** | all | all | 11 26H2 | 📦 Previous |
@@ -405,7 +406,7 @@ no longer have any effect.
 
 ### 9. Policy Reference
 
-> Brave Omega offers **5 hardening levels** with **231 enterprise policies** total. The policy reference below is organized by registry hive and level.
+> Brave Omega offers **5 hardening levels** with **245 enterprise policies** total. The policy reference below is organized by registry hive and level.
 
 #### 9.1 HKCU — User-Level Preferences (All Levels)
 
@@ -445,7 +446,7 @@ no longer have any effect.
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Password leak warning trigger |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | Allows WhatsApp Web notifications while every other origin stays blocked; Strict clears this list |
 
-#### 9.3 Essential Level — Brave Only + Data Leak Prevention (54 Additional)
+#### 9.3 Essential Level — Brave Only + Data Leak Prevention (59 Additional)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -503,8 +504,13 @@ no longer have any effect.
 | `ComponentUpdatesEnabled` | `1` | DWord | Component security updates can be turned off |
 | `EnableExperimentalPolicies` | `@()` | MultiString | Experimental policies load |
 | `FeedbackSurveysEnabled` | `0` | DWord | In-product surveys collect feedback |
+| `BuiltInAIAPIsEnabled` | `0` | DWord | Pages can drive built-in AI models |
+| `GoogleSearchSidePanelEnabled` | `0` | DWord | The Google search side panel exposes page context |
+| `AdsSettingForIntrusiveAdsSites` | `2` | DWord | Intrusive ad networks track on offending sites |
+| `PrefetchWithServiceWorkerEnabled` | `0` | DWord | ServiceWorker-controlled prefetch spends bandwidth unasked |
+| `ExtensionInstallTypeBlocklist` | `@("command_line")` | MultiString | Command-line extension installs bypass review |
 
-#### 9.4 Balanced Level — Essential + Security Baseline (48 Additional)
+#### 9.4 Balanced Level — Essential + Security Baseline (52 Additional)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -556,8 +562,12 @@ no longer have any effect.
 | `PromotionsEnabled` | `0` | DWord | Promotional content and welcome pages |
 | `ShoppingListEnabled` | `0` | DWord | Shopping list and price tracking |
 | `DeletingUndecryptablePasswordsEnabled` | `1` | DWord | Undecryptable passwords stay and break the manager |
+| `ExtensionForceInstallWithSearchOrNewTabOverridesEnabled` | `0` | DWord | Forced extensions can hijack search and the new tab page |
+| `MediaRecommendationsEnabled` | `0` | DWord | Media recommendations are personalized from browsing |
+| `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Shared memory widens Spectre-class side channels |
+| `ApplicationBoundEncryptionEnabled` | `1` | DWord | Storage keys unbound from the app can be read by others |
 
-#### 9.5 Advanced Level — Balanced + Enhanced Privacy (68 Additional)
+#### 9.5 Advanced Level — Balanced + Enhanced Privacy (73 Additional)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -629,11 +639,24 @@ no longer have any effect.
 | `RemoteAccessHostRequireCurtain` | `1` | DWord | Local input stays live during a remote session |
 | `RemoteAccessHostUdpPortRange` | `12400-12409` | String | An open UDP range widens the host surface |
 | `SyncTypesListDisabled` | `@(12 tür)` | MultiString | Every sync type except bookmarks stays off |
+| `ExternalProtocolDialogShowAlwaysOpenCheckbox` | `0` | DWord | A permanent always-open consent bypasses future prompts |
+| `AllowBackForwardCacheForCacheControlNoStorePageEnabled` | `0` | DWord | no-store pages can reappear from the back/forward cache |
+| `CacheEncryptionEnabled` | `1` | DWord | The on-disk HTTP cache is readable in plain form |
+| `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
+| `EnableUnsafeSwiftShader` | `0` | DWord | The software WebGL fallback carries the removed SwiftShader risk |
 
 #### 9.6 Strict Level — Advanced + Maximum Privacy (36 Additional)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
+| `CACertificateManagementAllowed` | `0` | DWord | Users can edit or remove trusted CAs |
+| `CACertificates` | `@()` | MultiString | An extra trusted CA extends the trust store |
+| `CACertificatesWithConstraints` | `(empty)` | String | Constrained CAs can still be added |
+| `CADistrustedCertificates` | `@()` | MultiString | A distrusted certificate is still trusted |
+| `CAHintCertificates` | `@()` | MultiString | Hint certificates aid path building |
+| `CAPlatformIntegrationEnabled` | `1` | DWord | Platform certificates stop being trusted |
+| `DisableScreenshots` | `1` | DWord | In-browser screenshots stay available |
+| `VideoCaptureAllowedUrls` | `@()` | MultiString | Listed URLs bypass the camera prompt |
 | `TranslateEnabled` | `0` | DWord | Text to Google for translation |
 | `DefaultClipboardSetting` | `2` | DWord | Clipboard read/write |
 | `DefaultFileSystemReadGuardSetting` | `2` | DWord | File system read |
@@ -662,19 +685,11 @@ no longer have any effect.
 | `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Window capture allowlist |
 | `LocalNetworkAllowedForUrls` | `@()` | MultiString | Local network capture allowlist |
 | `LocalNetworkBlockedForUrls` | `@()` | MultiString | Local network capture blocklist |
-| `CACertificateManagementAllowed` | `0` | DWord | Users can edit or remove trusted CAs |
-| `CACertificates` | `@()` | MultiString | An extra trusted CA extends the trust store |
-| `CACertificatesWithConstraints` | `(empty)` | String | Constrained CAs can still be added |
-| `CADistrustedCertificates` | `@()` | MultiString | A distrusted certificate is still trusted |
-| `CAHintCertificates` | `@()` | MultiString | Hint certificates aid path building |
-| `CAPlatformIntegrationEnabled` | `1` | DWord | Platform certificates stop being trusted |
-| `DisableScreenshots` | `1` | DWord | In-browser screenshots stay available |
-| `VideoCaptureAllowedUrls` | `@()` | MultiString | Listed URLs bypass the camera prompt |
 
 > The Strict profile also overrides two inherited policies: it clears the
 > `NotificationsAllowedForUrls` allowlist and extends `PrinterTypeDenyList`.
 > Both are already counted at their first level, so the unique total remains
-> 231 rather than 233.
+> 245 rather than 247.
 
 ---
 
@@ -915,14 +930,14 @@ ve gizliliği aşındıran diğer özellikler sistematik biçimde devre dışı 
 yapısına hiç dokunulmaz; herhangi bir üçüncü taraf araç gerekmez.
 
 Brave Omega **beş katmanlı bir sıkılaştırma modeli** sunar — Brave Yalnız (25 politika),
-Temel ⭐ (79), Dengeli (127), Gelişmiş (195) ve Katı (231) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
+Temel ⭐ (84), Dengeli (136), Gelişmiş (209) ve Katı (245) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
 sağlar. Seviyeler kümülatiftir: her katman bir öncekinin tüm politikalarını içerir.
 
 > **Tek betik. İki dil. Sıfır maliyet.**
 >
 > `BraveOmega.ps1` — Tek birleşik iki dilli betik. İlk açılışta
 > `Press 1 for English / Türkçe için 2'ye basın` diye sorar; `-Language EN|TR`
-> ile dil sabitlenebilir. Tek dosya, iki dil, 231 politikanın tamamı.
+> ile dil sabitlenebilir. Tek dosya, iki dil, 245 politikanın tamamı.
 
 ---
 
@@ -946,7 +961,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 | Özellik | Açıklama |
 |---------|----------|
-| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (79), **Dengeli** (127), **Gelişmiş** (195) veya **Katı** (231) |
+| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (84), **Dengeli** (136), **Gelişmiş** (209) veya **Katı** (245) |
 | 🌐 **Çoklu Tür Kayıt Defteri Motoru** | DWord, String, MultiString ve ExpandString kayıt türlerini otomatik dağıtır — MultiString için .NET API (`[Microsoft.Win32.Registry]`) kullanılır (PowerShell'de `REG_MULTI_SZ` cmdlet'i yoktur), ExpandString ise `REG_EXPAND_SZ` olarak yazılır; böylece `%USERPROFILE%` gibi ortam değişkenleri genişletilir |
 | 📋 **ADMX Doğrulamalı İlkeler** | Her politika girişi Brave'in resmî ADMX şablonları ve Chromium politika belgelendirmesi ile doğrulanmıştır |
 | 🔄 **Kararsız Olmayan Çalışma** | Betiği istediğiniz kadar çalıştırın — her seferinde aynı güvenli, tutarlı sonuç |
@@ -1051,9 +1066,9 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language TR -Level 
 |----------------------|----------------------|--------|----------|
 | `-Level "Brave Yalnız"` | `-Level BraveOnly` | Brave Yalnız | 25 |
 | `-Level Temel` | `-Level Essential` | Temel ⭐ | 79 |
-| `-Level Dengeli` | `-Level Balanced` | Dengeli | 127 |
-| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 195 |
-| `-Level Katı` | `-Level Strict` | Katı | 231 |
+| `-Level Dengeli` | `-Level Balanced` | Dengeli | 136 |
+| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 209 |
+| `-Level Katı` | `-Level Strict` | Katı | 245 |
 
 > `-ExecutionPolicy Bypass` bayrağı yalnızca bu tek komut için geçerlidir. Kalıcı bir çalıştırma ilkesi değişikliği yapılmaz — pencereyi kapatın, her şey sıfırlanır.
 
@@ -1086,7 +1101,7 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 ├─────────────────────────────────────────────────────────────┤
 │  KATMAN 2 — HKLM (Kurumsal İlke Katmanı / ADMX)           │
 │  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
-│  ↳  25–231 ADMX doğrulamalı kurumsal ilke (seviye bazlı).  │
+│  ↳  25–245 ADMX doğrulamalı kurumsal ilke (seviye bazlı).  │
 │     Tarayıcı Ayarlar arayüzünde gri/kilitli görünür.      │
 │     Kullanıcı etkileşimiyle değiştirilemez.               │
 ├─────────────────────────────────────────────────────────────┤
@@ -1104,9 +1119,9 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 |--------|----------------|--------------|-----------------|---------------------|-----------------|
 | **Brave Yalnız** | 25 | 25 | 0 | 0 | Yok |
 | **Temel ⭐** | 79 | 27 | 26 | 26 | Yok |
-| **Dengeli** | 127 | 27 | 26 | 74 | Düşük |
-| **Gelişmiş** | 195 | 27 | 26 | 142 | Düşük |
-| **Katı** | 231 | 27 | 26 | 178 | Yüksek |
+| **Dengeli** | 136 | 27 | 26 | 83 | Düşük |
+| **Gelişmiş** | 209 | 27 | 26 | 156 | Düşük |
+| **Katı** | 245 | 27 | 26 | 192 | Yüksek |
 
 #### 6.2 Politika Kaynakları ve Yöntem
 
@@ -1178,7 +1193,8 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 |-------------|--------------|----------|---------|-------|
-| **v3.5.0.1** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.6.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.5.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.5.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.1.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
@@ -1243,7 +1259,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 
 ### 9. Politika Başvuru Tablosu
 
-> Brave Omega **5 sıkılaştırma seviyesi** ve **231 kurumsal politika** sunmaktadır. Aşağıdaki politika başvuru tablosu kayıt defteri kovanı ve seviyeye göre düzenlenmiştir.
+> Brave Omega **5 sıkılaştırma seviyesi** ve **245 kurumsal politika** sunmaktadır. Aşağıdaki politika başvuru tablosu kayıt defteri kovanı ve seviyeye göre düzenlenmiştir.
 
 #### 9.1 HKCU — Kullanıcı Düzeyi Tercihleri (Tüm Seviyeler)
 
@@ -1283,7 +1299,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Parola sızıntısı uyarı tetikleyici |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | WhatsApp Web bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
 
-#### 9.3 Temel Seviye — Brave Yalnız + Veri Sızıntısı Önleme (54 Ek)
+#### 9.3 Temel Seviye — Brave Yalnız + Veri Sızıntısı Önleme (59 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
@@ -1341,8 +1357,13 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `ComponentUpdatesEnabled` | `1` | DWord | Bileşen güvenlik güncellemeleri kapatılabilir |
 | `EnableExperimentalPolicies` | `@()` | MultiString | Deneysel politikalar yüklenir |
 | `FeedbackSurveysEnabled` | `0` | DWord | Ürün içi anketler geri bildirim toplar |
+| `BuiltInAIAPIsEnabled` | `0` | DWord | Sayfalar yerleşik yapay zekâ modellerini kullanabilir |
+| `GoogleSearchSidePanelEnabled` | `0` | DWord | Google arama yan paneli sayfa bağlamını dışarı açar |
+| `AdsSettingForIntrusiveAdsSites` | `2` | DWord | Rahatsız edici reklam ağları bu sitelerde izler |
+| `PrefetchWithServiceWorkerEnabled` | `0` | DWord | ServiceWorker denetiminde ön getirme izinsiz ağ trafiği harcar |
+| `ExtensionInstallTypeBlocklist` | `@("command_line")` | MultiString | Komut satırından uzantı yüklemesi denetimi atlar |
 
-#### 9.4 Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (48 Ek)
+#### 9.4 Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (52 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
@@ -1394,8 +1415,12 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `PromotionsEnabled` | `0` | DWord | Tanıtım içeriği ve karşılama sayfaları |
 | `ShoppingListEnabled` | `0` | DWord | Alışveriş listesi ve fiyat izleme |
 | `DeletingUndecryptablePasswordsEnabled` | `1` | DWord | Çözülemeyen parolalar kalır ve yöneticiyi bozar |
+| `ExtensionForceInstallWithSearchOrNewTabOverridesEnabled` | `0` | DWord | Zorunlu uzantılar arama motorunu ve yeni sekmeyi ele geçirebilir |
+| `MediaRecommendationsEnabled` | `0` | DWord | Medya önerileri gezinmeye göre kişiselleştirilir |
+| `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Paylaşılan bellek Spectre sınıfı yan kanalları genişletir |
+| `ApplicationBoundEncryptionEnabled` | `1` | DWord | Uygulamaya bağlanmayan depolama anahtarları başkalarınca okunabilir |
 
-#### 9.5 Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (68 Ek)
+#### 9.5 Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (73 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
@@ -1467,11 +1492,24 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `RemoteAccessHostRequireCurtain` | `1` | DWord | Uzaktan oturumda yerel giriş canlı kalır |
 | `RemoteAccessHostUdpPortRange` | `12400-12409` | String | Açık UDP aralığı host yüzeyini genişletir |
 | `SyncTypesListDisabled` | `@(12 tür)` | MultiString | Yer imleri dışındaki tüm senkron türleri kapalı |
+| `ExternalProtocolDialogShowAlwaysOpenCheckbox` | `0` | DWord | Kalıcı her zaman aç onayı sonraki istemleri atlar |
+| `AllowBackForwardCacheForCacheControlNoStorePageEnabled` | `0` | DWord | no-store sayfaları geri-ileri önbelleğinden yeniden görünebilir |
+| `CacheEncryptionEnabled` | `1` | DWord | Diskteki HTTP önbelleği düz metin olarak okunabilir |
+| `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |
+| `EnableUnsafeSwiftShader` | `0` | DWord | Yazılım WebGL yedeği, desteği bitirilen SwiftShader riskini taşır |
 
 #### 9.6 Katı Seviye — Gelişmiş + Azami Gizlilik (36 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
+| `CACertificateManagementAllowed` | `0` | DWord | Kullanıcılar güvenilen CA'ları düzenleyip kaldırabilir |
+| `CACertificates` | `@()` | MultiString | Ek güvenilen CA, güven deposunu genişletir |
+| `CACertificatesWithConstraints` | `(empty)` | String | Kısıtlı CA'lar yine eklenebilir |
+| `CADistrustedCertificates` | `@()` | MultiString | Güvenilmeyen sertifika hâlâ güvenilir |
+| `CAHintCertificates` | `@()` | MultiString | İpucu sertifikaları yol inşasına yardım eder |
+| `CAPlatformIntegrationEnabled` | `1` | DWord | Platform sertifikaları güvenilmez hale gelir |
+| `DisableScreenshots` | `1` | DWord | Tarayıcı içi ekran görüntüsü açık kalır |
+| `VideoCaptureAllowedUrls` | `@()` | MultiString | Listelenen URL'ler kamera istemini atlar |
 | `TranslateEnabled` | `0` | DWord | Google'a çeviri için metin |
 | `DefaultClipboardSetting` | `2` | DWord | Pano okuma/yazma |
 | `DefaultFileSystemReadGuardSetting` | `2` | DWord | Dosya sistemi okuma |
@@ -1500,18 +1538,10 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Pencere yakalama izin listesi |
 | `LocalNetworkAllowedForUrls` | `@()` | MultiString | Yerel ağ yakalama izin listesi |
 | `LocalNetworkBlockedForUrls` | `@()` | MultiString | Yerel ağ yakalama engelleme listesi |
-| `CACertificateManagementAllowed` | `0` | DWord | Kullanıcılar güvenilen CA'ları düzenleyip kaldırabilir |
-| `CACertificates` | `@()` | MultiString | Ek güvenilen CA, güven deposunu genişletir |
-| `CACertificatesWithConstraints` | `(empty)` | String | Kısıtlı CA'lar yine eklenebilir |
-| `CADistrustedCertificates` | `@()` | MultiString | Güvenilmeyen sertifika hâlâ güvenilir |
-| `CAHintCertificates` | `@()` | MultiString | İpucu sertifikaları yol inşasına yardım eder |
-| `CAPlatformIntegrationEnabled` | `1` | DWord | Platform sertifikaları güvenilmez hale gelir |
-| `DisableScreenshots` | `1` | DWord | Tarayıcı içi ekran görüntüsü açık kalır |
-| `VideoCaptureAllowedUrls` | `@()` | MultiString | Listelenen URL'ler kamera istemini atlar |
 
 > Katı profili ayrıca devralınan iki politikayı geçersiz kılar: `NotificationsAllowedForUrls`
 > izin listesini boşaltır ve `PrinterTypeDenyList` listesini genişletir. İkisi de ilk
-> seviyelerinde zaten sayıldığı için benzersiz toplam 233 değil 231 olarak kalır.
+> seviyelerinde zaten sayıldığı için benzersiz toplam 247 değil 245 olarak kalır.
 
 ---
 

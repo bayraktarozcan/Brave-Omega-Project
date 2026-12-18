@@ -5,7 +5,7 @@
 
 # 🔧 Installation — Complete Setup Guide
 
-Complete installation guide for Brave Omega v3.5.0.1 (runtime version detection; Stable, Beta, and Nightly channels supported; policy definitions reviewed against the Brave Stable ADMX package).
+Complete installation guide for Brave Omega v3.6.0.0 (runtime version detection; Stable, Beta, and Nightly channels supported; policy definitions reviewed against the Brave Stable ADMX package).
 
 ---
 
@@ -63,7 +63,7 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > **Run the script from inside the `Brave-Omega` folder, with its data files
-> next to it.** `BraveOmega.ps1` is the entry point, but the 231 policies are
+> next to it.** `BraveOmega.ps1` is the entry point, but the 245 policies are
 > not written inside the script — they are read at startup from
 > `BraveOmega.ps1`'s own folder:
 >
@@ -129,7 +129,7 @@ Navigate to `brave://policy` — all Essential level policies (51) should show *
 | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` | Session only | Current process | ✅ Better |
 | **`PowerShell -ExecutionPolicy Bypass -File ...`** *(used)* | **Single command** | **Child process only** | ✅ **Best — no persistence** |
 
-> **Brave Omega v3.5.0.1 uses the safest method:** `-ExecutionPolicy Bypass` as a launch flag — applies only to the child process, no registry changes, no attack surface.
+> **Brave Omega v3.6.0.0 uses the safest method:** `-ExecutionPolicy Bypass` as a launch flag — applies only to the child process, no registry changes, no attack surface.
 
 ---
 
@@ -287,7 +287,7 @@ BRAVE OMEGA PROJECT/
 
 # 🔧 Kurulum — Tam Kurulum Kılavuzu
 
-Brave Omega v3.5.0.1 için tam kurulum kılavuzu (çalışma anında sürüm algılama; Stable, Beta ve Nightly kanalları desteklenir; politika tanımları Brave Stable ADMX paketine göre gözden geçirilir).
+Brave Omega v3.6.0.0 için tam kurulum kılavuzu (çalışma anında sürüm algılama; Stable, Beta ve Nightly kanalları desteklenir; politika tanımları Brave Stable ADMX paketine göre gözden geçirilir).
 
 ---
 
@@ -345,7 +345,7 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > **Betigi, veri dosyaları yanında olacak şekilde `Brave-Omega` klasörünün
-> içinden çalıştırın.** `BraveOmega.ps1` giriş noktasıdır, ancak 231 politika
+> içinden çalıştırın.** `BraveOmega.ps1` giriş noktasıdır, ancak 245 politika
 > betiğin içine gömülü değildir — çalışma anında betiğin kendi klasöründeki
 > dosyalardan okunur:
 >
@@ -412,7 +412,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN
 | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` | Yalnızca oturum | Geçerli işlem | ✅ Daha iyi |
 | **`PowerShell -ExecutionPolicy Bypass -File ...`** *(kullanılan)* | **Tek komut** | **Yalnızca alt işlem** | ✅ **En iyi — kalıcılık yok** |
 
-> **Brave Omega v3.5.0.1 en güvenli yöntemi kullanır:** `-ExecutionPolicy Bypass` başlatma bayrağı olarak — yalnızca alt işlem için geçerlidir, kayıt defteri değişikliği yok, saldırı yüzeyi yok.
+> **Brave Omega v3.6.0.0 en güvenli yöntemi kullanır:** `-ExecutionPolicy Bypass` başlatma bayrağı olarak — yalnızca alt işlem için geçerlidir, kayıt defteri değişikliği yok, saldırı yüzeyi yok.
 
 ---
 

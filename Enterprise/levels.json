@@ -1,8 +1,8 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-18T16:02:10Z",
+  "generatedAtUtc": "2026-12-18T20:34:04Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
-  "scriptVersion": "v3.5.0.1",
+  "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "registryTargetPs": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "levelOrder": [
@@ -14,17 +14,17 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 25,
-    "Essential": 54,
-    "Balanced": 48,
-    "Advanced": 68,
+    "Essential": 59,
+    "Balanced": 52,
+    "Advanced": 73,
     "Strict": 38
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
-    "Essential": 79,
-    "Balanced": 127,
-    "Advanced": 195,
-    "Strict": 231
+    "Essential": 84,
+    "Balanced": 136,
+    "Advanced": 209,
+    "Strict": 245
   },
   "levels": {
     "BraveOnly": {
@@ -161,9 +161,14 @@
       ]
     },
     "Essential": {
-      "policyCount": 79,
-      "cumulativeCount": 79,
+      "policyCount": 84,
+      "cumulativeCount": 84,
       "policies": [
+        {
+          "name": "AdsSettingForIntrusiveAdsSites",
+          "type": "DWord",
+          "value": 2
+        },
         {
           "name": "AlternateErrorPagesEnabled",
           "type": "DWord",
@@ -365,6 +370,11 @@
           "value": 0
         },
         {
+          "name": "BuiltInAIAPIsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "ComponentUpdatesEnabled",
           "type": "DWord",
           "value": 1
@@ -430,6 +440,13 @@
           "value": []
         },
         {
+          "name": "ExtensionInstallTypeBlocklist",
+          "type": "MultiString",
+          "value": [
+            "command_line"
+          ]
+        },
+        {
           "name": "FeedbackSurveysEnabled",
           "type": "DWord",
           "value": 0
@@ -450,6 +467,11 @@
           "name": "GeminiChromeFileUploadSettings",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "GoogleSearchSidePanelEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "MetricsReportingEnabled",
@@ -475,6 +497,11 @@
         },
         {
           "name": "PaymentMethodQueryEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "PrefetchWithServiceWorkerEnabled",
           "type": "DWord",
           "value": 0
         },
@@ -566,8 +593,8 @@
       ]
     },
     "Balanced": {
-      "policyCount": 127,
-      "cumulativeCount": 127,
+      "policyCount": 136,
+      "cumulativeCount": 136,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -578,6 +605,11 @@
           "name": "AccessCodeCastEnabled",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "AdsSettingForIntrusiveAdsSites",
+          "type": "DWord",
+          "value": 2
         },
         {
           "name": "AlternateErrorPagesEnabled",
@@ -593,6 +625,11 @@
           "name": "AlternativeBrowserPath",
           "type": "String",
           "value": ""
+        },
+        {
+          "name": "ApplicationBoundEncryptionEnabled",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "AudioCaptureAllowed",
@@ -800,6 +837,11 @@
           "value": 0
         },
         {
+          "name": "BuiltInAIAPIsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "ChromeVariations",
           "type": "DWord",
           "value": 1
@@ -920,6 +962,11 @@
           "value": 1
         },
         {
+          "name": "ExtensionForceInstallWithSearchOrNewTabOverridesEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "ExtensionInstallForcelist",
           "type": "MultiString",
           "value": [
@@ -931,6 +978,13 @@
           "name": "ExtensionInstallSources",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "ExtensionInstallTypeBlocklist",
+          "type": "MultiString",
+          "value": [
+            "command_line"
+          ]
         },
         {
           "name": "FeedbackSurveysEnabled",
@@ -960,6 +1014,11 @@
           "value": 1
         },
         {
+          "name": "GoogleSearchSidePanelEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "HttpsOnlyMode",
           "type": "String",
           "value": "force_enabled"
@@ -971,6 +1030,11 @@
         },
         {
           "name": "LocalNetworkAccessPermissionsPolicyDefaultEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "MediaRecommendationsEnabled",
           "type": "DWord",
           "value": 0
         },
@@ -1047,6 +1111,11 @@
           "value": 0
         },
         {
+          "name": "PrefetchWithServiceWorkerEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "PrintHeaderFooter",
           "type": "DWord",
           "value": 0
@@ -1108,6 +1177,11 @@
         },
         {
           "name": "SearchSuggestEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "SharedArrayBufferUnrestrictedAccessAllowed",
           "type": "DWord",
           "value": 0
         },
@@ -1214,8 +1288,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 195,
-      "cumulativeCount": 195,
+      "policyCount": 209,
+      "cumulativeCount": 209,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1228,6 +1302,11 @@
           "value": 0
         },
         {
+          "name": "AdsSettingForIntrusiveAdsSites",
+          "type": "DWord",
+          "value": 2
+        },
+        {
           "name": "AIModeSettings",
           "type": "DWord",
           "value": 1
@@ -1236,6 +1315,11 @@
           "name": "AllHttpAuthSchemesAllowedForOrigins",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "AllowBackForwardCacheForCacheControlNoStorePageEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "AllowCrossOriginAuthPrompt",
@@ -1256,6 +1340,11 @@
           "name": "AlternativeBrowserPath",
           "type": "String",
           "value": ""
+        },
+        {
+          "name": "ApplicationBoundEncryptionEnabled",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "AudioCaptureAllowed",
@@ -1483,9 +1572,19 @@
           "value": 0
         },
         {
+          "name": "BuiltInAIAPIsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "BuiltInDnsClientEnabled",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "CacheEncryptionEnabled",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "ChromeSuggestionsSettings",
@@ -1653,6 +1752,11 @@
           "value": 1
         },
         {
+          "name": "EnableUnsafeSwiftShader",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "EncryptedClientHelloEnabled",
           "type": "DWord",
           "value": 1
@@ -1663,6 +1767,11 @@
           "value": [
             "extension"
           ]
+        },
+        {
+          "name": "ExtensionForceInstallWithSearchOrNewTabOverridesEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "ExtensionInstallAllowlist",
@@ -1695,9 +1804,21 @@
           "value": []
         },
         {
+          "name": "ExtensionInstallTypeBlocklist",
+          "type": "MultiString",
+          "value": [
+            "command_line"
+          ]
+        },
+        {
           "name": "ExtensionSettings",
           "type": "String",
           "value": "{\"*\":{\"installation_mode\":\"blocked\"},\"eimadpbcbfnmbkopoojfekhnkhdbieeh\":{\"installation_mode\":\"allowed\"},\"maafgiompdekodanheihhgilkjchcakm\":{\"installation_mode\":\"allowed\",\"override_update_url\":true},\"jcokkipkhhgiakinbnnplhkdbjbgcgpe\":{\"installation_mode\":\"allowed\"},\"ejoelgckfgogkoppbgkklbbjdkjdbmen\":{\"installation_mode\":\"allowed\"}}"
+        },
+        {
+          "name": "ExternalProtocolDialogShowAlwaysOpenCheckbox",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "FeedbackSurveysEnabled",
@@ -1740,6 +1861,11 @@
           "name": "GenAILocalFoundationalModelSettings",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "GoogleSearchSidePanelEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "HelpMeWriteSettings",
@@ -1848,6 +1974,11 @@
           "value": []
         },
         {
+          "name": "MediaRecommendationsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "MediaRouterCastAllowAllIPs",
           "type": "DWord",
           "value": 0
@@ -1940,6 +2071,11 @@
         },
         {
           "name": "PaymentMethodQueryEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "PrefetchWithServiceWorkerEnabled",
           "type": "DWord",
           "value": 0
         },
@@ -2091,6 +2227,11 @@
           "value": 1
         },
         {
+          "name": "RestrictCoreSharingOnRenderer",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "SafeBrowsingProtectionLevel",
           "type": "DWord",
           "value": 2
@@ -2112,6 +2253,11 @@
         },
         {
           "name": "SearchSuggestEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "SharedArrayBufferUnrestrictedAccessAllowed",
           "type": "DWord",
           "value": 0
         },
@@ -2256,8 +2402,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 231,
-      "cumulativeCount": 231,
+      "policyCount": 245,
+      "cumulativeCount": 245,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -2270,6 +2416,11 @@
           "value": 0
         },
         {
+          "name": "AdsSettingForIntrusiveAdsSites",
+          "type": "DWord",
+          "value": 2
+        },
+        {
           "name": "AIModeSettings",
           "type": "DWord",
           "value": 1
@@ -2278,6 +2429,11 @@
           "name": "AllHttpAuthSchemesAllowedForOrigins",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "AllowBackForwardCacheForCacheControlNoStorePageEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "AllowCrossOriginAuthPrompt",
@@ -2301,6 +2457,11 @@
         },
         {
           "name": "AlwaysOpenPdfExternally",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "ApplicationBoundEncryptionEnabled",
           "type": "DWord",
           "value": 1
         },
@@ -2540,6 +2701,11 @@
           "value": "{\"data_types\":[\"browsing_history\",\"download_history\",\"cached_images_and_files\"],\"time_to_live_in_hours\":24}"
         },
         {
+          "name": "BuiltInAIAPIsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "BuiltInDnsClientEnabled",
           "type": "DWord",
           "value": 0
@@ -2558,6 +2724,11 @@
           "name": "CACertificatesWithConstraints",
           "type": "String",
           "value": ""
+        },
+        {
+          "name": "CacheEncryptionEnabled",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "CADistrustedCertificates",
@@ -2795,6 +2966,11 @@
           "value": 1
         },
         {
+          "name": "EnableUnsafeSwiftShader",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "EncryptedClientHelloEnabled",
           "type": "DWord",
           "value": 1
@@ -2805,6 +2981,11 @@
           "value": [
             "extension"
           ]
+        },
+        {
+          "name": "ExtensionForceInstallWithSearchOrNewTabOverridesEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "ExtensionInstallAllowlist",
@@ -2837,9 +3018,21 @@
           "value": []
         },
         {
+          "name": "ExtensionInstallTypeBlocklist",
+          "type": "MultiString",
+          "value": [
+            "command_line"
+          ]
+        },
+        {
           "name": "ExtensionSettings",
           "type": "String",
           "value": "{\"*\":{\"installation_mode\":\"blocked\"},\"eimadpbcbfnmbkopoojfekhnkhdbieeh\":{\"installation_mode\":\"allowed\"},\"maafgiompdekodanheihhgilkjchcakm\":{\"installation_mode\":\"allowed\",\"override_update_url\":true},\"jcokkipkhhgiakinbnnplhkdbjbgcgpe\":{\"installation_mode\":\"allowed\"},\"ejoelgckfgogkoppbgkklbbjdkjdbmen\":{\"installation_mode\":\"allowed\"}}"
+        },
+        {
+          "name": "ExternalProtocolDialogShowAlwaysOpenCheckbox",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "FeedbackSurveysEnabled",
@@ -2882,6 +3075,11 @@
           "name": "GenAILocalFoundationalModelSettings",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "GoogleSearchSidePanelEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "HelpMeWriteSettings",
@@ -3010,6 +3208,11 @@
           "value": []
         },
         {
+          "name": "MediaRecommendationsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "MediaRouterCastAllowAllIPs",
           "type": "DWord",
           "value": 0
@@ -3105,6 +3308,11 @@
         },
         {
           "name": "PaymentMethodQueryEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "PrefetchWithServiceWorkerEnabled",
           "type": "DWord",
           "value": 0
         },
@@ -3264,6 +3472,11 @@
           "value": 1
         },
         {
+          "name": "RestrictCoreSharingOnRenderer",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "SafeBrowsingDeepScanningEnabled",
           "type": "DWord",
           "value": 1
@@ -3300,6 +3513,11 @@
         },
         {
           "name": "SearchSuggestEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "SharedArrayBufferUnrestrictedAccessAllowed",
           "type": "DWord",
           "value": 0
         },
