@@ -8,7 +8,8 @@
                    ],
     "retiredPolicies":  [
                             "HistorySearchSettings",
-                            "ProcessIsolationEnabled"
+                            "ProcessIsolationEnabled",
+                            "CacheEncryptionEnabled"
                         ],
     "registry":  {
                      "hkcuTarget":  "HKCU:\\Software\\BraveSoftware\\Brave-Browser",

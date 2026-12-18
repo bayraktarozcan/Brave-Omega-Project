@@ -29,6 +29,7 @@
 2. [v3.6.0.0 — 2026-12-18](#en-v3600)
     * [Summary](#en-v3600-summary)
     * [Added](#en-v3600-added)
+    * [Fixed](#en-v3600-fixed)
 3. [v3.5.0.1 — 2026-12-18](#en-v3501)
     * [Summary](#en-v3501-summary)
     * [Removed](#en-v3501-removed)
@@ -276,13 +277,19 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ### Summary
 
-**Feature release - 14 additional hardening policies.** The set grows to 245 unique policies (247 declarations): AI API lockdown, the Google search side panel, intrusive-ads blocking and ServiceWorker prefetch off (Essential); extension search/NTP override guard, media recommendations off, SharedArrayBuffer and app-bound encryption pinned (Balanced); external-protocol always-open checkbox off, no-store pages kept out of the back/forward cache, cache encryption, renderer core-sharing restriction and the unsafe SwiftShader fallback off (Advanced). Cumulative chain `25 → 84 → 136 → 209 → 245`.
+**Feature release - 13 additional hardening policies.** The set grows to 244 unique policies (246 declarations): AI API lockdown, the Google search side panel, intrusive-ads blocking and ServiceWorker prefetch off (Essential); extension search/NTP override guard, media recommendations off, SharedArrayBuffer and app-bound encryption pinned (Balanced); external-protocol always-open checkbox off, no-store pages kept out of the back/forward cache, renderer core-sharing restriction and the unsafe SwiftShader fallback off (Advanced). Cumulative chain `25 → 84 → 136 → 208 → 244`.
 
 <a id="en-v3600-added"></a>
 
 ### Added
 
-- 14 policies, each validated against the Brave ADMX template: `BuiltInAIAPIsEnabled=0`, `GoogleSearchSidePanelEnabled=0`, `AdsSettingForIntrusiveAdsSites=2`, `PrefetchWithServiceWorkerEnabled=0`, `ExtensionInstallTypeBlocklist=[command_line]` (Essential); `ExtensionForceInstallWithSearchOrNewTabOverridesEnabled=0`, `MediaRecommendationsEnabled=0`, `SharedArrayBufferUnrestrictedAccessAllowed=0`, `ApplicationBoundEncryptionEnabled=1` (Balanced); `ExternalProtocolDialogShowAlwaysOpenCheckbox=0`, `AllowBackForwardCacheForCacheControlNoStorePageEnabled=0`, `CacheEncryptionEnabled=1`, `RestrictCoreSharingOnRenderer=1` (Windows only), `EnableUnsafeSwiftShader=0` (Advanced).
+- 13 policies, each validated against the Brave ADMX template: `BuiltInAIAPIsEnabled=0`, `GoogleSearchSidePanelEnabled=0`, `AdsSettingForIntrusiveAdsSites=2`, `PrefetchWithServiceWorkerEnabled=0`, `ExtensionInstallTypeBlocklist=[command_line]` (Essential); `ExtensionForceInstallWithSearchOrNewTabOverridesEnabled=0`, `MediaRecommendationsEnabled=0`, `SharedArrayBufferUnrestrictedAccessAllowed=0`, `ApplicationBoundEncryptionEnabled=1` (Balanced); `ExternalProtocolDialogShowAlwaysOpenCheckbox=0`, `AllowBackForwardCacheForCacheControlNoStorePageEnabled=0`, `RestrictCoreSharingOnRenderer=1` (Windows only), `EnableUnsafeSwiftShader=0` (Advanced).
+
+<a id="en-v3600-fixed"></a>
+
+### Fixed
+
+- `CacheEncryptionEnabled` dropped from Advanced: Brave ignores it from machine policy ("can only be set as cloud user policy"), so it left the data layer and joined the retired list that the cleanup and reset loops remove.
 
 ---
 
@@ -2830,6 +2837,7 @@ Initial community release. Stable, tested hardening automation for Brave Browser
 2. [v3.6.0.0 — 2026-12-18](#tr-v3600)
     * [Özet](#tr-v3600-ozet)
     * [Eklenenler](#tr-v3600-eklenenler)
+    * [Düzeltilenler](#tr-v3600-duzeltilenler)
 3. [v3.5.0.1 — 2026-12-18](#tr-v3501)
     * [Özet](#tr-v3501-ozet)
     * [Kaldırılanlar](#tr-v3501-kaldirilanlar)
@@ -3092,13 +3100,19 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 
 ### Özet
 
-**Özellik sürümü — 14 ek sıkılaştırma politikası.** Set 245 benzersiz politikaya çıkar (247 tanım): yapay zekâ API kilidi, Google arama yan paneli, rahatsız edici reklam engelleme ve ServiceWorker ön getirmesi kapalı (Temel); uzantıların arama/yeni sekme ezmesini engelleyen koruma, medya önerileri kapalı, SharedArrayBuffer ve uygulamaya bağlı şifreleme sabitlendi (Dengeli); harici protokolde her zaman aç onay kutusu kapalı, no-store sayfaları geri-ileri önbelleğine alınmaz, önbellek şifrelemesi, oluşturucu çekirdek paylaşımı kısıtlaması ve güvensiz SwiftShader yedeği kapalı (Katı). Kümülatif zincir `25 → 84 → 136 → 209 → 245`.
+**Özellik sürümü — 13 ek sıkılaştırma politikası.** Set 244 benzersiz politikaya çıkar (246 tanım): yapay zekâ API kilidi, Google arama yan paneli, rahatsız edici reklam engelleme ve ServiceWorker ön getirmesi kapalı (Temel); uzantıların arama/yeni sekme ezmesini engelleyen koruma, medya önerileri kapalı, SharedArrayBuffer ve uygulamaya bağlı şifreleme sabitlendi (Dengeli); harici protokolde her zaman aç onay kutusu kapalı, no-store sayfaları geri-ileri önbelleğine alınmaz, oluşturucu çekirdek paylaşımı kısıtlaması ve güvensiz SwiftShader yedeği kapalı (Katı). Kümülatif zincir `25 → 84 → 136 → 208 → 244`.
 
 <a id="tr-v3600-eklenenler"></a>
 
 ### Eklenenler
 
-- 14 politika, her biri Brave ADMX şablonuna göre doğrulandı: `BuiltInAIAPIsEnabled=0`, `GoogleSearchSidePanelEnabled=0`, `AdsSettingForIntrusiveAdsSites=2`, `PrefetchWithServiceWorkerEnabled=0`, `ExtensionInstallTypeBlocklist=[command_line]` (Temel); `ExtensionForceInstallWithSearchOrNewTabOverridesEnabled=0`, `MediaRecommendationsEnabled=0`, `SharedArrayBufferUnrestrictedAccessAllowed=0`, `ApplicationBoundEncryptionEnabled=1` (Dengeli); `ExternalProtocolDialogShowAlwaysOpenCheckbox=0`, `AllowBackForwardCacheForCacheControlNoStorePageEnabled=0`, `CacheEncryptionEnabled=1`, `RestrictCoreSharingOnRenderer=1` (yalnızca Windows), `EnableUnsafeSwiftShader=0` (Katı).
+- 13 politika, her biri Brave ADMX şablonuna göre doğrulandı: `BuiltInAIAPIsEnabled=0`, `GoogleSearchSidePanelEnabled=0`, `AdsSettingForIntrusiveAdsSites=2`, `PrefetchWithServiceWorkerEnabled=0`, `ExtensionInstallTypeBlocklist=[command_line]` (Temel); `ExtensionForceInstallWithSearchOrNewTabOverridesEnabled=0`, `MediaRecommendationsEnabled=0`, `SharedArrayBufferUnrestrictedAccessAllowed=0`, `ApplicationBoundEncryptionEnabled=1` (Dengeli); `ExternalProtocolDialogShowAlwaysOpenCheckbox=0`, `AllowBackForwardCacheForCacheControlNoStorePageEnabled=0`, `RestrictCoreSharingOnRenderer=1` (yalnızca Windows), `EnableUnsafeSwiftShader=0` (Katı).
+
+<a id="tr-v3600-duzeltilenler"></a>
+
+### Düzeltilenler
+
+- `CacheEncryptionEnabled` Katı'dan çıkarıldı: Brave makine politikasından gelen değeri yoksayıyor ("yalnızca bulut kullanıcı politikası olarak ayarlanabilir"), bu yüzden veri katmanından ayrıldı ve temizlik ile sıfırlama döngülerinin kaldırdığı emekli listesine katıldı.
 
 ---
 

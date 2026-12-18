@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-18T20:34:04Z",
+  "generatedAtUtc": "2026-12-18T21:23:45Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -16,15 +16,15 @@
     "BraveOnly": 25,
     "Essential": 59,
     "Balanced": 52,
-    "Advanced": 73,
+    "Advanced": 72,
     "Strict": 38
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
     "Essential": 84,
     "Balanced": 136,
-    "Advanced": 209,
-    "Strict": 245
+    "Advanced": 208,
+    "Strict": 244
   },
   "levels": {
     "BraveOnly": {
@@ -1288,8 +1288,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 209,
-      "cumulativeCount": 209,
+      "policyCount": 208,
+      "cumulativeCount": 208,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1580,11 +1580,6 @@
           "name": "BuiltInDnsClientEnabled",
           "type": "DWord",
           "value": 0
-        },
-        {
-          "name": "CacheEncryptionEnabled",
-          "type": "DWord",
-          "value": 1
         },
         {
           "name": "ChromeSuggestionsSettings",
@@ -2402,8 +2397,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 245,
-      "cumulativeCount": 245,
+      "policyCount": 244,
+      "cumulativeCount": 244,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -2724,11 +2719,6 @@
           "name": "CACertificatesWithConstraints",
           "type": "String",
           "value": ""
-        },
-        {
-          "name": "CacheEncryptionEnabled",
-          "type": "DWord",
-          "value": 1
         },
         {
           "name": "CADistrustedCertificates",

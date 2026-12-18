@@ -5,7 +5,7 @@
 
 # 📋 Policy Reference — Complete Registry Table
 
-Complete policy reference for Brave Omega v3.6.0.0 — **245 enterprise policies** across 5 progressive restriction levels, plus 2 documented legacy HKCU user-preference keys.
+Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies** across 5 progressive restriction levels, plus 2 documented legacy HKCU user-preference keys.
 
 ---
 
@@ -16,12 +16,12 @@ Complete policy reference for Brave Omega v3.6.0.0 — **245 enterprise policies
 | **1. Brave Only** | 25 | — | 25 | Base |
 | **2. Essential** ⭐ | 59 | UsageStatsInSample | 84 | Includes Level 1 |
 | **3. Balanced** | 52 | UsageStatsInSample | 136 | Includes Levels 1-2 |
-| **4. Advanced** | 73 | UsageStatsInSample | 209 | Includes Levels 1-3 |
-| **5. Strict** | 36 | UsageStatsInSample | 245 | Includes Levels 1-4 |
+| **4. Advanced** | 72 | UsageStatsInSample | 208 | Includes Levels 1-3 |
+| **5. Strict** | 36 | UsageStatsInSample | 244 | Includes Levels 1-4 |
 
 ## Policy Reference by Level
 
-> All 245 enterprise policies are listed below (plus 2 legacy HKCU keys marked as such) — no need to consult the script. Policies are organized by registry hive and hardening level.
+> All 244 enterprise policies are listed below (plus 2 legacy HKCU keys marked as such) — no need to consult the script. Policies are organized by registry hive and hardening level.
 
 ### HKCU — User-Level Preferences (All Levels)
 
@@ -182,7 +182,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **245 enterprise policies
 | `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Shared memory widens Spectre-class side channels |
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Storage keys unbound from the app can be read by others |
 
-### Advanced Level — Balanced + Enhanced Privacy (73 Total)
+### Advanced Level — Balanced + Enhanced Privacy (72 Total)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
@@ -256,7 +256,6 @@ Complete policy reference for Brave Omega v3.6.0.0 — **245 enterprise policies
 | `SyncTypesListDisabled` | `@(12 tür)` | MultiString | Every sync type except bookmarks stays off |
 | `ExternalProtocolDialogShowAlwaysOpenCheckbox` | `0` | DWord | A permanent always-open consent bypasses future prompts |
 | `AllowBackForwardCacheForCacheControlNoStorePageEnabled` | `0` | DWord | no-store pages can reappear from the back/forward cache |
-| `CacheEncryptionEnabled` | `1` | DWord | The on-disk HTTP cache is readable in plain form |
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
 | `EnableUnsafeSwiftShader` | `0` | DWord | The software WebGL fallback carries the removed SwiftShader risk |
 
@@ -304,7 +303,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **245 enterprise policies
 > The Strict profile also overrides two inherited policies: it sets
 > `NotificationsAllowedForUrls` to an empty list and extends
 > `PrinterTypeDenyList`. Because both override existing policies rather than
-> adding new ones, the unique total stays at 245.
+> adding new ones, the unique total stays at 244.
 
 ---
 
@@ -326,7 +325,7 @@ After running Brave Omega, verify all policies at:
 brave://policy
 ```
 
-All 245 policies should show as **Active** (green checkmark).
+All 244 policies should show as **Active** (green checkmark).
 
 ---
 
@@ -363,7 +362,7 @@ All 245 policies should show as **Active** (green checkmark).
 
 # 📋 Politika Başvurusu — Tam Kayıt Defteri Tablosu
 
-Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kısıtlama düzeyinde **245 kurumsal politika** ve belgelenmiş 2 eski HKCU kullanıcı tercihi anahtarı.
+Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kısıtlama düzeyinde **244 kurumsal politika** ve belgelenmiş 2 eski HKCU kullanıcı tercihi anahtarı.
 
 ---
 
@@ -374,12 +373,12 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | **1. Brave Yalnız** | 25 Brave'e özgü | — | 25 | Temel |
 | **2. Temel** ⭐ | 59 | UsageStatsInSample | 84 | 1. Seviyeyi kapsar |
 | **3. Dengeli** | 52 | UsageStatsInSample | 136 | 1-2. Seviyeleri kapsar |
-| **4. Gelişmiş** | 73 | UsageStatsInSample | 209 | 1-3. Seviyeleri kapsar |
-| **5. Katı** | 36 | UsageStatsInSample | 245 | 1-4. Seviyeleri kapsar |
+| **4. Gelişmiş** | 72 | UsageStatsInSample | 208 | 1-3. Seviyeleri kapsar |
+| **5. Katı** | 36 | UsageStatsInSample | 244 | 1-4. Seviyeleri kapsar |
 
 ## Seviyelere göre Politika Başvurusu
 
-> 245 kurumsal politikanın tamamı (artık eski olarak işaretlenmiş 2 HKCU anahtarı) aşağıda listelenmiştir — betik kaynağına bakmanıza gerek yok. Politikalar kayıt defteri kovanı ve sıkılaştırma seviyesine göre düzenlenmiştir.
+> 244 kurumsal politikanın tamamı (artık eski olarak işaretlenmiş 2 HKCU anahtarı) aşağıda listelenmiştir — betik kaynağına bakmanıza gerek yok. Politikalar kayıt defteri kovanı ve sıkılaştırma seviyesine göre düzenlenmiştir.
 
 ### HKCU — Kullanıcı Düzeyi Tercihleri (Tüm Seviyeler)
 
@@ -540,7 +539,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Paylaşılan bellek Spectre sınıfı yan kanalları genişletir |
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Uygulamaya bağlanmayan depolama anahtarları başkalarınca okunabilir |
 
-### Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (73 Toplam)
+### Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (72 Toplam)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
@@ -614,7 +613,6 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `SyncTypesListDisabled` | `@(12 tür)` | MultiString | Yer imleri dışındaki tüm senkron türleri kapalı |
 | `ExternalProtocolDialogShowAlwaysOpenCheckbox` | `0` | DWord | Kalıcı her zaman aç onayı sonraki istemleri atlar |
 | `AllowBackForwardCacheForCacheControlNoStorePageEnabled` | `0` | DWord | no-store sayfaları geri-ileri önbelleğinden yeniden görünebilir |
-| `CacheEncryptionEnabled` | `1` | DWord | Diskteki HTTP önbelleği düz metin olarak okunabilir |
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |
 | `EnableUnsafeSwiftShader` | `0` | DWord | Yazılım WebGL yedeği, desteği bitirilen SwiftShader riskini taşır |
 
@@ -662,7 +660,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 > Katı profili ayrıca devralınan iki politikayı geçersiz kılar:
 > `NotificationsAllowedForUrls` listesini boşaltır ve `PrinterTypeDenyList`
 > listesini genişletir. İkisi de yeni politika eklemek yerine mevcut olanı
-> geçersiz kıldığı için benzersiz toplam 245 olarak kalır.
+> geçersiz kıldığı için benzersiz toplam 244 olarak kalır.
 
 ---
 
@@ -684,7 +682,7 @@ Brave Omega'yı çalıştırdıktan sonra tüm politikaları şu adreste doğrul
 brave://policy
 ```
 
-245 politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
+244 politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
 
 ---
 

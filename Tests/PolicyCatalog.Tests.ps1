@@ -17,7 +17,7 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
             'BraveOnly' = 25
             'Essential' = 59
             'Balanced'  = 52
-            'Advanced'  = 73
+            'Advanced'  = 72
             'Strict'    = 38
         }
         foreach ($tier in $script:Order) {
@@ -35,13 +35,13 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
 }
 
 Describe "Cumulative Merge" -Tag "Unit" {
-    It "grows cumulative totals to 245 unique policies and documents the tier chain" {
+    It "grows cumulative totals to 244 unique policies and documents the tier chain" {
         $expected = @{
             'BraveOnly' = 25
             'Essential' = 84
             'Balanced'  = 136
-            'Advanced'  = 209
-            'Strict'    = 245
+            'Advanced'  = 208
+            'Strict'    = 244
         }
         foreach ($tier in $script:Order) {
             $script:Cumulative[$tier].Count | Should -BeExactly $expected[$tier]
@@ -220,8 +220,8 @@ Describe "Levels Json" -Tag "Unit" {
     }
 
     It "reports matching incremental and cumulative totals" {
-        $incremental = @{ 'BraveOnly'=25; 'Essential'=59; 'Balanced'=52; 'Advanced'=73; 'Strict'=38 }
-        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=84; 'Balanced'=136; 'Advanced'=209; 'Strict'=245 }
+        $incremental = @{ 'BraveOnly'=25; 'Essential'=59; 'Balanced'=52; 'Advanced'=72; 'Strict'=38 }
+        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=84; 'Balanced'=136; 'Advanced'=208; 'Strict'=244 }
         foreach ($tier in $script:Order) {
             $script:Json.perLevelIncremental.$tier | Should -BeExactly $incremental[$tier]
             $script:Json.cumulativeTotals.$tier    | Should -BeExactly $cumulative[$tier]
@@ -296,8 +296,8 @@ Describe "Full Export" -Tag "Integration" {
         $catalog = Get-Content -Path (Join-Path $script:OutDir 'levels.json') -Raw | ConvertFrom-Json
         $catalog.generatedBy  | Should -BeExactly 'Scripts/Export-PolicyCatalog.ps1'
         $catalog.scriptVersion | Should -Match '^v\d+\.\d+\.\d+\.\d+$'
-        $catalog.cumulativeTotals.Strict | Should -BeExactly 245
-        @($catalog.levels.Strict.policies).Count | Should -BeExactly 245
+        $catalog.cumulativeTotals.Strict | Should -BeExactly 244
+        @($catalog.levels.Strict.policies).Count | Should -BeExactly 244
     }
 
     It "fails loudly when expected counts are out of date" {

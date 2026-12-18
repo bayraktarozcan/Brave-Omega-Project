@@ -255,7 +255,6 @@ function Get-OmegaTierPolicyNames {
             "BrowserAddPersonEnabled"
             "BrowserGuestModeEnabled"
             "BuiltInDnsClientEnabled"
-            "CacheEncryptionEnabled"
             "ChromeSuggestionsSettings"
             "CreateThemesSettings"
             "DefaultIdleDetectionSetting"

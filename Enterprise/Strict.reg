@@ -57,7 +57,6 @@ Windows Registry Editor Version 5.00
 "BuiltInDnsClientEnabled"=dword:00000000
 "CACertificateManagementAllowed"=dword:00000000
 "CACertificatesWithConstraints"=""
-"CacheEncryptionEnabled"=dword:00000001
 "CAPlatformIntegrationEnabled"=dword:00000001
 "ChromeSuggestionsSettings"=dword:00000001
 "ChromeVariations"=dword:00000001

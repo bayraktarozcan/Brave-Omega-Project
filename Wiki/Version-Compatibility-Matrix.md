@@ -108,7 +108,7 @@ every future browser build:
 
 - Running a Brave release detected at runtime (no pinned version; review policy validity on new stable builds)
 - Want the latest 5-tier hardening model (Brave Only/Essential/Balanced/Advanced/Strict)
-- Need full extension lockdown, proxy enforcement, and 245 total policies
+- Need full extension lockdown, proxy enforcement, and 244 total policies
 
 ### Use Previous (V3.5.0.1) If
 
@@ -123,7 +123,7 @@ every future browser build:
 
 ### Avoid Archived (V1.0) If
 
-- Policies outdated (only 7 vs 231 current)
+- Policies outdated (only 7 vs 244 current)
 - No backup/rollback, no process guard
 - No lifecycle commitment features
 
@@ -368,7 +368,7 @@ sürümünde geçerli olduğu garantisi değildir:
 
 - Çalışma anında algılanagelen bir Brave sürümü varsa (sabit sürüm yok; yeni kararlı sürümlerde politika geçerliliğini gözden geçirin)
 - En son 5 katmanlı sıkılaştırma modelini istiyorsanız (Brave Yalnız/Temel/Dengeli/Gelişmiş/Katı)
-- Tam uzantı kilitleme, proxy zorunlu kılma ve 245 toplam politika
+- Tam uzantı kilitleme, proxy zorunlu kılma ve 244 toplam politika
 
 ### Önceki (V3.5.0.1) Kullan Eğer
 
@@ -383,7 +383,7 @@ sürümünde geçerli olduğu garantisi değildir:
 
 ### Arşivlenmiş (V1.0) Kullanma Eğer
 
-- Politikalar güncel değil (7'ye karşı 231)
+- Politikalar güncel değil (7'ye karşı 244)
 - Yedekleme/geri alma, süreç koruyucusu yok
 - Yaşam döngüsü taahhüdü özellikleri yok
 

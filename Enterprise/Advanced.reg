@@ -52,7 +52,6 @@ Windows Registry Editor Version 5.00
 "BrowserSwitcherUseIeSitelist"=dword:00000000
 "BuiltInAIAPIsEnabled"=dword:00000000
 "BuiltInDnsClientEnabled"=dword:00000000
-"CacheEncryptionEnabled"=dword:00000001
 "ChromeSuggestionsSettings"=dword:00000001
 "ChromeVariations"=dword:00000001
 "ComponentUpdatesEnabled"=dword:00000001

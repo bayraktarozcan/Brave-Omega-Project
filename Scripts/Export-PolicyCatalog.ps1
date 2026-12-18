@@ -535,7 +535,7 @@ function Export-OmegaPolicyCatalog {
             'BraveOnly' = 25
             'Essential' = 59
             'Balanced'  = 52
-            'Advanced'  = 73
+            'Advanced'  = 72
             'Strict'    = 38
         }
     }
