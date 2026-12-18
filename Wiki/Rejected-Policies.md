@@ -12,8 +12,8 @@
 
 | Metric | Count |
 |--------|-------|
-| Total policies ever removed/rejected | 39 |
-| Deprecated by Chromium/Chrome | 12 |
+| Total policies ever removed/rejected | 41 |
+| Deprecated by Chromium/Chrome | 14 |
 | Blocked by Brave | 3 |
 | Unrecognized by Brave | 12 |
 | Redundant (superseded) | 2 |
@@ -29,8 +29,8 @@
 >
 > | Metrik | Sayı |
 > |--------|------|
-> | Toplam kaldırılan/reddedilen politika | 39 |
-> | Chromium/Chrome tarafından kademeli olarak kaldırılan | 12 |
+> | Toplam kaldırılan/reddedilen politika | 41 |
+> | Chromium/Chrome tarafından kademeli olarak kaldırılan | 14 |
 > | Brave tarafından engellenen | 3 |
 > | Brave tarafından tanınmayan | 12 |
 > | Gereksiz (yerine geçen) | 2 |
@@ -856,7 +856,7 @@
 | **Reason** | Inactive in Brave and non-functional (user-verified on Brave 1.96.59) |
 | **Category** | Unrecognized by Brave |
 | **Was in Production** | No — never managed by `BraveOmega.ps1`, `config.json` or any profile |
-| **Notes** | Privacy Settings Tuning Tool master switch (DWord: 1 = enabled). The policy reached users only as a definition inside `ADMX/Brave.admx` and `ADMX/Brave.adml`; the project never set it, so it produced no hardening while advertising a control that does not work. The cross-reference validator reported it every run as a Brave-only policy absent from the script. v2.8.1.1 deletes the `<policy>` block, its string resources and its presentation reference, matching the treatment of `BraveLocalAIEnabled`. No tier totals change — the project total stays at 151. |
+| **Notes** | Privacy Settings Tuning Tool master switch (DWord: 1 = enabled). The policy reached users only as a definition inside `ADMX/Brave.admx` and `ADMX/Brave.adml`; the project never set it, so it produced no hardening while advertising a control that does not work. The cross-reference validator reported it every run as a Brave-only policy absent from the script. v2.8.1.1 deletes the `<policy>` block, its string resources and its presentation reference, matching the treatment of `BraveLocalAIEnabled`. No tier totals change — the project total stays at 151. Re-added in v3.4.0.1: a live test proved Brave honors it, and it is an active Essential policy again. |
 
 > 🇹🇷 **Türkçe:**
 >
@@ -869,7 +869,7 @@
 > | **Neden** | Brave'de etkin değil ve işlevsel değil (Brave 1.96.59 üzerinde kullanıcı tarafından doğrulandı) |
 > | **Kategori** | Brave tarafından tanınmayan |
 > | **Üretimde Oldu mu** | Hayır — `BraveOmega.ps1`, `config.json` veya herhangi bir profil tarafından yönetilmedi |
-> | **Notlar** | Privacy Settings Tuning Tool ana anahtarı (DWord: 1 = etkin). Politika kullanıcılara yalnızca `ADMX/Brave.admx` ve `ADMX/Brave.adml` içindeki bir tanım olarak ulaştı; proje onu hiç ayarlamadı, dolayısıyla çalışmayan bir kontrolü tanıtırken hiçbir sıkılaştırma sağlamadı. Çapraz referans doğrulayıcısı onu her çalıştırmada betikte bulunmayan Brave'e özgü politika olarak raporluyordu. v2.8.1.1 `<policy>` bloğunu, string kaynaklarını ve presentation referansını siler; bu, `BraveLocalAIEnabled` ile aynı işlemdir. Katman toplamları değişmez — proje toplamı 151 olarak kalır. |
+> | **Notlar** | Privacy Settings Tuning Tool ana anahtarı (DWord: 1 = etkin). Politika kullanıcılara yalnızca `ADMX/Brave.admx` ve `ADMX/Brave.adml` içindeki bir tanım olarak ulaştı; proje onu hiç ayarlamadı, dolayısıyla çalışmayan bir kontrolü tanıtırken hiçbir sıkılaştırma sağlamadı. Çapraz referans doğrulayıcısı onu her çalıştırmada betikte bulunmayan Brave'e özgü politika olarak raporluyordu. v2.8.1.1 `<policy>` bloğunu, string kaynaklarını ve presentation referansını siler; bu, `BraveLocalAIEnabled` ile aynı işlemdir. Katman toplamları değişmez — proje toplamı 151 olarak kalır. v3.4.0.1'de yeniden eklendi: canlı test Brave'in onu dikkate aldığını kanıtladı ve yine Temel'de etkin bir politikadır. |
 
 ### 31. SafeBrowsingExtendedReportingEnabled
 
@@ -1094,8 +1094,8 @@ v3.1.0.1 (2026-10-22) — AutofillAddressEnabled and AutofillCreditCardEnabled r
 ## Categories of Rejection
 ## Reddetme Kategorileri
 
-### Deprecated by Chromium/Chrome (12 Policies)
-### Chromium/Chrome Tarafından Kademeli Olarak Kaldırılan (12 Politika)
+### Deprecated by Chromium/Chrome (14 Policies)
+### Chromium/Chrome Tarafından Kademeli Olarak Kaldırılan (14 Politika)
 Policies removed because Chromium/Chrome deprecated the underlying feature or replaced it with a more granular control.
 Chromium/Chrome temel özelliği kademeli olarak kaldırdığı veya daha ayrıntılı bir kontrol ile değiştirdiği için kaldırılan politikalar.
 
@@ -1113,6 +1113,8 @@ Chromium/Chrome temel özelliği kademeli olarak kaldırdığı veya daha ayrın
 | `AutofillAddressEnabled` | `AutofillSettings` |
 | `AutofillCreditCardEnabled` | `AutofillSettings` |
 | `SafeBrowsingExtendedReportingEnabled` | N/A (feature removed) |
+| `AutofillPredictionSettings` | `AutofillGenAiSettings` |
+| `ProxyMode` | `ProxySettings` |
 
 > 🇹🇷 **Türkçe:**
 >
@@ -1130,6 +1132,8 @@ Chromium/Chrome temel özelliği kademeli olarak kaldırdığı veya daha ayrın
 > | `AutofillAddressEnabled` | `AutofillSettings` |
 > | `AutofillCreditCardEnabled` | `AutofillSettings` |
 > | `SafeBrowsingExtendedReportingEnabled` | Yok (özellik kaldırıldı) |
+> | `AutofillPredictionSettings` | `AutofillGenAiSettings` |
+> | `ProxyMode` | `ProxySettings` |
 
 ### Blocked by Brave (3 Policies)
 ### Brave Tarafından Engellenen (3 Politika)
@@ -1168,7 +1172,7 @@ Brave'in politika motorunda bulunmayan politikalar.
 | `PasswordReuseDetectionEnabled` | "Unknown policy" |
 | `TabDiscardingEnabled` | "Unknown policy" |
 | `ContextualSearchEnabled` | "Unknown policy" |
-| `PsstEnabled` | Inactive in Brave; does not function |
+| `HistorySearchSettings` | Brave marks it removed in the ADMX; brave://policy reported it unknown |
 
 > 🇹🇷 **Türkçe:**
 >
@@ -1185,7 +1189,7 @@ Brave'in politika motorunda bulunmayan politikalar.
 > | `PasswordReuseDetectionEnabled` | "Bilinmeyen politika" |
 > | `TabDiscardingEnabled` | "Bilinmeyen politika" |
 > | `ContextualSearchEnabled` | "Bilinmeyen politika" |
-> | `PsstEnabled` | Brave'de etkin değil; işlevsel değil |
+> | `HistorySearchSettings` | Brave ADMX'te kaldırılmış olarak işaretliyor; brave://policy bilinmeyen olarak bildirdi |
 
 ### Cloud-Only (Not Local) (3 Policies)
 ### Yalnızca Bulut Tabanlı (Yerel Olmayan) (3 Politika)
@@ -1327,9 +1331,9 @@ Brave politika uygulanmışken açılmadığı için kaldırılan politikalar.
 ---
 
 *Last updated: v3.6.0.0 (2026-12-18)*
-*Total policies ever rejected/removed: 39*
+*Total policies ever rejected/removed: 41*
 *Current active policies: 244 (v3.6.0.0)*
 
 *Son güncelleme: v3.6.0.0 (2026-12-18)*
-*Toplam reddedilen/kaldırılan politika: 39*
+*Toplam reddedilen/kaldırılan politika: 41*
 *Mevcut aktif politikalar: 244 (v3.6.0.0)*
