@@ -23,6 +23,16 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v3.5.0.1 - 2026-12-18
+
+**Patch Release — ProcessIsolationEnabled Removed**
+
+**Removed:**
+
+- `ProcessIsolationEnabled=1` (Balanced): Brave crashed at startup (BEX64 / 0xc0000409) with the policy applied. Totals 232 → 231; chain 25→79→127→195→231.
+
+---
+
 ### v3.5.0.0 - 2026-12-18
 
 **Feature Release — 15 Additional Hardening Policies**
@@ -1092,7 +1102,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.5.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.5.0.1** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.5.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.1.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.0.1** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.0.0** | all | all | 11 26H2 | 📦 Previous |
@@ -2140,7 +2151,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.5.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.5.0.1** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.5.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.1.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |

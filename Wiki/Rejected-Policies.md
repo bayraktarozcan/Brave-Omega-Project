@@ -1279,10 +1279,10 @@ Brave Tarayıcı Bulut Yönetimi altyapısı gerektiren politikalar; yerel HKLM 
 > | **Kategori** | Platformla sınırlı (yalnızca yönetilen cihazlar) |
 > | **Üretimdeydi** | Hayır (yayın öncesi geri alındı) |
 > | **Notlar** | Brave'in kendi ADMX metni politikanın yalnızca Active Directory veya Azure AD etki alanına katılmış ya da Chrome Enterprise Core'a kayıtlı Windows makinelerinde kullanılabildiğini belirtir. Yazılan değerler doğruydudur (`dword:1`, anahtar kelime `noai`, ad `DuckDuckGo (No AI)`, URL `https://noai.duckduckgo.com/?q={searchTerms}`); tarayıcı onları tanıdı ve uygulamayı reddetti. Yönetilmeyen makinelerde Brave ayarlarında elle tanımlanan motor çalışan yoldur. |
-*Last updated: v3.5.0.0 (2026-12-18)*
+*Last updated: v3.5.0.1 (2026-12-18)*
 *Total policies ever rejected/removed: 38*
-*Current active policies: 232 (v3.5.0.0)*
+*Current active policies: 231 (v3.5.0.1)*
 
-*Son güncelleme: v3.5.0.0 (2026-12-18)*
+*Son güncelleme: v3.5.0.1 (2026-12-18)*
 *Toplam reddedilen/kaldırılan politika: 38*
-*Mevcut aktif politikalar: 232 (v3.5.0.0)*
+*Mevcut aktif politikalar: 231 (v3.5.0.1)*

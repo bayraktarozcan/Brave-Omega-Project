@@ -139,7 +139,6 @@ Windows Registry Editor Version 5.00
 "PrintingEnabled"=dword:00000000
 "PrintingLPACSandboxEnabled"=dword:00000001
 "PrintPreviewUseSystemDefaultPrinter"=dword:00000000
-"ProcessIsolationEnabled"=dword:00000001
 "PromotionsEnabled"=dword:00000000
 "PromptForDownloadLocation"=dword:00000000
 "ProxySettings"="{\"ProxyMode\":\"system\"}"

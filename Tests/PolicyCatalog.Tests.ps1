@@ -16,7 +16,7 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
         $expected = @{
             'BraveOnly' = 25
             'Essential' = 54
-            'Balanced'  = 49
+            'Balanced'  = 48
             'Advanced'  = 68
             'Strict'    = 38
         }
@@ -39,9 +39,9 @@ Describe "Cumulative Merge" -Tag "Unit" {
         $expected = @{
             'BraveOnly' = 25
             'Essential' = 79
-            'Balanced'  = 128
-            'Advanced'  = 196
-            'Strict'    = 232
+            'Balanced'  = 127
+            'Advanced'  = 195
+            'Strict'    = 231
         }
         foreach ($tier in $script:Order) {
             $script:Cumulative[$tier].Count | Should -BeExactly $expected[$tier]
@@ -220,8 +220,8 @@ Describe "Levels Json" -Tag "Unit" {
     }
 
     It "reports matching incremental and cumulative totals" {
-        $incremental = @{ 'BraveOnly'=25; 'Essential'=54; 'Balanced'=49; 'Advanced'=68; 'Strict'=38 }
-        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=79; 'Balanced'=128; 'Advanced'=196; 'Strict'=232 }
+        $incremental = @{ 'BraveOnly'=25; 'Essential'=54; 'Balanced'=48; 'Advanced'=68; 'Strict'=38 }
+        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=79; 'Balanced'=127; 'Advanced'=195; 'Strict'=231 }
         foreach ($tier in $script:Order) {
             $script:Json.perLevelIncremental.$tier | Should -BeExactly $incremental[$tier]
             $script:Json.cumulativeTotals.$tier    | Should -BeExactly $cumulative[$tier]
@@ -296,8 +296,8 @@ Describe "Full Export" -Tag "Integration" {
         $catalog = Get-Content -Path (Join-Path $script:OutDir 'levels.json') -Raw | ConvertFrom-Json
         $catalog.generatedBy  | Should -BeExactly 'Scripts/Export-PolicyCatalog.ps1'
         $catalog.scriptVersion | Should -Match '^v\d+\.\d+\.\d+\.\d+$'
-        $catalog.cumulativeTotals.Strict | Should -BeExactly 232
-        @($catalog.levels.Strict.policies).Count | Should -BeExactly 232
+        $catalog.cumulativeTotals.Strict | Should -BeExactly 231
+        @($catalog.levels.Strict.policies).Count | Should -BeExactly 231
     }
 
     It "fails loudly when expected counts are out of date" {

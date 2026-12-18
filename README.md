@@ -340,7 +340,8 @@ no longer have any effect.
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 |-------------|---------------|----------|---------|--------|
-| **v3.5.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.5.0.1** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.5.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.1.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.0.1** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.0.0** | all | all | 11 26H2 | 📦 Previous |
@@ -1093,7 +1094,8 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 |-------------|--------------|----------|---------|-------|
-| **v3.5.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.5.0.1** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.5.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.1.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |

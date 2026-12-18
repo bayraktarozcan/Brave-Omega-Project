@@ -221,7 +221,6 @@ function Get-OmegaTierPolicyNames {
             "PasswordManagerPasskeysEnabled"
             "PrintHeaderFooter"
             "PrintingLPACSandboxEnabled"
-            "ProcessIsolationEnabled"
             "PromotionsEnabled"
             "PromptForDownloadLocation"
             "QuicAllowed"

@@ -21,7 +21,16 @@
 #                    runtime detection alone is not a guarantee that a policy
 #                    is still honored by a future browser build.
 #
-# CHANGELOG (v3.5.0.0)
+# CHANGELOG (v3.5.0.1)
+# ─────────────────────────────────────────────────────────────────────────────
+# v3.5.0.1             Patch release — ProcessIsolationEnabled removed:
+#
+#     [REMOVED]     ProcessIsolationEnabled=1 (Balanced) broke Brave's
+#                   startup (BEX64 / 0xc0000409 fail-fast) on a real machine.
+#
+#     [CHANGED]     Totals 232 → 231 unique (233 declarations); cumulative
+#                   chain 25 → 79 → 127 → 195 → 231.
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.5.0.0             Feature release — 15 additional hardening policies:
 #
@@ -726,7 +735,7 @@ param(
 # ─────────────────────────────────────────────────────────────────────────────
 # SCRIPT VERSION CONSTANTS
 # ─────────────────────────────────────────────────────────────────────────────
-$ScriptVersion   = "v3.5.0.0"
+$ScriptVersion   = "v3.5.0.1"
 # V3 DESIGN: Validated versions are no longer hardcoded.
 # The script detects the installed Brave version at runtime and adapts policies
 # globally — no future version update of this script is required for new Brave releases.

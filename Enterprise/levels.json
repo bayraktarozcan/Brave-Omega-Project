@@ -1,8 +1,8 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-18T01:43:58Z",
+  "generatedAtUtc": "2026-12-18T16:02:10Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
-  "scriptVersion": "v3.5.0.0",
+  "scriptVersion": "v3.5.0.1",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "registryTargetPs": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "levelOrder": [
@@ -15,16 +15,16 @@
   "perLevelIncremental": {
     "BraveOnly": 25,
     "Essential": 54,
-    "Balanced": 49,
+    "Balanced": 48,
     "Advanced": 68,
     "Strict": 38
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
     "Essential": 79,
-    "Balanced": 128,
-    "Advanced": 196,
-    "Strict": 232
+    "Balanced": 127,
+    "Advanced": 195,
+    "Strict": 231
   },
   "levels": {
     "BraveOnly": {
@@ -566,8 +566,8 @@
       ]
     },
     "Balanced": {
-      "policyCount": 128,
-      "cumulativeCount": 128,
+      "policyCount": 127,
+      "cumulativeCount": 127,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1057,11 +1057,6 @@
           "value": 1
         },
         {
-          "name": "ProcessIsolationEnabled",
-          "type": "DWord",
-          "value": 1
-        },
-        {
           "name": "PromotionsEnabled",
           "type": "DWord",
           "value": 0
@@ -1219,8 +1214,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 196,
-      "cumulativeCount": 196,
+      "policyCount": 195,
+      "cumulativeCount": 195,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1981,11 +1976,6 @@
           "value": 0
         },
         {
-          "name": "ProcessIsolationEnabled",
-          "type": "DWord",
-          "value": 1
-        },
-        {
           "name": "PromotionsEnabled",
           "type": "DWord",
           "value": 0
@@ -2266,8 +2256,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 232,
-      "cumulativeCount": 232,
+      "policyCount": 231,
+      "cumulativeCount": 231,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -3157,11 +3147,6 @@
           "name": "PrintPreviewUseSystemDefaultPrinter",
           "type": "DWord",
           "value": 0
-        },
-        {
-          "name": "ProcessIsolationEnabled",
-          "type": "DWord",
-          "value": 1
         },
         {
           "name": "PromotionsEnabled",

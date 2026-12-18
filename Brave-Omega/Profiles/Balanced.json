@@ -345,13 +345,6 @@
                          "value":  1,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "ProcessIsolationEnabled",
-                         "type":  "DWord",
-                         "value":  1,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

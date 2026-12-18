@@ -13,7 +13,8 @@ Complete compatibility reference for Brave Omega versions.
 
 | Brave Omega | Brave Version | Chromium | Windows | Status | Release Date |
 | ------------- | --------------- | ---------- | --------- | -------- | -------------- |
-| **v3.5.0.0** ✅ | all | all | Windows 11 26H2 | ✅ Active | 2026-12-18 |
+| **v3.5.0.1** ✅ | all | all | Windows 11 26H2 | ✅ Active | 2026-12-18 |
+| **v3.5.0.0** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-12-18 |
 | **v3.4.1.0** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-12-18 |
 | **v3.4.0.1** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-12-18 |
 | **v3.4.0.0** 📦 | all | all | Windows 11 26H2 | 📦 Previous | 2026-12-18 |
@@ -102,7 +103,7 @@ every future browser build:
 
 ## Version Selection Guide
 
-### Use Current (V3.5.0.0) If
+### Use Current (V3.5.0.1) If
 
 - Running a Brave release detected at runtime (no pinned version; review policy validity on new stable builds)
 - Want the latest 5-tier hardening model (Brave Only/Essential/Balanced/Advanced/Strict)
@@ -110,7 +111,7 @@ every future browser build:
 
 ### Use Previous (V3.2.0.0) If
 
-- Cannot update to v3.5.0.0 immediately
+- Cannot update to v3.5.0.1 immediately
 - Do not need Windows Chrome support
 
 ### Use Legacy (V2.2.1.0) If
@@ -153,8 +154,8 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Scenario | Recommendation |
 | ---------- | ---------------- |
-| Any Brave release (V3) | Use v3.5.0.0 — runtime detection, no version pin; review new stable builds |
-| Staying on an older release | Update to v3.5.0.0 for the latest policy set |
+| Any Brave release (V3) | Use v3.5.0.1 — runtime detection, no version pin; review new stable builds |
+| Staying on an older release | Update to v3.5.0.1 for the latest policy set |
 | Windows build differs | Windows 11 recommended; other builds likely compatible |
 
 ---
@@ -271,7 +272,8 @@ Brave Omega sürümleri için tam uyumluluk referansı.
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum | Yayın Tarihi |
 | ------------- | -------------- | ---------- | --------- | ------- | -------------- |
-| **v3.5.0.0** ✅ | tümü | tümü | Windows 11 26H2 | ✅ Etkin | 2026-12-18 |
+| **v3.5.0.1** ✅ | tümü | tümü | Windows 11 26H2 | ✅ Etkin | 2026-12-18 |
+| **v3.5.0.0** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-12-18 |
 | **v3.4.1.0** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-12-18 |
 | **v3.4.0.1** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-12-18 |
 | **v3.4.0.0** 📦 | tümü | tümü | Windows 11 26H2 | 📦 Önceki | 2026-12-18 |
@@ -360,7 +362,7 @@ sürümünde geçerli olduğu garantisi değildir:
 
 ## Sürüm Seçim Kılavuzu
 
-### Güncel (V3.5.0.0) Kullan Eğer
+### Güncel (V3.5.0.1) Kullan Eğer
 
 - Çalışma anında algılanagelen bir Brave sürümü varsa (sabit sürüm yok; yeni kararlı sürümlerde politika geçerliliğini gözden geçirin)
 - En son 5 katmanlı sıkılaştırma modelini istiyorsanız (Brave Yalnız/Temel/Dengeli/Gelişmiş/Katı)
@@ -368,7 +370,7 @@ sürümünde geçerli olduğu garantisi değildir:
 
 ### Önceki (V3.2.0.0) Kullan Eğer
 
-- Hemen v3.5.0.0'a güncelleyemiyorsanız
+- Hemen v3.5.0.1'a güncelleyemiyorsanız
 - Windows Chrome desteğine ihtiyacınız yoksa
 
 ### Eski (V2.2.1.0) Kullan Eğer
@@ -411,8 +413,8 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 
 | Senaryo | Öneri |
 | --------- | ------- |
-| Herhangi bir Brave sürümü (V3) | v3.5.0.0 kullanın — çalışma anında algılama, sürüm sabitlemesi yok; yeni kararlı sürümleri gözden geçirin |
-| Eski bir sürümde kalınıyorsa | En güncel politika seti için v3.5.0.0'a geçin |
+| Herhangi bir Brave sürümü (V3) | v3.5.0.1 kullanın — çalışma anında algılama, sürüm sabitlemesi yok; yeni kararlı sürümleri gözden geçirin |
+| Eski bir sürümde kalınıyorsa | En güncel politika seti için v3.5.0.1'a geçin |
 | Windows derlemesi farklı | Windows 11 önerilir; diğer derlemeler muhtemelen uyumludur |
 
 ---

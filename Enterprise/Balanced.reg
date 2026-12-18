@@ -85,7 +85,6 @@ Windows Registry Editor Version 5.00
 "PaymentMethodQueryEnabled"=dword:00000000
 "PrintHeaderFooter"=dword:00000000
 "PrintingLPACSandboxEnabled"=dword:00000001
-"ProcessIsolationEnabled"=dword:00000001
 "PromotionsEnabled"=dword:00000000
 "PromptForDownloadLocation"=dword:00000000
 "ProxySettings"="{\"ProxyMode\":\"system\"}"
