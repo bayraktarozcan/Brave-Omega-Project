@@ -524,34 +524,6 @@
                          "value":  "12400-12409",
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "DefaultSearchProviderEnabled",
-                         "type":  "DWord",
-                         "value":  1,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "DefaultSearchProviderName",
-                         "type":  "String",
-                         "value":  "DuckDuckGo (No AI)",
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "DefaultSearchProviderKeyword",
-                         "type":  "String",
-                         "value":  "noai",
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "DefaultSearchProviderSearchURL",
-                         "type":  "String",
-                         "value":  "https://noai.duckduckgo.com/?q={searchTerms}",
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

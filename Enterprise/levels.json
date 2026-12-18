@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-18T00:17:57Z",
+  "generatedAtUtc": "2026-12-18T00:31:10Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.4.1.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -16,15 +16,15 @@
     "BraveOnly": 25,
     "Essential": 50,
     "Balanced": 41,
-    "Advanced": 71,
+    "Advanced": 67,
     "Strict": 36
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
     "Essential": 75,
     "Balanced": 116,
-    "Advanced": 187,
-    "Strict": 221
+    "Advanced": 183,
+    "Strict": 217
   },
   "levels": {
     "BraveOnly": {
@@ -1139,8 +1139,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 187,
-      "cumulativeCount": 187,
+      "policyCount": 183,
+      "cumulativeCount": 183,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1471,26 +1471,6 @@
           "name": "DefaultPopupsSetting",
           "type": "DWord",
           "value": 2
-        },
-        {
-          "name": "DefaultSearchProviderEnabled",
-          "type": "DWord",
-          "value": 1
-        },
-        {
-          "name": "DefaultSearchProviderKeyword",
-          "type": "String",
-          "value": "noai"
-        },
-        {
-          "name": "DefaultSearchProviderName",
-          "type": "String",
-          "value": "DuckDuckGo (No AI)"
-        },
-        {
-          "name": "DefaultSearchProviderSearchURL",
-          "type": "String",
-          "value": "https://noai.duckduckgo.com/?q={searchTerms}"
         },
         {
           "name": "DefaultSensorsSetting",
@@ -2128,8 +2108,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 221,
-      "cumulativeCount": 221,
+      "policyCount": 217,
+      "cumulativeCount": 217,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -2545,26 +2525,6 @@
           "name": "DefaultPopupsSetting",
           "type": "DWord",
           "value": 2
-        },
-        {
-          "name": "DefaultSearchProviderEnabled",
-          "type": "DWord",
-          "value": 1
-        },
-        {
-          "name": "DefaultSearchProviderKeyword",
-          "type": "String",
-          "value": "noai"
-        },
-        {
-          "name": "DefaultSearchProviderName",
-          "type": "String",
-          "value": "DuckDuckGo (No AI)"
-        },
-        {
-          "name": "DefaultSearchProviderSearchURL",
-          "type": "String",
-          "value": "https://noai.duckduckgo.com/?q={searchTerms}"
         },
         {
           "name": "DefaultSensorsSetting",

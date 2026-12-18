@@ -1,4 +1,4 @@
-﻿<a id="-english"></a>
+<a id="-english"></a>
 # Rejected & Removed Policies Database
 
 > **Brave Omega Project** — Community Edition
@@ -1256,10 +1256,33 @@ Brave Tarayıcı Bulut Yönetimi altyapısı gerektiren politikalar; yerel HKLM 
 
 ---
 
+## DefaultSearchProviderEnabled / Keyword / Name / SearchURL
+
+| **Policy Name** | `DefaultSearchProviderEnabled`, `DefaultSearchProviderKeyword`, `DefaultSearchProviderName`, `DefaultSearchProviderSearchURL` |
+| **Version Removed** | After v3.4.1.0 (2026-12-18), reverted before any release |
+| **Tier at Removal** | Advanced |
+| **Reason** | Brave blocks these policies on an unmanaged browser: `brave://policy` reports "This policy is blocked, so its value will be ignored" for `DefaultSearchProviderEnabled`, and the other three are ignored because the engine was never enabled |
+| **Category** | Platform-restricted (managed devices only) |
+| **Was in Production** | No (reverted before a release) |
+| **Notes** | Brave's own ADMX text states the policy is only available on Windows instances joined to Active Directory or Azure AD, or enrolled in Chrome Enterprise Core. The written values were correct (`dword:1`, keyword `noai`, name `DuckDuckGo (No AI)`, URL `https://noai.duckduckgo.com/?q={searchTerms}`); the browser recognized them and refused to apply them. On unmanaged machines the manually defined engine in Brave's settings stays the working route. |
+
+> 🇹🇷 **Türkçe:**
+>
+> ## DefaultSearchProviderEnabled / Keyword / Name / SearchURL
+>
+> | Alan | Değer |
+> |------|-------|
+> | **Politika Adı** | `DefaultSearchProviderEnabled`, `DefaultSearchProviderKeyword`, `DefaultSearchProviderName`, `DefaultSearchProviderSearchURL` |
+> | **Kaldırıldığı Sürüm** | v3.4.1.0 sonrası (2026-12-18), hiçbir yayın öncesi geri alındı |
+> | **Kaldırıldığı Katman** | Gelişmiş |
+> | **Neden** | Brave bu politikaları yönetilmeyen tarayıcıda engelliyor: `brave://policy` `DefaultSearchProviderEnabled` için "Bu politika engellendiği için politikanın değeri yoksayılacak" diyor; diğer üçü de motor hiç etkinleştirilmediği için yoksayılıyor |
+> | **Kategori** | Platformla sınırlı (yalnızca yönetilen cihazlar) |
+> | **Üretimdeydi** | Hayır (yayın öncesi geri alındı) |
+> | **Notlar** | Brave'in kendi ADMX metni politikanın yalnızca Active Directory veya Azure AD etki alanına katılmış ya da Chrome Enterprise Core'a kayıtlı Windows makinelerinde kullanılabildiğini belirtir. Yazılan değerler doğruydudur (`dword:1`, anahtar kelime `noai`, ad `DuckDuckGo (No AI)`, URL `https://noai.duckduckgo.com/?q={searchTerms}`); tarayıcı onları tanıdı ve uygulamayı reddetti. Yönetilmeyen makinelerde Brave ayarlarında elle tanımlanan motor çalışan yoldur. |
 *Last updated: v3.4.1.0 (2026-12-18)*
 *Total policies ever rejected/removed: 38*
-*Current active policies: 221 (v3.4.1.0)*
+*Current active policies: 217 (v3.4.1.0)*
 
 *Son güncelleme: v3.4.1.0 (2026-12-18)*
 *Toplam reddedilen/kaldırılan politika: 38*
-*Mevcut aktif politikalar: 221 (v3.4.1.0)*
+*Mevcut aktif politikalar: 217 (v3.4.1.0)*

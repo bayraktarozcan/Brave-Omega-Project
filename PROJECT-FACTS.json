@@ -1,15 +1,15 @@
 {
   "version": "v3.4.1.0",
   "releaseDate": "2026-12-18",
-  "policyTotal": 221,
+  "policyTotal": 217,
   "chain": [
     25,
     75,
     116,
-    187,
-    221
+    183,
+    217
   ],
-  "chromeTotal": 192,
+  "chromeTotal": 188,
   "admxEntries": 774,
   "pesterTotal": 474,
   "testFiles": 55,

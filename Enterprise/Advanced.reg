@@ -60,10 +60,6 @@ Windows Registry Editor Version 5.00
 "DefaultLocalFontsSetting"=dword:00000002
 "DefaultNotificationsSetting"=dword:00000002
 "DefaultPopupsSetting"=dword:00000002
-"DefaultSearchProviderEnabled"=dword:00000001
-"DefaultSearchProviderKeyword"="noai"
-"DefaultSearchProviderName"="DuckDuckGo (No AI)"
-"DefaultSearchProviderSearchURL"="https://noai.duckduckgo.com/?q={searchTerms}"
 "DefaultSensorsSetting"=dword:00000002
 "DefaultSerialGuardSetting"=dword:00000002
 "DefaultWebBluetoothGuardSetting"=dword:00000002

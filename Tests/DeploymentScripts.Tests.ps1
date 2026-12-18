@@ -140,7 +140,7 @@ Describe "Detect Script" -Tag "Unit" {
         $tiers = Get-OmegaTierPolicyNames
         $all = @()
         foreach ($tier in $script:Order) { $all += @($tiers[$tier]) }
-        @($all | Sort-Object -Unique).Count | Should -BeExactly 221
+        @($all | Sort-Object -Unique).Count | Should -BeExactly 217
     }
 
     It "embedded tier data is fully covered by existing catalog names" {
@@ -294,14 +294,14 @@ Describe "Detect Script - Browser Target" -Tag "Unit" {
 
     It "Chrome cumulative names exclude every Brave-origin policy" {
         $names = @(Get-OmegaLevelNames -Level 'Strict' -Browser 'Chrome')
-        $names.Count | Should -BeExactly 192
+        $names.Count | Should -BeExactly 188
         foreach ($excluded in @('BraveRewardsDisabled', 'TorDisabled', 'EmailAliasesEnabled', 'DefaultBraveAdblockSetting')) {
             $names | Should -Not -Contain $excluded
         }
     }
 
     It "Brave cumulative names keep the full set" {
-        @(Get-OmegaLevelNames -Level 'Strict' -Browser 'Brave').Count | Should -BeExactly 221
-        @(Get-OmegaLevelNames -Level 'Strict').Count | Should -BeExactly 221
+        @(Get-OmegaLevelNames -Level 'Strict' -Browser 'Brave').Count | Should -BeExactly 217
+        @(Get-OmegaLevelNames -Level 'Strict').Count | Should -BeExactly 217
     }
 }

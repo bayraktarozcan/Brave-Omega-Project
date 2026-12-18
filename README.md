@@ -79,7 +79,7 @@ monetization features, and other privacy-eroding components — all without touc
 browser's internals or requiring any third-party tools.
 
 Brave Omega uses a **five-tier hardening model** — Brave Only (25 policies),
-Essential ⭐ (75), Balanced (116), Advanced (187), and Strict (221) — giving users precise control over
+Essential ⭐ (75), Balanced (116), Advanced (183), and Strict (217) — giving users precise control over
 their privacy posture, from minimal Brave-specific tweaks to comprehensive enterprise-grade
 hardening. Levels are cumulative: each tier includes all policies from previous tiers.
 
@@ -111,7 +111,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 | Feature | Description |
 |---------|-------------|
-| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (75 policies), **Balanced** (116), **Advanced** (187), or **Strict** (221) |
+| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (75 policies), **Balanced** (116), **Advanced** (183), or **Strict** (217) |
 | 🌐 **Multi-Type Registry Engine** | Supports DWord, String, MultiString, and ExpandString registry types — MultiString uses .NET API (`[Microsoft.Win32.Registry]`) natively since PowerShell lacks `REG_MULTI_SZ` cmdlets, and ExpandString is written as `REG_EXPAND_SZ` so environment variables such as `%USERPROFILE%` resolve |
 | 📋 **ADMX-Validated Policies** | Every policy entry sourced and verified against Brave's official ADMX templates and Chromium's policy documentation |
 | 🔄 **Idempotent Execution** | Run the script any number of times — same safe, consistent result every time |
@@ -216,8 +216,8 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN -Level 
 | `-Level BraveOnly` | `-Level "Brave Yalnız"` | Brave Only | 25 |
 | `-Level Essential` | `-Level Temel` | Essential ⭐ | 75 |
 | `-Level Balanced` | `-Level Dengeli` | Balanced | 116 |
-| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 187 |
-| `-Level Strict` | `-Level Katı` | Strict | 221 |
+| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 183 |
+| `-Level Strict` | `-Level Katı` | Strict | 217 |
 
 > The `-ExecutionPolicy Bypass` flag applies only to this single command. No permanent execution policy change is made — close the window and everything resets.
 
@@ -271,8 +271,8 @@ and offers **five hardening levels** that determine how many policies are applie
 | **Brave Only** | 25 | 25 | 0 | 0 | None |
 | **Essential ⭐** | 75 | 27 | 26 | 22 | None |
 | **Balanced** | 116 | 27 | 26 | 63 | Low |
-| **Advanced** | 187 | 27 | 26 | 134 | Low |
-| **Strict** | 221 | 27 | 26 | 168 | High |
+| **Advanced** | 183 | 27 | 26 | 130 | Low |
+| **Strict** | 217 | 27 | 26 | 164 | High |
 
 #### 6.2 Policy Sources & Methodology
 
@@ -829,7 +829,7 @@ ve gizliliği aşındıran diğer özellikler sistematik biçimde devre dışı 
 yapısına hiç dokunulmaz; herhangi bir üçüncü taraf araç gerekmez.
 
 Brave Omega **beş katmanlı bir sıkılaştırma modeli** sunar — Brave Yalnız (25 politika),
-Temel ⭐ (75), Dengeli (116), Gelişmiş (187) ve Katı (221) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
+Temel ⭐ (75), Dengeli (116), Gelişmiş (183) ve Katı (217) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
 sağlar. Seviyeler kümülatiftir: her katman bir öncekinin tüm politikalarını içerir.
 
 > **Tek betik. İki dil. Sıfır maliyet.**
@@ -860,7 +860,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 | Özellik | Açıklama |
 |---------|----------|
-| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (75), **Dengeli** (116), **Gelişmiş** (187) veya **Katı** (221) |
+| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (75), **Dengeli** (116), **Gelişmiş** (183) veya **Katı** (217) |
 | 🌐 **Çoklu Tür Kayıt Defteri Motoru** | DWord, String, MultiString ve ExpandString kayıt türlerini otomatik dağıtır — MultiString için .NET API (`[Microsoft.Win32.Registry]`) kullanılır (PowerShell'de `REG_MULTI_SZ` cmdlet'i yoktur), ExpandString ise `REG_EXPAND_SZ` olarak yazılır; böylece `%USERPROFILE%` gibi ortam değişkenleri genişletilir |
 | 📋 **ADMX Doğrulamalı İlkeler** | Her politika girişi Brave'in resmî ADMX şablonları ve Chromium politika belgelendirmesi ile doğrulanmıştır |
 | 🔄 **Kararsız Olmayan Çalışma** | Betiği istediğiniz kadar çalıştırın — her seferinde aynı güvenli, tutarlı sonuç |
@@ -966,8 +966,8 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language TR -Level 
 | `-Level "Brave Yalnız"` | `-Level BraveOnly` | Brave Yalnız | 25 |
 | `-Level Temel` | `-Level Essential` | Temel ⭐ | 75 |
 | `-Level Dengeli` | `-Level Balanced` | Dengeli | 116 |
-| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 187 |
-| `-Level Katı` | `-Level Strict` | Katı | 221 |
+| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 183 |
+| `-Level Katı` | `-Level Strict` | Katı | 217 |
 
 > `-ExecutionPolicy Bypass` bayrağı yalnızca bu tek komut için geçerlidir. Kalıcı bir çalıştırma ilkesi değişikliği yapılmaz — pencereyi kapatın, her şey sıfırlanır.
 
@@ -1019,8 +1019,8 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 | **Brave Yalnız** | 25 | 25 | 0 | 0 | Yok |
 | **Temel ⭐** | 75 | 27 | 26 | 22 | Yok |
 | **Dengeli** | 116 | 27 | 26 | 63 | Düşük |
-| **Gelişmiş** \| 187 \| 27 \| 26 \| 134 | Düşük |
-| **Katı** \| 221 \| 27 \| 26 \| 168 | Yüksek |
+| **Gelişmiş** \| 183 \| 27 \| 26 \| 130 | Düşük |
+| **Katı** \| 217 \| 27 \| 26 \| 164 | Yüksek |
 
 #### 6.2 Politika Kaynakları ve Yöntem
 

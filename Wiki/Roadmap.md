@@ -13,7 +13,7 @@ Brave Omega's development roadmap — community-driven, lifecycle-first, organiz
 
 **v3.4.1.0** — *BraveLocalAIEnabled and single-key menus* (2026-12-18)
 
-Current release: 211 policies across 5 hardening tiers (Brave Only 25 / Essential 50 / Balanced 41 / Advanced 71 / Strict 36); generative AI, Google Cast, Legacy Browser Support, WebRTC, remote access and privacy-tuning controls are locked to their strictest values, with the ADMX snapshot current and no documented exceptions. Cumulative chain: 25→75→116→187→221.
+Current release: 211 policies across 5 hardening tiers (Brave Only 25 / Essential 50 / Balanced 41 / Advanced 67 / Strict 36); generative AI, Google Cast, Legacy Browser Support, WebRTC, remote access and privacy-tuning controls are locked to their strictest values, with the ADMX snapshot current and no documented exceptions. Cumulative chain: 25→75→116→183→217.
 
 ---
 
@@ -264,7 +264,7 @@ Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü ö
 
 **v3.4.1.0** — *BraveLocalAIEnabled ve tek tuşlu menüler* (2026-12-18)
 
-Güncel sürüm: 5 sıkılaştırma katmanında 211 politika (Brave Yalnız 25 / Temel 50 / Dengeli 41 / Gelişmiş 71 / Katı 36); üretken yapay zeka, Google Cast, Legacy Browser Support, WebRTC, uzaktan erişim ve gizlilik ayar aracı kontrolleri en sıkı değerlerine kilitlendi, ADMX anlık görüntüsü güncel ve belgelenmiş istisna yok. Kümülatif zincir: 25→75→116→187→221.
+Güncel sürüm: 5 sıkılaştırma katmanında 211 politika (Brave Yalnız 25 / Temel 50 / Dengeli 41 / Gelişmiş 67 / Katı 36); üretken yapay zeka, Google Cast, Legacy Browser Support, WebRTC, uzaktan erişim ve gizlilik ayar aracı kontrolleri en sıkı değerlerine kilitlendi, ADMX anlık görüntüsü güncel ve belgelenmiş istisna yok. Kümülatif zincir: 25→75→116→183→217.
 
 ---
 

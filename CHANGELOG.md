@@ -260,7 +260,7 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ### Added
 
-- The default search provider is pinned at Advanced to DuckDuckGo (No AI) (`https://noai.duckduckgo.com/?q={searchTerms}`, keyword `noai`), so a fresh machine gets it too. At Strict the certificate group is locked (`CACertificateManagementAllowed=0`, empty CA lists) while `CAPlatformIntegrationEnabled=1` keeps Windows-imported and NextDNS certificates trusted. Totals 211 → 221 unique (223 declarations); cumulative chain `25 → 75 → 116 → 187 → 221`.
+- At Strict the certificate group is locked (`CACertificateManagementAllowed=0`, empty CA trust, distrust and hint lists) while `CAPlatformIntegrationEnabled=1` keeps Windows-imported and NextDNS certificates trusted - turning it off would untrust them. Totals 211 → 217 unique (219 declarations); cumulative chain `25 → 75 → 116 → 183 → 217`.
 
 ---
 
@@ -3019,7 +3019,7 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 
 ### Eklendi
 
-- Varsayılan arama sağlayıcısı Gelişmiş'te DuckDuckGo (No AI) olarak sabitlendi (`https://noai.duckduckgo.com/?q={searchTerms}`, anahtar kelime `noai`), böylece sıfırdan kurulan makine de aynı şekilde gelir. Katı'da sertifika grubu kilitlenir (`CACertificateManagementAllowed=0`, boş CA listeleri) ama `CAPlatformIntegrationEnabled=1` Windows'tan gelen ve NextDNS sertifikalarının güvenilir kalmasını sağlar. Toplam 211 → 221 benzersiz (223 tanım); kümülatif zincir `25 → 75 → 116 → 187 → 221`.
+- Katı'da sertifika grubu kilitlenir (`CACertificateManagementAllowed=0`, boş CA güven, güvensizlik ve ipucu listeleri) ama `CAPlatformIntegrationEnabled=1` Windows'tan gelen ve NextDNS sertifikalarının güvenilir kalmasını sağlar — kapatılırsa güvenilmez olurlar. Toplam 211 → 217 benzersiz (219 tanım); kümülatif zincir `25 → 75 → 116 → 183 → 217`.
 
 ---
 
