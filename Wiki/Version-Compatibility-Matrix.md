@@ -370,7 +370,7 @@ sürümünde geçerli olduğu garantisi değildir:
 
 ### Önceki (V3.2.0.0) Kullan Eğer
 
-- Hemen v3.5.0.1'a güncelleyemiyorsanız
+- Hemen v3.5.0.1'e güncelleyemiyorsanız
 - Windows Chrome desteğine ihtiyacınız yoksa
 
 ### Eski (V2.2.1.0) Kullan Eğer
@@ -414,7 +414,7 @@ foreach ($vendor in @('Brave-Browser', 'Brave-Browser-Beta', 'Brave-Browser-Nigh
 | Senaryo | Öneri |
 | --------- | ------- |
 | Herhangi bir Brave sürümü (V3) | v3.5.0.1 kullanın — çalışma anında algılama, sürüm sabitlemesi yok; yeni kararlı sürümleri gözden geçirin |
-| Eski bir sürümde kalınıyorsa | En güncel politika seti için v3.5.0.1'a geçin |
+| Eski bir sürümde kalınıyorsa | En güncel politika seti için v3.5.0.1'e geçin |
 | Windows derlemesi farklı | Windows 11 önerilir; diğer derlemeler muhtemelen uyumludur |
 
 ---
