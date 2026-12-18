@@ -34,8 +34,10 @@
 #                   encryption on, renderer core sharing restricted (Windows
 #                   11 24H2+), unsafe SwiftShader fallback off (Advanced).
 #
-#     [CHANGED]     Totals 231 → 245 unique (247 declarations); cumulative
-#                   chain 25 → 84 → 136 → 209 → 245.
+#     [CHANGED]     Totals 231 → 244 unique (246 declarations); cumulative
+#                   chain 25 → 84 → 136 → 208 → 244. CacheEncryptionEnabled
+#                   dropped again: Brave ignores it from machine policy
+#                   (cloud user policy only).
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.5.0.1             Patch release — ProcessIsolationEnabled removed:
 #
