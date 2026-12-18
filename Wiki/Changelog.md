@@ -23,6 +23,16 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v3.5.0.0 - 2026-12-18
+
+**Feature Release — 15 Additional Hardening Policies**
+
+**Added:**
+
+- 15 policies: legacy extension points blocked, component updates and experimental policies locked, surveys off (Essential); NTP cleanup, promotions and shopping list off, password cleanup, process isolation (Balanced); bookmark-only sync (Advanced); screenshots blocked and no camera URL exceptions (Strict). Totals 217 → 232; chain 25→79→128→196→232.
+
+---
+
 ### v3.4.1.0 - 2026-12-18
 
 **Minor Release — BraveLocalAIEnabled and Single-Key Menus**
@@ -77,6 +87,16 @@ Complete version history for Brave Omega.
 **Changed:**
 
 - Total policies 148 → 177 (178 declarations, one intentional Strict override); chain 25→72→104→149→177; Chrome chromium-origin total 121 → 150. `Enterprise/*.reg` and `levels.json` regenerated from the data layer; three policies are documented ADMX exceptions because the preserved Brave 154 snapshot predates them.
+
+---
+
+### v3.5.0.0 - 2026-12-18
+
+**Özellik Sürümü — 15 Ek Sıkılaştırma Politikası**
+
+**Eklenenler:**
+
+- 15 politika: uzantı noktaları engellendi, bileşen güncellemeleri ve deneysel politikalar kilitlendi, anketler kapandı (Temel); NTP temizliği, tanıtımlar ve alışveriş listesi kapandı, parola temizliği, işlem yalıtımı (Dengeli); yalnız yer imleri senkronu (Gelişmiş); ekran görüntüsü engellendi ve kamera URL istisnası yok (Katı). Toplam 217 → 232; zincir 25→79→128→196→232.
 
 ---
 
@@ -1072,7 +1092,8 @@ Fixes #50
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 | ------------- | --------------- | ---------- | --------- | -------- |
-| **v3.4.1.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.5.0.0** *(current)* | all | all | 11 26H2 | ✅ Active |
+| **v3.4.1.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.0.1** | all | all | 11 26H2 | 📦 Previous |
 | **v3.4.0.0** | all | all | 11 26H2 | 📦 Previous |
 | **v3.3.0.0** | all | all | 11 26H2 | 📦 Previous |
@@ -2119,7 +2140,8 @@ Fixes #50
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 | ------------- | -------------- | ---------- | --------- | ------- |
-| **v3.4.1.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.5.0.0** *(güncel)* | tümü | tümü | 11 26H2 | ✅ Etkin |
+| **v3.4.1.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.0.1** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.4.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |
 | **v3.3.0.0** | tümü | tümü | 11 26H2 | 📦 Önceki |

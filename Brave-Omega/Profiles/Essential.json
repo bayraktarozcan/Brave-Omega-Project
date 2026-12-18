@@ -366,6 +366,36 @@
                          "value":  0,
                          "origin":  "brave",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "BrowserLegacyExtensionPointsBlocked",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "ComponentUpdatesEnabled",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "EnableExperimentalPolicies",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "FeedbackSurveysEnabled",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

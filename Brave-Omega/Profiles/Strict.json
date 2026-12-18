@@ -286,6 +286,22 @@
                          "value":  1,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "DisableScreenshots",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "VideoCaptureAllowedUrls",
+                         "type":  "MultiString",
+                         "value":  [
+
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

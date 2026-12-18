@@ -487,11 +487,11 @@ Facts this project states once, here. Nothing below restates a rule from §§1�
 
 | Constant | Current | Where |
 |----------|---------|-------|
-| Script | `v3.4.1.0` | `BraveOmega.ps1` header + `$ScriptVersion` |
+| Script | `v3.5.0.0` | `BraveOmega.ps1` header + `$ScriptVersion` |
 | Brave | _(unpinned — detected at runtime)_ | `$ValidatedBrave` (populated from install; V3 never blocks) |
 | Chromium | _(unpinned — detected at runtime)_ | `$ValidatedChromium` (populated from install; V3 never blocks) |
 
-Policy totals: 217 across 5 tiers; cumulative chain `25 → 75 → 116 → 183 → 217` (Brave; Chrome keeps the 188 chromium-origin policies).
+Policy totals: 232 across 5 tiers; cumulative chain `25 → 79 → 128 → 196 → 232` (Brave; Chrome keeps the 203 chromium-origin policies).
 
 Versions follow `v{Version}.{Major}.{Minor}.{Revision}`. Bump scope: Revision = bug fixes, Minor = security patches and improvements, Major = features, Version = major additions. Every runtime, build and dev dependency uses the latest version; no pinned version is kept.
 
@@ -515,7 +515,7 @@ Run from the repository root (PowerShell 7+ `pwsh` when present, otherwise Windo
 Invoke-Pester Tests/ -PassThru          # expected: 474/474 passing
 
 # ADMX cross-reference
-& "ADMX/ADMX-Validate.ps1"              # expected: PASS - 217/217
+& "ADMX/ADMX-Validate.ps1"              # expected: PASS - 232/232
 
 # PSScriptAnalyzer (exclude list is an array; a comma-joined string is silently
 # accepted and then ignored, so pass a real array)

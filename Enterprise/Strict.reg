@@ -38,6 +38,7 @@ Windows Registry Editor Version 5.00
 "BraveWebDiscoveryEnabled"=dword:00000000
 "BrowserAddPersonEnabled"=dword:00000000
 "BrowserGuestModeEnabled"=dword:00000000
+"BrowserLegacyExtensionPointsBlocked"=dword:00000001
 "BrowserNetworkTimeQueriesEnabled"=dword:00000000
 "BrowserSignin"=dword:00000000
 "BrowserSwitcherChromePath"=""
@@ -55,6 +56,7 @@ Windows Registry Editor Version 5.00
 "CAPlatformIntegrationEnabled"=dword:00000001
 "ChromeSuggestionsSettings"=dword:00000001
 "ChromeVariations"=dword:00000001
+"ComponentUpdatesEnabled"=dword:00000001
 "CreateThemesSettings"=dword:00000002
 "DefaultBraveAdblockSetting"=dword:00000002
 "DefaultBraveFingerprintingV2Setting"=dword:00000003
@@ -79,11 +81,13 @@ Windows Registry Editor Version 5.00
 "DefaultWebHidGuardSetting"=dword:00000002
 "DefaultWebUsbGuardSetting"=dword:00000002
 "DefaultWindowManagementSetting"=dword:00000002
+"DeletingUndecryptablePasswordsEnabled"=dword:00000001
 "DeveloperToolsAvailability"=dword:00000002
 "DevToolsGenAiSettings"=dword:00000002
 "DisableAuthNegotiateCnameLookup"=dword:00000001
 "DisablePrintPreview"=dword:00000001
 "DisableSafeBrowsingProceedAnyway"=dword:00000001
+"DisableScreenshots"=dword:00000001
 "DnsOverHttpsMode"="automatic"
 "DomainReliabilityAllowed"=dword:00000000
 "DownloadDirectory"=hex(2):25,00,55,00,53,00,45,00,52,00,50,00,52,00,4f,00,46,00,49,00,4c,00,45,00,25,00,5c,00,44,00,6f,00,77,00,6e,00,6c,00,6f,00,61,00,64,00,73,00,5c,00,00,00
@@ -94,6 +98,7 @@ Windows Registry Editor Version 5.00
 "EnableOnlineRevocationChecks"=dword:00000001
 "EncryptedClientHelloEnabled"=dword:00000001
 "ExtensionSettings"="{\"*\":{\"installation_mode\":\"blocked\"},\"eimadpbcbfnmbkopoojfekhnkhdbieeh\":{\"installation_mode\":\"allowed\"},\"maafgiompdekodanheihhgilkjchcakm\":{\"installation_mode\":\"allowed\",\"override_update_url\":true},\"jcokkipkhhgiakinbnnplhkdbjbgcgpe\":{\"installation_mode\":\"allowed\"},\"ejoelgckfgogkoppbgkklbbjdkjdbmen\":{\"installation_mode\":\"allowed\"}}"
+"FeedbackSurveysEnabled"=dword:00000000
 "GeminiActOnWebSettings"=dword:00000001
 "GeminiChromeFileUploadSettings"=dword:00000001
 "GeminiSettings"=dword:00000001
@@ -117,6 +122,10 @@ Windows Registry Editor Version 5.00
 "NativeMessagingUserLevelHosts"=dword:00000001
 "NetworkPredictionOptions"=dword:00000002
 "NetworkServiceSandboxEnabled"=dword:00000001
+"NTPCardsVisible"=dword:00000000
+"NTPCustomBackgroundEnabled"=dword:00000000
+"NTPOutlookCardVisible"=dword:00000000
+"NTPSharepointCardVisible"=dword:00000000
 "PasswordDismissCompromisedAlertEnabled"=dword:00000000
 "PasswordLeakDetectionEnabled"=dword:00000001
 "PasswordManagerEnabled"=dword:00000000
@@ -130,6 +139,8 @@ Windows Registry Editor Version 5.00
 "PrintingEnabled"=dword:00000000
 "PrintingLPACSandboxEnabled"=dword:00000001
 "PrintPreviewUseSystemDefaultPrinter"=dword:00000000
+"ProcessIsolationEnabled"=dword:00000001
+"PromotionsEnabled"=dword:00000000
 "PromptForDownloadLocation"=dword:00000000
 "ProxySettings"="{\"ProxyMode\":\"system\"}"
 "PsstEnabled"=dword:00000000
@@ -156,6 +167,7 @@ Windows Registry Editor Version 5.00
 "ScreenCaptureAllowed"=dword:00000000
 "SearchContentSharingSettings"=dword:00000001
 "SearchSuggestEnabled"=dword:00000000
+"ShoppingListEnabled"=dword:00000000
 "ShowCastIconInToolbar"=dword:00000000
 "ShowCastSessionsStartedByOtherDevices"=dword:00000000
 "ShowFullUrlsInAddressBar"=dword:00000001
@@ -214,6 +226,9 @@ Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CertificateTransparencyEnforcementDisabledForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\CertificateTransparencyEnforcementDisabledForUrls]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\EnableExperimentalPolicies]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\EnableExperimentalPolicies]
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionAllowedTypes]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionAllowedTypes]
@@ -321,8 +336,26 @@ Windows Registry Editor Version 5.00
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ScreenCaptureAllowedByOrigins]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ScreenCaptureAllowedByOrigins]
 
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\SyncTypesListDisabled]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\SyncTypesListDisabled]
+"1"="apps"
+"2"="autofill"
+"3"="extensions"
+"4"="preferences"
+"5"="passwords"
+"6"="payments"
+"7"="productComparison"
+"8"="readingList"
+"9"="tabs"
+"10"="themes"
+"11"="typedUrls"
+"12"="wifiConfigurations"
+
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\TabCaptureAllowedByOrigins]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\TabCaptureAllowedByOrigins]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\VideoCaptureAllowedUrls]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\VideoCaptureAllowedUrls]
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]

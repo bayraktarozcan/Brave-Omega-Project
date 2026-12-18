@@ -1,8 +1,8 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-18T00:31:10Z",
+  "generatedAtUtc": "2026-12-18T01:43:58Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
-  "scriptVersion": "v3.4.1.0",
+  "scriptVersion": "v3.5.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "registryTargetPs": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
   "levelOrder": [
@@ -14,17 +14,17 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 25,
-    "Essential": 50,
-    "Balanced": 41,
-    "Advanced": 67,
-    "Strict": 36
+    "Essential": 54,
+    "Balanced": 49,
+    "Advanced": 68,
+    "Strict": 38
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
-    "Essential": 75,
-    "Balanced": 116,
-    "Advanced": 183,
-    "Strict": 217
+    "Essential": 79,
+    "Balanced": 128,
+    "Advanced": 196,
+    "Strict": 232
   },
   "levels": {
     "BraveOnly": {
@@ -161,8 +161,8 @@
       ]
     },
     "Essential": {
-      "policyCount": 75,
-      "cumulativeCount": 75,
+      "policyCount": 79,
+      "cumulativeCount": 79,
       "policies": [
         {
           "name": "AlternateErrorPagesEnabled",
@@ -300,6 +300,11 @@
           "value": 0
         },
         {
+          "name": "BrowserLegacyExtensionPointsBlocked",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "BrowserNetworkTimeQueriesEnabled",
           "type": "DWord",
           "value": 0
@@ -360,6 +365,11 @@
           "value": 0
         },
         {
+          "name": "ComponentUpdatesEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "DefaultBraveAdblockSetting",
           "type": "DWord",
           "value": 2
@@ -400,6 +410,11 @@
           "value": 0
         },
         {
+          "name": "EnableExperimentalPolicies",
+          "type": "MultiString",
+          "value": []
+        },
+        {
           "name": "EnableOnlineRevocationChecks",
           "type": "DWord",
           "value": 1
@@ -413,6 +428,11 @@
           "name": "ExtensionInstallSources",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "FeedbackSurveysEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "GeminiActOnWebAllowedForURLs",
@@ -546,8 +566,8 @@
       ]
     },
     "Balanced": {
-      "policyCount": 116,
-      "cumulativeCount": 116,
+      "policyCount": 128,
+      "cumulativeCount": 128,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -715,6 +735,11 @@
           "value": 0
         },
         {
+          "name": "BrowserLegacyExtensionPointsBlocked",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "BrowserNetworkTimeQueriesEnabled",
           "type": "DWord",
           "value": 0
@@ -780,6 +805,11 @@
           "value": 1
         },
         {
+          "name": "ComponentUpdatesEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "DefaultBraveAdblockSetting",
           "type": "DWord",
           "value": 2
@@ -835,6 +865,11 @@
           "value": 2
         },
         {
+          "name": "DeletingUndecryptablePasswordsEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "DisableSafeBrowsingProceedAnyway",
           "type": "DWord",
           "value": 1
@@ -865,6 +900,11 @@
           "value": 0
         },
         {
+          "name": "EnableExperimentalPolicies",
+          "type": "MultiString",
+          "value": []
+        },
+        {
           "name": "EnableMediaRouter",
           "type": "DWord",
           "value": 0
@@ -891,6 +931,11 @@
           "name": "ExtensionInstallSources",
           "type": "MultiString",
           "value": []
+        },
+        {
+          "name": "FeedbackSurveysEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "GeminiActOnWebAllowedForURLs",
@@ -957,6 +1002,26 @@
           ]
         },
         {
+          "name": "NTPCardsVisible",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "NTPCustomBackgroundEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "NTPOutlookCardVisible",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "NTPSharepointCardVisible",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "PasswordDismissCompromisedAlertEnabled",
           "type": "DWord",
           "value": 0
@@ -990,6 +1055,16 @@
           "name": "PrintingLPACSandboxEnabled",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "ProcessIsolationEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "PromotionsEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "PromptForDownloadLocation",
@@ -1038,6 +1113,11 @@
         },
         {
           "name": "SearchSuggestEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "ShoppingListEnabled",
           "type": "DWord",
           "value": 0
         },
@@ -1139,8 +1219,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 183,
-      "cumulativeCount": 183,
+      "policyCount": 196,
+      "cumulativeCount": 196,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1343,6 +1423,11 @@
           "value": 0
         },
         {
+          "name": "BrowserLegacyExtensionPointsBlocked",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "BrowserNetworkTimeQueriesEnabled",
           "type": "DWord",
           "value": 0
@@ -1414,6 +1499,11 @@
         },
         {
           "name": "ChromeVariations",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "ComponentUpdatesEnabled",
           "type": "DWord",
           "value": 1
         },
@@ -1503,6 +1593,11 @@
           "value": 2
         },
         {
+          "name": "DeletingUndecryptablePasswordsEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "DevToolsGenAiSettings",
           "type": "DWord",
           "value": 2
@@ -1546,6 +1641,11 @@
           "name": "EnableAuthNegotiatePort",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "EnableExperimentalPolicies",
+          "type": "MultiString",
+          "value": []
         },
         {
           "name": "EnableMediaRouter",
@@ -1603,6 +1703,11 @@
           "name": "ExtensionSettings",
           "type": "String",
           "value": "{\"*\":{\"installation_mode\":\"blocked\"},\"eimadpbcbfnmbkopoojfekhnkhdbieeh\":{\"installation_mode\":\"allowed\"},\"maafgiompdekodanheihhgilkjchcakm\":{\"installation_mode\":\"allowed\",\"override_update_url\":true},\"jcokkipkhhgiakinbnnplhkdbjbgcgpe\":{\"installation_mode\":\"allowed\"},\"ejoelgckfgogkoppbgkklbbjdkjdbmen\":{\"installation_mode\":\"allowed\"}}"
+        },
+        {
+          "name": "FeedbackSurveysEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "GeminiActOnWebAllowedForURLs",
@@ -1787,6 +1892,26 @@
           ]
         },
         {
+          "name": "NTPCardsVisible",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "NTPCustomBackgroundEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "NTPOutlookCardVisible",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "NTPSharepointCardVisible",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "PasswordDismissCompromisedAlertEnabled",
           "type": "DWord",
           "value": 0
@@ -1852,6 +1977,16 @@
         },
         {
           "name": "PrintPreviewUseSystemDefaultPrinter",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "ProcessIsolationEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "PromotionsEnabled",
           "type": "DWord",
           "value": 0
         },
@@ -1991,6 +2126,11 @@
           "value": 0
         },
         {
+          "name": "ShoppingListEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "ShowCastIconInToolbar",
           "type": "DWord",
           "value": 0
@@ -2029,6 +2169,24 @@
           "name": "SuppressDifferentOriginSubframeDialogs",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "SyncTypesListDisabled",
+          "type": "MultiString",
+          "value": [
+            "apps",
+            "autofill",
+            "extensions",
+            "preferences",
+            "passwords",
+            "payments",
+            "productComparison",
+            "readingList",
+            "tabs",
+            "themes",
+            "typedUrls",
+            "wifiConfigurations"
+          ]
         },
         {
           "name": "TabCompareSettings",
@@ -2108,8 +2266,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 217,
-      "cumulativeCount": 217,
+      "policyCount": 232,
+      "cumulativeCount": 232,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -2317,6 +2475,11 @@
           "value": 0
         },
         {
+          "name": "BrowserLegacyExtensionPointsBlocked",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "BrowserNetworkTimeQueriesEnabled",
           "type": "DWord",
           "value": 0
@@ -2433,6 +2596,11 @@
         },
         {
           "name": "ChromeVariations",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "ComponentUpdatesEnabled",
           "type": "DWord",
           "value": 1
         },
@@ -2557,6 +2725,11 @@
           "value": 2
         },
         {
+          "name": "DeletingUndecryptablePasswordsEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "DeveloperToolsAvailability",
           "type": "DWord",
           "value": 2
@@ -2578,6 +2751,11 @@
         },
         {
           "name": "DisableSafeBrowsingProceedAnyway",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "DisableScreenshots",
           "type": "DWord",
           "value": 1
         },
@@ -2610,6 +2788,11 @@
           "name": "EnableAuthNegotiatePort",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "EnableExperimentalPolicies",
+          "type": "MultiString",
+          "value": []
         },
         {
           "name": "EnableMediaRouter",
@@ -2667,6 +2850,11 @@
           "name": "ExtensionSettings",
           "type": "String",
           "value": "{\"*\":{\"installation_mode\":\"blocked\"},\"eimadpbcbfnmbkopoojfekhnkhdbieeh\":{\"installation_mode\":\"allowed\"},\"maafgiompdekodanheihhgilkjchcakm\":{\"installation_mode\":\"allowed\",\"override_update_url\":true},\"jcokkipkhhgiakinbnnplhkdbjbgcgpe\":{\"installation_mode\":\"allowed\"},\"ejoelgckfgogkoppbgkklbbjdkjdbmen\":{\"installation_mode\":\"allowed\"}}"
+        },
+        {
+          "name": "FeedbackSurveysEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "GeminiActOnWebAllowedForURLs",
@@ -2869,6 +3057,26 @@
           "value": []
         },
         {
+          "name": "NTPCardsVisible",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "NTPCustomBackgroundEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "NTPOutlookCardVisible",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "NTPSharepointCardVisible",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "PasswordDismissCompromisedAlertEnabled",
           "type": "DWord",
           "value": 0
@@ -2947,6 +3155,16 @@
         },
         {
           "name": "PrintPreviewUseSystemDefaultPrinter",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "name": "ProcessIsolationEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "name": "PromotionsEnabled",
           "type": "DWord",
           "value": 0
         },
@@ -3101,6 +3319,11 @@
           "value": 0
         },
         {
+          "name": "ShoppingListEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "ShowCastIconInToolbar",
           "type": "DWord",
           "value": 0
@@ -3151,6 +3374,24 @@
           "value": 1
         },
         {
+          "name": "SyncTypesListDisabled",
+          "type": "MultiString",
+          "value": [
+            "apps",
+            "autofill",
+            "extensions",
+            "preferences",
+            "passwords",
+            "payments",
+            "productComparison",
+            "readingList",
+            "tabs",
+            "themes",
+            "typedUrls",
+            "wifiConfigurations"
+          ]
+        },
+        {
           "name": "TabCaptureAllowedByOrigins",
           "type": "MultiString",
           "value": []
@@ -3199,6 +3440,11 @@
           "name": "VideoCaptureAllowed",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "VideoCaptureAllowedUrls",
+          "type": "MultiString",
+          "value": []
         },
         {
           "name": "VoiceTypingSettings",

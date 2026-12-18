@@ -524,6 +524,26 @@
                          "value":  "12400-12409",
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "SyncTypesListDisabled",
+                         "type":  "MultiString",
+                         "value":  [
+                                       "apps",
+                                       "autofill",
+                                       "extensions",
+                                       "preferences",
+                                       "passwords",
+                                       "payments",
+                                       "productComparison",
+                                       "readingList",
+                                       "tabs",
+                                       "themes",
+                                       "typedUrls",
+                                       "wifiConfigurations"
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

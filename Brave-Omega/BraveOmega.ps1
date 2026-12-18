@@ -21,7 +21,22 @@
 #                    runtime detection alone is not a guarantee that a policy
 #                    is still honored by a future browser build.
 #
-# CHANGELOG (v3.4.1.0)
+# CHANGELOG (v3.5.0.0)
+# ─────────────────────────────────────────────────────────────────────────────
+# v3.5.0.0             Feature release — 15 additional hardening policies:
+#
+#     [ADDED]       15 policies: legacy extension points blocked, component
+#                   updates and experimental policies locked, in-product
+#                   surveys off (Essential); NTP cards, custom background,
+#                   Outlook/SharePoint cards, promotions and the shopping list
+#                   off, undecryptable passwords cleaned, process isolation on
+#                   (Balanced); sync limited to bookmarks (Advanced);
+#                   screenshots disabled and video-capture URL exceptions
+#                   cleared (Strict).
+#
+#     [CHANGED]     Totals 217 → 232 unique (234 declarations); cumulative
+#                   chain 25 → 79 → 128 → 196 → 232.
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # v3.4.1.0             Minor release — BraveLocalAIEnabled applied at Essential:
 #
@@ -711,7 +726,7 @@ param(
 # ─────────────────────────────────────────────────────────────────────────────
 # SCRIPT VERSION CONSTANTS
 # ─────────────────────────────────────────────────────────────────────────────
-$ScriptVersion   = "v3.4.1.0"
+$ScriptVersion   = "v3.5.0.0"
 # V3 DESIGN: Validated versions are no longer hardcoded.
 # The script detects the installed Brave version at runtime and adapts policies
 # globally — no future version update of this script is required for new Brave releases.
