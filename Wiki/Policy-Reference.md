@@ -253,7 +253,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies
 | `RemoteAccessHostMaximumSessionDurationMinutes` | `30` | DWord | An unbounded session can last indefinitely |
 | `RemoteAccessHostRequireCurtain` | `1` | DWord | Local input stays live during a remote session |
 | `RemoteAccessHostUdpPortRange` | `12400-12409` | String | An open UDP range widens the host surface |
-| `SyncTypesListDisabled` | `@(12 tür)` | MultiString | Every sync type except bookmarks stays off |
+| `SyncTypesListDisabled` | `@(11 types)` | MultiString | Every sync type except bookmarks stays off |
 | `ExternalProtocolDialogShowAlwaysOpenCheckbox` | `0` | DWord | A permanent always-open consent bypasses future prompts |
 | `AllowBackForwardCacheForCacheControlNoStorePageEnabled` | `0` | DWord | no-store pages can reappear from the back/forward cache |
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
@@ -610,7 +610,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `RemoteAccessHostMaximumSessionDurationMinutes` | `30` | DWord | Sınırsız oturum süresiz sürebilir |
 | `RemoteAccessHostRequireCurtain` | `1` | DWord | Uzaktan oturumda yerel giriş canlı kalır |
 | `RemoteAccessHostUdpPortRange` | `12400-12409` | String | Açık UDP aralığı host yüzeyini genişletir |
-| `SyncTypesListDisabled` | `@(12 tür)` | MultiString | Yer imleri dışındaki tüm senkron türleri kapalı |
+| `SyncTypesListDisabled` | `@(11 tür)` | MultiString | Yer imleri dışındaki tüm senkron türleri kapalı |
 | `ExternalProtocolDialogShowAlwaysOpenCheckbox` | `0` | DWord | Kalıcı her zaman aç onayı sonraki istemleri atlar |
 | `AllowBackForwardCacheForCacheControlNoStorePageEnabled` | `0` | DWord | no-store sayfaları geri-ileri önbelleğinden yeniden görünebilir |
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |

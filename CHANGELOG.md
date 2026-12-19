@@ -290,6 +290,7 @@ All notable changes to this project are documented below, following the [Keep a 
 ### Fixed
 
 - `CacheEncryptionEnabled` dropped from Advanced: Brave ignores it from machine policy ("can only be set as cloud user policy"), so it left the data layer and joined the retired list that the cleanup and reset loops remove.
+- `SyncTypesListDisabled` corrected to the names Brave accepts: `payments` and `wifiConfigurations` removed (no longer valid policy names, they only produced warnings) and `cookies` added to keep the bookmark-only list complete.
 
 ---
 
@@ -3113,6 +3114,7 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 ### Düzeltilenler
 
 - `CacheEncryptionEnabled` Katı'dan çıkarıldı: Brave makine politikasından gelen değeri yoksayıyor ("yalnızca bulut kullanıcı politikası olarak ayarlanabilir"), bu yüzden veri katmanından ayrıldı ve temizlik ile sıfırlama döngülerinin kaldırdığı emekli listesine katıldı.
+- `SyncTypesListDisabled` Brave'in kabul ettiği adlara göre düzeltildi: `payments` ve `wifiConfigurations` çıkarıldı (artık geçerli politika adları değil, yalnızca uyarı üretiyorlardı) ve yalnız-yer imleri listesini tamamlamak için `cookies` eklendi.
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-18T21:23:45Z",
+  "generatedAtUtc": "2026-12-19T23:54:02Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -2307,16 +2307,15 @@
           "value": [
             "apps",
             "autofill",
+            "cookies",
             "extensions",
             "preferences",
             "passwords",
-            "payments",
             "productComparison",
             "readingList",
             "tabs",
             "themes",
-            "typedUrls",
-            "wifiConfigurations"
+            "typedUrls"
           ]
         },
         {
@@ -3572,16 +3571,15 @@
           "value": [
             "apps",
             "autofill",
+            "cookies",
             "extensions",
             "preferences",
             "passwords",
-            "payments",
             "productComparison",
             "readingList",
             "tabs",
             "themes",
-            "typedUrls",
-            "wifiConfigurations"
+            "typedUrls"
           ]
         },
         {

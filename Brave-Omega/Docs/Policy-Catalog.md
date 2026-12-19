@@ -246,7 +246,7 @@
 | 201 | `RemoteAccessHostMaximumSessionDurationMinutes` | DWord | `30` | Advanced | Windows·Linux | An unbounded session can last indefinitely |
 | 202 | `RemoteAccessHostRequireCurtain` | DWord | `1` | Advanced | Windows·Linux | Local input stays live during a remote session |
 | 203 | `RemoteAccessHostUdpPortRange` | String | `12400-12409` | Advanced | Windows·Linux | An open UDP range widens the host surface |
-| 204 | `SyncTypesListDisabled` | MultiString | `@(12 tür)` | Advanced | Windows·Linux | Every sync type except bookmarks stays off |
+| 204 | `SyncTypesListDisabled` | MultiString | `@(11 types)` | Advanced | Windows·Linux | Every sync type except bookmarks stays off |
 | 205 | `ExternalProtocolDialogShowAlwaysOpenCheckbox` | DWord | `0` | Advanced | Windows·Linux | A permanent always-open consent bypasses future prompts |
 | 206 | `AllowBackForwardCacheForCacheControlNoStorePageEnabled` | DWord | `0` | Advanced | Windows·Linux | no-store pages can reappear from the back/forward cache |
 | 207 | `RestrictCoreSharingOnRenderer` | DWord | `1` | Advanced | Windows | Renderer memory is exposed to cross-process side channels |
@@ -590,7 +590,7 @@ All 25 BraveOnly policies are also applied on Linux through the managed JSON ins
 | 201 | `RemoteAccessHostMaximumSessionDurationMinutes` | DWord | `30` | İleri | Windows·Linux | Sınırsız oturum süresiz sürebilir |
 | 202 | `RemoteAccessHostRequireCurtain` | DWord | `1` | İleri | Windows·Linux | Uzaktan oturumda yerel giriş canlı kalır |
 | 203 | `RemoteAccessHostUdpPortRange` | String | `12400-12409` | İleri | Windows·Linux | Açık UDP aralığı host yüzeyini genişletir |
-| 204 | `SyncTypesListDisabled` | MultiString | `@(12 tür)` | İleri | Windows·Linux | Yer imleri dışındaki tüm senkron türleri kapalı |
+| 204 | `SyncTypesListDisabled` | MultiString | `@(11 tür)` | İleri | Windows·Linux | Yer imleri dışındaki tüm senkron türleri kapalı |
 | 205 | `ExternalProtocolDialogShowAlwaysOpenCheckbox` | DWord | `0` | İleri | Windows·Linux | Kalıcı her zaman aç onayı sonraki istemleri atlar |
 | 206 | `AllowBackForwardCacheForCacheControlNoStorePageEnabled` | DWord | `0` | İleri | Windows·Linux | no-store sayfaları geri-ileri önbelleğinden yeniden görünebilir |
 | 207 | `RestrictCoreSharingOnRenderer` | DWord | `1` | İleri | Windows | Oluşturucu belleği süreçler arası yan kanallara açıktır |

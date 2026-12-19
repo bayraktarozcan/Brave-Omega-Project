@@ -25,11 +25,12 @@ Complete version history for Brave Omega.
 
 ### v3.6.0.0 - 2026-12-18
 
-**Feature Release — 14 Additional Hardening Policies**
+**Feature Release — 13 Additional Hardening Policies**
 
 **Added:**
 
 - 13 policies: built-in AI APIs, the Google search side panel, intrusive ads and ServiceWorker prefetch controlled (Essential); extension search/new-tab override guard, media recommendations off, SharedArrayBuffer and app-bound encryption pinned (Balanced); external-protocol always-open checkbox off, no-store pages kept out of the back/forward cache, renderer core sharing restricted (Windows 11 24H2+), unsafe SwiftShader fallback off (Advanced). Totals 231 → 244 (246 declarations); chain 25→84→136→208→244.
+- Sync list corrected: `payments` and `wifiConfigurations` dropped (Brave 160 no longer accepts them), `cookies` added.
 
 ---
 
@@ -1162,11 +1163,12 @@ Brave Omega için tam sürüm geçmişi.
 
 ### v3.6.0.0 - 2026-12-18
 
-**Özellik Sürümü — 14 Ek Sıkılaştırma Politikası**
+**Özellik Sürümü — 13 Ek Sıkılaştırma Politikası**
 
 **Eklenenler:**
 
 - 13 politika: yerleşik yapay zekâ API'leri, Google arama yan paneli, rahatsız edici reklamlar ve ServiceWorker ön getirmesi kontrol altına alındı (Temel); uzantıların arama/yeni sekme ezmesini engelleyen koruma, medya önerileri kapalı, SharedArrayBuffer ve uygulamaya bağlı şifreleme sabitlendi (Dengeli); harici protokolde her zaman aç onay kutusu kapalı, no-store sayfaları geri-ileri önbelleğine alınmaz, oluşturucu çekirdek paylaşımı kısıtlandı (Windows 11 24H2+), güvensiz SwiftShader yedeği kapalı (Katı). Toplam 231 → 244 (246 tanım); zincir 25→84→136→208→244.
+- Senkron listesi düzeltildi: `payments` ve `wifiConfigurations` çıkarıldı (Brave 160 artık kabul etmiyor), `cookies` eklendi.
 
 ---
 

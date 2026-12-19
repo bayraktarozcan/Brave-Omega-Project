@@ -304,16 +304,15 @@ Windows Registry Editor Version 5.00
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\SyncTypesListDisabled]
 "1"="apps"
 "2"="autofill"
-"3"="extensions"
-"4"="preferences"
-"5"="passwords"
-"6"="payments"
+"3"="cookies"
+"4"="extensions"
+"5"="preferences"
+"6"="passwords"
 "7"="productComparison"
 "8"="readingList"
 "9"="tabs"
 "10"="themes"
 "11"="typedUrls"
-"12"="wifiConfigurations"
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]

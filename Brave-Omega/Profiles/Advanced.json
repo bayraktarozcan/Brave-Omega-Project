@@ -531,16 +531,15 @@
                          "value":  [
                                        "apps",
                                        "autofill",
+                                       "cookies",
                                        "extensions",
                                        "preferences",
                                        "passwords",
-                                       "payments",
                                        "productComparison",
                                        "readingList",
                                        "tabs",
                                        "themes",
-                                       "typedUrls",
-                                       "wifiConfigurations"
+                                       "typedUrls"
                                    ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
