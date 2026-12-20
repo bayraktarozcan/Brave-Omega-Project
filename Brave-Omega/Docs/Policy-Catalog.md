@@ -313,10 +313,10 @@ Maximum privacy. Disables translation, clipboard, file system, JIT, cookies, pri
 
 | Type | Count | Percentage |
 |------|-------|------------|
-| DWord | 184 | 75.41% |
-| String | 18 | 7.38% |
-| MultiString | 41 | 16.80% |
-| ExpandString | 1 | 0.41% |
+| DWord | 184 | 75.4% |
+| String | 18 | 7.4% |
+| MultiString | 41 | 16.8% |
+| ExpandString | 1 | 0.4% |
 | **Total (unique)** | **244** | **100%** |
 
 ---
@@ -375,10 +375,10 @@ All 25 BraveOnly policies are also applied on Linux through the managed JSON ins
 
 | Tür | Adet | Yüzde |
 |-----|------|-------|
-| DWord | 184 | %75,41 |
-| String | 18 | %7,38 |
-| MultiString | 41 | %16,80 |
-| ExpandString | 1 | %0,41 |
+| DWord | 184 | %75,4 |
+| String | 18 | %7,4 |
+| MultiString | 41 | %16,8 |
+| ExpandString | 1 | %0,4 |
 | **Toplam (benzersiz)** | **244** | **%100** |
 
 ---
