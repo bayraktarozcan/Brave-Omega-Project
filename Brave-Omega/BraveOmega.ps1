@@ -23,16 +23,16 @@
 #
 # CHANGELOG (v3.6.0.0)
 # ─────────────────────────────────────────────────────────────────────────────
-# v3.6.0.0             Feature release — 14 additional hardening policies:
+# v3.6.0.0             Feature release — 13 additional hardening policies:
 #
 #     [ADDED]       Built-in AI APIs, the Google search side panel, intrusive
 #                   ads and ServiceWorker prefetch controlled (Essential);
 #                   extension search/NTP override guard, media recommendations
 #                   off, SharedArrayBuffer and app-bound encryption pinned
 #                   (Balanced); external-protocol always-open checkbox off,
-#                   no-store pages kept out of the back/forward cache, cache
-#                   encryption on, renderer core sharing restricted (Windows
-#                   11 24H2+), unsafe SwiftShader fallback off (Advanced).
+#                   no-store pages kept out of the back/forward cache, renderer
+#                   core sharing restricted (Windows 11 24H2+), unsafe
+#                   SwiftShader fallback off (Advanced).
 #
 #     [CHANGED]     Totals 231 → 244 unique (246 declarations); cumulative
 #                   chain 25 → 84 → 136 → 208 → 244. CacheEncryptionEnabled

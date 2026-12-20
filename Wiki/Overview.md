@@ -118,7 +118,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 | v1.1 | 1.91.168 | 149 | 11 25H2 | 📦 Previous |
 | v1.0 | 1.91.168 | 149 | 11 25H2 | 🔒 Archived |
 
-> **Latest Release:** [v3.6.0.0 - 14 Additional Hardening Policies](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Latest Release:** [v3.6.0.0 - 13 Additional Hardening Policies](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 > This matrix lists the Brave and Chromium version validated for each release. The [Changelog](Changelog) is the complete release history.
 
@@ -270,7 +270,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 | v1.1 | 1.91.168 | 149 | 11 25H2 | 📦 Önceki |
 | v1.0 | 1.91.168 | 149 | 11 25H2 | 🔒 Arşivlendi |
 
-> **Son Sürüm:** [v3.6.0.0 - 14 Additional Hardening Policies](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
+> **Son Sürüm:** [v3.6.0.0 - 13 Additional Hardening Policies](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/latest)
 
 > Bu matris her sürüm için doğrulanan Brave ve Chromium sürümünü listeler. [Değişiklik Günlüğü](Changelog#-türkçe) eksiksiz sürüm geçmişidir.
 

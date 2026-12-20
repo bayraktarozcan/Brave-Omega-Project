@@ -269,7 +269,7 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ---
 
-<a id="en-v3501"></a>
+<a id="en-v3600"></a>
 
 ## [v3.6.0.0] — 2026-12-18
 
@@ -293,6 +293,8 @@ All notable changes to this project are documented below, following the [Keep a 
 - `SyncTypesListDisabled` corrected to the names Brave accepts: `payments` and `wifiConfigurations` removed (no longer valid policy names, they only produced warnings) and `cookies` added to keep the bookmark-only list complete.
 
 ---
+
+<a id="en-v3501"></a>
 
 ## [v3.5.0.1] — 2026-12-18
 
@@ -3093,7 +3095,7 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 
 ---
 
-<a id="tr-v3501"></a>
+<a id="tr-v3600"></a>
 
 ## [v3.6.0.0] — 2026-12-18
 
@@ -3117,6 +3119,8 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 - `SyncTypesListDisabled` Brave'in kabul ettiği adlara göre düzeltildi: `payments` ve `wifiConfigurations` çıkarıldı (artık geçerli politika adları değil, yalnızca uyarı üretiyorlardı) ve yalnız-yer imleri listesini tamamlamak için `cookies` eklendi.
 
 ---
+
+<a id="tr-v3501"></a>
 
 ## [v3.5.0.1] — 2026-12-18
 
