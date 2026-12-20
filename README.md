@@ -739,7 +739,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projection sync
 │   ├── Release.ps1                        Release automation
 │   └── Mojibake-Scan.py                   Character-integrity scanner
-├── Tests/                                 Pester suite (latest release; 55 test files + 2 helpers)
+├── Tests/                                 Pester suite (latest release; 57 test files + 2 helpers)
 ├── Wiki/                                  Wiki source of truth (15 pages)
 ├── index.html                             Landing page (GitHub Pages)
 ├── AGENTS.md                              Agent and contributor rules
@@ -809,7 +809,7 @@ BRAVE OMEGA PROJECT/
 - [x] **Reset/uninstall mode** via `-Reset` parameter — remove all applied policies cleanly (v2.1)
 - [x] **CONTRIBUTING.md** and GitHub issue templates (v2.1)
 - [x] **GitHub Actions ADMX validation pipeline** — weekly automated policy diff validation (v2.1)
-- [x] **Quality & Test Infrastructure** — 474 Pester tests (55 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
+- [x] **Quality & Test Infrastructure** — 482 Pester tests (57 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
 - [ ] Additional language editions (community contributions welcome — see CONTRIBUTING.md)
 - [ ] Per-policy override support — explicitly include/exclude individual policies from any level
 - [ ] PowerShell help system (`Get-Help BraveOmega.ps1 -Detailed`)
@@ -1591,7 +1591,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projeksiyonu eşitleme
 │   ├── Release.ps1                        Sürüm otomasyonu
 │   └── Mojibake-Scan.py                   Karakter bütünlüğü tarayıcı
-├── Tests/                                 Pester paketi (en güncel sürüm; 55 test dosyası + 2 yardımcı)
+├── Tests/                                 Pester paketi (en güncel sürüm; 57 test dosyası + 2 yardımcı)
 ├── Wiki/                                  Wiki kaynağı (15 sayfa)
 ├── index.html                             Açılış sayfası (GitHub Pages)
 ├── AGENTS.md                              Ajan ve katkıcı kuralları
@@ -1678,7 +1678,7 @@ BRAVE OMEGA PROJECT/
 
 #### ✅ Aşama 3 — Kalite & Test
 
-- [x] **Pester test takımı** — 55 birim + entegrasyon test dosyası, 474 test
+- [x] **Pester test takımı** — 57 birim + entegrasyon test dosyası, 482 test
 - [x] **PSScriptAnalyzer** — statik analiz CI entegrasyonu
 - [x] **Politika bütünlük CI** — ADMX çapraz referans doğrulama
 - [x] **Platform matrisi** — ubuntu + windows CI

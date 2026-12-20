@@ -54,10 +54,10 @@ Describe 'AGENTS.md document counts' -Tag 'Unit' {
             # Nothing else reads those numbers, so pin them here: an unpinned
             # count agrees with the tree on the day it is written and rots later.
             $readme = Get-Content -LiteralPath (Join-Path $ProjectRoot 'README.md') -Raw
-            $readme | Should -Match '474 Pester tests \(55 test files \+ 2 helpers\)'
-            $readme | Should -Match 'latest release; 55 test files \+ 2 helpers'
-            $readme | Should -Match '55 test dosyası \+ 2 yardımcı'
-            $readme | Should -Match '55 birim \+ entegrasyon test dosyası, 474 test'
+            $readme | Should -Match '482 Pester tests \(57 test files \+ 2 helpers\)'
+            $readme | Should -Match 'latest release; 57 test files \+ 2 helpers'
+            $readme | Should -Match '57 test dosyası \+ 2 yardımcı'
+            $readme | Should -Match '57 birim \+ entegrasyon test dosyası, 482 test'
         }
 
         It 'the Turkish mirror states the same total' {
