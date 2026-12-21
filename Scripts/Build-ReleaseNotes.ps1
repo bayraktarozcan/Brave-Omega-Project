@@ -16,13 +16,16 @@
     Path of the Markdown body file to write.
 .PARAMETER Current
     Omit the [DEPRECATED] prefix (use for the version being published).
+.PARAMETER StrictUnreleased
+    Refuse to build notes while the [Unreleased] sections still carry entries.
 .EXAMPLE
     .\Scripts\Build-ReleaseNotes.ps1 3.1.0.5 .\notes.md -Current
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Version,
     [Parameter(Mandatory = $true)][string]$Output,
-    [switch]$Current
+    [switch]$Current,
+    [switch]$StrictUnreleased
 )
 
 $ErrorActionPreference = 'Stop'
@@ -88,6 +91,25 @@ $raw = $raw.Replace("`r`n", "`n").Replace("`r", "`n")
 $trMarker = [regex]::Match($raw, '(?m)^##\s+TR\s+Türkçe.*$')
 $enHalf = if ($trMarker.Success) { $raw.Substring(0, $trMarker.Index) } else { $raw }
 $trHalf = if ($trMarker.Success) { $raw.Substring($trMarker.Index) } else { '' }
+
+function Get-UnreleasedLine {
+    param([string]$Half)
+    if ([string]::IsNullOrEmpty($Half)) { return @() }
+    $lines = @($Half -split "`n")
+    $start = -1
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -cmatch '^##\s*\[(Unreleased|Yayınlanmadı)\]') { $start = $i + 1; break }
+    }
+    if ($start -lt 0) { return @() }
+    $entries = @()
+    for ($i = $start; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -cmatch '^##\s') { break }
+        $trimmed = $lines[$i].Trim()
+        if ([string]::IsNullOrWhiteSpace($trimmed) -or $trimmed -eq '---' -or $trimmed -like '<a id=*') { continue }
+        $entries += $trimmed
+    }
+    return $entries
+}
 
 function Get-Section {
     param([string]$Half, [string]$Tag)
@@ -172,6 +194,12 @@ function Convert-Body {
 }
 
 $bare = $Version.TrimStart('v')
+if ($StrictUnreleased) {
+    $pending = @(Get-UnreleasedLine -Half $enHalf) + @(Get-UnreleasedLine -Half $trHalf)
+    if ($pending.Count -gt 0) {
+        throw "CHANGELOG.md [Unreleased] still carries $($pending.Count) line(s); move them into the v$bare section before releasing"
+    }
+}
 $en = Get-Section -Half $enHalf -Tag $bare
 $tr = Get-Section -Half $trHalf -Tag $bare
 if ($en.Lines.Count -eq 0) { throw "no changelog section for v$bare" }

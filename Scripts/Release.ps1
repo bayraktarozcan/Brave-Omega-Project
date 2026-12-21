@@ -162,7 +162,7 @@ function Get-ReleaseNotes {
     if (-not (Test-Path -LiteralPath $outDir)) { New-Item -ItemType Directory -Path $outDir | Out-Null }
     $helper = Join-Path $scriptDir 'Scripts\Build-ReleaseNotes.ps1'
     try {
-        if ($Current) { $generated = & $helper $bare $out -Current 2>&1 }
+        if ($Current) { $generated = & $helper $bare $out -Current -StrictUnreleased 2>&1 }
         else { $generated = & $helper $bare $out 2>&1 }
     } catch { throw "Failed to build canonical release notes: $_" }
     return @{ Title = ($generated | Select-Object -First 1); Path = $out }

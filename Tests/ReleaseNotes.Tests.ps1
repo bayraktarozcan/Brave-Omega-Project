@@ -34,7 +34,7 @@ Describe 'Release notes invariants' -Tag 'Unit' {
         $script:Older.Title | Should -Not -Match 'v3\.1\.0\.5.*\[DEPRECATED\]'
     }
 
-    It 'emits a clean bilingual body with no bare issue links or embedded TOC' {
+    It 'emits a clean bilingual body and refuses to leave Unreleased entries behind' {
         $script:Current.Body | Should -Match ('(?m)^## ' + [regex]::Escape($script:Version) + ' — ')
         $script:Current.Body | Should -Match '(?m)^### Summary\s*$'
         $script:Current.Body | Should -Match '(?m)^### Özet\s*$'
@@ -50,6 +50,63 @@ Describe 'Release notes invariants' -Tag 'Unit' {
         $enBullets = ([regex]::Matches($halves[1], '(?m)^- ')).Count
         $trBullets = ([regex]::Matches($halves[2], '(?m)^- ')).Count
         $trBullets | Should -Be $enBullets -Because 'AGENTS.md §12 requires both language halves at equal scope, so a bullet dropped from one half is a defect'
+
+        # The release flow builds notes with -StrictUnreleased: a change recorded
+        # under [Unreleased] would otherwise stay behind after the release and
+        # never reach the published notes. A fixture changelog is used so the
+        # guard is exercised on both states, not on whatever the real file
+        # happens to hold today.
+        $fixtureRoot = Join-Path $TestDrive 'strict-unreleased'
+        $fixtureScripts = Join-Path $fixtureRoot 'Scripts'
+        $null = New-Item -ItemType Directory -Path $fixtureScripts -Force
+        Copy-Item -LiteralPath $script:Helper -Destination $fixtureScripts
+        $fixtureChangelog = @'
+## EN English Changelog
+
+<a id="en-unreleased"></a>
+
+## [Unreleased]
+
+### Changed
+
+- pending EN entry
+
+---
+
+<a id="en-v1000"></a>
+
+## [v1.0.0.0] - 2026-01-01
+
+### Summary
+
+**Fixture release.**
+
+## TR Türkçe Değişiklik Günlüğü
+
+<a id="tr-unreleased"></a>
+
+## [Yayınlanmadı]
+
+### Değiştirilenler
+
+- bekleyen TR girdisi
+
+---
+
+<a id="tr-v1000"></a>
+
+## [v1.0.0.0] - 2026-01-01
+
+### Özet
+
+**Fixture sürümü.**
+'@
+        [System.IO.File]::WriteAllText((Join-Path $fixtureRoot 'CHANGELOG.md'), $fixtureChangelog, [System.Text.UTF8Encoding]::new($false))
+        $fixtureHelper = Join-Path $fixtureScripts 'Build-ReleaseNotes.ps1'
+        $fixtureOut = Join-Path $TestDrive 'strict-notes.md'
+        { & $fixtureHelper '1.0.0.0' $fixtureOut -Current -StrictUnreleased } | Should -Throw '*Unreleased*'
+        & $fixtureHelper '1.0.0.0' $fixtureOut -Current | Out-Null
+        (Get-Content -LiteralPath $fixtureOut -Raw) | Should -Match 'Fixture release'
     }
 
     It 'removes bare issue links and the empty table skeleton from an old release' {
