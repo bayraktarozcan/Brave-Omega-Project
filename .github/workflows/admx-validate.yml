@@ -6,11 +6,11 @@ on:
     paths:
       - 'Brave-Omega/BraveOmega.ps1'
       - 'ADMX/*'
+  # No paths filter on pull requests: main-guard requires the
+  # ADMX Cross-Reference check, and a workflow skipped by a path filter
+  # reports no check at all, which would hold every unrelated pull request.
   pull_request:
     branches: [main]
-    paths:
-      - 'Brave-Omega/BraveOmega.ps1'
-      - 'ADMX/*'
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:
@@ -23,7 +23,11 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  admx-cross-reference:
+    # main-guard requires this exact check name; rename only together with the
+    # ruleset. A generic name such as "validate" could be satisfied by an
+    # unrelated job and prove nothing.
+    name: ADMX Cross-Reference
     runs-on: windows-latest
     steps:
       - name: Checkout repository

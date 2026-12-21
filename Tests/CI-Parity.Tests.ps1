@@ -227,6 +227,12 @@ Describe "CI conformance" {
             $refresh | Should -Match 'gh pr merge[^\r\n]*--auto[^\r\n]*--squash' -Because 'a reviewed refresh pull request is armed for auto-merge so it completes itself once the required checks pass'
             $refresh | Should -Match 'if \[ "\$VALIDATION" = "passed" \]; then' -Because 'a refresh whose ADMX cross-reference failed must never be armed for merge'
             $refresh | Should -Match 'secrets\.ADMX_REFRESH_TOKEN \|\| secrets\.GITHUB_TOKEN' -Because 'a user-owned token lets the refresh pull request start its checks without the approval step, while GITHUB_TOKEN stays the fallback'
+
+            $admxWorkflow = Get-Content -LiteralPath (Join-Path $script:WorkflowDir 'admx-validate.yml') -Raw
+            $admxWorkflow | Should -Match '(?m)^  admx-cross-reference:\s*$'
+            $admxWorkflow | Should -Match '(?m)^\s+name: ADMX Cross-Reference\s*$' -Because 'main-guard requires this exact check name'
+            $prTrigger = [regex]::Match($admxWorkflow, '(?ms)^  pull_request:(.*?)(?=^  \S|\z)').Groups[1].Value
+            $prTrigger | Should -Not -Match '(?m)^\s+paths:' -Because 'a path-filtered workflow reports no check on a pull request it skips, and the required check would then block that pull request forever'
         }
     }
 }
