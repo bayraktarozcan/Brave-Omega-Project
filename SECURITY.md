@@ -382,7 +382,7 @@ Brave Omega ile ilgili bir güvenlik sorunu keşfederseniz — istenmeyen yan et
 - **E-posta**: [GitHub Security Advisory](https://github.com/bayraktarozcan/Brave-Omega-Project/security/advisories/new) sayfasını kullanın
 - **Sorun**: Kritik olmayan güvenlik endişeleri için `security` etiketiyle standart bir [GitHub Issue](https://github.com/bayraktarozcan/Brave-Omega-Project/issues) açın
 
-#### 3.2 Yanıt Süresi
+#### 3.2 Cevap Süresi
 
 | Zaman Aralığı | Eylem |
 |---------------|-------|

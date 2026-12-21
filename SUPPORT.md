@@ -71,7 +71,7 @@ See the [Version Compatibility Matrix](Wiki/Version-Compatibility-Matrix.md) for
 
 ### Nereden Yardım Alınır
 
-1. **Önce belgeleri okuyun.** [README](README.md), [Wiki](https://github.com/bayraktarozcan/Brave-Omega-Project/wiki) ve [CHANGELOG.md](CHANGELOG.md) çoğu soruyu yanıtlar.
+1. **Önce belgeleri okuyun.** [README](README.md), [Wiki](https://github.com/bayraktarozcan/Brave-Omega-Project/wiki) ve [CHANGELOG.md](CHANGELOG.md) çoğu soruyu cevaplar.
 2. **Kuru çalıştırma yapın.** Hiçbir şey yazmadan yapılacak tüm kayıt defteri değişikliklerini önizlemek için `-WhatIf` kullanın.
 3. **Bir sorun açın.** Hata ve özellik istekleri için [CONTRIBUTING.md](CONTRIBUTING.md) içinde anlatılan şablonları kullanın.
 4. **Güvenlik açıklarını özel bildirin.** [SECURITY.md](SECURITY.md) yolunu izleyin — güvenlik sorunlarını asla herkese açık paylaşmayın.

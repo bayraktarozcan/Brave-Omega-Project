@@ -1746,7 +1746,7 @@ Buraya bağlanmayan belge var olmayan belgedir; her kök belge buradan erişileb
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Katkı süreci ve iki dilli belge düzeni |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Proje topluluğunda beklenen davranış |
 | [SECURITY.md](SECURITY.md) | Bir zafiyeti ya da sızan bir sırrı nasıl bildirilir |
-| [PRIVACY.md](PRIVACY.md) | Betiğin topladığı, sakladığı ve ilettiği şey - yanıt hiçbir şey |
+| [PRIVACY.md](PRIVACY.md) | Betiğin topladığı, sakladığı ve ilettiği şey - cevap hiçbir şey |
 | [SUPPORT.md](SUPPORT.md) | Sorular nereye sorulur, bir hata nasıl bildirilir |
 | [LICENSE](LICENSE) | MIT Lisansı koşulları |
 | [NOTICE](NOTICE) | Üçüncü taraf atıfları |
