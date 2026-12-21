@@ -209,7 +209,7 @@ Describe "CI conformance" {
     }
 
     Context 'documented workflow inventory' {
-        It 'states the real workflow count in every current-state document' {
+        It 'states the real workflow count and keeps bot-opened refresh checks running' {
             $actual = @(Get-ChildItem -LiteralPath $script:WorkflowDir -Filter '*.yml' -File).Count
             $actual | Should -BeGreaterThan 0
             foreach ($name in @('AGENTS.md', 'AGENTS-TR.md', 'README.md', 'Wiki/Installation.md')) {
@@ -222,6 +222,16 @@ Describe "CI conformance" {
             $autoMerge = Get-Content -LiteralPath (Join-Path $script:WorkflowDir 'dependabot-auto-merge.yml') -Raw
             $autoMerge | Should -Match '(?m)^  noop:' -Because 'a run with no mergeable PR must not report all jobs skipped'
             $autoMerge | Should -Match "workflow_run\.event != 'pull_request'"
+
+            $refresh = Get-Content -LiteralPath (Join-Path $script:WorkflowDir 'admx-refresh.yml') -Raw
+            $refresh | Should -Match '(?m)^\s+actions:\s*write\s*$' -Because 'dispatching a workflow needs actions: write on the token that opens the refresh pull request'
+            $refresh | Should -Match 'gh workflow run quality\.yml --repo "\$REPO" --ref "\$BRANCH"' -Because 'a branch pushed by GITHUB_TOKEN gets pull_request runs in an approval-required state, so the Quality checks must be dispatched explicitly'
+            $refresh | Should -Match 'gh workflow run secret-scan\.yml --repo "\$REPO" --ref "\$BRANCH"' -Because 'the required secret scan check needs the same explicit dispatch'
+            $refresh | Should -Match 'dispatch_failed' -Because 'a failed dispatch must fail the job instead of leaving a silently checkless pull request'
+            foreach ($name in @('quality.yml', 'secret-scan.yml')) {
+                $target = Get-Content -LiteralPath (Join-Path $script:WorkflowDir $name) -Raw
+                $target | Should -Match '(?m)^\s{2}workflow_dispatch:\s*$' -Because "$name must stay manually dispatchable for the refresh workflow"
+            }
         }
     }
 }
