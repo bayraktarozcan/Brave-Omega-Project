@@ -1,11 +1,11 @@
 <?xml version="1.0" ?>
 <policyDefinitions revision="1.0" schemaVersion="1.0">
-  <!--brave version: 160.1.104.1-->
-  <!--Brave Omega: SafeBrowsingExtendedReportingEnabled is removed from this
-  copy of the upstream 160.1.104.1 template. Chromium removed it in M145, so
-  Brave ignores it. Shipping it produced unknown-policy entries in
-  brave://policy/. BraveLocalAIEnabled and PsstEnabled are kept: live tests
-  showed Brave honors them, and they are applied at the Essential tier.
+  <!--brave version: 160.1.104.10-->
+  <!--Brave Omega: BraveLocalAIEnabled, PsstEnabled, and
+  SafeBrowsingExtendedReportingEnabled are removed from this copy of the
+  upstream 160.1.104.10 template. The first two are inactive in Brave; the
+  third was removed from Chromium in M145, so Brave ignores it. Shipping
+  them produced unknown-policy entries in brave://policy/.
   Rationale: Wiki/Rejected-Policies.md. Re-verify before restoring.-->
   <policyNamespaces>
     <target namespace="BraveSoftware.Policies.Brave" prefix="brave"/>
