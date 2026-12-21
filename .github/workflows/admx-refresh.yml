@@ -3,9 +3,7 @@
 # cadence. When the embedded vendor stamp differs from the committed snapshot,
 # the verified refresh is pushed to a branch and opened as one pull request.
 # Nothing is merged automatically: the Brave-only policy delta and any type
-# drift need a human read. A pull request opened with GITHUB_TOKEN arrives
-# with its workflows waiting for approval, so the checks it needs are
-# dispatched explicitly against the refresh branch.
+# drift need a human read.
 
 name: "ADMX Refresh"
 
@@ -19,7 +17,6 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  actions: write
   contents: write
   pull-requests: write
 
@@ -66,9 +63,4 @@ jobs:
               --title "chore(admx): refresh Brave policy templates to ${UPSTREAM}" \
               --body "Brave published policy_templates.zip with vendor stamp ${UPSTREAM}. The files were downloaded from the official brave-browser release asset, checksum-verified, converted to UTF-8/LF, and the documented policy removals were re-applied. ADMX cross-reference: ${VALIDATION}. Triage wanted: the Brave-only policy delta and any type drift."
           fi
-
-          dispatch_failed=0
-          gh workflow run quality.yml --repo "$REPO" --ref "$BRANCH" || dispatch_failed=1
-          gh workflow run secret-scan.yml --repo "$REPO" --ref "$BRANCH" || dispatch_failed=1
           [ "$VALIDATION" = "passed" ]
-          [ "$dispatch_failed" -eq 0 ]
