@@ -127,8 +127,9 @@ Write-Result "Script policies loaded: $($scriptPolicyMap.Count) unique policy na
 # entries here to silence typos.
 # NOTE: v2.6.1.0 removed the ChromeOS-only DeviceAttributesAllowedForOrigins entry.
 # The vendored ADMX now comes from the official policy_templates.zip asset
-# (stamp 160.1.104.1) and Scripts/Update-ADMX.ps1 keeps it current, so the three
-# policies it formerly predated are validated directly and no exceptions remain.
+# (its stamp lives in ADMX/Brave.admx) and Scripts/Update-ADMX.ps1 keeps it
+# current, so the three policies it formerly predated are validated directly
+# and no exceptions remain.
 $knownAdmxExceptions = @{}
 
 # ─── Cross-Reference: Check each script policy against ADMX ───

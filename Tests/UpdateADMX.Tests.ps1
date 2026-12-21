@@ -28,8 +28,19 @@ BeforeAll {
 
 Describe "ADMX refresh helpers" -Tag "Unit" {
 
-    It "reads the vendor stamp from the ADMX comment" {
+    It "reads the vendor stamp from the ADMX comment and keeps it out of prose" {
         Get-OmegaAdmxStamp -Xml '<!--brave version: 160.1.104.1-->' | Should -BeExactly '160.1.104.1'
+
+        # The stamp has exactly one owner: the vendored ADMX files. Current-state
+        # prose points at ADMX/Brave.admx instead of repeating a value that goes
+        # stale on the next refresh, because the refresh updates the files and
+        # not the sentences around them. Historical changelog entries are exempt.
+        foreach ($relative in 'ADMX/ADMX-Validate.ps1', 'Scripts/Update-ADMX.ps1') {
+            $text = Get-Content -LiteralPath (Join-Path $ProjectRoot $relative) -Raw
+            foreach ($pattern in '\bstamp\s+\d+\.\d+\.\d+\.\d+', 'brave version:\s*\d+\.\d+\.\d+\.\d+') {
+                $text | Should -Not -Match $pattern -Because "$relative must not carry a second copy of the vendor stamp"
+            }
+        }
     }
 
     It "refuses an ADMX without a vendor stamp" {
