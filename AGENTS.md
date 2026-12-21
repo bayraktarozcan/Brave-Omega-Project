@@ -341,7 +341,7 @@ The loop runs inside one piece (see "Cadence"); it never chains pieces together.
 - Force push is allowed when justified, uses `--force-with-lease`, and is reported to the person.
 - Push after each meaningful commit; consecutive small commits may be pushed together.
 - Remotes: `origin` pushes to both GitHub and GitLab (dual pushurl). Keep the two remotes in parity — there is no PR workflow for own commits. A dual remote is also a dual gate: the second host carries its own CI enforcing the same checks. Removing the bypass below is a decision to adopt a PR workflow, and it is deliberately not taken here.
-- The `main` branch ruleset `main-guard` is **active** (live check 2026-12-13: `enforcement: active`, 13 required status checks, `non_fast_forward`, `deletion`, `required_linear_history`, `pull_request`), and the repository owner is an `always` bypass actor; the bypass stays by decision. Classic branch protection declares no required status checks. Direct pushes to `main` are admitted in practice because of that owner bypass; the required checks and the second host's CI run after the push. On owner-bypass pushes GitHub reports the bypassed rules (`Bypassed rule violations`, `13 of 13 required status checks are expected`) and admits the push. The PR-workflow target remains recorded here; removing the bypass while keeping the ruleset would make those checks gating.
+- The `main` branch ruleset `main-guard` is **active** (live check 2026-12-21: `enforcement: active`, 14 required status checks, `non_fast_forward`, `deletion`, `required_linear_history`, `pull_request`), and the repository owner is an `always` bypass actor; the bypass stays by decision. Classic branch protection declares no required status checks. Direct pushes to `main` are admitted in practice because of that owner bypass; the required checks and the second host's CI run after the push. On owner-bypass pushes GitHub reports the bypassed rules (`Bypassed rule violations`, `14 of 14 required status checks are expected`) and admits the push. The PR-workflow target remains recorded here; removing the bypass while keeping the ruleset would make those checks gating.
 - Guard the phrase "ruleset" in prose: routine branch work never shells out to `gh`/`glab`; releases are cut with `gh`/`glab` only when the person explicitly orders a release.
 
 ### Security & Privacy
@@ -572,7 +572,7 @@ Per-directory conventions and exemptions live in `Tests/FileNaming.Tests.ps1` (s
 
 ### Bypasses
 
-- The `main` branch ruleset (`main-guard`) is active with 13 required status checks, but the repository owner is an `always` bypass actor (live check 2026-12-13), so direct pushes and justified force pushes are admitted in practice. The bypass stays by decision; removing it would make those checks gating and imply a PR workflow, which is deliberately not taken.
+- The `main` branch ruleset (`main-guard`) is active with 14 required status checks, but the repository owner is an `always` bypass actor (live check 2026-12-21), so direct pushes and justified force pushes are admitted in practice. The bypass stays by decision; removing it would make those checks gating and imply a PR workflow, which is deliberately not taken.
 - Auto-approve: none exists; nothing is auto-approved.
 - CodeQL: GitHub default setup is configured (weekly, languages `actions` and `python`); no committed workflow file is needed. Gitleaks secret scan plus gate static analysis remain separate controls.
 - Third-party action SHA pinning: workflows deliberately track mutable default-branch refs (`@main`, `@master` where that is the default) so they follow the latest published action. The repository API does not expose a `sha_pinning_required` field; the effective state is confirmed by observation — mutable refs run in CI (see §11 Workflow hardening). Removing this bypass would require full-commit SHA references again.
@@ -727,4 +727,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 - `.git/` is the **internal Git repository structure**, not a project config file.
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
-<!-- mirror-sync: sync-sha=2a435772f3da58dbbaae7df8870e52a4cb3f882e -->
+<!-- mirror-sync: sync-sha=163299a329b56a3c01737f24f5a896ab55f124f9 -->
