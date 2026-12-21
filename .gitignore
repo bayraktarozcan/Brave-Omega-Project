@@ -220,3 +220,13 @@ desktop.ini
 #      dizine sabitlendi. Paket ICOs/Build-ICOs.ps1 ile yeniden üretilir ve
 #      asla commit edilmez.
 /ICOs/
+
+# 15. LOCAL TEXT CATALOG / YEREL METİN KATALOĞU
+# ─────────────────────────────────────────────────────────────────────────────
+# [EN] Exact mirror of every tracked text file, kept for local review only.
+#      Root-anchored for the same reason as /Docs/ above; regenerated locally
+#      and never committed.
+# [TR] İzlenen her metin dosyasının birebir aynası, yalnızca yerel inceleme
+#      için. Yukarıdaki /Docs/ ile aynı gerekçeyle kök dizine sabitlendi;
+#      yerelde yeniden üretilir ve asla commit edilmez.
+/Text-Catalog/
