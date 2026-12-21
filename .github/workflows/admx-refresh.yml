@@ -1,9 +1,14 @@
 # Brave Omega Project - ADMX Refresh
 # Probes Brave's official policy_templates.zip release asset on a weekly
 # cadence. When the embedded vendor stamp differs from the committed snapshot,
-# the verified refresh is pushed to a branch and opened as one pull request.
-# Nothing is merged automatically: the Brave-only policy delta and any type
-# drift need a human read.
+# the verified refresh is pushed to a branch and opened as one pull request,
+# armed for auto-merge (squash): it merges itself once the required checks
+# pass. A pull request opened with GITHUB_TOKEN starts with its workflows
+# awaiting approval, so a new refresh branch still needs one "Approve
+# workflows to run" click - unless ADMX_REFRESH_TOKEN (a fine-grained PAT with
+# Contents and Pull requests write) is configured, in which case the pull
+# request is opened as a user and the checks start on their own. The
+# Brave-only policy delta and any type drift are read in that same review.
 
 name: "ADMX Refresh"
 
@@ -38,7 +43,9 @@ jobs:
       - name: Open refresh pull request
         if: steps.refresh.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # A user-owned token makes the pull request start its checks without
+          # the approval step GITHUB_TOKEN-created pull requests require.
+          GH_TOKEN: ${{ secrets.ADMX_REFRESH_TOKEN || secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           UPSTREAM: ${{ steps.refresh.outputs.upstream }}
         shell: bash
@@ -63,4 +70,18 @@ jobs:
               --title "chore(admx): refresh Brave policy templates to ${UPSTREAM}" \
               --body "Brave published policy_templates.zip with vendor stamp ${UPSTREAM}. The files were downloaded from the official brave-browser release asset, checksum-verified, converted to UTF-8/LF, and the documented policy removals were re-applied. ADMX cross-reference: ${VALIDATION}. Triage wanted: the Brave-only policy delta and any type drift."
           fi
+
+          merge_arm_failed=0
+          if [ "$VALIDATION" = "passed" ]; then
+            PR_NUMBER=$(gh pr list --repo "$REPO" --state open --head "$BRANCH" --json number --jq '.[0].number // empty')
+            if [ -n "$PR_NUMBER" ]; then
+              ARMED=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json autoMergeRequest --jq 'if .autoMergeRequest then "armed" else "none" end')
+              if [ "$ARMED" = "none" ]; then
+                gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash --delete-branch || merge_arm_failed=1
+              else
+                echo "Pull request #${PR_NUMBER} already has auto-merge armed."
+              fi
+            fi
+          fi
           [ "$VALIDATION" = "passed" ]
+          [ "$merge_arm_failed" -eq 0 ]

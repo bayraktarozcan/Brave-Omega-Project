@@ -209,7 +209,7 @@ Describe "CI conformance" {
     }
 
     Context 'documented workflow inventory' {
-        It 'states the real workflow count in every current-state document' {
+        It 'states the real workflow count and pins the automation paths' {
             $actual = @(Get-ChildItem -LiteralPath $script:WorkflowDir -Filter '*.yml' -File).Count
             $actual | Should -BeGreaterThan 0
             foreach ($name in @('AGENTS.md', 'AGENTS-TR.md', 'README.md', 'Wiki/Installation.md')) {
@@ -222,6 +222,11 @@ Describe "CI conformance" {
             $autoMerge = Get-Content -LiteralPath (Join-Path $script:WorkflowDir 'dependabot-auto-merge.yml') -Raw
             $autoMerge | Should -Match '(?m)^  noop:' -Because 'a run with no mergeable PR must not report all jobs skipped'
             $autoMerge | Should -Match "workflow_run\.event != 'pull_request'"
+
+            $refresh = Get-Content -LiteralPath (Join-Path $script:WorkflowDir 'admx-refresh.yml') -Raw
+            $refresh | Should -Match 'gh pr merge[^\r\n]*--auto[^\r\n]*--squash' -Because 'a reviewed refresh pull request is armed for auto-merge so it completes itself once the required checks pass'
+            $refresh | Should -Match 'if \[ "\$VALIDATION" = "passed" \]; then' -Because 'a refresh whose ADMX cross-reference failed must never be armed for merge'
+            $refresh | Should -Match 'secrets\.ADMX_REFRESH_TOKEN \|\| secrets\.GITHUB_TOKEN' -Because 'a user-owned token lets the refresh pull request start its checks without the approval step, while GITHUB_TOKEN stays the fallback'
         }
     }
 }
