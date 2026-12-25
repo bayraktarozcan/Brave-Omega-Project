@@ -79,7 +79,10 @@ Describe 'Launcher - invocation contract' -Tag 'Unit' {
 }
 
 Describe 'Launcher - runtime' -Tag 'Integration' {
-    It 'forwards arguments and returns the script exit code from a path with spaces' -Skip:(-not $IsWindows) {
+    # Windows PowerShell 5.1 has no $IsWindows automatic variable and ships
+    # only on Windows; its Desktop edition therefore identifies a Windows host
+    # just as $IsWindows does for PowerShell Core.
+    It 'forwards arguments and returns the script exit code from a path with spaces' -Skip:(-not ($PSVersionTable.PSEdition -eq 'Desktop' -or $IsWindows)) {
         $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('Omega Launcher ' + [guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $tmp -Force | Out-Null
         try {
@@ -109,7 +112,7 @@ exit 7
         }
     }
 
-    It 'fails loudly when the script is missing' -Skip:(-not $IsWindows) {
+    It 'fails loudly when the script is missing' -Skip:(-not ($PSVersionTable.PSEdition -eq 'Desktop' -or $IsWindows)) {
         $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('Omega Launcher ' + [guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $tmp -Force | Out-Null
         try {
