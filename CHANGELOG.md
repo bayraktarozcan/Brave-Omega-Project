@@ -272,10 +272,12 @@ All notable changes to this project are documented below, following the [Keep a 
 - The vendored Brave ADMX snapshot is refreshed to vendor stamp `160.1.104.10` (774 entries); the cross-reference still validates all 244 script policies with zero documented exceptions.
 - The weekly ADMX refresh pull request arms squash auto-merge only after a passing cross-reference, and an optional `ADMX_REFRESH_TOKEN` opens it as a user so its checks start without an approval click.
 - The ADMX cross-reference runs on every pull request and is a required `main-guard` check, so an ADMX regression can no longer merge unnoticed.
+- `NotificationsAllowedForUrls` now also allows `https://outlook.live.com` and `https://outlook.office.com` alongside `https://web.whatsapp.com` in BraveOnly; Essential, Balanced, and Advanced inherit the list, while Strict still clears it. The generated `.reg` artifacts and `Enterprise/levels.json` were regenerated.
 
 ### Fixed
 
 - Current-state ADMX prose no longer repeats the vendor stamp; `ADMX/Brave.admx` stays the single owner of the value.
+- The policy catalog exporter now writes `Enterprise/levels.json` with LF line endings, matching `.gitattributes` instead of relying on manual normalization after regeneration.
 
 ---
 
@@ -3108,10 +3110,12 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 - Satıcı ADMX anlık görüntüsü `160.1.104.10` damgasına tazelendi (774 girdi); çapraz doğrulama 244 betik politikasının tamamını sıfır belgelenmiş istisnayla doğrulamaya devam ediyor.
 - Haftalık ADMX tazeleme pull request'i squash auto-merge'i yalnızca çapraz doğrulama geçince kuruyor; isteğe bağlı `ADMX_REFRESH_TOKEN` onu kullanıcı kimliğiyle açıyor, böylece kontroller onay tıklaması olmadan başlıyor.
 - ADMX çapraz doğrulaması her pull request'te koşuyor ve `main-guard` için zorunlu bir kontrol; bir ADMX gerilemesi artık fark edilmeden birleşemez.
+- `NotificationsAllowedForUrls` BraveOnly içinde `https://web.whatsapp.com` yanında artık `https://outlook.live.com` ve `https://outlook.office.com` adreslerine de izin veriyor; Essential, Balanced ve Advanced listeyi devralıyor, Strict ise listeyi boşaltmaya devam ediyor. Üretilen `.reg` yapıtları ve `Enterprise/levels.json` yeniden üretildi.
 
 ### Düzeltilenler
 
 - Güncel durumu anlatan ADMX metinleri satıcı damgasını artık tekrarlamıyor; değerin tek sahibi `ADMX/Brave.admx` olarak kalıyor.
+- Politika kataloğu dışa aktarıcısı artık `Enterprise/levels.json` dosyasını `.gitattributes` ile uyumlu LF satır sonlarıyla yazıyor; yeniden üretimden sonra elle normalleştirmeye güvenmiyor.
 
 ---
 

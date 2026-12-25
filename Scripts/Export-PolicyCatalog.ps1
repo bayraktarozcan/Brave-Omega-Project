@@ -574,7 +574,7 @@ function Export-OmegaPolicyCatalog {
         -SourceScript $ScriptPath `
         -ScriptVersion (Get-OmegaScriptVersion -ScriptPath $ScriptPath) `
         -GeneratedAtUtc (Get-Date)
-    $jsonContent = ($jsonObject | ConvertTo-Json -Depth 10) + "`n"
+    $jsonContent = (($jsonObject | ConvertTo-Json -Depth 10) -replace "`r`n", "`n") + "`n"
     Assert-OmegaAsciiContent -Text $jsonContent -ContextName 'levels.json'
     $jsonPath = Join-Path $OutputDir 'levels.json'
     [System.IO.File]::WriteAllText($jsonPath, $jsonContent, $utf8NoBom)

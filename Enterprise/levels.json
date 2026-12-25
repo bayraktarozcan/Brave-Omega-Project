@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-19T23:54:02Z",
+  "generatedAtUtc": "2026-12-24T22:54:33Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -140,7 +140,9 @@
           "name": "NotificationsAllowedForUrls",
           "type": "MultiString",
           "value": [
-            "https://web.whatsapp.com"
+            "https://web.whatsapp.com",
+            "https://outlook.live.com",
+            "https://outlook.office.com"
           ]
         },
         {
@@ -487,7 +489,9 @@
           "name": "NotificationsAllowedForUrls",
           "type": "MultiString",
           "value": [
-            "https://web.whatsapp.com"
+            "https://web.whatsapp.com",
+            "https://outlook.live.com",
+            "https://outlook.office.com"
           ]
         },
         {
@@ -1062,7 +1066,9 @@
           "name": "NotificationsAllowedForUrls",
           "type": "MultiString",
           "value": [
-            "https://web.whatsapp.com"
+            "https://web.whatsapp.com",
+            "https://outlook.live.com",
+            "https://outlook.office.com"
           ]
         },
         {
@@ -2009,7 +2015,9 @@
           "name": "NotificationsAllowedForUrls",
           "type": "MultiString",
           "value": [
-            "https://web.whatsapp.com"
+            "https://web.whatsapp.com",
+            "https://outlook.live.com",
+            "https://outlook.office.com"
           ]
         },
         {

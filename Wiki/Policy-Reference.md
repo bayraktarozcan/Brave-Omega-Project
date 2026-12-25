@@ -59,7 +59,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies
 | `EmailAliasesEnabled` | `0` | DWord | Anonymous email aliases |
 | `SafeBrowsingProtectionLevel` | `2` | DWord | Safe Browsing protection level |
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Password leak warning trigger |
-| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | Allows WhatsApp Web notifications while every other origin stays blocked; Strict clears this list |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications while every other origin stays blocked; Strict clears this list |
 
 ### Essential Level — Brave Only + Data Leak Prevention (59 Total)
 
@@ -416,7 +416,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `EmailAliasesEnabled` | `0` | DWord | Anonim e-posta takma adları |
 | `SafeBrowsingProtectionLevel` | `2` | DWord | Safe Browsing koruma düzeyi |
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Parola sızıntısı uyarı tetikleyici |
-| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | WhatsApp Web bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
 
 ### Temel Seviye — Brave Yalnız + Veri Sızıntısı Önleme (59 Toplam)
 

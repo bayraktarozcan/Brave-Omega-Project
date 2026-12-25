@@ -87,6 +87,18 @@ Describe "Cumulative Merge" -Tag "Unit" {
             [int]$row.Groups[2].Value |
                 Should -BeExactly ([int]$script:Cumulative['Strict'][$policyName].Value)
         }
+
+        $expectedAllowed = @(
+            'https://web.whatsapp.com',
+            'https://outlook.live.com',
+            'https://outlook.office.com'
+        )
+        foreach ($tier in @('BraveOnly', 'Essential', 'Balanced', 'Advanced')) {
+            $entry = $script:Cumulative[$tier]['NotificationsAllowedForUrls']
+            $entry | Should -Not -BeNullOrEmpty
+            @($entry.Value) | Should -BeExactly $expectedAllowed
+        }
+        @($script:Cumulative['Strict']['NotificationsAllowedForUrls'].Value).Count | Should -BeExactly 0
     }
 
     It "each tier is a superset of the previous tier" {
@@ -290,6 +302,11 @@ Describe "Full Export" -Tag "Integration" {
             $emptyBom | Should -Be $false
             ($bytes | Where-Object { $_ -gt 0x7F }).Count | Should -BeExactly 0
         }
+
+        $jsonPath = Join-Path $script:OutDir 'levels.json'
+        $jsonText = [System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($jsonPath))
+        $jsonText.Contains("`r") | Should -BeFalse -Because '.gitattributes declares LF for JSON files'
+        $jsonText.EndsWith("`n") | Should -BeTrue
     }
 
     It "produces a parseable, consistent levels.json" {
@@ -431,6 +448,31 @@ Describe "Checked-In Artifact Cross-Check" -Tag "Integration" {
     }
 
     It "checked-in reg values match the catalog values" {
+        $allowlist = @($script:CheckedInJson.levels.BraveOnly.policies |
+            Where-Object { $_.name -ceq 'NotificationsAllowedForUrls' }).value
+        @($allowlist) | Should -BeExactly @(
+            'https://web.whatsapp.com',
+            'https://outlook.live.com',
+            'https://outlook.office.com'
+        )
+
+        $documents = @(
+            'README.md',
+            'Wiki/Policy-Reference.md',
+            'Brave-Omega/Docs/Policy-Catalog.md',
+            'index.html'
+        )
+        foreach ($document in $documents) {
+            $rows = @(Get-Content -LiteralPath (Join-Path $ProjectRoot $document) -Encoding UTF8 |
+                Where-Object { $_ -match 'NotificationsAllowedForUrls' -and $_ -match 'whatsapp\.com|outlook\.(live|office)\.com' })
+            @($rows).Count | Should -BeGreaterThan 0
+            foreach ($row in $rows) {
+                foreach ($origin in $allowlist) {
+                    $row.Contains($origin) | Should -BeTrue -Because "$document must show the full notification allowlist"
+                }
+            }
+        }
+
         foreach ($tier in $script:Order) {
             foreach ($policy in $script:CheckedInJson.levels.$tier.policies) {
                 $name  = [string]$policy.name

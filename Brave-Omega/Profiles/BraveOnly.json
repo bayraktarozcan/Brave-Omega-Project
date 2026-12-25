@@ -177,7 +177,9 @@
                          "name":  "NotificationsAllowedForUrls",
                          "type":  "MultiString",
                          "value":  [
-                                       "https://web.whatsapp.com"
+                                       "https://web.whatsapp.com",
+                                       "https://outlook.live.com",
+                                       "https://outlook.office.com"
                                    ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
