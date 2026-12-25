@@ -456,20 +456,26 @@ Describe "Checked-In Artifact Cross-Check" -Tag "Integration" {
             'https://outlook.office.com'
         )
 
-        $documents = @(
-            'README.md',
-            'Wiki/Policy-Reference.md',
-            'Brave-Omega/Docs/Policy-Catalog.md',
-            'index.html'
-        )
-        foreach ($document in $documents) {
+        # Bilingual documents carry one row per language half; the landing page
+        # carries the single Turkish current-state row. Pin the exact row count
+        # (and uniqueness) so deleting one language half cannot hide behind the
+        # other, then require the exact rendered allowlist so an extra origin
+        # cannot slip in beside the valid ones.
+        $documents = [ordered]@{
+            'README.md'                          = 2
+            'Wiki/Policy-Reference.md'           = 2
+            'Brave-Omega/Docs/Policy-Catalog.md' = 2
+            'index.html'                         = 1
+        }
+        $expectedList = '@("' + ($allowlist -join '", "') + '")'
+        foreach ($document in $documents.Keys) {
+            $expectedRows = $documents[$document]
             $rows = @(Get-Content -LiteralPath (Join-Path $ProjectRoot $document) -Encoding UTF8 |
                 Where-Object { $_ -match 'NotificationsAllowedForUrls' -and $_ -match 'whatsapp\.com|outlook\.(live|office)\.com' })
-            @($rows).Count | Should -BeGreaterThan 0
+            @($rows).Count | Should -BeExactly $expectedRows -Because "$document must keep one notification row per documented language"
+            @($rows | Sort-Object -Unique).Count | Should -BeExactly $expectedRows -Because "$document must not repeat one language half in place of the other"
             foreach ($row in $rows) {
-                foreach ($origin in $allowlist) {
-                    $row.Contains($origin) | Should -BeTrue -Because "$document must show the full notification allowlist"
-                }
+                $row.Contains($expectedList) | Should -BeTrue -Because "$document must show the exact notification allowlist"
             }
         }
 
