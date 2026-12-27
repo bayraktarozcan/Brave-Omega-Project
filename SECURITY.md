@@ -294,8 +294,8 @@ Brave Omega offers five progressive hardening tiers:
 
 | Level | Policies | Description | Usability Impact |
 |-------|----------|-------------|-----------------|
-| **Brave Only** | 23 | Disables Brave's integrated services and allows Incognito mode | None |
-| **Essential ⭐** | 87 (Brave Only + 64) | Recommended daily use; blocks clipboard site permission, keeps Enhanced Safe Browsing, password reuse warnings, and site-specific notification allowlist; disables Safe Browsing deep download scanning | None |
+| **Brave Only** | 22 | Disables Brave's integrated services and allows Incognito mode | None |
+| **Essential ⭐** | 87 (Brave Only + 65) | Recommended daily use; blocks clipboard site permission while trusted copy and paste remain available, keeps Standard Safe Browsing, password reuse warnings, and site-specific notification allowlist; disables Safe Browsing deep download scanning | Low |
 | **Balanced** | 141 (Essential + 54) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 | Low |
 | **Advanced** | 212 (Balanced + 71 new, 1 DNS override) | Enhanced privacy — sensors, imports, profiles; allows JavaScript by default; centralized DNS passthrough (`DnsOverHttpsMode=off`); inherits `BuiltInDnsClientEnabled=1` | Low |
 | **Strict** | 246 (Advanced + 34 new, 6 overrides) | Maximum privacy preservation; disables Incognito mode, blocks dangerous download types, and uses strict DoH with Cloudflare/Quad9 templates | Medium |
@@ -596,8 +596,8 @@ Brave Omega beş kademeli sıkılaştırma seviyesi sunar:
 
 | Seviye | Politika Sayısı | Açıklama | Kullanım Etkisi |
 |--------|----------------|----------|----------------|
-| **Brave Yalnız** | 23 | Brave'in tümleşik hizmetlerini kapatır ve Gizli moda izin verir | Yok |
-| **Temel ⭐** | 87 (Brave Yalnız + 64) | Önerilen günlük kullanım; pano site iznini engeller, Gelişmiş Safe Browsing'i, parola yeniden kullanım uyarılarını ve site bildirim izin listesini korur; Safe Browsing derin indirme taramasını kapatır | Yok |
+| **Brave Yalnız** | 22 | Brave'in tümleşik hizmetlerini kapatır ve Gizli moda izin verir | Yok |
+| **Temel ⭐** | 87 (Brave Yalnız + 65) | Önerilen günlük kullanım; güvenilir kopyalama ve yapıştırma kullanılabilirken pano site iznini engeller, Standart Safe Browsing'i, parola yeniden kullanım uyarılarını ve site bildirim izin listesini korur; Safe Browsing derin indirme taramasını kapatır | Düşük |
 | **Dengeli** | 141 (Temel + 54) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 uygular | Düşük |
 | **Gelişmiş** | 212 (Dengeli + 71 yeni, 1 DNS geçersiz kılma) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller; JavaScript'e varsayılan izin; merkezi DNS yönlendirmesi (`DnsOverHttpsMode=off`); `BuiltInDnsClientEnabled=1` değerini devralır | Düşük |
 | **Katı** | 246 (Gelişmiş + 34 yeni, 6 geçersiz kılma) | Azami gizlilik koruması; Gizli modu kapatır, tehlikeli indirme türlerini engeller ve Cloudflare/Quad9 şablonlu katı DoH kullanır | Orta |

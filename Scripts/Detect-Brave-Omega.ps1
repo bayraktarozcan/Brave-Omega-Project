@@ -125,7 +125,6 @@ function Get-OmegaTierPolicyNames {
             "DefaultBraveAdblockSetting"
             "DefaultBraveFingerprintingV2Setting"
             "EmailAliasesEnabled"
-            "IncognitoModeAvailability"
             "TorDisabled"
         )
         "Essential" = @(
@@ -155,6 +154,7 @@ function Get-OmegaTierPolicyNames {
             "BuiltInAIAPIsEnabled"
             "ComponentUpdatesEnabled"
             "DefaultClipboardSetting"
+            "IncognitoModeAvailability"
             "DefaultWebBluetoothGuardSetting"
             "DefaultWebHidGuardSetting"
             "DefaultWebUsbGuardSetting"

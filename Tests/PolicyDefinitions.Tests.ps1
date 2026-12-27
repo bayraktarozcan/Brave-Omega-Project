@@ -36,8 +36,8 @@ Describe "Policy Definitions" -Tag "Unit" {
 
     It "should have correct policy counts per tier from data layer" {
         $expectedCounts = @{
-            "BraveOnly" = 23
-            "Essential" = 64
+            "BraveOnly" = 22
+            "Essential" = 65
             "Balanced"  = 54
             "Advanced"  = 72
             "Strict"    = 40

@@ -2,6 +2,13 @@
     "tier":  "Essential",
     "policies":  [
                      {
+                         "name":  "IncognitoModeAvailability",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
                          "name":  "DefaultClipboardSetting",
                          "type":  "DWord",
                          "value":  2,
@@ -81,7 +88,7 @@
                      {
                          "name":  "SafeBrowsingProtectionLevel",
                          "type":  "DWord",
-                         "value":  2,
+                         "value":  1,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      },

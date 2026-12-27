@@ -41,8 +41,8 @@ In addition to the three enforcement tiers, Brave Omega v2.0+ offers **five hard
 
 | Level | Policies | Scope | User Impact |
 | ------- | ---------- | ------- | ------------- |
-| **1. Brave Only** | 23 policies | HKLM | None |
-| **2. Essential** ⭐ | 23 + 64 = 87 | HKLM + HKCU + Omaha | None |
+| **1. Brave Only** | 22 policies | HKLM | None |
+| **2. Essential** ⭐ | 22 + 65 = 87 | HKLM + HKCU + Omaha | Low |
 | **3. Balanced** | 87 + 54 = 141 | + WebRTC, HTTPS, DNS, QUIC | Low |
 | **4. Advanced** | 141 + 71 new (1 DNS override) = 212 | + Sensors, Imports, Extensions, Profiles, centralized DNS | Low |
 | **5. Strict** | 212 + 34 new (6 overrides) = 246 unique | + JIT, Cookies, Filesystem, DevTools, Strict DoH | Medium |
@@ -224,8 +224,8 @@ Brave Omega, Windows + Brave + Omaha yığınının her katmanında bağımsız 
 
 | Seviye | Politika | Kapsam | Kullanım Etkisi |
 | -------- | ---------- | -------- | ----------------- |
-| **1. Brave Yalnız** | 23 politika | HKLM | Yok |
-| **2. Temel** ⭐ | 23 + 64 = 87 | HKLM + HKCU + Omaha | Yok |
+| **1. Brave Yalnız** | 22 politika | HKLM | Yok |
+| **2. Temel** ⭐ | 22 + 65 = 87 | HKLM + HKCU + Omaha | Düşük |
 | **3. Dengeli** | 87 + 54 = 141 | + WebRTC, HTTPS, DNS, QUIC | Düşük |
 | **4. Gelişmiş** | 141 + 71 yeni (1 DNS geçersiz kılma) = 212 | + Sensörler, İçe Aktarmalar, Uzantılar, Profiller, merkezi DNS | Düşük |
 | **5. Katı** | 212 + 34 yeni (6 geçersiz kılma) = 246 benzersiz | + JIT, Çerezler, Dosya sistemi, DevTools, Katı DoH | Orta |

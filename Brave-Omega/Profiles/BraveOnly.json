@@ -158,13 +158,6 @@
                          "value":  0,
                          "origin":  "brave",
                          "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "IncognitoModeAvailability",
-                         "type":  "DWord",
-                         "value":  0,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

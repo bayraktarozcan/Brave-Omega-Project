@@ -65,8 +65,8 @@
 | 20 | `BraveShieldsDisabledForUrls` | MultiString | `@()` | BraveOnly | Windows·Linux | Shields bypass list |
 | 21 | `BraveShieldsEnabledForUrls` | MultiString | `@()` | BraveOnly | Windows·Linux | Shields force list |
 | 22 | `EmailAliasesEnabled` | DWord | `0` | BraveOnly | Windows·Linux | Anonymous email aliases |
-| 23 | `IncognitoModeAvailability` | DWord | `0` | BraveOnly | Windows·Linux | Incognito is enabled; Strict disables it |
-| 24 | `DefaultClipboardSetting` | DWord | `2` | Essential | Windows·Linux | Clipboard read/write |
+| 23 | `IncognitoModeAvailability` | DWord | `0` | Essential | Windows·Linux | Incognito is enabled; Strict disables it |
+| 24 | `DefaultClipboardSetting` | DWord | `2` | Essential | Windows·Linux | Blocks clipboard site permission; trusted copy and paste remain available |
 | 25 | `MetricsReportingEnabled` | DWord | `0` | Essential | Windows·Linux | Chromium usage/crash metrics |
 | 26 | `UrlKeyedAnonymizedDataCollectionEnabled` | DWord | `0` | Essential | Windows·Linux | Visited URLs to Google |
 | 27 | `SearchSuggestEnabled` | DWord | `0` | Essential | Windows·Linux | Keystroke data leak |
@@ -77,7 +77,7 @@
 | 32 | `BackgroundModeEnabled` | DWord | `0` | Essential | Windows·Linux | Background process tracking |
 | 33 | `SafeBrowsingSurveysEnabled` | DWord | `0` | Essential | Windows·Linux | Post-browsing surveys |
 | 34 | `SafeBrowsingDeepScanningEnabled` | DWord | `0` | Essential | Windows·Linux | Prevents suspicious downloads from being sent to Google for deep scanning; Enterprise Connectors analysis is unaffected |
-| 35 | `SafeBrowsingProtectionLevel` | DWord | `2` | Essential | Windows·Linux | Safe Browsing protection level |
+| 35 | `SafeBrowsingProtectionLevel` | DWord | `1` | Essential | Windows·Linux | Standard Safe Browsing protection |
 | 36 | `PasswordProtectionWarningTrigger` | DWord | `1` | Essential | Windows·Linux | Password leak warning trigger |
 | 37 | `NotificationsAllowedForUrls` | MultiString | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | Essential | Windows·Linux | Allows WhatsApp Web and Outlook notifications while every other origin stays blocked; Strict clears this list |
 | 38 | `WebRtcEventLogCollectionAllowed` | DWord | `0` | Essential | Windows·Linux | WebRTC event logs to Google |
@@ -294,11 +294,11 @@
 
 ## Tier Breakdown
 
-### BraveOnly — 23 policies
+### BraveOnly — 22 policies
 All Brave-specific features disabled or restricted. Zero usability impact for power users.
 
-### Essential — 64 policies (+64 = 87 cumulative)
-Data leak prevention. No usability impact. Stops all Chromium/Brave telemetry, background networking, and media capture. Blocks USB/Bluetooth/HID device access. Disables generative AI features, Legacy Browser Support and WebRTC diagnostic logs.
+### Essential — 65 policies (+65 = 87 cumulative)
+Data leak prevention. Low usability impact: sites cannot use the clipboard site permission, while trusted copy and paste remain available. Stops all Chromium/Brave telemetry, background networking, and media capture. Blocks USB/Bluetooth/HID device access. Disables generative AI features, Legacy Browser Support and WebRTC diagnostic logs.
 
 ### Balanced — 54 policies (+54 = 141 cumulative)
 Security & convenience balance. WebRTC hardening, automatic encrypted DNS (`DnsOverHttpsMode=automatic`, `BuiltInDnsClientEnabled=1`, `QuicAllowed=1`), cookie blocking, password/autofill disable, permission defaults, site isolation, download controls, Dark Reader extension. Adds WebRTC post-quantum key agreement.
@@ -411,8 +411,8 @@ All 23 BraveOnly policies are also applied on Linux through the managed JSON ins
 | 20 | `BraveShieldsDisabledForUrls` | MultiString | `@()` | Brave Yalnız | Windows·Linux | Kalkan atlama listesi |
 | 21 | `BraveShieldsEnabledForUrls` | MultiString | `@()` | Brave Yalnız | Windows·Linux | Kalkan zorlama listesi |
 | 22 | `EmailAliasesEnabled` | DWord | `0` | Brave Yalnız | Windows·Linux | Anonim e-posta takma adları |
-| 23 | `IncognitoModeAvailability` | DWord | `0` | Brave Yalnız | Windows·Linux | Gizli mod etkindir; Katı kapatır |
-| 24 | `DefaultClipboardSetting` | DWord | `2` | Temel | Windows·Linux | Pano okuma/yazma |
+| 23 | `IncognitoModeAvailability` | DWord | `0` | Temel | Windows·Linux | Gizli mod etkindir; Katı kapatır |
+| 24 | `DefaultClipboardSetting` | DWord | `2` | Temel | Windows·Linux | Pano site iznini engeller; güvenilir kopyalama ve yapıştırma kullanılabilir |
 | 25 | `MetricsReportingEnabled` | DWord | `0` | Temel | Windows·Linux | Chromium kullanım/çökme metrikleri |
 | 26 | `UrlKeyedAnonymizedDataCollectionEnabled` | DWord | `0` | Temel | Windows·Linux | Ziyaret edilen URL'ler Google'a |
 | 27 | `SearchSuggestEnabled` | DWord | `0` | Temel | Windows·Linux | Tuş vuruşu veri sızıntısı |
@@ -423,7 +423,7 @@ All 23 BraveOnly policies are also applied on Linux through the managed JSON ins
 | 32 | `BackgroundModeEnabled` | DWord | `0` | Temel | Windows·Linux | Arka plan işlem izleme |
 | 33 | `SafeBrowsingSurveysEnabled` | DWord | `0` | Temel | Windows·Linux | Gezinti sonrası anketler |
 | 34 | `SafeBrowsingDeepScanningEnabled` | DWord | `0` | Temel | Windows·Linux | Şüpheli indirmelerin Google'a derin tarama için gönderilmesini önler; Enterprise Connectors analizi etkilenmez |
-| 35 | `SafeBrowsingProtectionLevel` | DWord | `2` | Temel | Windows·Linux | Safe Browsing koruma düzeyi |
+| 35 | `SafeBrowsingProtectionLevel` | DWord | `1` | Temel | Windows·Linux | Standart Safe Browsing koruması |
 | 36 | `PasswordProtectionWarningTrigger` | DWord | `1` | Temel | Windows·Linux | Parola sızıntısı uyarı tetikleyici |
 | 37 | `NotificationsAllowedForUrls` | MultiString | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | Temel | Windows·Linux | WhatsApp Web ve Outlook bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
 | 38 | `WebRtcEventLogCollectionAllowed` | DWord | `0` | Temel | Windows·Linux | WebRTC olay günlükleri Google'a |
@@ -640,11 +640,11 @@ All 23 BraveOnly policies are also applied on Linux through the managed JSON ins
 
 ## Katman Bazında Dağılım
 
-### Brave Yalnız — 23 politika
+### Brave Yalnız — 22 politika
 Tüm Brave'e özgü özellikler devre dışı bırakıldı veya kısıtlandı. Güç kullanıcıları için sıfır kullanılabilirlik etkisi.
 
-### Temel — 64 politika (+64 = 87 kümülatif)
-Veri sızıntısı önleme. Kullanılabilirlik etkisi yok. Tüm Chromium/Brave telemetrisini, arka plan ağ iletişimini ve medya yakalamayı durdurur. USB/Bluetooth/HID cihaz erişimini engeller. Üretken yapay zeka özelliklerini, Legacy Browser Support'u ve WebRTC tanılama günlüklerini kapatır.
+### Temel — 65 politika (+65 = 87 kümülatif)
+Veri sızıntısı önleme. Kullanılabilirlik etkisi düşüktür: siteler pano site iznini kullanamaz, ancak güvenilir kopyalama ve yapıştırma kullanılabilir. Tüm Chromium/Brave telemetrisini, arka plan ağ iletişimini ve medya yakalamayı durdurur. USB/Bluetooth/HID cihaz erişimini engeller. Üretken yapay zeka özelliklerini, Legacy Browser Support'u ve WebRTC tanılama günlüklerini kapatır.
 
 ### Dengeli — 54 politika (+54 = 141 kümülatif)
 Güvenlik ve kullanım dengesi. WebRTC sıkılaştırması, otomatik şifreli DNS (`DnsOverHttpsMode=automatic`, `BuiltInDnsClientEnabled=1`, `QuicAllowed=1`), çerez engelleme, parola/otomatik doldurma devre dışı bırakma, izin varsayılanları, site izolasyonu, indirme kontrolleri, Dark Reader eklentisi. WebRTC kuantum sonrası anahtar anlaşmasını ekler.

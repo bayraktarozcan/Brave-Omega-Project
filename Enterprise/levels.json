@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-27T20:53:04Z",
+  "generatedAtUtc": "2026-12-27T22:49:40Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -13,14 +13,14 @@
     "Strict"
   ],
   "perLevelIncremental": {
-    "BraveOnly": 23,
-    "Essential": 64,
+    "BraveOnly": 22,
+    "Essential": 65,
     "Balanced": 54,
     "Advanced": 72,
     "Strict": 40
   },
   "cumulativeTotals": {
-    "BraveOnly": 23,
+    "BraveOnly": 22,
     "Essential": 87,
     "Balanced": 141,
     "Advanced": 212,
@@ -28,8 +28,8 @@
   },
   "levels": {
     "BraveOnly": {
-      "policyCount": 23,
-      "cumulativeCount": 23,
+      "policyCount": 22,
+      "cumulativeCount": 22,
       "policies": [
         {
           "name": "BraveAIChatEnabled",
@@ -133,11 +133,6 @@
         },
         {
           "name": "EmailAliasesEnabled",
-          "type": "DWord",
-          "value": 0
-        },
-        {
-          "name": "IncognitoModeAvailability",
           "type": "DWord",
           "value": 0
         },
@@ -523,7 +518,7 @@
         {
           "name": "SafeBrowsingProtectionLevel",
           "type": "DWord",
-          "value": 2
+          "value": 1
         },
         {
           "name": "SafeBrowsingSurveysEnabled",
@@ -1195,7 +1190,7 @@
         {
           "name": "SafeBrowsingProtectionLevel",
           "type": "DWord",
-          "value": 2
+          "value": 1
         },
         {
           "name": "SafeBrowsingSurveysEnabled",
@@ -2283,7 +2278,7 @@
         {
           "name": "SafeBrowsingProtectionLevel",
           "type": "DWord",
-          "value": 2
+          "value": 1
         },
         {
           "name": "SafeBrowsingSurveysEnabled",
@@ -3537,7 +3532,7 @@
         {
           "name": "SafeBrowsingProtectionLevel",
           "type": "DWord",
-          "value": 2
+          "value": 1
         },
         {
           "name": "SafeBrowsingSurveysEnabled",

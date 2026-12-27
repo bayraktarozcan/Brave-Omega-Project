@@ -13,8 +13,8 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 
 | Level | Additional Policies | HKCU | HKLM | Cumulative Total |
 | ------- | ---------- | ------ | ------ | ------------ |
-| **1. Brave Only** | 23 | — | 23 | Base |
-| **2. Essential** ⭐ | 64 | UsageStatsInSample | 87 | Includes Level 1 |
+| **1. Brave Only** | 22 | — | 22 | Base |
+| **2. Essential** ⭐ | 65 | UsageStatsInSample | 87 | Includes Level 1 |
 | **3. Balanced** | 54 | UsageStatsInSample | 141 | Includes Levels 1-2 |
 | **4. Advanced** | 71 (1 override) | UsageStatsInSample | 212 | Includes Levels 1-3 |
 | **5. Strict** | 34 (6 overrides) | UsageStatsInSample | 246 | Includes Levels 1-4 |
@@ -33,7 +33,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `ChromeVariations` | HKCU | `1` | DWord | Restricts Chromium to critical field trials only |
 | `usagestats` *(per GUID)* | HKCU | `0` | DWord | Disables Omaha updater telemetry per application GUID |
 
-### Brave Only Level — Brave-Specific Policies (23)
+### Brave Only Level — Brave-Specific Policies (22)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
@@ -59,13 +59,13 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `BraveShieldsDisabledForUrls` | `@()` | MultiString | Shields bypass list |
 | `BraveShieldsEnabledForUrls` | `@()` | MultiString | Shields force list |
 | `EmailAliasesEnabled` | `0` | DWord | Anonymous email aliases |
-| `IncognitoModeAvailability` | `0` | DWord | Incognito mode is enabled; Strict disables it |
 
-### Essential Level — Recommended Daily Use: Performance and Basic Privacy (64 Additional)
+### Essential Level — Recommended Daily Use: Performance and Basic Privacy (65 Additional)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
-| `DefaultClipboardSetting` | `2` | DWord | Blocks sites from using the clipboard site permission |
+| `DefaultClipboardSetting` | `2` | DWord | Blocks clipboard site permission; trusted copy and paste remain available |
+| `IncognitoModeAvailability` | `0` | DWord | Incognito mode is enabled; Strict disables it |
 | `MetricsReportingEnabled` | `0` | DWord | Chromium usage/crash metrics |
 | `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Visited URLs to Google |
 | `SearchSuggestEnabled` | `0` | DWord | Keystroke data leak |
@@ -76,7 +76,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `BackgroundModeEnabled` | `0` | DWord | Background process tracking |
 | `SafeBrowsingSurveysEnabled` | `0` | DWord | Post-browsing surveys |
 | `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Prevents suspicious downloads from being sent to Google for deep scanning |
-| `SafeBrowsingProtectionLevel` | `2` | DWord | Enhanced Safe Browsing protection |
+| `SafeBrowsingProtectionLevel` | `1` | DWord | Standard Safe Browsing protection |
 | `PasswordProtectionWarningTrigger` | `1` | DWord | Warns when a protected password is reused on a non-allowed site |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications; Strict clears this list |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC event logs to Google |
@@ -383,8 +383,8 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 
 | Seviye | Ek Politikalar | HKCU | HKLM | Kümülatif Toplam |
 | -------- | ---------- | ------ | ------ | ----------- |
-| **1. Brave Yalnız** | 23 (22 Brave, 1 Chromium) | — | 23 | Temel |
-| **2. Temel** ⭐ | 64 | UsageStatsInSample | 87 | 1. Seviyeyi kapsar |
+| **1. Brave Yalnız** | 22 (22 Brave) | — | 22 | Temel |
+| **2. Temel** ⭐ | 65 | UsageStatsInSample | 87 | 1. Seviyeyi kapsar |
 | **3. Dengeli** | 54 | UsageStatsInSample | 141 | 1-2. Seviyeleri kapsar |
 | **4. Gelişmiş** | 71 (1 geçersiz kılma) | UsageStatsInSample | 212 | 1-3. Seviyeleri kapsar |
 | **5. Katı** | 34 (6 geçersiz kılma) | UsageStatsInSample | 246 | 1-4. Seviyeleri kapsar |
@@ -403,7 +403,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `ChromeVariations` | HKCU | `1` | DWord | Chromium'u yalnızca kritik alan denemeleriyle sınırlar |
 | `usagestats` *(GUID başına)* | HKCU | `0` | DWord | Uygulama GUID tanımlayıcısı başına Omaha güncelleyici veri aktarımını devre dışı bırakır |
 
-### Brave Yalnız Seviyesi — Brave'e Özgü Politikalar (23)
+### Brave Yalnız Seviyesi — Brave'e Özgü Politikalar (22)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
@@ -429,13 +429,13 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `BraveShieldsDisabledForUrls` | `@()` | MultiString | Kalkan atlama listesi |
 | `BraveShieldsEnabledForUrls` | `@()` | MultiString | Kalkan zorlama listesi |
 | `EmailAliasesEnabled` | `0` | DWord | Anonim e-posta takma adları |
-| `IncognitoModeAvailability` | `0` | DWord | Gizli mod etkindir; Katı kapatır |
 
-### Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (64 Ek)
+### Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (65 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
-| `DefaultClipboardSetting` | `2` | DWord | Sitelerin pano site iznini kullanmasını engeller |
+| `DefaultClipboardSetting` | `2` | DWord | Pano site iznini engeller; güvenilir kopyalama ve yapıştırma kullanılabilir |
+| `IncognitoModeAvailability` | `0` | DWord | Gizli mod etkindir; Katı kapatır |
 | `MetricsReportingEnabled` | `0` | DWord | Chromium kullanım/çökme metrikleri |
 | `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Ziyaret edilen URL'ler Google'a |
 | `SearchSuggestEnabled` | `0` | DWord | Tuş vuruşu veri sızıntısı |
@@ -446,7 +446,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `BackgroundModeEnabled` | `0` | DWord | Arka plan işlem izleme |
 | `SafeBrowsingSurveysEnabled` | `0` | DWord | Gezinti sonrası anketler |
 | `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Şüpheli indirmelerin Google'a derin tarama için gönderilmesini önler |
-| `SafeBrowsingProtectionLevel` | `2` | DWord | Gelişmiş Safe Browsing koruması |
+| `SafeBrowsingProtectionLevel` | `1` | DWord | Standart Safe Browsing koruması |
 | `PasswordProtectionWarningTrigger` | `1` | DWord | Korumalı parolanın izin verilmeyen sitede yeniden kullanımında uyarır |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir; Katı bu listeyi boşaltır |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC olay günlükleri Google'a |

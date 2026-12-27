@@ -14,8 +14,8 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
 
     It "has the expected incremental policy counts" {
         $expected = @{
-            'BraveOnly' = 23
-            'Essential' = 64
+            'BraveOnly' = 22
+            'Essential' = 65
             'Balanced'  = 54
             'Advanced'  = 72
             'Strict'    = 40
@@ -37,7 +37,7 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
 Describe "Cumulative Merge" -Tag "Unit" {
     It "grows cumulative totals to 246 unique policies and documents the tier chain" {
         $expected = @{
-            'BraveOnly' = 23
+            'BraveOnly' = 22
             'Essential' = 87
             'Balanced'  = 141
             'Advanced'  = 212
@@ -243,8 +243,8 @@ Describe "Levels Json" -Tag "Unit" {
     }
 
     It "reports matching incremental and cumulative totals" {
-        $incremental = @{ 'BraveOnly'=23; 'Essential'=64; 'Balanced'=54; 'Advanced'=72; 'Strict'=40 }
-        $cumulative  = @{ 'BraveOnly'=23; 'Essential'=87; 'Balanced'=141; 'Advanced'=212; 'Strict'=246 }
+        $incremental = @{ 'BraveOnly'=22; 'Essential'=65; 'Balanced'=54; 'Advanced'=72; 'Strict'=40 }
+        $cumulative  = @{ 'BraveOnly'=22; 'Essential'=87; 'Balanced'=141; 'Advanced'=212; 'Strict'=246 }
         foreach ($tier in $script:Order) {
             $script:Json.perLevelIncremental.$tier | Should -BeExactly $incremental[$tier]
             $script:Json.cumulativeTotals.$tier    | Should -BeExactly $cumulative[$tier]
@@ -459,6 +459,14 @@ Describe "Checked-In Artifact Cross-Check" -Tag "Integration" {
     }
 
     It "checked-in reg values match the catalog values" {
+        $securityRows = @(Get-Content -LiteralPath (Join-Path $ProjectRoot 'SECURITY.md') -Encoding UTF8 |
+            Where-Object { $_ -match '^\| \*\*(Essential ⭐|Temel ⭐)\*\* \|' })
+        $securityRows.Count | Should -BeExactly 2
+        @($securityRows | Where-Object { $_ -match '\| Low \|' -and $_ -match 'trusted copy and paste remain available' }).Count |
+            Should -BeExactly 1
+        @($securityRows | Where-Object { $_ -match '\| Düşük \|' -and $_ -match 'güvenilir kopyalama ve yapıştırma kullanılabilir' }).Count |
+            Should -BeExactly 1
+
         $allowlist = @($script:CheckedInJson.levels.Essential.policies |
             Where-Object { $_.name -ceq 'NotificationsAllowedForUrls' }).value
         @($allowlist) | Should -BeExactly @(

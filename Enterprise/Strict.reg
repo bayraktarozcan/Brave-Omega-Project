@@ -174,7 +174,7 @@ Windows Registry Editor Version 5.00
 "RendererAppContainerEnabled"=dword:00000001
 "RestrictCoreSharingOnRenderer"=dword:00000001
 "SafeBrowsingDeepScanningEnabled"=dword:00000000
-"SafeBrowsingProtectionLevel"=dword:00000002
+"SafeBrowsingProtectionLevel"=dword:00000001
 "SafeBrowsingSurveysEnabled"=dword:00000000
 "ScreenCaptureAllowed"=dword:00000000
 "SearchContentSharingSettings"=dword:00000001

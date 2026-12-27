@@ -61,7 +61,7 @@ Windows Registry Editor Version 5.00
 "ProxySettings"="{\"ProxyMode\":\"system\"}"
 "PsstEnabled"=dword:00000000
 "SafeBrowsingDeepScanningEnabled"=dword:00000000
-"SafeBrowsingProtectionLevel"=dword:00000002
+"SafeBrowsingProtectionLevel"=dword:00000001
 "SafeBrowsingSurveysEnabled"=dword:00000000
 "ScreenCaptureAllowed"=dword:00000000
 "SearchSuggestEnabled"=dword:00000000

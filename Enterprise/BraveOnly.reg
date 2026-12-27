@@ -20,7 +20,6 @@ Windows Registry Editor Version 5.00
 "DefaultBraveAdblockSetting"=dword:00000002
 "DefaultBraveFingerprintingV2Setting"=dword:00000003
 "EmailAliasesEnabled"=dword:00000000
-"IncognitoModeAvailability"=dword:00000000
 "TorDisabled"=dword:00000001
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsDisabledForUrls]

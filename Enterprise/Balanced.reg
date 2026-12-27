@@ -104,7 +104,7 @@ Windows Registry Editor Version 5.00
 "RelaunchNotification"=dword:00000002
 "RelaunchNotificationPeriod"=dword:0036ee80
 "SafeBrowsingDeepScanningEnabled"=dword:00000000
-"SafeBrowsingProtectionLevel"=dword:00000002
+"SafeBrowsingProtectionLevel"=dword:00000001
 "SafeBrowsingSurveysEnabled"=dword:00000000
 "ScreenCaptureAllowed"=dword:00000000
 "SearchSuggestEnabled"=dword:00000000

@@ -111,8 +111,9 @@ Describe "Policy Merge" -Tag "Unit" {
         [int]($essential | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 1
         [int]($strict    | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 0
 
-        [int]($braveOnly | Where-Object { $_.name -eq "IncognitoModeAvailability" }).value | Should -Be 0
-        foreach ($tier in @('Essential', 'Balanced', 'Advanced')) {
+        @($braveOnly | Where-Object { $_.name -eq 'IncognitoModeAvailability' }).Count | Should -BeExactly 0
+        [int]($essential | Where-Object { $_.name -eq 'IncognitoModeAvailability' }).value | Should -Be 0
+        foreach ($tier in @('Balanced', 'Advanced')) {
             @((Get-OmegaTierPolicies -Level $tier -ScriptPath $ScriptMain) |
                 Where-Object { $_.name -eq 'IncognitoModeAvailability' }).Count | Should -BeExactly 0
             [int]$effectiveByTier[$tier]['IncognitoModeAvailability'].value | Should -Be 0
@@ -133,10 +134,10 @@ Describe "Policy Merge" -Tag "Unit" {
         @($braveOnly | Where-Object { $_.name -in @(
             'SafeBrowsingProtectionLevel', 'PasswordProtectionWarningTrigger', 'NotificationsAllowedForUrls'
         ) }).Count | Should -BeExactly 0
-        [int]($essential | Where-Object { $_.name -eq 'SafeBrowsingProtectionLevel' }).value | Should -Be 2
+        [int]($essential | Where-Object { $_.name -eq 'SafeBrowsingProtectionLevel' }).value | Should -Be 1
         [int]($essential | Where-Object { $_.name -eq 'PasswordProtectionWarningTrigger' }).value | Should -Be 1
         @($essential | Where-Object { $_.name -eq 'NotificationsAllowedForUrls' }).Count | Should -BeExactly 1
-        [int]$effectiveByTier['Strict']['SafeBrowsingProtectionLevel'].value | Should -Be 2
+        [int]$effectiveByTier['Strict']['SafeBrowsingProtectionLevel'].value | Should -Be 1
         [int]$effectiveByTier['Strict']['PasswordProtectionWarningTrigger'].value | Should -Be 1
         @($effectiveByTier['Essential']['NotificationsAllowedForUrls'].value) | Should -BeExactly @(
             'https://web.whatsapp.com', 'https://outlook.live.com', 'https://outlook.office.com'
