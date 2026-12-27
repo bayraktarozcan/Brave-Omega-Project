@@ -505,6 +505,65 @@ function Assert-OmegaAsciiContent {
     }
 }
 
+function ConvertTo-OmegaCanonicalJson {
+    <#
+    .SYNOPSIS
+        Serializes an object graph as deterministic 2-space indented UTF-8 JSON
+        with LF line endings, matching PowerShell 7 output on Windows PowerShell 5.1.
+    #>
+    [CmdletBinding()]
+    param(
+        $Value,
+        [int]$Indent = 0
+    )
+
+    $pad = ' ' * $Indent
+    $childPad = ' ' * ($Indent + 2)
+
+    if ($null -eq $Value) { return 'null' }
+    if ($Value -is [bool]) { return $(if ($Value) { 'true' } else { 'false' }) }
+    if ($Value -is [string]) { return (ConvertTo-Json -InputObject $Value -Compress) }
+    if ($Value -is [int] -or $Value -is [int64] -or $Value -is [double] -or $Value -is [decimal]) {
+        return [System.Convert]::ToString($Value, [System.Globalization.CultureInfo]::InvariantCulture)
+    }
+
+    if ($Value -is [System.Collections.IDictionary]) {
+        if ($Value.Count -eq 0) { return '{}' }
+        $lines = New-Object System.Collections.Generic.List[string]
+        foreach ($key in $Value.Keys) {
+            $k = ConvertTo-Json -InputObject ([string]$key) -Compress
+            $v = ConvertTo-OmegaCanonicalJson -Value $Value[$key] -Indent ($Indent + 2)
+            $lines.Add("${childPad}${k}: ${v}")
+        }
+        return "{`n" + ($lines -join ",`n") + "`n${pad}}"
+    }
+
+    if ($Value -is [pscustomobject]) {
+        $props = @($Value.PSObject.Properties)
+        if ($props.Count -eq 0) { return '{}' }
+        $lines = New-Object System.Collections.Generic.List[string]
+        foreach ($prop in $props) {
+            $k = ConvertTo-Json -InputObject ([string]$prop.Name) -Compress
+            $v = ConvertTo-OmegaCanonicalJson -Value $prop.Value -Indent ($Indent + 2)
+            $lines.Add("${childPad}${k}: ${v}")
+        }
+        return "{`n" + ($lines -join ",`n") + "`n${pad}}"
+    }
+
+    if ($Value -is [System.Collections.IEnumerable]) {
+        $items = @($Value)
+        if ($items.Count -eq 0) { return '[]' }
+        $lines = New-Object System.Collections.Generic.List[string]
+        foreach ($item in $items) {
+            $v = ConvertTo-OmegaCanonicalJson -Value $item -Indent ($Indent + 2)
+            $lines.Add("${childPad}${v}")
+        }
+        return "[`n" + ($lines -join ",`n") + "`n${pad}]"
+    }
+
+    return (ConvertTo-Json -InputObject $Value -Compress)
+}
+
 function Export-OmegaPolicyCatalog {
     <#
     .SYNOPSIS
@@ -533,10 +592,10 @@ function Export-OmegaPolicyCatalog {
     if (-not $ExpectedCounts) {
         $ExpectedCounts = @{
             'BraveOnly' = 25
-            'Essential' = 58
-            'Balanced'  = 53
-            'Advanced'  = 72
-            'Strict'    = 38
+            'Essential' = 59
+            'Balanced'  = 54
+            'Advanced'  = 73
+            'Strict'    = 41
         }
     }
 
@@ -574,7 +633,7 @@ function Export-OmegaPolicyCatalog {
         -SourceScript $ScriptPath `
         -ScriptVersion (Get-OmegaScriptVersion -ScriptPath $ScriptPath) `
         -GeneratedAtUtc (Get-Date)
-    $jsonContent = (($jsonObject | ConvertTo-Json -Depth 10) -replace "`r`n", "`n") + "`n"
+    $jsonContent = (ConvertTo-OmegaCanonicalJson -Value $jsonObject) + "`n"
     Assert-OmegaAsciiContent -Text $jsonContent -ContextName 'levels.json'
     $jsonPath = Join-Path $OutputDir 'levels.json'
     [System.IO.File]::WriteAllText($jsonPath, $jsonContent, $utf8NoBom)

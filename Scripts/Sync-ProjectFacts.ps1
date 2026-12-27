@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 
 <#
 .SYNOPSIS
@@ -115,7 +115,7 @@ function Set-DeclaredFacts {
         testFiles     = $Facts.TestFiles
         workflowCount = $Facts.WorkflowCount
     }
-    $json = $body | ConvertTo-Json -Depth 4
+    $json = ($body | ConvertTo-Json -Depth 4) -replace "`r`n", "`n"
     [System.IO.File]::WriteAllText((Resolve-Path $path), $json + "`n", [System.Text.UTF8Encoding]::new($false))
 }
 
@@ -174,10 +174,12 @@ function Get-ProjectFacts {
 
     $declarations = 0
     foreach ($tier in $tiers) { $declarations += @($definitions[$tier]).Count }
+    $overrides = $declarations - $seen.Count
     $typeCount = @{}
     foreach ($p in $seen.Values) { $typeCount[[string]$p.type] = 1 + [int]$typeCount[[string]$p.type] }
     $tokens = @{
         DECLARATIONS = [string]$declarations
+        OVERRIDES    = [string]$overrides
         DWORD        = [string]$typeCount['DWord']
         STRING       = [string]$typeCount['String']
         MULTISTRING  = [string]$typeCount['MultiString']
@@ -394,9 +396,9 @@ function Get-OmegaFactsSurfaces {
         @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
            Pattern = '### Katı — \d+ politika \(\+\d+ = \d+ kümülatif\)'; Template = '### Katı — {STRICT_COUNT} politika (+{STRICT_COUNT} = {STRICT_CUM} kümülatif)' }
         @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
-           Pattern = '> \*\*Total unique policies:\*\* \d+ \(\d+ declarations; two intentional Strict overrides\)\\'; Template = '> **Total unique policies:** {POLICY_TOTAL} ({DECLARATIONS} declarations; two intentional Strict overrides)\' }
+           Pattern = '> \*\*Total unique policies:\*\* \d+ \(\d+ declarations; \d+ intentional overrides\)\\'; Template = '> **Total unique policies:** {POLICY_TOTAL} ({DECLARATIONS} declarations; {OVERRIDES} intentional overrides)\' }
         @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
-           Pattern = '> \*\*Toplam benzersiz politika:\*\* \d+ \(\d+ tanım; iki kasıtlı Katı geçersiz kılma\)\\'; Template = '> **Toplam benzersiz politika:** {POLICY_TOTAL} ({DECLARATIONS} tanım; iki kasıtlı Katı geçersiz kılma)\' }
+           Pattern = '> \*\*Toplam benzersiz politika:\*\* \d+ \(\d+ tanım; \d+ kasıtlı geçersiz kılma\)\\'; Template = '> **Toplam benzersiz politika:** {POLICY_TOTAL} ({DECLARATIONS} tanım; {OVERRIDES} kasıtlı geçersiz kılma)\' }
         @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1
            Pattern = '> \*\*Type distribution:\*\* \d+ DWord · \d+ String · \d+ MultiString · \d+ ExpandString\\'; Template = '> **Type distribution:** {DWORD} DWord · {STRING} String · {MULTISTRING} MultiString · {EXPANDSTRING} ExpandString\' }
         @{ File = 'Brave-Omega/Docs/Policy-Catalog.md'; Kind = 'Set'; Count = 1

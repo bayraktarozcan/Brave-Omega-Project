@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-26T19:58:19Z",
+  "generatedAtUtc": "2026-12-27T16:52:19Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -14,17 +14,17 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 25,
-    "Essential": 58,
-    "Balanced": 53,
-    "Advanced": 72,
-    "Strict": 38
+    "Essential": 59,
+    "Balanced": 54,
+    "Advanced": 73,
+    "Strict": 41
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
-    "Essential": 83,
-    "Balanced": 136,
-    "Advanced": 208,
-    "Strict": 244
+    "Essential": 84,
+    "Balanced": 138,
+    "Advanced": 209,
+    "Strict": 246
   },
   "levels": {
     "BraveOnly": {
@@ -163,8 +163,8 @@
       ]
     },
     "Essential": {
-      "policyCount": 83,
-      "cumulativeCount": 83,
+      "policyCount": 84,
+      "cumulativeCount": 84,
       "policies": [
         {
           "name": "AdsSettingForIntrusiveAdsSites",
@@ -429,7 +429,7 @@
         {
           "name": "EnableOnlineRevocationChecks",
           "type": "DWord",
-          "value": 1
+          "value": 0
         },
         {
           "name": "EncryptedClientHelloEnabled",
@@ -503,6 +503,11 @@
           "name": "PrefetchWithServiceWorkerEnabled",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "ProtectedContentIdentifiersAllowed",
+          "type": "DWord",
+          "value": 1
         },
         {
           "name": "ProxySettings",
@@ -592,8 +597,8 @@
       ]
     },
     "Balanced": {
-      "policyCount": 136,
-      "cumulativeCount": 136,
+      "policyCount": 138,
+      "cumulativeCount": 138,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -841,6 +846,11 @@
           "value": 0
         },
         {
+          "name": "BuiltInDnsClientEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "ChromeVariations",
           "type": "DWord",
           "value": 1
@@ -953,7 +963,7 @@
         {
           "name": "EnableOnlineRevocationChecks",
           "type": "DWord",
-          "value": 1
+          "value": 0
         },
         {
           "name": "EncryptedClientHelloEnabled",
@@ -1137,6 +1147,11 @@
           "value": 0
         },
         {
+          "name": "ProtectedContentIdentifiersAllowed",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "ProxySettings",
           "type": "String",
           "value": "{\"ProxyMode\":\"system\"}"
@@ -1149,7 +1164,7 @@
         {
           "name": "QuicAllowed",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "RelaunchNotification",
@@ -1289,8 +1304,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 208,
-      "cumulativeCount": 208,
+      "policyCount": 209,
+      "cumulativeCount": 209,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1705,7 +1720,7 @@
         {
           "name": "DnsOverHttpsMode",
           "type": "String",
-          "value": "automatic"
+          "value": "off"
         },
         {
           "name": "DomainReliabilityAllowed",
@@ -1745,7 +1760,7 @@
         {
           "name": "EnableOnlineRevocationChecks",
           "type": "DWord",
-          "value": 1
+          "value": 0
         },
         {
           "name": "EnableUnsafeSwiftShader",
@@ -2120,6 +2135,11 @@
           "value": 0
         },
         {
+          "name": "ProtectedContentIdentifiersAllowed",
+          "type": "DWord",
+          "value": 1
+        },
+        {
           "name": "ProxySettings",
           "type": "String",
           "value": "{\"ProxyMode\":\"system\"}"
@@ -2132,7 +2152,7 @@
         {
           "name": "QuicAllowed",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "RelaunchNotification",
@@ -2399,8 +2419,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 244,
-      "cumulativeCount": 244,
+      "policyCount": 246,
+      "cumulativeCount": 246,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -2915,7 +2935,12 @@
         {
           "name": "DnsOverHttpsMode",
           "type": "String",
-          "value": "automatic"
+          "value": "secure"
+        },
+        {
+          "name": "DnsOverHttpsTemplates",
+          "type": "String",
+          "value": "https://one.one.one.one/dns-query https://dns.quad9.net/dns-query"
         },
         {
           "name": "DomainReliabilityAllowed",
@@ -2955,7 +2980,7 @@
         {
           "name": "EnableOnlineRevocationChecks",
           "type": "DWord",
-          "value": 1
+          "value": 0
         },
         {
           "name": "EnableUnsafeSwiftShader",
@@ -3359,6 +3384,11 @@
           "value": 0
         },
         {
+          "name": "ProtectedContentIdentifiersAllowed",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "ProxySettings",
           "type": "String",
           "value": "{\"ProxyMode\":\"system\"}"
@@ -3371,7 +3401,7 @@
         {
           "name": "QuicAllowed",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "RelaunchNotification",

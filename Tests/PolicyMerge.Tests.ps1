@@ -57,7 +57,7 @@ Describe "Policy Merge" -Tag "Unit" {
         $MergedPolicies.Count | Should -Be 5
     }
 
-    It "should produce 244 unique policies after cumulative merge from data layer" {
+    It "should produce 246 unique policies after cumulative merge from data layer" {
         $LevelOrder = Get-OmegaLevelOrder -ScriptPath $ScriptMain
         $MergedPolicies = @{}
         foreach ($tier in $LevelOrder) {
@@ -65,7 +65,7 @@ Describe "Policy Merge" -Tag "Unit" {
                 $MergedPolicies[$p.name] = $tier
             }
         }
-        $MergedPolicies.Count | Should -BeExactly 244
+        $MergedPolicies.Count | Should -BeExactly 246
     }
 
     It "DownloadRestrictions should live in Essential only (smart value, not a blanket block)" {
@@ -84,5 +84,25 @@ Describe "Policy Merge" -Tag "Unit" {
 
         $balanced.name -contains "DisableSafeBrowsingProceedAnyway" | Should -Be $true
         $strict.name   -contains "DisableSafeBrowsingProceedAnyway" | Should -Be $false
+    }
+
+    It "should keep DoH, BuiltInDnsClientEnabled, QuicAllowed, and ProtectedContentIdentifiersAllowed tier overrides exact" {
+        $essential = Get-OmegaTierPolicies -Level "Essential" -ScriptPath $ScriptMain
+        $balanced  = Get-OmegaTierPolicies -Level "Balanced" -ScriptPath $ScriptMain
+        $advanced  = Get-OmegaTierPolicies -Level "Advanced" -ScriptPath $ScriptMain
+        $strict    = Get-OmegaTierPolicies -Level "Strict" -ScriptPath $ScriptMain
+
+        [int]($essential | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 1
+        [int]($strict    | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 0
+
+        ($balanced | Where-Object { $_.name -eq "DnsOverHttpsMode" }).value | Should -BeExactly "automatic"
+        [int]($balanced | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).value | Should -Be 1
+        [int]($balanced | Where-Object { $_.name -eq "QuicAllowed" }).value | Should -Be 1
+
+        ($advanced | Where-Object { $_.name -eq "DnsOverHttpsMode" }).value | Should -BeExactly "off"
+        [int]($advanced | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).value | Should -Be 0
+
+        ($strict | Where-Object { $_.name -eq "DnsOverHttpsMode" }).value | Should -BeExactly "secure"
+        ($strict | Where-Object { $_.name -eq "DnsOverHttpsTemplates" }).value | Should -BeExactly "https://one.one.one.one/dns-query https://dns.quad9.net/dns-query"
     }
 }

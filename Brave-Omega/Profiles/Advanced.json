@@ -571,6 +571,13 @@
                          "value":  0,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "DnsOverHttpsMode",
+                         "type":  "String",
+                         "value":  "off",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
                      }
                  ]
 }

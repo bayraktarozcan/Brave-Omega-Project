@@ -46,7 +46,7 @@ Windows Registry Editor Version 5.00
 "DomainReliabilityAllowed"=dword:00000000
 "DownloadRestrictions"=dword:00000004
 "EmailAliasesEnabled"=dword:00000000
-"EnableOnlineRevocationChecks"=dword:00000001
+"EnableOnlineRevocationChecks"=dword:00000000
 "EncryptedClientHelloEnabled"=dword:00000001
 "FeedbackSurveysEnabled"=dword:00000000
 "GeminiChromeFileUploadSettings"=dword:00000001
@@ -55,6 +55,7 @@ Windows Registry Editor Version 5.00
 "PasswordProtectionWarningTrigger"=dword:00000003
 "PaymentMethodQueryEnabled"=dword:00000000
 "PrefetchWithServiceWorkerEnabled"=dword:00000000
+"ProtectedContentIdentifiersAllowed"=dword:00000001
 "ProxySettings"="{\"ProxyMode\":\"system\"}"
 "PsstEnabled"=dword:00000000
 "SafeBrowsingProtectionLevel"=dword:00000002

@@ -79,7 +79,7 @@ monetization features, and other privacy-eroding components — all without touc
 browser's internals or requiring any third-party tools.
 
 Brave Omega uses a **five-tier hardening model** — Brave Only (25 policies),
-Essential ⭐ (83), Balanced (136), Advanced (208), and Strict (244) — giving users precise control over
+Essential ⭐ (84), Balanced (138), Advanced (209), and Strict (246) — giving users precise control over
 their privacy posture, from minimal Brave-specific tweaks to comprehensive enterprise-grade
 hardening. Levels are cumulative: each tier includes all policies from previous tiers.
 
@@ -87,7 +87,7 @@ hardening. Levels are cumulative: each tier includes all policies from previous 
 >
 > `BraveOmega.ps1` — The single unified bilingual script. On first launch it asks
 > `Press 1 for English / Türkçe için 2'ye basın`, or pin the language with
-> `-Language EN|TR`. One file, both languages, all 244 policies.
+> `-Language EN|TR`. One file, both languages, all 246 policies.
 
 ---
 
@@ -111,7 +111,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 | Feature | Description |
 |---------|-------------|
-| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (83 policies), **Balanced** (136), **Advanced** (208), or **Strict** (244) |
+| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (84 policies), **Balanced** (138), **Advanced** (209), or **Strict** (246) |
 | 🌐 **Multi-Type Registry Engine** | Supports DWord, String, MultiString, and ExpandString registry types — MultiString uses .NET API (`[Microsoft.Win32.Registry]`) natively since PowerShell lacks `REG_MULTI_SZ` cmdlets, and ExpandString is written as `REG_EXPAND_SZ` so environment variables such as `%USERPROFILE%` resolve |
 | 📋 **ADMX-Validated Policies** | Every policy entry sourced and verified against Brave's official ADMX templates and Chromium's policy documentation |
 | 🔄 **Idempotent Execution** | Run the script any number of times — same safe, consistent result every time |
@@ -214,10 +214,10 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN -Level 
 | Parameter Value (EN) | Parameter Value (TR) | Level | Policies |
 |---------------------|---------------------|-------|----------|
 | `-Level BraveOnly` | `-Level "Brave Yalnız"` | Brave Only | 25 |
-| `-Level Essential` | `-Level Temel` | Essential ⭐ | 83 |
-| `-Level Balanced` | `-Level Dengeli` | Balanced | 136 |
-| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 208 |
-| `-Level Strict` | `-Level Katı` | Strict | 244 |
+| `-Level Essential` | `-Level Temel` | Essential ⭐ | 84 |
+| `-Level Balanced` | `-Level Dengeli` | Balanced | 138 |
+| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 209 |
+| `-Level Strict` | `-Level Katı` | Strict | 246 |
 
 > The `-ExecutionPolicy Bypass` flag applies only to this single command. No permanent execution policy change is made — close the window and everything resets.
 
@@ -252,7 +252,7 @@ and offers **five hardening levels** that determine how many policies are applie
 ├─────────────────────────────────────────────────────────────┤
 │  TIER 2 — HKLM (Enterprise Policy Layer / ADMX)            │
 │  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
-│  ↳  25–244 ADMX-validated enterprise policies (level-based).     │
+│  ↳  25–246 ADMX-validated enterprise policies (level-based).     │
 │     Appear gray and locked in browser Settings UI.         │
 │     Cannot be overridden by user interaction.              │
 ├─────────────────────────────────────────────────────────────┤
@@ -269,10 +269,10 @@ and offers **five hardening levels** that determine how many policies are applie
 | Level | Total Policies | Brave-Origin | Chromium-Origin | Usability Impact |
 |-------|---------------|--------------|-----------------|-----------------|
 | **Brave Only** | 25 | 22 | 3 | None |
-| **Essential ⭐** | 83 | 25 | 58 | None |
-| **Balanced** | 136 | 28 | 108 | Low |
-| **Advanced** | 208 | 28 | 180 | Low |
-| **Strict** | 244 | 29 | 215 | High |
+| **Essential ⭐** | 84 | 25 | 59 | None |
+| **Balanced** | 138 | 28 | 110 | Low |
+| **Advanced** | 209 | 28 | 181 | Low |
+| **Strict** | 246 | 29 | 217 | High |
 
 #### 6.2 Policy Sources & Methodology
 
@@ -406,7 +406,7 @@ no longer have any effect.
 
 ### 9. Policy Reference
 
-> Brave Omega offers **5 hardening levels** with **244 enterprise policies** total. The policy reference below is organized by registry hive and level.
+> Brave Omega offers **5 hardening levels** with **246 enterprise policies** total. The policy reference below is organized by registry hive and level.
 
 #### 9.1 HKCU — User-Level Preferences (All Levels)
 
@@ -446,7 +446,7 @@ no longer have any effect.
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Password leak warning trigger |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications while every other origin stays blocked; Strict clears this list |
 
-#### 9.3 Essential Level — Recommended Daily Use: Performance and Basic Privacy (58 Additional)
+#### 9.3 Essential Level — Recommended Daily Use: Performance and Basic Privacy (59 Additional)
 
 The recommended daily-use tier combines everyday browsing performance with basic privacy. It keeps telemetry, background pings, leaky features, and media capture off while leaving `NetworkPredictionOptions` unset, so DNS prefetching, pre-connection, and prerendering remain available and the user can still change them in browser settings. **Conscious tradeoff:** Essential does not enforce `NetworkPredictionOptions=2`; that network-prediction privacy is traded for browsing responsiveness. Balanced and every higher tier enforce `NetworkPredictionOptions=2` and close this gap.
 
@@ -472,7 +472,7 @@ The recommended daily-use tier combines everyday browsing performance with basic
 | `EncryptedClientHelloEnabled` | `1` | DWord | TLS ClientHello encryption |
 | `PaymentMethodQueryEnabled` | `0` | DWord | Payment method fingerprint |
 | `SuppressDifferentOriginSubframeDialogs` | `1` | DWord | Cross-origin dialog abuse |
-| `EnableOnlineRevocationChecks` | `1` | DWord | Certificate revocation checks |
+| `EnableOnlineRevocationChecks` | `0` | DWord | Certificate revocation checks |
 | `ProxySettings` | `{"ProxyMode":"system"}` | String | Proxy configuration |
 | `ExtensionInstallSources` | `@()` | MultiString | Extension install sources |
 | `ScreenCaptureAllowed` | `0` | DWord | Screen capture API |
@@ -510,8 +510,9 @@ The recommended daily-use tier combines everyday browsing performance with basic
 | `AdsSettingForIntrusiveAdsSites` | `2` | DWord | Intrusive ad networks track on offending sites |
 | `PrefetchWithServiceWorkerEnabled` | `0` | DWord | ServiceWorker-controlled prefetch spends bandwidth unasked |
 | `ExtensionInstallTypeBlocklist` | `@("command_line")` | MultiString | Command-line extension installs bypass review |
+| `ProtectedContentIdentifiersAllowed` | `1` | DWord | Protected content identifiers (declarative default; overridden to `0` in Strict) |
 
-#### 9.4 Balanced Level — Essential + Security Baseline (53 Additional)
+#### 9.4 Balanced Level — Essential + Security Baseline (54 Additional)
 
 Adds the security baseline and takes over `NetworkPredictionOptions=2`, which forbids DNS prefetching, TCP/SSL pre-connection, and page prerendering on any network connection. This is the first tier that enforces the network-prediction privacy Essential leaves user-controlled.
 
@@ -520,13 +521,13 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `WebRtcIPHandling` | `disable_non_proxied_udp` | String | WebRTC IP exposure |
 | `WebRtcLocalIpsAllowedUrls` | `@()` | MultiString | Local IP via ICE |
 | `HttpsOnlyMode` | `force_enabled` | String | HTTPS enforcement |
-| `DnsOverHttpsMode` | `automatic` | String | Encrypted DNS |
+| `DnsOverHttpsMode` | `automatic` | String | Encrypted DNS (`off` in Advanced for centralized DNS; `secure` in Strict) |
 | `BlockThirdPartyCookies` | `1` | DWord | Cross-site tracking |
 | `PasswordManagerEnabled` | `0` | DWord | Built-in password storage |
 | `PasswordManagerPasskeysEnabled` | `0` | DWord | Passkey storage |
 | `AutofillSettings` | `[{"url_pattern":"*","blocked_types":["all"]}]` | String | Blocks all autofill data types |
 | `ShowFullUrlsInAddressBar` | `1` | DWord | Anti-phishing URL display |
-| `QuicAllowed` | `0` | DWord | QUIC protocol |
+| `QuicAllowed` | `1` | DWord | QUIC protocol (declarative default) |
 | `NetworkPredictionOptions` | `2` | DWord | DNS prefetch / pre-connect / prerendering disabled |
 | `ChromeVariations` | `1` | DWord | Critical field trials only |
 | `NetworkServiceSandboxEnabled` | `1` | DWord | Network sandbox |
@@ -570,8 +571,9 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `MediaRecommendationsEnabled` | `0` | DWord | Media recommendations are personalized from browsing |
 | `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Shared memory widens Spectre-class side channels |
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Storage keys unbound from the app can be read by others |
+| `BuiltInDnsClientEnabled` | `1` | DWord | Built-in DNS client (overridden to `0` in Advanced for centralized DNS) |
 
-#### 9.5 Advanced Level — Balanced + Enhanced Privacy (72 Additional)
+#### 9.5 Advanced Level — Balanced + Enhanced Privacy (71 Additional, 2 Overrides)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -593,7 +595,8 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `ExtensionSettings` | `{"*":{"installation_mode":"blocked"},…,"maafgiompdekodanheihhgilkjchcakm":{"installation_mode":"allowed","override_update_url":true}}` | String | Extension policy matrix |
 | `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | Native messaging host allowlist |
 | `NativeMessagingUserLevelHosts` | `1` | DWord | User-level native messaging hosts |
-| `BuiltInDnsClientEnabled` | `0` | DWord | Built-in DNS client |
+| `DnsOverHttpsMode` | `off` | String | Disables DoH for centralized OS/network DNS management (override) |
+| `BuiltInDnsClientEnabled` | `0` | DWord | Delegates DNS to OS resolver for centralized DNS management (override) |
 | `ShowHomeButton` | `0` | DWord | Home button visibility |
 | `HideWebStoreIcon` | `1` | DWord | Web Store icon |
 | `DefaultJavaScriptSetting` | `0` | DWord | JavaScript execution |
@@ -648,7 +651,7 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
 | `EnableUnsafeSwiftShader` | `0` | DWord | The software WebGL fallback carries the removed SwiftShader risk |
 
-#### 9.6 Strict Level — Advanced + Maximum Privacy (36 Additional, 2 Overrides)
+#### 9.6 Strict Level — Advanced + Maximum Privacy (37 Additional, 4 Overrides)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -688,11 +691,15 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Window capture allowlist |
 | `LocalNetworkAllowedForUrls` | `@()` | MultiString | Local network capture allowlist |
 | `LocalNetworkBlockedForUrls` | `@()` | MultiString | Local network capture blocklist |
+| `DnsOverHttpsTemplates` | `https://one.one.one.one/dns-query https://dns.quad9.net/dns-query` | String | Strict DoH resolvers (Cloudflare primary, Quad9 fallback) |
 
-> The Strict profile also overrides two inherited policies: it clears the
-> `NotificationsAllowedForUrls` allowlist and extends `PrinterTypeDenyList`.
-> Both are already counted at their first level, so the unique total remains
-> 244 rather than 246.
+> The Advanced profile overrides `DnsOverHttpsMode` (`off`) and
+> `BuiltInDnsClientEnabled` (`0`) for centralized OS/network DNS management.
+> The Strict profile overrides four inherited policies: it clears
+> `NotificationsAllowedForUrls`, extends `PrinterTypeDenyList`, enforces
+> `DnsOverHttpsMode` (`secure`, paired with `DnsOverHttpsTemplates`), and sets
+> `ProtectedContentIdentifiersAllowed` to `0`. All six overrides are already
+> counted at their first level, so the unique total remains 246 (252 declarations).
 
 ---
 
@@ -813,7 +820,7 @@ BRAVE OMEGA PROJECT/
 - [x] **Reset/uninstall mode** via `-Reset` parameter — remove all applied policies cleanly (v2.1)
 - [x] **CONTRIBUTING.md** and GitHub issue templates (v2.1)
 - [x] **GitHub Actions ADMX validation pipeline** — weekly automated policy diff validation (v2.1)
-- [x] **Quality & Test Infrastructure** — 482 Pester tests (57 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
+- [x] **Quality & Test Infrastructure** — 483 Pester tests (57 test files + 2 helpers), PSScriptAnalyzer, policy integrity CI, platform matrix (Ubuntu + Windows), version-check workflow
 - [ ] Additional language editions (community contributions welcome — see CONTRIBUTING.md)
 - [ ] Per-policy override support — explicitly include/exclude individual policies from any level
 - [ ] PowerShell help system (`Get-Help BraveOmega.ps1 -Detailed`)
@@ -933,14 +940,14 @@ ve gizliliği aşındıran diğer özellikler sistematik biçimde devre dışı 
 yapısına hiç dokunulmaz; herhangi bir üçüncü taraf araç gerekmez.
 
 Brave Omega **beş katmanlı bir sıkılaştırma modeli** sunar — Brave Yalnız (25 politika),
-Temel ⭐ (83), Dengeli (136), Gelişmiş (208) ve Katı (244) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
+Temel ⭐ (84), Dengeli (138), Gelişmiş (209) ve Katı (246) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
 sağlar. Seviyeler kümülatiftir: her katman bir öncekinin tüm politikalarını içerir.
 
 > **Tek betik. İki dil. Sıfır maliyet.**
 >
 > `BraveOmega.ps1` — Tek birleşik iki dilli betik. İlk açılışta
 > `Press 1 for English / Türkçe için 2'ye basın` diye sorar; `-Language EN|TR`
-> ile dil sabitlenebilir. Tek dosya, iki dil, 244 politikanın tamamı.
+> ile dil sabitlenebilir. Tek dosya, iki dil, 246 politikanın tamamı.
 
 ---
 
@@ -964,7 +971,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 | Özellik | Açıklama |
 |---------|----------|
-| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (83), **Dengeli** (136), **Gelişmiş** (208) veya **Katı** (244) |
+| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (84), **Dengeli** (138), **Gelişmiş** (209) veya **Katı** (246) |
 | 🌐 **Çoklu Tür Kayıt Defteri Motoru** | DWord, String, MultiString ve ExpandString kayıt türlerini otomatik dağıtır — MultiString için .NET API (`[Microsoft.Win32.Registry]`) kullanılır (PowerShell'de `REG_MULTI_SZ` cmdlet'i yoktur), ExpandString ise `REG_EXPAND_SZ` olarak yazılır; böylece `%USERPROFILE%` gibi ortam değişkenleri genişletilir |
 | 📋 **ADMX Doğrulamalı İlkeler** | Her politika girişi Brave'in resmî ADMX şablonları ve Chromium politika belgelendirmesi ile doğrulanmıştır |
 | 🔄 **Kararsız Olmayan Çalışma** | Betiği istediğiniz kadar çalıştırın — her seferinde aynı güvenli, tutarlı sonuç |
@@ -1068,10 +1075,10 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language TR -Level 
 | Parametre Değeri (TR) | Parametre Değeri (EN) | Seviye | Politika |
 |----------------------|----------------------|--------|----------|
 | `-Level "Brave Yalnız"` | `-Level BraveOnly` | Brave Yalnız | 25 |
-| `-Level Temel` | `-Level Essential` | Temel ⭐ | 83 |
-| `-Level Dengeli` | `-Level Balanced` | Dengeli | 136 |
-| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 208 |
-| `-Level Katı` | `-Level Strict` | Katı | 244 |
+| `-Level Temel` | `-Level Essential` | Temel ⭐ | 84 |
+| `-Level Dengeli` | `-Level Balanced` | Dengeli | 138 |
+| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 209 |
+| `-Level Katı` | `-Level Strict` | Katı | 246 |
 
 > `-ExecutionPolicy Bypass` bayrağı yalnızca bu tek komut için geçerlidir. Kalıcı bir çalıştırma ilkesi değişikliği yapılmaz — pencereyi kapatın, her şey sıfırlanır.
 
@@ -1104,7 +1111,7 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 ├─────────────────────────────────────────────────────────────┤
 │  KATMAN 2 — HKLM (Kurumsal İlke Katmanı / ADMX)           │
 │  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
-│  ↳  25–244 ADMX doğrulamalı kurumsal ilke (seviye bazlı).  │
+│  ↳  25–246 ADMX doğrulamalı kurumsal ilke (seviye bazlı).  │
 │     Tarayıcı Ayarlar arayüzünde gri/kilitli görünür.      │
 │     Kullanıcı etkileşimiyle değiştirilemez.               │
 ├─────────────────────────────────────────────────────────────┤
@@ -1121,10 +1128,10 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 | Seviye | Toplam Politika | Brave Kaynaklı | Chromium Kaynaklı | Kullanım Etkisi |
 |--------|----------------|----------------|-------------------|-----------------|
 | **Brave Yalnız** | 25 | 22 | 3 | Yok |
-| **Temel ⭐** | 83 | 25 | 58 | Yok |
-| **Dengeli** | 136 | 28 | 108 | Düşük |
-| **Gelişmiş** | 208 | 28 | 180 | Düşük |
-| **Katı** | 244 | 29 | 215 | Yüksek |
+| **Temel ⭐** | 84 | 25 | 59 | Yok |
+| **Dengeli** | 138 | 28 | 110 | Düşük |
+| **Gelişmiş** | 209 | 28 | 181 | Düşük |
+| **Katı** | 246 | 29 | 217 | Yüksek |
 
 #### 6.2 Politika Kaynakları ve Yöntem
 
@@ -1262,7 +1269,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 
 ### 9. Politika Başvuru Tablosu
 
-> Brave Omega **5 sıkılaştırma seviyesi** ve **244 kurumsal politika** sunmaktadır. Aşağıdaki politika başvuru tablosu kayıt defteri kovanı ve seviyeye göre düzenlenmiştir.
+> Brave Omega **5 sıkılaştırma seviyesi** ve **246 kurumsal politika** sunmaktadır. Aşağıdaki politika başvuru tablosu kayıt defteri kovanı ve seviyeye göre düzenlenmiştir.
 
 #### 9.1 HKCU — Kullanıcı Düzeyi Tercihleri (Tüm Seviyeler)
 
@@ -1302,7 +1309,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Parola sızıntısı uyarı tetikleyici |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
 
-#### 9.3 Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (58 Ek)
+#### 9.3 Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (59 Ek)
 
 Önerilen günlük kullanım katmanı, günlük tarama performansını temel gizlilikle birleştirir. Telemetriyi, arka plan ping'lerini, sızdıran özellikleri ve medya yakalamayı kapalı tutar; `NetworkPredictionOptions` ayarsız kalır, böylece DNS ön getirme, ön bağlantı ve sayfa ön işleme kullanılabilir kalır ve kullanıcı bunları tarayıcı ayarlarından değiştirebilir. **Bilinçli ödün:** Temel, `NetworkPredictionOptions=2` değerini dayatmaz; bu ağ öngörüsü gizliliği günlük tarama akıcılığı lehine bilinçli olarak verilir. Dengeli ve üzeri katmanlar `NetworkPredictionOptions=2` değerini uygular ve bu açığı kapatır.
 
@@ -1328,7 +1335,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `EncryptedClientHelloEnabled` | `1` | DWord | TLS ClientHello şifreleme |
 | `PaymentMethodQueryEnabled` | `0` | DWord | Ödeme yöntemi parmak izi |
 | `SuppressDifferentOriginSubframeDialogs` | `1` | DWord | Farklı köken alt çerçeve diyalogları |
-| `EnableOnlineRevocationChecks` | `1` | DWord | Sertifika iptal kontrolleri |
+| `EnableOnlineRevocationChecks` | `0` | DWord | Sertifika iptal kontrolleri |
 | `ProxySettings` | `{"ProxyMode":"system"}` | String | Vekil sunucu yapılandırması |
 | `ExtensionInstallSources` | `@()` | MultiString | Eklenti yükleme kaynakları |
 | `ScreenCaptureAllowed` | `0` | DWord | Ekran yakalama API'si |
@@ -1366,8 +1373,9 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `AdsSettingForIntrusiveAdsSites` | `2` | DWord | Rahatsız edici reklam ağları bu sitelerde izler |
 | `PrefetchWithServiceWorkerEnabled` | `0` | DWord | ServiceWorker denetiminde ön getirme izinsiz ağ trafiği harcar |
 | `ExtensionInstallTypeBlocklist` | `@("command_line")` | MultiString | Komut satırından uzantı yüklemesi denetimi atlar |
+| `ProtectedContentIdentifiersAllowed` | `1` | DWord | Korumalı içerik tanımlayıcıları (deklaratif varsayılan; Katı'da `0` olarak geçersiz kılınır) |
 
-#### 9.4 Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (53 Ek)
+#### 9.4 Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (54 Ek)
 
 Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devralır; bu değer her ağ bağlantısında DNS ön getirmeyi, TCP/SSL ön bağlantıyı ve sayfa ön işlemeyi yasaklar. Ağ öngörüsü gizliliğini ilk uygulayan katman budur; Temel bu ayarı kullanıcı denetiminde bırakır.
 
@@ -1376,13 +1384,13 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `WebRtcIPHandling` | `disable_non_proxied_udp` | String | WebRTC IP ifşası |
 | `WebRtcLocalIpsAllowedUrls` | `@()` | MultiString | ICE yoluyla yerel IP |
 | `HttpsOnlyMode` | `force_enabled` | String | HTTPS zorlaması |
-| `DnsOverHttpsMode` | `automatic` | String | Şifreli DNS |
+| `DnsOverHttpsMode` | `automatic` | String | Şifreli DNS (merkezi DNS için Gelişmiş'te `off`; Katı'da `secure`) |
 | `BlockThirdPartyCookies` | `1` | DWord | Siteler arası izleme |
 | `PasswordManagerEnabled` | `0` | DWord | Yerleşik parola depolama |
 | `PasswordManagerPasskeysEnabled` | `0` | DWord | Passkey depolama |
 | `AutofillSettings` | `[{"url_pattern":"*","blocked_types":["all"]}]` | String | Tüm otomatik doldurma veri türlerini engeller |
 | `ShowFullUrlsInAddressBar` | `1` | DWord | Oltalama önleme URL gösterimi |
-| `QuicAllowed` | `0` | DWord | QUIC protokolü |
+| `QuicAllowed` | `1` | DWord | QUIC protokolü (deklaratif varsayılan) |
 | `NetworkPredictionOptions` | `2` | DWord | DNS ön getirme / ön bağlantı / ön işleme kapalı |
 | `ChromeVariations` | `1` | DWord | Yalnızca kritik alan denemeleri |
 | `NetworkServiceSandboxEnabled` | `1` | DWord | Ağ kum havuzu |
@@ -1426,8 +1434,9 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `MediaRecommendationsEnabled` | `0` | DWord | Medya önerileri gezinmeye göre kişiselleştirilir |
 | `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Paylaşılan bellek Spectre sınıfı yan kanalları genişletir |
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Uygulamaya bağlanmayan depolama anahtarları başkalarınca okunabilir |
+| `BuiltInDnsClientEnabled` | `1` | DWord | Yerleşik DNS istemcisi (merkezi DNS için Gelişmiş'te `0` olarak geçersiz kılınır) |
 
-#### 9.5 Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (72 Ek)
+#### 9.5 Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (71 Ek, 2 Geçersiz Kılma)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
@@ -1449,7 +1458,8 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `ExtensionSettings` | `{"*":{"installation_mode":"blocked"},…,"maafgiompdekodanheihhgilkjchcakm":{"installation_mode":"allowed","override_update_url":true}}` | String | Eklenti politika matrisi |
 | `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | S/MIME yerel mesajlaşma ana bilgisayarı |
 | `NativeMessagingUserLevelHosts` | `1` | DWord | Kullanıcı düzeyi yerel mesajlaşma ana bilgisayarları |
-| `BuiltInDnsClientEnabled` | `0` | DWord | Yerleşik DNS istemcisi |
+| `DnsOverHttpsMode` | `off` | String | Merkezi işletim sistemi/ağ DNS yönetimi için DoH'u kapatır (geçersiz kılma) |
+| `BuiltInDnsClientEnabled` | `0` | DWord | Merkezi DNS yönetimi için OS çözümleyicisine devreder (geçersiz kılma) |
 | `ShowHomeButton` | `0` | DWord | Ana sayfa düğmesi görünürlüğü |
 | `HideWebStoreIcon` | `1` | DWord | Web Mağazası simgesi |
 | `DefaultJavaScriptSetting` | `0` | DWord | JavaScript çalıştırma |
@@ -1504,7 +1514,7 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |
 | `EnableUnsafeSwiftShader` | `0` | DWord | Yazılım WebGL yedeği, desteği bitirilen SwiftShader riskini taşır |
 
-#### 9.6 Katı Seviye — Gelişmiş + Azami Gizlilik (36 Ek, 2 Geçersiz Kılma)
+#### 9.6 Katı Seviye — Gelişmiş + Azami Gizlilik (37 Ek, 4 Geçersiz Kılma)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
@@ -1544,10 +1554,15 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Pencere yakalama izin listesi |
 | `LocalNetworkAllowedForUrls` | `@()` | MultiString | Yerel ağ yakalama izin listesi |
 | `LocalNetworkBlockedForUrls` | `@()` | MultiString | Yerel ağ yakalama engelleme listesi |
+| `DnsOverHttpsTemplates` | `https://one.one.one.one/dns-query https://dns.quad9.net/dns-query` | String | Katı DoH çözümleyicileri (Cloudflare birincil, Quad9 yedek) |
 
-> Katı profili ayrıca devralınan iki politikayı geçersiz kılar: `NotificationsAllowedForUrls`
-> izin listesini boşaltır ve `PrinterTypeDenyList` listesini genişletir. İkisi de ilk
-> seviyelerinde zaten sayıldığı için benzersiz toplam 246 değil 244 olarak kalır.
+> Gelişmiş profili merkezi işletim sistemi/ağ DNS yönetimi için `DnsOverHttpsMode` (`off`)
+> ve `BuiltInDnsClientEnabled` (`0`) politikalarını geçersiz kılar. Katı profili ise
+> devralınan dört politikayı geçersiz kılar: `NotificationsAllowedForUrls` listesini
+> boşaltır, `PrinterTypeDenyList` listesini genişletir, `DnsOverHttpsMode` (`secure`,
+> `DnsOverHttpsTemplates` ile birlikte) uygular ve `ProtectedContentIdentifiersAllowed`
+> değerini `0` yapar. Altı geçersiz kılmanın tamamı ilk seviyelerinde sayıldığı için
+> benzersiz toplam 246 (252 tanım) olarak kalır.
 
 ---
 
@@ -1686,7 +1701,7 @@ BRAVE OMEGA PROJECT/
 
 #### ✅ Aşama 3 — Kalite & Test
 
-- [x] **Pester test takımı** — 57 birim + entegrasyon test dosyası, 482 test
+- [x] **Pester test takımı** — 57 birim + entegrasyon test dosyası, 483 test
 - [x] **PSScriptAnalyzer** — statik analiz CI entegrasyonu
 - [x] **Politika bütünlük CI** — ADMX çapraz referans doğrulama
 - [x] **Platform matrisi** — ubuntu + windows CI

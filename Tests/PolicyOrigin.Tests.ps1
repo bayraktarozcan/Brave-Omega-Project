@@ -81,10 +81,11 @@ Describe 'Browser profiles' -Tag 'Unit' {
         $prof = Get-Content -LiteralPath (Join-Path $ProjectRoot 'Brave-Omega/Browsers/chrome.json') -Raw |
             ConvertFrom-Json
         $all = @(Get-OmegaTaggedPolicies)
-        $chromium = @($all | Where-Object { $_.Origin -ceq 'chromium' })
+        $uniqueAll = @($all | ForEach-Object { $_.Name } | Sort-Object -Unique)
+        $chromium = @($all | Where-Object { $_.Origin -ceq 'chromium' } | ForEach-Object { $_.Name } | Sort-Object -Unique)
         $chromium.Count | Should -BeGreaterThan 0
         $prof.origins | Should -BeExactly @('chromium')
-        $chromium.Count | Should -Be ($all.Count - 29) -Because 'the roster above fixes the Brave set, so the generic set is whatever remains'
+        $chromium.Count | Should -Be ($uniqueAll.Count - 29) -Because 'the roster above fixes the Brave set, so the generic set is whatever remains'
     }
 
     It 'brave profile carries every policy directory variant' {

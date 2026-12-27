@@ -37,10 +37,10 @@ Describe "Policy Definitions" -Tag "Unit" {
     It "should have correct policy counts per tier from data layer" {
         $expectedCounts = @{
             "BraveOnly" = 25
-            "Essential" = 58
-            "Balanced"  = 53
-            "Advanced"  = 72
-            "Strict"    = 38
+            "Essential" = 59
+            "Balanced"  = 54
+            "Advanced"  = 73
+            "Strict"    = 41
         }
         foreach ($tier in @("BraveOnly","Essential","Balanced","Advanced","Strict")) {
             $policies = Get-OmegaTierPolicies -Level $tier -ScriptPath $ScriptMain
@@ -48,7 +48,7 @@ Describe "Policy Definitions" -Tag "Unit" {
         }
     }
 
-    It "should have 244 unique policy definitions (data layer)" {
-        @(Get-OmegaAllPolicyNames -ScriptPath $ScriptMain).Count | Should -BeExactly 244
+    It "should have 246 unique policy definitions (data layer)" {
+        @(Get-OmegaAllPolicyNames -ScriptPath $ScriptMain).Count | Should -BeExactly 246
     }
 }

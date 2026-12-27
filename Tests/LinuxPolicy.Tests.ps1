@@ -22,13 +22,13 @@ Describe 'Linux managed-JSON renderer' -Tag 'Unit' {
         $r.ExitCode | Should -Not -Be 0 -Because 'an unknown browser has no profile and no policy directory'
     }
 
-    It 'renders 243 keys for brave Strict on linux' {
+    It 'renders 244 keys for brave Strict on linux' {
         $r = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'Strict', '--platform', 'linux')
         $r.ExitCode | Should -Be 0
         $json = $r.Output | ConvertFrom-Json
         $json.PSObject.Properties |
             Measure-Object | Select-Object -ExpandProperty Count |
-            Should -Be 243
+            Should -Be 244
         @($json.NotificationsAllowedForUrls).Count | Should -BeExactly 0
     }
 
@@ -38,7 +38,7 @@ Describe 'Linux managed-JSON renderer' -Tag 'Unit' {
         $keys = @((($r.Output | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $_.Name }))
         $brave = @('BraveAIChatEnabled', 'TorDisabled', 'EmailAliasesEnabled', 'DefaultBraveAdblockSetting')
         foreach ($name in $brave) { $keys | Should -Not -Contain $name }
-        $keys.Count | Should -Be 214
+        $keys.Count | Should -Be 215
     }
 
     It 'prefers platform values per platform' {

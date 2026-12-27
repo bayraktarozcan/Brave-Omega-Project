@@ -302,6 +302,27 @@
                                    ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "DnsOverHttpsMode",
+                         "type":  "String",
+                         "value":  "secure",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "DnsOverHttpsTemplates",
+                         "type":  "String",
+                         "value":  "https://one.one.one.one/dns-query https://dns.quad9.net/dns-query",
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "ProtectedContentIdentifiersAllowed",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows"]
                      }
                  ]
 }

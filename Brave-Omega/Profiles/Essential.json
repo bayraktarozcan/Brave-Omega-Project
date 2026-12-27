@@ -144,7 +144,7 @@
                      {
                          "name":  "EnableOnlineRevocationChecks",
                          "type":  "DWord",
-                         "value":  1,
+                         "value":  0,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      },
@@ -426,6 +426,13 @@
                                    ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "ProtectedContentIdentifiersAllowed",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows"]
                      }
                  ]
 }

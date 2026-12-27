@@ -123,7 +123,7 @@ Brave Omega implements browser hardening through **three independent enforcement
 │  ↳ User-modifiable, provides fallback protection          │
 ├──────────────────────────────────────────────────────────┤
 │  TIER 2 — HKLM Enterprise Policy (ADMX)                  │
-│  ↳ 25–244 policies depending on hardening level          │
+│  ↳ 25–246 policies depending on hardening level          │
 │  ↳ Locked/gray in browser UI — user cannot override       │
 │  ↳ Requires Administrator privileges to write             │
 ├──────────────────────────────────────────────────────────┤
@@ -295,10 +295,10 @@ Brave Omega offers five progressive hardening tiers:
 | Level | Policies | Description | Usability Impact |
 |-------|----------|-------------|-----------------|
 | **Brave Only** | 25 Brave-specific | Disables Brave's integrated services only | None |
-| **Essential ⭐** | 83 (Brave Only + 58) | Brave + zero-impact data leak prevention (recommended daily use) | None |
-| **Balanced** | 136 (Essential + 53) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2 | Low |
-| **Advanced** | 208 (Balanced + 72) | Enhanced privacy — sensors, imports, profiles | Low |
-| **Strict** | 244 (Advanced + 38 entries, 2 overrides) | Maximum privacy preservation | Medium |
+| **Essential ⭐** | 84 (Brave Only + 59) | Brave + zero-impact data leak prevention (recommended daily use) | None |
+| **Balanced** | 138 (Essential + 54) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 | Low |
+| **Advanced** | 209 (Balanced + 71 new, 2 DNS overrides) | Enhanced privacy — sensors, imports, profiles; centralized DNS passthrough (`DnsOverHttpsMode=off`, `BuiltInDnsClientEnabled=0`) | Low |
+| **Strict** | 246 (Advanced + 41 entries, 4 overrides) | Maximum privacy preservation; strict DoH with Cloudflare/Quad9 templates | Medium |
 
 Each level cumulatively includes all policies from previous levels. See [README.md](README.md) for the complete policy reference.
 
@@ -423,7 +423,7 @@ Brave Omega, tarayıcı sıkılaştırmasını **üç bağımsız zorunlu kılma
 │  ↳ Kullanıcı tarafından değiştirilebilir, yedek koruma    │
 ├──────────────────────────────────────────────────────────┤
 │  KATMAN 2 — HKLM Kurumsal Politika (ADMX)                │
-│  ↳ Sıkılaştırma seviyesine bağlı olarak 25–244 politika   │
+│  ↳ Sıkılaştırma seviyesine bağlı olarak 25–246 politika   │
 │  ↳ Tarayıcı arayüzünde kilitli/gri — kullanıcı değiştiremez│
 │  ↳ Yazmak için Yönetici ayrıcalıkları gerekir            │
 ├──────────────────────────────────────────────────────────┤
@@ -597,10 +597,10 @@ Brave Omega beş kademeli sıkılaştırma seviyesi sunar:
 | Seviye | Politika Sayısı | Açıklama | Kullanım Etkisi |
 |--------|----------------|----------|----------------|
 | **Brave Yalnız** | 25 Brave'e özgü | Yalnızca Brave'in tümleşik hizmetlerini kapatır | Yok |
-| **Temel ⭐** | 83 (Brave Yalnız + 58) | Brave + sıfır etkili veri sızıntısı önleme (önerilen günlük kullanım) | Yok |
-| **Dengeli** | 136 (Temel + 53) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2 uygular | Düşük |
-| **Gelişmiş** | 208 (Dengeli + 72) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller | Düşük |
-| **Katı** | 244 (Gelişmiş + 38 kayıt, 2 geçersiz kılma) | Azami gizlilik koruması | Orta |
+| **Temel ⭐** | 84 (Brave Yalnız + 59) | Brave + sıfır etkili veri sızıntısı önleme (önerilen günlük kullanım) | Yok |
+| **Dengeli** | 138 (Temel + 54) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 uygular | Düşük |
+| **Gelişmiş** | 209 (Dengeli + 71 yeni, 2 DNS geçersiz kılma) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller; merkezi DNS yönlendirmesi (`DnsOverHttpsMode=off`, `BuiltInDnsClientEnabled=0`) | Düşük |
+| **Katı** | 246 (Gelişmiş + 41 kayıt, 4 geçersiz kılma) | Azami gizlilik koruması; Cloudflare/Quad9 şablonlu katı DoH | Orta |
 
 Her seviye, önceki seviyelerdeki tüm politikaları kümülatif olarak içerir. Tam politika referansı için [README.md](README.md) dosyasına bakın.
 

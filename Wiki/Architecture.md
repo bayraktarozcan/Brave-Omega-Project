@@ -42,10 +42,10 @@ In addition to the three enforcement tiers, Brave Omega v2.0+ offers **five hard
 | Level | Policies | Scope | User Impact |
 | ------- | ---------- | ------- | ------------- |
 | **1. Brave Only** | 25 Brave-specific policies | HKLM | None |
-| **2. Essential** ⭐ | 25 + 58 = 83 | HKLM + HKCU + Omaha | None |
-| **3. Balanced** | 83 + 53 = 136 | + WebRTC, HTTPS, DNS | Low |
-| **4. Advanced** | 136 + 72 = 208 | + Sensors, Imports, Extensions, Profiles | Low |
-| **5. Strict** | 208 + 38 entries (2 overrides) = 244 unique | + JIT, Cookies, Clipboard, FS, DevTools | Medium |
+| **2. Essential** ⭐ | 25 + 59 = 84 | HKLM + HKCU + Omaha | None |
+| **3. Balanced** | 84 + 54 = 138 | + WebRTC, HTTPS, DNS, QUIC | Low |
+| **4. Advanced** | 138 + 71 new (2 DNS overrides) = 209 | + Sensors, Imports, Extensions, Profiles, centralized DNS | Low |
+| **5. Strict** | 209 + 41 entries (4 overrides) = 246 unique | + JIT, Cookies, Clipboard, FS, DevTools, Strict DoH | Medium |
 
 Select your level interactively when running the script or use the `-Level` parameter:
 
@@ -225,10 +225,10 @@ Brave Omega, Windows + Brave + Omaha yığınının her katmanında bağımsız 
 | Seviye | Politika | Kapsam | Kullanım Etkisi |
 | -------- | ---------- | -------- | ----------------- |
 | **1. Brave Yalnız** | 25 Brave'e özgü politika | HKLM | Yok |
-| **2. Temel** ⭐ | 25 + 58 = 83 | HKLM + HKCU + Omaha | Yok |
-| **3. Dengeli** | 83 + 53 = 136 | + WebRTC, HTTPS, DNS | Düşük |
-| **4. Gelişmiş** | 136 + 72 = 208 | + Sensörler, İçe Aktarmalar, Uzantılar, Profiller | Düşük |
-| **5. Katı** | 208 + 38 kayıt (2 geçersiz kılma) = 244 benzersiz | + JIT, Çerezler, Pano, FS, DevTools | Orta |
+| **2. Temel** ⭐ | 25 + 59 = 84 | HKLM + HKCU + Omaha | Yok |
+| **3. Dengeli** | 84 + 54 = 138 | + WebRTC, HTTPS, DNS, QUIC | Düşük |
+| **4. Gelişmiş** | 138 + 71 yeni (2 DNS geçersiz kılma) = 209 | + Sensörler, İçe Aktarmalar, Uzantılar, Profiller, merkezi DNS | Düşük |
+| **5. Katı** | 209 + 41 kayıt (4 geçersiz kılma) = 246 benzersiz | + JIT, Çerezler, Pano, FS, DevTools, Katı DoH | Orta |
 
 Betiği çalıştırırken seviyenizi etkileşimli olarak seçin veya `-Level` parametresini kullanın:
 
@@ -353,7 +353,7 @@ Bunun yerine politika başına yazma şunları sağlıyor:
 - **`-WhatIf` parametresi** değişiklikleri uygulamadan önizler
 - **`-Reset` parametresi** uygulanan tüm politikaları geri alır — önce iki kovanın da yedeğini alır, yedekleme başarısız olursa vazgeçer
 - Birden fazla çalıştırma = **özdeş sonuç**
-- 244 benzersiz kayıt defteri girişi (Katı'da iki tanım bilinçli olarak geçersiz kılınır)
+- 246 benzersiz kayıt defteri girişi (252 tanım; 6 kasıtlı geçersiz kılma: Gelişmiş'te 2, Katı'da 4)
 - Otomasyon / zamanlanmış görevler için güvenli
 
 ---

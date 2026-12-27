@@ -1,4 +1,4 @@
-BeforeAll {
+﻿BeforeAll {
     . $PSScriptRoot\TestHelper.ps1
     . (Join-Path $ProjectRoot 'Scripts\Export-PolicyCatalog.ps1')
 
@@ -15,10 +15,10 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
     It "has the expected incremental policy counts" {
         $expected = @{
             'BraveOnly' = 25
-            'Essential' = 58
-            'Balanced'  = 53
-            'Advanced'  = 72
-            'Strict'    = 38
+            'Essential' = 59
+            'Balanced'  = 54
+            'Advanced'  = 73
+            'Strict'    = 41
         }
         foreach ($tier in $script:Order) {
             @($script:Definitions[$tier]).Count | Should -BeExactly $expected[$tier]
@@ -35,13 +35,13 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
 }
 
 Describe "Cumulative Merge" -Tag "Unit" {
-    It "grows cumulative totals to 244 unique policies and documents the tier chain" {
+    It "grows cumulative totals to 246 unique policies and documents the tier chain" {
         $expected = @{
             'BraveOnly' = 25
-            'Essential' = 83
-            'Balanced'  = 136
-            'Advanced'  = 208
-            'Strict'    = 244
+            'Essential' = 84
+            'Balanced'  = 138
+            'Advanced'  = 209
+            'Strict'    = 246
         }
         foreach ($tier in $script:Order) {
             $script:Cumulative[$tier].Count | Should -BeExactly $expected[$tier]
@@ -79,10 +79,8 @@ Describe "Cumulative Merge" -Tag "Unit" {
             }
         }
 
-        # The catalog is hand-maintained and its value column had no reader.
-        # DWord rows carry a plain integer, so they can be compared with the
-        # data layer exactly. Structured values are abbreviated in the catalog
-        # and are deliberately out of scope for this guard.
+        # The catalog lists each policy at its first declaring tier. Later
+        # cumulative overrides must not replace that row's source value.
         $catalogText = Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8
         $dwordRows = [regex]::Matches(
             $catalogText,
@@ -91,9 +89,14 @@ Describe "Cumulative Merge" -Tag "Unit" {
         @($dwordRows).Count | Should -BeGreaterThan 0
         foreach ($row in $dwordRows) {
             $policyName = $row.Groups[1].Value
-            $script:Cumulative['Strict'].ContainsKey($policyName) | Should -Be $true
-            [int]$row.Groups[2].Value |
-                Should -BeExactly ([int]$script:Cumulative['Strict'][$policyName].Value)
+            $sourceEntry = $null
+            foreach ($tier in $script:Order) {
+                $sourceEntry = @($script:Definitions[$tier] |
+                    Where-Object { $_.Name -ceq $policyName } | Select-Object -First 1)
+                if ($sourceEntry.Count -gt 0) { break }
+            }
+            $sourceEntry | Should -Not -BeNullOrEmpty
+            [int]$row.Groups[2].Value | Should -BeExactly ([int]$sourceEntry.Value)
         }
 
         $expectedAllowed = @(
@@ -240,8 +243,8 @@ Describe "Levels Json" -Tag "Unit" {
     }
 
     It "reports matching incremental and cumulative totals" {
-        $incremental = @{ 'BraveOnly'=25; 'Essential'=58; 'Balanced'=53; 'Advanced'=72; 'Strict'=38 }
-        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=83; 'Balanced'=136; 'Advanced'=208; 'Strict'=244 }
+        $incremental = @{ 'BraveOnly'=25; 'Essential'=59; 'Balanced'=54; 'Advanced'=73; 'Strict'=41 }
+        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=84; 'Balanced'=138; 'Advanced'=209; 'Strict'=246 }
         foreach ($tier in $script:Order) {
             $script:Json.perLevelIncremental.$tier | Should -BeExactly $incremental[$tier]
             $script:Json.cumulativeTotals.$tier    | Should -BeExactly $cumulative[$tier]
@@ -321,8 +324,8 @@ Describe "Full Export" -Tag "Integration" {
         $catalog = Get-Content -Path (Join-Path $script:OutDir 'levels.json') -Raw | ConvertFrom-Json
         $catalog.generatedBy  | Should -BeExactly 'Scripts/Export-PolicyCatalog.ps1'
         $catalog.scriptVersion | Should -Match '^v\d+\.\d+\.\d+\.\d+$'
-        $catalog.cumulativeTotals.Strict | Should -BeExactly 244
-        @($catalog.levels.Strict.policies).Count | Should -BeExactly 244
+        $catalog.cumulativeTotals.Strict | Should -BeExactly 246
+        @($catalog.levels.Strict.policies).Count | Should -BeExactly 246
     }
 
     It "fails loudly when expected counts are out of date" {
