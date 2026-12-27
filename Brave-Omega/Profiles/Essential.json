@@ -23,13 +23,6 @@
                          "platforms":  ["windows", "linux"]
                      },
                      {
-                         "name":  "NetworkPredictionOptions",
-                         "type":  "DWord",
-                         "value":  2,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
                          "name":  "SpellcheckEnabled",
                          "type":  "DWord",
                          "value":  1,

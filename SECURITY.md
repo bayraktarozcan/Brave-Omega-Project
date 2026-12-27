@@ -123,7 +123,7 @@ Brave Omega implements browser hardening through **three independent enforcement
 │  ↳ User-modifiable, provides fallback protection          │
 ├──────────────────────────────────────────────────────────┤
 │  TIER 2 — HKLM Enterprise Policy (ADMX)                  │
-│  ↳ 25–149 policies depending on hardening level           │
+│  ↳ 25–244 policies depending on hardening level          │
 │  ↳ Locked/gray in browser UI — user cannot override       │
 │  ↳ Requires Administrator privileges to write             │
 ├──────────────────────────────────────────────────────────┤
@@ -295,10 +295,10 @@ Brave Omega offers five progressive hardening tiers:
 | Level | Policies | Description | Usability Impact |
 |-------|----------|-------------|-----------------|
 | **Brave Only** | 25 Brave-specific | Disables Brave's integrated services only | None |
-| **Essential ⭐** | 51 (Brave Only + 26) | Brave + zero-impact data leak prevention | None |
-| **Balanced** | 82 (Essential + 31) | Full security baseline with minor changes | Low |
-| **Advanced** | 121 (Balanced + 39) | Enhanced privacy — sensors, imports, profiles | Low |
-| **Strict** | 149 (Advanced + 28) | Maximum privacy preservation | Medium |
+| **Essential ⭐** | 83 (Brave Only + 58) | Brave + zero-impact data leak prevention (recommended daily use) | None |
+| **Balanced** | 136 (Essential + 53) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2 | Low |
+| **Advanced** | 208 (Balanced + 72) | Enhanced privacy — sensors, imports, profiles | Low |
+| **Strict** | 244 (Advanced + 38 entries, 2 overrides) | Maximum privacy preservation | Medium |
 
 Each level cumulatively includes all policies from previous levels. See [README.md](README.md) for the complete policy reference.
 
@@ -423,7 +423,7 @@ Brave Omega, tarayıcı sıkılaştırmasını **üç bağımsız zorunlu kılma
 │  ↳ Kullanıcı tarafından değiştirilebilir, yedek koruma    │
 ├──────────────────────────────────────────────────────────┤
 │  KATMAN 2 — HKLM Kurumsal Politika (ADMX)                │
-│  ↳ Sıkılaştırma seviyesine bağlı olarak 25–149 politika   │
+│  ↳ Sıkılaştırma seviyesine bağlı olarak 25–244 politika   │
 │  ↳ Tarayıcı arayüzünde kilitli/gri — kullanıcı değiştiremez│
 │  ↳ Yazmak için Yönetici ayrıcalıkları gerekir            │
 ├──────────────────────────────────────────────────────────┤
@@ -597,10 +597,10 @@ Brave Omega beş kademeli sıkılaştırma seviyesi sunar:
 | Seviye | Politika Sayısı | Açıklama | Kullanım Etkisi |
 |--------|----------------|----------|----------------|
 | **Brave Yalnız** | 25 Brave'e özgü | Yalnızca Brave'in tümleşik hizmetlerini kapatır | Yok |
-| **Temel ⭐** | 51 (Brave Yalnız + 26) | Brave + sıfır etkili veri sızıntısı önleme | Yok |
-| **Dengeli** | 82 (Temel + 31) | Tam güvenlik temeli, küçük değişiklikler | Düşük |
-| **Gelişmiş** | 121 (Dengeli + 39) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller | Düşük |
-| **Katı** | 149 (Gelişmiş + 28) | Azami gizlilik koruması | Orta |
+| **Temel ⭐** | 83 (Brave Yalnız + 58) | Brave + sıfır etkili veri sızıntısı önleme (önerilen günlük kullanım) | Yok |
+| **Dengeli** | 136 (Temel + 53) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2 uygular | Düşük |
+| **Gelişmiş** | 208 (Dengeli + 72) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller | Düşük |
+| **Katı** | 244 (Gelişmiş + 38 kayıt, 2 geçersiz kılma) | Azami gizlilik koruması | Orta |
 
 Her seviye, önceki seviyelerdeki tüm politikaları kümülatif olarak içerir. Tam politika referansı için [README.md](README.md) dosyasına bakın.
 

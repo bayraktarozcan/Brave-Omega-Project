@@ -14,10 +14,12 @@ Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies
 | Level | Additional Policies | HKCU | HKLM | Cumulative Total |
 | ------- | ---------- | ------ | ------ | ------------ |
 | **1. Brave Only** | 25 | — | 25 | Base |
-| **2. Essential** ⭐ | 59 | UsageStatsInSample | 84 | Includes Level 1 |
-| **3. Balanced** | 52 | UsageStatsInSample | 136 | Includes Levels 1-2 |
+| **2. Essential** ⭐ | 58 | UsageStatsInSample | 83 | Includes Level 1 |
+| **3. Balanced** | 53 | UsageStatsInSample | 136 | Includes Levels 1-2 |
 | **4. Advanced** | 72 | UsageStatsInSample | 208 | Includes Levels 1-3 |
-| **5. Strict** | 36 | UsageStatsInSample | 244 | Includes Levels 1-4 |
+| **5. Strict** | 38 (2 overrides) | UsageStatsInSample | 244 | Includes Levels 1-4 |
+
+**Essential is the recommended daily-use tier (performance + basic privacy).** Conscious tradeoff: Essential leaves `NetworkPredictionOptions` unset, so DNS prefetching, pre-connection, and prerendering stay available and user-changeable; Balanced and every higher tier enforce `NetworkPredictionOptions=2` (no network prediction).
 
 ## Policy Reference by Level
 
@@ -61,14 +63,13 @@ Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Password leak warning trigger |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications while every other origin stays blocked; Strict clears this list |
 
-### Essential Level — Brave Only + Data Leak Prevention (59 Total)
+### Essential Level — Recommended Daily Use: Performance and Basic Privacy (58 Additional)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
 | `MetricsReportingEnabled` | `0` | DWord | Chromium usage/crash metrics |
 | `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Visited URLs to Google |
 | `SearchSuggestEnabled` | `0` | DWord | Keystroke data leak |
-| `NetworkPredictionOptions` | `2` | DWord | DNS prefetch / pre-connect |
 | `SpellcheckEnabled` | `1` | DWord | Spellcheck (local engine) |
 | `AlternateErrorPagesEnabled` | `0` | DWord | DNS failure network requests |
 | `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Time sync to Google |
@@ -125,7 +126,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies
 | `PrefetchWithServiceWorkerEnabled` | `0` | DWord | ServiceWorker-controlled prefetch spends bandwidth unasked |
 | `ExtensionInstallTypeBlocklist` | `@("command_line")` | MultiString | Command-line extension installs bypass review |
 
-### Balanced Level — Essential + Security Baseline (52 Total)
+### Balanced Level — Essential + Security Baseline (53 Additional)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
@@ -139,6 +140,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies
 | `AutofillSettings` | `[{"url_pattern":"*","blocked_types":["all"]}]` | String | Blocks all autofill data types |
 | `ShowFullUrlsInAddressBar` | `1` | DWord | Anti-phishing URL display |
 | `QuicAllowed` | `0` | DWord | QUIC protocol |
+| `NetworkPredictionOptions` | `2` | DWord | DNS prefetch / pre-connect / prerendering disabled |
 | `ChromeVariations` | `1` | DWord | Critical field trials only |
 | `NetworkServiceSandboxEnabled` | `1` | DWord | Network sandbox |
 | `AudioSandboxEnabled` | `1` | DWord | Audio sandbox |
@@ -259,7 +261,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
 | `EnableUnsafeSwiftShader` | `0` | DWord | The software WebGL fallback carries the removed SwiftShader risk |
 
-### Strict Level — Advanced + Maximum Privacy (36 Additional)
+### Strict Level — Advanced + Maximum Privacy (38 Additional)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
@@ -371,10 +373,12 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | Seviye | Ek Politikalar | HKCU | HKLM | Kümülatif Toplam |
 | -------- | ---------- | ------ | ------ | ----------- |
 | **1. Brave Yalnız** | 25 Brave'e özgü | — | 25 | Temel |
-| **2. Temel** ⭐ | 59 | UsageStatsInSample | 84 | 1. Seviyeyi kapsar |
-| **3. Dengeli** | 52 | UsageStatsInSample | 136 | 1-2. Seviyeleri kapsar |
+| **2. Temel** ⭐ | 58 | UsageStatsInSample | 83 | 1. Seviyeyi kapsar |
+| **3. Dengeli** | 53 | UsageStatsInSample | 136 | 1-2. Seviyeleri kapsar |
 | **4. Gelişmiş** | 72 | UsageStatsInSample | 208 | 1-3. Seviyeleri kapsar |
-| **5. Katı** | 36 | UsageStatsInSample | 244 | 1-4. Seviyeleri kapsar |
+| **5. Katı** | 38 (2 geçersiz kılma) | UsageStatsInSample | 244 | 1-4. Seviyeleri kapsar |
+
+**Temel, önerilen günlük kullanım katmanıdır (performans + temel gizlilik).** Bilinçli ödün: Temel, `NetworkPredictionOptions` ayarını boş bırakır; böylece DNS ön getirme, ön bağlantı ve sayfa ön işleme kullanılabilir ve kullanıcı tarafından değiştirilebilir kalır. Dengeli ve üzeri tüm katmanlar `NetworkPredictionOptions=2` değerini uygular (ağ öngörüsü yok).
 
 ## Seviyelere göre Politika Başvurusu
 
@@ -418,14 +422,13 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Parola sızıntısı uyarı tetikleyici |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
 
-### Temel Seviye — Brave Yalnız + Veri Sızıntısı Önleme (59 Toplam)
+### Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (58 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
 | `MetricsReportingEnabled` | `0` | DWord | Chromium kullanım/çökme metrikleri |
 | `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Ziyaret edilen URL'ler Google'a |
 | `SearchSuggestEnabled` | `0` | DWord | Tuş vuruşu veri sızıntısı |
-| `NetworkPredictionOptions` | `2` | DWord | DNS ön getirme / ön bağlantı |
 | `SpellcheckEnabled` | `1` | DWord | Yazım denetimi (yerel motor) |
 | `AlternateErrorPagesEnabled` | `0` | DWord | DNS hatasında ağ istekleri |
 | `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Google'a zaman senkronizasyonu |
@@ -482,7 +485,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `PrefetchWithServiceWorkerEnabled` | `0` | DWord | ServiceWorker denetiminde ön getirme izinsiz ağ trafiği harcar |
 | `ExtensionInstallTypeBlocklist` | `@("command_line")` | MultiString | Komut satırından uzantı yüklemesi denetimi atlar |
 
-### Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (52 Toplam)
+### Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (53 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
@@ -496,6 +499,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `AutofillSettings` | `[{"url_pattern":"*","blocked_types":["all"]}]` | String | Tüm otomatik doldurma veri türlerini engeller |
 | `ShowFullUrlsInAddressBar` | `1` | DWord | Oltalama önleme URL gösterimi |
 | `QuicAllowed` | `0` | DWord | QUIC protokolü |
+| `NetworkPredictionOptions` | `2` | DWord | DNS ön getirme / ön bağlantı / ön işleme kapalı |
 | `ChromeVariations` | `1` | DWord | Yalnızca kritik alan denemeleri |
 | `NetworkServiceSandboxEnabled` | `1` | DWord | Ağ kum havuzu |
 | `AudioSandboxEnabled` | `1` | DWord | Ses kum havuzu |
@@ -616,7 +620,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |
 | `EnableUnsafeSwiftShader` | `0` | DWord | Yazılım WebGL yedeği, desteği bitirilen SwiftShader riskini taşır |
 
-### Katı Seviye — Gelişmiş + Azami Gizlilik (36 Ek)
+### Katı Seviye — Gelişmiş + Azami Gizlilik (38 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |

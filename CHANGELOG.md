@@ -269,7 +269,8 @@ All notable changes to this project are documented below, following the [Keep a 
 
 ### Changed
 
-- The vendored Brave ADMX snapshot is refreshed to vendor stamp `160.1.104.10` (774 entries); the cross-reference still validates all 244 script policies with zero documented exceptions.
+- `NetworkPredictionOptions=2` moved from Essential to Balanced: Essential becomes the recommended daily-use tier (performance and basic privacy) and leaves network prediction unset and user-changeable, while Balanced, Advanced, and Strict enforce `2` and close that gap. Conscious tradeoff: Essential trades network-prediction privacy for browsing responsiveness. Cumulative chain `25 → 83 → 136 → 208 → 244` (Essential 58, Balanced 53); generated `.reg` artifacts, `Enterprise/levels.json`, and count guards were updated.
+- The vendor ADMX snapshot is refreshed to vendor stamp `160.1.104.10` (774 entries); the cross-reference still validates all 244 script policies with zero documented exceptions.
 - The weekly ADMX refresh pull request arms squash auto-merge only after a passing cross-reference, and an optional `ADMX_REFRESH_TOKEN` opens it as a user so its checks start without an approval click.
 - The ADMX cross-reference runs on every pull request and is a required `main-guard` check, so an ADMX regression can no longer merge unnoticed.
 - `NotificationsAllowedForUrls` now also allows `https://outlook.live.com` and `https://outlook.office.com` alongside `https://web.whatsapp.com` in BraveOnly; Essential, Balanced, and Advanced inherit the list, while Strict still clears it. The generated `.reg` artifacts and `Enterprise/levels.json` were regenerated.
@@ -3107,6 +3108,7 @@ Bu projedeki tüm önemli değişiklikler, [Keep a Changelog](https://keepachang
 
 ### Değiştirilenler
 
+- `NetworkPredictionOptions=2` Temel'den Dengeli'ye taşındı: Temel önerilen günlük kullanım katmanı (performans ve temel gizlilik) olur ve ağ öngörüsünü ayarsız, kullanıcı değiştirebilir durumda bırakır; Dengeli, Gelişmiş ve Katı ise `2` değerini uygulayarak bu açığı kapatır. Bilinçli ödün: Temel, ağ öngörüsü gizliliğini tarama akıcılığı lehine feda eder. Kümülatif zincir `25 → 83 → 136 → 208 → 244` (Temel 58, Dengeli 53); üretilen `.reg` yapıtları, `Enterprise/levels.json` ve sayım korumaları güncellendi.
 - Satıcı ADMX anlık görüntüsü `160.1.104.10` damgasına tazelendi (774 girdi); çapraz doğrulama 244 betik politikasının tamamını sıfır belgelenmiş istisnayla doğrulamaya devam ediyor.
 - Haftalık ADMX tazeleme pull request'i squash auto-merge'i yalnızca çapraz doğrulama geçince kuruyor; isteğe bağlı `ADMX_REFRESH_TOKEN` onu kullanıcı kimliğiyle açıyor, böylece kontroller onay tıklaması olmadan başlıyor.
 - ADMX çapraz doğrulaması her pull request'te koşuyor ve `main-guard` için zorunlu bir kontrol; bir ADMX gerilemesi artık fark edilmeden birleşemez.

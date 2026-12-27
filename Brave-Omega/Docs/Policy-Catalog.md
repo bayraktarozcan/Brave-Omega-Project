@@ -71,7 +71,7 @@
 | 26 | `MetricsReportingEnabled` | DWord | `0` | Essential | Windows·Linux | Chromium usage/crash metrics |
 | 27 | `UrlKeyedAnonymizedDataCollectionEnabled` | DWord | `0` | Essential | Windows·Linux | Visited URLs to Google |
 | 28 | `SearchSuggestEnabled` | DWord | `0` | Essential | Windows·Linux | Keystroke data leak |
-| 29 | `NetworkPredictionOptions` | DWord | `2` | Essential | Windows·Linux | DNS prefetch / pre-connect |
+| 29 | `NetworkPredictionOptions` | DWord | `2` | Balanced | Windows·Linux | DNS prefetch / pre-connect |
 | 30 | `SpellcheckEnabled` | DWord | `1` | Essential | Windows·Linux | Spellcheck (local engine) |
 | 31 | `AlternateErrorPagesEnabled` | DWord | `0` | Essential | Windows·Linux | DNS failure network requests |
 | 32 | `BrowserNetworkTimeQueriesEnabled` | DWord | `0` | Essential | Windows·Linux | Time sync to Google |
@@ -295,10 +295,10 @@
 ### BraveOnly — 25 policies
 All Brave-specific features disabled or restricted. Zero usability impact for power users.
 
-### Essential — 59 policies (+59 = 84 cumulative)
+### Essential — 58 policies (+58 = 83 cumulative)
 Data leak prevention. No usability impact. Stops all Chromium/Brave telemetry, background networking, and media capture. Blocks USB/Bluetooth/HID device access. Disables generative AI features, Legacy Browser Support and WebRTC diagnostic logs.
 
-### Balanced — 52 policies (+52 = 136 cumulative)
+### Balanced — 53 policies (+53 = 136 cumulative)
 Security & convenience balance. WebRTC hardening, encrypted DNS, cookie blocking, password/autofill disable, permission defaults, site isolation, download controls, Dark Reader extension. Adds WebRTC post-quantum key agreement.
 
 ### Advanced — 72 policies (+72 = 208 cumulative)
@@ -415,7 +415,7 @@ All 25 BraveOnly policies are also applied on Linux through the managed JSON ins
 | 26 | `MetricsReportingEnabled` | DWord | `0` | Temel | Windows·Linux | Chromium kullanım/çökme metrikleri |
 | 27 | `UrlKeyedAnonymizedDataCollectionEnabled` | DWord | `0` | Temel | Windows·Linux | Ziyaret edilen URL'ler Google'a |
 | 28 | `SearchSuggestEnabled` | DWord | `0` | Temel | Windows·Linux | Tuş vuruşu veri sızıntısı |
-| 29 | `NetworkPredictionOptions` | DWord | `2` | Temel | Windows·Linux | DNS ön getirme / ön bağlantı |
+| 29 | `NetworkPredictionOptions` | DWord | `2` | Dengeli | Windows·Linux | DNS ön getirme / ön bağlantı |
 | 30 | `SpellcheckEnabled` | DWord | `1` | Temel | Windows·Linux | Yazım denetimi (yerel motor) |
 | 31 | `AlternateErrorPagesEnabled` | DWord | `0` | Temel | Windows·Linux | DNS hatasında ağ istekleri |
 | 32 | `BrowserNetworkTimeQueriesEnabled` | DWord | `0` | Temel | Windows·Linux | Google'a zaman senkronizasyonu |
@@ -639,10 +639,10 @@ All 25 BraveOnly policies are also applied on Linux through the managed JSON ins
 ### Brave Yalnız — 25 politika
 Tüm Brave'e özgü özellikler devre dışı bırakıldı veya kısıtlandı. Güç kullanıcıları için sıfır kullanılabilirlik etkisi.
 
-### Temel — 59 politika (+59 = 84 kümülatif)
+### Temel — 58 politika (+58 = 83 kümülatif)
 Veri sızıntısı önleme. Kullanılabilirlik etkisi yok. Tüm Chromium/Brave telemetrisini, arka plan ağ iletişimini ve medya yakalamayı durdurur. USB/Bluetooth/HID cihaz erişimini engeller. Üretken yapay zeka özelliklerini, Legacy Browser Support'u ve WebRTC tanılama günlüklerini kapatır.
 
-### Dengeli — 52 politika (+52 = 136 kümülatif)
+### Dengeli — 53 politika (+53 = 136 kümülatif)
 Güvenlik ve kullanım dengesi. WebRTC sıkılaştırması, şifreli DNS, çerez engelleme, parola/otomatik doldurma devre dışı bırakma, izin varsayılanları, site izolasyonu, indirme kontrolleri, Dark Reader eklentisi. WebRTC kuantum sonrası anahtar anlaşmasını ekler.
 
 ### İleri — 72 politika (+72 = 208 kümülatif)

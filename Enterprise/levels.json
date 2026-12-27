@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-24T22:54:33Z",
+  "generatedAtUtc": "2026-12-26T19:58:19Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -14,14 +14,14 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 25,
-    "Essential": 59,
-    "Balanced": 52,
+    "Essential": 58,
+    "Balanced": 53,
     "Advanced": 72,
     "Strict": 38
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
-    "Essential": 84,
+    "Essential": 83,
     "Balanced": 136,
     "Advanced": 208,
     "Strict": 244
@@ -163,8 +163,8 @@
       ]
     },
     "Essential": {
-      "policyCount": 84,
-      "cumulativeCount": 84,
+      "policyCount": 83,
+      "cumulativeCount": 83,
       "policies": [
         {
           "name": "AdsSettingForIntrusiveAdsSites",
@@ -479,11 +479,6 @@
           "name": "MetricsReportingEnabled",
           "type": "DWord",
           "value": 0
-        },
-        {
-          "name": "NetworkPredictionOptions",
-          "type": "DWord",
-          "value": 2
         },
         {
           "name": "NotificationsAllowedForUrls",

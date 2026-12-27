@@ -79,7 +79,7 @@ monetization features, and other privacy-eroding components — all without touc
 browser's internals or requiring any third-party tools.
 
 Brave Omega uses a **five-tier hardening model** — Brave Only (25 policies),
-Essential ⭐ (84), Balanced (136), Advanced (208), and Strict (244) — giving users precise control over
+Essential ⭐ (83), Balanced (136), Advanced (208), and Strict (244) — giving users precise control over
 their privacy posture, from minimal Brave-specific tweaks to comprehensive enterprise-grade
 hardening. Levels are cumulative: each tier includes all policies from previous tiers.
 
@@ -111,7 +111,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 | Feature | Description |
 |---------|-------------|
-| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (84 policies), **Balanced** (136), **Advanced** (208), or **Strict** (244) |
+| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (83 policies), **Balanced** (136), **Advanced** (208), or **Strict** (244) |
 | 🌐 **Multi-Type Registry Engine** | Supports DWord, String, MultiString, and ExpandString registry types — MultiString uses .NET API (`[Microsoft.Win32.Registry]`) natively since PowerShell lacks `REG_MULTI_SZ` cmdlets, and ExpandString is written as `REG_EXPAND_SZ` so environment variables such as `%USERPROFILE%` resolve |
 | 📋 **ADMX-Validated Policies** | Every policy entry sourced and verified against Brave's official ADMX templates and Chromium's policy documentation |
 | 🔄 **Idempotent Execution** | Run the script any number of times — same safe, consistent result every time |
@@ -214,7 +214,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN -Level 
 | Parameter Value (EN) | Parameter Value (TR) | Level | Policies |
 |---------------------|---------------------|-------|----------|
 | `-Level BraveOnly` | `-Level "Brave Yalnız"` | Brave Only | 25 |
-| `-Level Essential` | `-Level Temel` | Essential ⭐ | 79 |
+| `-Level Essential` | `-Level Temel` | Essential ⭐ | 83 |
 | `-Level Balanced` | `-Level Dengeli` | Balanced | 136 |
 | `-Level Advanced` | `-Level Gelişmiş` | Advanced | 208 |
 | `-Level Strict` | `-Level Katı` | Strict | 244 |
@@ -266,13 +266,13 @@ and offers **five hardening levels** that determine how many policies are applie
 
 ##### Hardening Levels
 
-| Level | Total Policies | Brave-Specific | Chromium (Data) | Chromium (Security) | Usability Impact |
-|-------|---------------|----------------|-----------------|---------------------|-----------------|
-| **Brave Only** | 25 | 25 | 0 | 0 | None |
-| **Essential ⭐** | 79 | 27 | 26 | 26 | None |
-| **Balanced** | 136 | 27 | 26 | 83 | Low |
-| **Advanced** | 208 | 27 | 26 | 155 | Low |
-| **Strict** | 244 | 27 | 26 | 191 | High |
+| Level | Total Policies | Brave-Origin | Chromium-Origin | Usability Impact |
+|-------|---------------|--------------|-----------------|-----------------|
+| **Brave Only** | 25 | 22 | 3 | None |
+| **Essential ⭐** | 83 | 25 | 58 | None |
+| **Balanced** | 136 | 28 | 108 | Low |
+| **Advanced** | 208 | 28 | 180 | Low |
+| **Strict** | 244 | 29 | 215 | High |
 
 #### 6.2 Policy Sources & Methodology
 
@@ -446,14 +446,15 @@ no longer have any effect.
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Password leak warning trigger |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications while every other origin stays blocked; Strict clears this list |
 
-#### 9.3 Essential Level — Brave Only + Data Leak Prevention (59 Additional)
+#### 9.3 Essential Level — Recommended Daily Use: Performance and Basic Privacy (58 Additional)
+
+The recommended daily-use tier combines everyday browsing performance with basic privacy. It keeps telemetry, background pings, leaky features, and media capture off while leaving `NetworkPredictionOptions` unset, so DNS prefetching, pre-connection, and prerendering remain available and the user can still change them in browser settings. **Conscious tradeoff:** Essential does not enforce `NetworkPredictionOptions=2`; that network-prediction privacy is traded for browsing responsiveness. Balanced and every higher tier enforce `NetworkPredictionOptions=2` and close this gap.
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
 | `MetricsReportingEnabled` | `0` | DWord | Chromium usage/crash metrics |
 | `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Visited URLs to Google |
 | `SearchSuggestEnabled` | `0` | DWord | Keystroke data leak |
-| `NetworkPredictionOptions` | `2` | DWord | DNS prefetch / pre-connect |
 | `SpellcheckEnabled` | `1` | DWord | Spellcheck (local engine) |
 | `AlternateErrorPagesEnabled` | `0` | DWord | DNS failure network requests |
 | `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Time sync to Google |
@@ -510,7 +511,9 @@ no longer have any effect.
 | `PrefetchWithServiceWorkerEnabled` | `0` | DWord | ServiceWorker-controlled prefetch spends bandwidth unasked |
 | `ExtensionInstallTypeBlocklist` | `@("command_line")` | MultiString | Command-line extension installs bypass review |
 
-#### 9.4 Balanced Level — Essential + Security Baseline (52 Additional)
+#### 9.4 Balanced Level — Essential + Security Baseline (53 Additional)
+
+Adds the security baseline and takes over `NetworkPredictionOptions=2`, which forbids DNS prefetching, TCP/SSL pre-connection, and page prerendering on any network connection. This is the first tier that enforces the network-prediction privacy Essential leaves user-controlled.
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -524,6 +527,7 @@ no longer have any effect.
 | `AutofillSettings` | `[{"url_pattern":"*","blocked_types":["all"]}]` | String | Blocks all autofill data types |
 | `ShowFullUrlsInAddressBar` | `1` | DWord | Anti-phishing URL display |
 | `QuicAllowed` | `0` | DWord | QUIC protocol |
+| `NetworkPredictionOptions` | `2` | DWord | DNS prefetch / pre-connect / prerendering disabled |
 | `ChromeVariations` | `1` | DWord | Critical field trials only |
 | `NetworkServiceSandboxEnabled` | `1` | DWord | Network sandbox |
 | `AudioSandboxEnabled` | `1` | DWord | Audio sandbox |
@@ -567,7 +571,7 @@ no longer have any effect.
 | `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Shared memory widens Spectre-class side channels |
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Storage keys unbound from the app can be read by others |
 
-#### 9.5 Advanced Level — Balanced + Enhanced Privacy (73 Additional)
+#### 9.5 Advanced Level — Balanced + Enhanced Privacy (72 Additional)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -644,7 +648,7 @@ no longer have any effect.
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
 | `EnableUnsafeSwiftShader` | `0` | DWord | The software WebGL fallback carries the removed SwiftShader risk |
 
-#### 9.6 Strict Level — Advanced + Maximum Privacy (36 Additional)
+#### 9.6 Strict Level — Advanced + Maximum Privacy (38 Additional)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -929,7 +933,7 @@ ve gizliliği aşındıran diğer özellikler sistematik biçimde devre dışı 
 yapısına hiç dokunulmaz; herhangi bir üçüncü taraf araç gerekmez.
 
 Brave Omega **beş katmanlı bir sıkılaştırma modeli** sunar — Brave Yalnız (25 politika),
-Temel ⭐ (84), Dengeli (136), Gelişmiş (208) ve Katı (244) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
+Temel ⭐ (83), Dengeli (136), Gelişmiş (208) ve Katı (244) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
 sağlar. Seviyeler kümülatiftir: her katman bir öncekinin tüm politikalarını içerir.
 
 > **Tek betik. İki dil. Sıfır maliyet.**
@@ -960,7 +964,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 | Özellik | Açıklama |
 |---------|----------|
-| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (84), **Dengeli** (136), **Gelişmiş** (208) veya **Katı** (244) |
+| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (83), **Dengeli** (136), **Gelişmiş** (208) veya **Katı** (244) |
 | 🌐 **Çoklu Tür Kayıt Defteri Motoru** | DWord, String, MultiString ve ExpandString kayıt türlerini otomatik dağıtır — MultiString için .NET API (`[Microsoft.Win32.Registry]`) kullanılır (PowerShell'de `REG_MULTI_SZ` cmdlet'i yoktur), ExpandString ise `REG_EXPAND_SZ` olarak yazılır; böylece `%USERPROFILE%` gibi ortam değişkenleri genişletilir |
 | 📋 **ADMX Doğrulamalı İlkeler** | Her politika girişi Brave'in resmî ADMX şablonları ve Chromium politika belgelendirmesi ile doğrulanmıştır |
 | 🔄 **Kararsız Olmayan Çalışma** | Betiği istediğiniz kadar çalıştırın — her seferinde aynı güvenli, tutarlı sonuç |
@@ -1064,7 +1068,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language TR -Level 
 | Parametre Değeri (TR) | Parametre Değeri (EN) | Seviye | Politika |
 |----------------------|----------------------|--------|----------|
 | `-Level "Brave Yalnız"` | `-Level BraveOnly` | Brave Yalnız | 25 |
-| `-Level Temel` | `-Level Essential` | Temel ⭐ | 79 |
+| `-Level Temel` | `-Level Essential` | Temel ⭐ | 83 |
 | `-Level Dengeli` | `-Level Balanced` | Dengeli | 136 |
 | `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 208 |
 | `-Level Katı` | `-Level Strict` | Katı | 244 |
@@ -1114,13 +1118,13 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 
 ##### Sıkılaştırma Seviyeleri
 
-| Seviye | Toplam Politika | Brave'e Özgü | Chromium (Veri) | Chromium (Güvenlik) | Kullanım Etkisi |
-|--------|----------------|--------------|-----------------|---------------------|-----------------|
-| **Brave Yalnız** | 25 | 25 | 0 | 0 | Yok |
-| **Temel ⭐** | 79 | 27 | 26 | 26 | Yok |
-| **Dengeli** | 136 | 27 | 26 | 83 | Düşük |
-| **Gelişmiş** | 208 | 27 | 26 | 155 | Düşük |
-| **Katı** | 244 | 27 | 26 | 191 | Yüksek |
+| Seviye | Toplam Politika | Brave Kaynaklı | Chromium Kaynaklı | Kullanım Etkisi |
+|--------|----------------|----------------|-------------------|-----------------|
+| **Brave Yalnız** | 25 | 22 | 3 | Yok |
+| **Temel ⭐** | 83 | 25 | 58 | Yok |
+| **Dengeli** | 136 | 28 | 108 | Düşük |
+| **Gelişmiş** | 208 | 28 | 180 | Düşük |
+| **Katı** | 244 | 29 | 215 | Yüksek |
 
 #### 6.2 Politika Kaynakları ve Yöntem
 
@@ -1298,14 +1302,15 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Parola sızıntısı uyarı tetikleyici |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
 
-#### 9.3 Temel Seviye — Brave Yalnız + Veri Sızıntısı Önleme (59 Ek)
+#### 9.3 Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (58 Ek)
+
+Önerilen günlük kullanım katmanı, günlük tarama performansını temel gizlilikle birleştirir. Telemetriyi, arka plan ping'lerini, sızdıran özellikleri ve medya yakalamayı kapalı tutar; `NetworkPredictionOptions` ayarsız kalır, böylece DNS ön getirme, ön bağlantı ve sayfa ön işleme kullanılabilir kalır ve kullanıcı bunları tarayıcı ayarlarından değiştirebilir. **Bilinçli ödün:** Temel, `NetworkPredictionOptions=2` değerini dayatmaz; bu ağ öngörüsü gizliliği günlük tarama akıcılığı lehine bilinçli olarak verilir. Dengeli ve üzeri katmanlar `NetworkPredictionOptions=2` değerini uygular ve bu açığı kapatır.
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
 | `MetricsReportingEnabled` | `0` | DWord | Chromium kullanım/çökme metrikleri |
 | `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Ziyaret edilen URL'ler Google'a |
 | `SearchSuggestEnabled` | `0` | DWord | Tuş vuruşu veri sızıntısı |
-| `NetworkPredictionOptions` | `2` | DWord | DNS ön getirme / ön bağlantı |
 | `SpellcheckEnabled` | `1` | DWord | Yazım denetimi (yerel motor) |
 | `AlternateErrorPagesEnabled` | `0` | DWord | DNS hatasında ağ istekleri |
 | `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Google'a zaman senkronizasyonu |
@@ -1362,7 +1367,9 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `PrefetchWithServiceWorkerEnabled` | `0` | DWord | ServiceWorker denetiminde ön getirme izinsiz ağ trafiği harcar |
 | `ExtensionInstallTypeBlocklist` | `@("command_line")` | MultiString | Komut satırından uzantı yüklemesi denetimi atlar |
 
-#### 9.4 Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (52 Ek)
+#### 9.4 Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (53 Ek)
+
+Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devralır; bu değer her ağ bağlantısında DNS ön getirmeyi, TCP/SSL ön bağlantıyı ve sayfa ön işlemeyi yasaklar. Ağ öngörüsü gizliliğini ilk uygulayan katman budur; Temel bu ayarı kullanıcı denetiminde bırakır.
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
@@ -1376,6 +1383,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `AutofillSettings` | `[{"url_pattern":"*","blocked_types":["all"]}]` | String | Tüm otomatik doldurma veri türlerini engeller |
 | `ShowFullUrlsInAddressBar` | `1` | DWord | Oltalama önleme URL gösterimi |
 | `QuicAllowed` | `0` | DWord | QUIC protokolü |
+| `NetworkPredictionOptions` | `2` | DWord | DNS ön getirme / ön bağlantı / ön işleme kapalı |
 | `ChromeVariations` | `1` | DWord | Yalnızca kritik alan denemeleri |
 | `NetworkServiceSandboxEnabled` | `1` | DWord | Ağ kum havuzu |
 | `AudioSandboxEnabled` | `1` | DWord | Ses kum havuzu |
@@ -1419,7 +1427,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Paylaşılan bellek Spectre sınıfı yan kanalları genişletir |
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Uygulamaya bağlanmayan depolama anahtarları başkalarınca okunabilir |
 
-#### 9.5 Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (73 Ek)
+#### 9.5 Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (72 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
@@ -1496,7 +1504,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |
 | `EnableUnsafeSwiftShader` | `0` | DWord | Yazılım WebGL yedeği, desteği bitirilen SwiftShader riskini taşır |
 
-#### 9.6 Katı Seviye — Gelişmiş + Azami Gizlilik (36 Ek)
+#### 9.6 Katı Seviye — Gelişmiş + Azami Gizlilik (38 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|

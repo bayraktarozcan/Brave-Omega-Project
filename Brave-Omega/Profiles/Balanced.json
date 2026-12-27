@@ -74,6 +74,13 @@
                          "platforms":  ["windows", "linux"]
                      },
                      {
+                         "name":  "NetworkPredictionOptions",
+                         "type":  "DWord",
+                         "value":  2,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
                          "name":  "ChromeVariations",
                          "type":  "DWord",
                          "value":  1,

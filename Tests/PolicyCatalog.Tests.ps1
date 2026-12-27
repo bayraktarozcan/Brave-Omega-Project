@@ -15,8 +15,8 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
     It "has the expected incremental policy counts" {
         $expected = @{
             'BraveOnly' = 25
-            'Essential' = 59
-            'Balanced'  = 52
+            'Essential' = 58
+            'Balanced'  = 53
             'Advanced'  = 72
             'Strict'    = 38
         }
@@ -38,13 +38,21 @@ Describe "Cumulative Merge" -Tag "Unit" {
     It "grows cumulative totals to 244 unique policies and documents the tier chain" {
         $expected = @{
             'BraveOnly' = 25
-            'Essential' = 84
+            'Essential' = 83
             'Balanced'  = 136
             'Advanced'  = 208
             'Strict'    = 244
         }
         foreach ($tier in $script:Order) {
             $script:Cumulative[$tier].Count | Should -BeExactly $expected[$tier]
+        }
+
+        $network = @($script:Definitions['Essential']) | Where-Object { $_.Name -eq 'NetworkPredictionOptions' }
+        @($network).Count | Should -BeExactly 0
+        foreach ($tier in @('Balanced', 'Advanced', 'Strict')) {
+            $entry = $script:Cumulative[$tier]['NetworkPredictionOptions']
+            $entry | Should -Not -BeNullOrEmpty
+            [int]$entry.Value | Should -BeExactly 2
         }
 
         $catalogPath = Join-Path (Split-Path -Parent $ScriptMain) 'Docs\Policy-Catalog.md'
@@ -232,8 +240,8 @@ Describe "Levels Json" -Tag "Unit" {
     }
 
     It "reports matching incremental and cumulative totals" {
-        $incremental = @{ 'BraveOnly'=25; 'Essential'=59; 'Balanced'=52; 'Advanced'=72; 'Strict'=38 }
-        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=84; 'Balanced'=136; 'Advanced'=208; 'Strict'=244 }
+        $incremental = @{ 'BraveOnly'=25; 'Essential'=58; 'Balanced'=53; 'Advanced'=72; 'Strict'=38 }
+        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=83; 'Balanced'=136; 'Advanced'=208; 'Strict'=244 }
         foreach ($tier in $script:Order) {
             $script:Json.perLevelIncremental.$tier | Should -BeExactly $incremental[$tier]
             $script:Json.cumulativeTotals.$tier    | Should -BeExactly $cumulative[$tier]
