@@ -93,13 +93,6 @@
                          "platforms":  ["windows", "linux"]
                      },
                      {
-                         "name":  "SafeBrowsingDeepScanningEnabled",
-                         "type":  "DWord",
-                         "value":  1,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
                          "name":  "DeveloperToolsAvailability",
                          "type":  "DWord",
                          "value":  2,

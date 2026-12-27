@@ -37,10 +37,10 @@ Describe "Policy Definitions" -Tag "Unit" {
     It "should have correct policy counts per tier from data layer" {
         $expectedCounts = @{
             "BraveOnly" = 25
-            "Essential" = 59
+            "Essential" = 60
             "Balanced"  = 54
             "Advanced"  = 72
-            "Strict"    = 41
+            "Strict"    = 40
         }
         foreach ($tier in @("BraveOnly","Essential","Balanced","Advanced","Strict")) {
             $policies = Get-OmegaTierPolicies -Level $tier -ScriptPath $ScriptMain

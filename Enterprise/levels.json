@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-27T19:34:24Z",
+  "generatedAtUtc": "2026-12-27T19:56:51Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -14,16 +14,16 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 25,
-    "Essential": 59,
+    "Essential": 60,
     "Balanced": 54,
     "Advanced": 72,
-    "Strict": 41
+    "Strict": 40
   },
   "cumulativeTotals": {
     "BraveOnly": 25,
-    "Essential": 84,
-    "Balanced": 138,
-    "Advanced": 209,
+    "Essential": 85,
+    "Balanced": 139,
+    "Advanced": 210,
     "Strict": 246
   },
   "levels": {
@@ -163,8 +163,8 @@
       ]
     },
     "Essential": {
-      "policyCount": 84,
-      "cumulativeCount": 84,
+      "policyCount": 85,
+      "cumulativeCount": 85,
       "policies": [
         {
           "name": "AdsSettingForIntrusiveAdsSites",
@@ -520,6 +520,11 @@
           "value": 0
         },
         {
+          "name": "SafeBrowsingDeepScanningEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "SafeBrowsingProtectionLevel",
           "type": "DWord",
           "value": 2
@@ -597,8 +602,8 @@
       ]
     },
     "Balanced": {
-      "policyCount": 138,
-      "cumulativeCount": 138,
+      "policyCount": 139,
+      "cumulativeCount": 139,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1177,6 +1182,11 @@
           "value": 3600000
         },
         {
+          "name": "SafeBrowsingDeepScanningEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
           "name": "SafeBrowsingProtectionLevel",
           "type": "DWord",
           "value": 2
@@ -1304,8 +1314,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 209,
-      "cumulativeCount": 209,
+      "policyCount": 210,
+      "cumulativeCount": 210,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1650,7 +1660,7 @@
         {
           "name": "DefaultJavaScriptSetting",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "DefaultLocalFontsSetting",
@@ -2248,6 +2258,11 @@
           "name": "RestrictCoreSharingOnRenderer",
           "type": "DWord",
           "value": 1
+        },
+        {
+          "name": "SafeBrowsingDeepScanningEnabled",
+          "type": "DWord",
+          "value": 0
         },
         {
           "name": "SafeBrowsingProtectionLevel",
@@ -2850,7 +2865,7 @@
         {
           "name": "DefaultJavaScriptSetting",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "DefaultLocalFontsSetting",
@@ -3501,7 +3516,7 @@
         {
           "name": "SafeBrowsingDeepScanningEnabled",
           "type": "DWord",
-          "value": 1
+          "value": 0
         },
         {
           "name": "SafeBrowsingProtectionLevel",

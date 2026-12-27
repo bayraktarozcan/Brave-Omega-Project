@@ -592,10 +592,10 @@ function Export-OmegaPolicyCatalog {
     if (-not $ExpectedCounts) {
         $ExpectedCounts = @{
             'BraveOnly' = 25
-            'Essential' = 59
+            'Essential' = 60
             'Balanced'  = 54
             'Advanced'  = 72
-            'Strict'    = 41
+            'Strict'    = 40
         }
     }
 

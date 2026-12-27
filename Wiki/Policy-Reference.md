@@ -14,10 +14,10 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | Level | Additional Policies | HKCU | HKLM | Cumulative Total |
 | ------- | ---------- | ------ | ------ | ------------ |
 | **1. Brave Only** | 25 | — | 25 | Base |
-| **2. Essential** ⭐ | 59 | UsageStatsInSample | 84 | Includes Level 1 |
-| **3. Balanced** | 54 | UsageStatsInSample | 138 | Includes Levels 1-2 |
-| **4. Advanced** | 71 (2 overrides) | UsageStatsInSample | 209 | Includes Levels 1-3 |
-| **5. Strict** | 37 (4 overrides) | UsageStatsInSample | 246 | Includes Levels 1-4 |
+| **2. Essential** ⭐ | 60 | UsageStatsInSample | 85 | Includes Level 1 |
+| **3. Balanced** | 54 | UsageStatsInSample | 139 | Includes Levels 1-2 |
+| **4. Advanced** | 71 (1 override) | UsageStatsInSample | 210 | Includes Levels 1-3 |
+| **5. Strict** | 36 (4 overrides) | UsageStatsInSample | 246 | Includes Levels 1-4 |
 
 **Essential is the recommended daily-use tier (performance + basic privacy).** Conscious tradeoff: Essential leaves `NetworkPredictionOptions` unset, so DNS prefetching, pre-connection, and prerendering stay available and user-changeable; Balanced and every higher tier enforce `NetworkPredictionOptions=2` (no network prediction).
 
@@ -63,7 +63,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Password leak warning trigger |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications while every other origin stays blocked; Strict clears this list |
 
-### Essential Level — Recommended Daily Use: Performance and Basic Privacy (59 Additional)
+### Essential Level — Recommended Daily Use: Performance and Basic Privacy (60 Additional)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
@@ -76,6 +76,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `DomainReliabilityAllowed` | `0` | DWord | Diagnostic data to Google |
 | `BackgroundModeEnabled` | `0` | DWord | Background process tracking |
 | `SafeBrowsingSurveysEnabled` | `0` | DWord | Post-browsing surveys |
+| `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Prevents suspicious downloads from being sent to Google for deep scanning |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC event logs to Google |
 | `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC text logs to Google |
 | `AudioCaptureAllowed` | `0` | DWord | Microphone access |
@@ -211,7 +212,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `DnsOverHttpsMode` | `off` | String | Disables DoH for centralized OS/network DNS management (override) |
 | `ShowHomeButton` | `0` | DWord | Home button visibility |
 | `HideWebStoreIcon` | `1` | DWord | Web Store icon |
-| `DefaultJavaScriptSetting` | `0` | DWord | JavaScript execution |
+| `DefaultJavaScriptSetting` | `1` | DWord | Allows all sites to run JavaScript |
 | `GeminiSettings` | `1` | DWord | Gemini AI suggestions |
 | `AIModeSettings` | `1` | DWord | AI Mode in Search |
 | `ChromeSuggestionsSettings` | `1` | DWord | Chrome suggestions |
@@ -288,7 +289,6 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `TaskManagerEndProcessEnabled` | `0` | DWord | Task Manager |
 | `PrintingEnabled` | `0` | DWord | Print function |
 | `DisablePrintPreview` | `1` | DWord | Print preview |
-| `SafeBrowsingDeepScanningEnabled` | `1` | DWord | Server-side download scan |
 | `DeveloperToolsAvailability` | `2` | DWord | Developer Tools |
 | `BrowsingDataLifetime` | `{"data_types"=@(…);"time_to_live…"=24}` | String | Auto-clear browsing data |
 | `AlwaysOpenPdfExternally` | `1` | DWord | Built-in PDF viewer |
@@ -312,7 +312,8 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 > `PrinterTypeDenyList`, enforces `DnsOverHttpsMode` (`secure`, paired with
 > `DnsOverHttpsTemplates`), and sets `ProtectedContentIdentifiersAllowed` to `0`.
 > Because all five overrides replace existing entries rather than adding new ones,
-> the unique total stays at 246 (251 declarations).
+> the unique total stays at 246 (251 declarations). `SafeBrowsingDeepScanningEnabled=0`
+> is set at Essential and inherited by every higher tier.
 
 ---
 
@@ -380,10 +381,10 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | Seviye | Ek Politikalar | HKCU | HKLM | Kümülatif Toplam |
 | -------- | ---------- | ------ | ------ | ----------- |
 | **1. Brave Yalnız** | 25 Brave'e özgü | — | 25 | Temel |
-| **2. Temel** ⭐ | 59 | UsageStatsInSample | 84 | 1. Seviyeyi kapsar |
-| **3. Dengeli** | 54 | UsageStatsInSample | 138 | 1-2. Seviyeleri kapsar |
-| **4. Gelişmiş** | 71 (2 geçersiz kılma) | UsageStatsInSample | 209 | 1-3. Seviyeleri kapsar |
-| **5. Katı** | 37 (4 geçersiz kılma) | UsageStatsInSample | 246 | 1-4. Seviyeleri kapsar |
+| **2. Temel** ⭐ | 60 | UsageStatsInSample | 85 | 1. Seviyeyi kapsar |
+| **3. Dengeli** | 54 | UsageStatsInSample | 139 | 1-2. Seviyeleri kapsar |
+| **4. Gelişmiş** | 71 (1 geçersiz kılma) | UsageStatsInSample | 210 | 1-3. Seviyeleri kapsar |
+| **5. Katı** | 36 (4 geçersiz kılma) | UsageStatsInSample | 246 | 1-4. Seviyeleri kapsar |
 
 **Temel, önerilen günlük kullanım katmanıdır (performans + temel gizlilik).** Bilinçli ödün: Temel, `NetworkPredictionOptions` ayarını boş bırakır; böylece DNS ön getirme, ön bağlantı ve sayfa ön işleme kullanılabilir ve kullanıcı tarafından değiştirilebilir kalır. Dengeli ve üzeri tüm katmanlar `NetworkPredictionOptions=2` değerini uygular (ağ öngörüsü yok).
 
@@ -429,7 +430,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Parola sızıntısı uyarı tetikleyici |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
 
-### Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (59 Ek)
+### Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (60 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
@@ -442,6 +443,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `DomainReliabilityAllowed` | `0` | DWord | Google'a tanı verisi |
 | `BackgroundModeEnabled` | `0` | DWord | Arka plan işlem izleme |
 | `SafeBrowsingSurveysEnabled` | `0` | DWord | Gezinti sonrası anketler |
+| `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Şüpheli indirmelerin Google'a derin tarama için gönderilmesini önler |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC olay günlükleri Google'a |
 | `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC metin günlükleri Google'a |
 | `AudioCaptureAllowed` | `0` | DWord | Mikrofon erişimi |
@@ -577,7 +579,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `DnsOverHttpsMode` | `off` | String | Merkezi işletim sistemi/ağ DNS yönetimi için DoH'u kapatır (geçersiz kılma) |
 | `ShowHomeButton` | `0` | DWord | Ana sayfa düğmesi görünürlüğü |
 | `HideWebStoreIcon` | `1` | DWord | Web Mağazası simgesi |
-| `DefaultJavaScriptSetting` | `0` | DWord | JavaScript çalıştırma |
+| `DefaultJavaScriptSetting` | `1` | DWord | Tüm sitelerin JavaScript çalıştırmasına izin verir |
 | `GeminiSettings` | `1` | DWord | Gemini AI önerileri |
 | `AIModeSettings` | `1` | DWord | Arama'da AI Modu |
 | `ChromeSuggestionsSettings` | `1` | DWord | Chrome önerileri |
@@ -654,7 +656,6 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `TaskManagerEndProcessEnabled` | `0` | DWord | Görev Yöneticisi |
 | `PrintingEnabled` | `0` | DWord | Yazdırma işlevi |
 | `DisablePrintPreview` | `1` | DWord | Yazdırma önizleme |
-| `SafeBrowsingDeepScanningEnabled` | `1` | DWord | Sunucu tarafı indirme taraması |
 | `DeveloperToolsAvailability` | `2` | DWord | Geliştirici araçları |
 | `BrowsingDataLifetime` | `{"data_types"=@(…);"time_to_live…"=24}` | String | Otomatik gezinti verisi temizleme |
 | `AlwaysOpenPdfExternally` | `1` | DWord | Yerleşik PDF görüntüleyici |
@@ -677,8 +678,9 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 > devralınan dört politikayı geçersiz kılar: `NotificationsAllowedForUrls` listesini
 > boşaltır, `PrinterTypeDenyList` listesini genişletir, `DnsOverHttpsMode` (`secure`,
 > `DnsOverHttpsTemplates` ile birlikte) uygular ve `ProtectedContentIdentifiersAllowed`
-> değerini `0` yapar. Altı geçersiz kılmanın tamamı yeni politika eklemek yerine mevcut
+> değerini `0` yapar. Beş geçersiz kılmanın tamamı yeni politika eklemek yerine mevcut
 > olanı değiştirdiği için benzersiz toplam 246 (251 tanım) olarak kalır.
+> `SafeBrowsingDeepScanningEnabled=0` Temel'de tanımlanır ve üst seviyelere devredilir.
 
 ---
 

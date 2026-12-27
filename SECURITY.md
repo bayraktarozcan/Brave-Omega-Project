@@ -295,10 +295,10 @@ Brave Omega offers five progressive hardening tiers:
 | Level | Policies | Description | Usability Impact |
 |-------|----------|-------------|-----------------|
 | **Brave Only** | 25 Brave-specific | Disables Brave's integrated services only | None |
-| **Essential ⭐** | 84 (Brave Only + 59) | Brave + zero-impact data leak prevention (recommended daily use) | None |
-| **Balanced** | 138 (Essential + 54) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 | Low |
-| **Advanced** | 209 (Balanced + 71 new, 1 DNS override) | Enhanced privacy — sensors, imports, profiles; centralized DNS passthrough (`DnsOverHttpsMode=off`); inherits `BuiltInDnsClientEnabled=1` | Low |
-| **Strict** | 246 (Advanced + 41 entries, 4 overrides) | Maximum privacy preservation; strict DoH with Cloudflare/Quad9 templates | Medium |
+| **Essential ⭐** | 85 (Brave Only + 60) | Brave + zero-impact data leak prevention (recommended daily use); disables Safe Browsing deep download scanning | None |
+| **Balanced** | 139 (Essential + 54) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 | Low |
+| **Advanced** | 210 (Balanced + 71 new, 1 DNS override) | Enhanced privacy — sensors, imports, profiles; allows JavaScript by default; centralized DNS passthrough (`DnsOverHttpsMode=off`); inherits `BuiltInDnsClientEnabled=1` | Low |
+| **Strict** | 246 (Advanced + 36 entries, 4 overrides) | Maximum privacy preservation; strict DoH with Cloudflare/Quad9 templates | Medium |
 
 Each level cumulatively includes all policies from previous levels. See [README.md](README.md) for the complete policy reference.
 
@@ -597,10 +597,10 @@ Brave Omega beş kademeli sıkılaştırma seviyesi sunar:
 | Seviye | Politika Sayısı | Açıklama | Kullanım Etkisi |
 |--------|----------------|----------|----------------|
 | **Brave Yalnız** | 25 Brave'e özgü | Yalnızca Brave'in tümleşik hizmetlerini kapatır | Yok |
-| **Temel ⭐** | 84 (Brave Yalnız + 59) | Brave + sıfır etkili veri sızıntısı önleme (önerilen günlük kullanım) | Yok |
-| **Dengeli** | 138 (Temel + 54) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 uygular | Düşük |
-| **Gelişmiş** | 209 (Dengeli + 71 yeni, 1 DNS geçersiz kılma) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller; merkezi DNS yönlendirmesi (`DnsOverHttpsMode=off`); `BuiltInDnsClientEnabled=1` değerini devralır | Düşük |
-| **Katı** | 246 (Gelişmiş + 41 kayıt, 4 geçersiz kılma) | Azami gizlilik koruması; Cloudflare/Quad9 şablonlu katı DoH | Orta |
+| **Temel ⭐** | 85 (Brave Yalnız + 60) | Brave + sıfır etkili veri sızıntısı önleme (önerilen günlük kullanım); Safe Browsing derin indirme taramasını kapatır | Yok |
+| **Dengeli** | 139 (Temel + 54) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 uygular | Düşük |
+| **Gelişmiş** | 210 (Dengeli + 71 yeni, 1 DNS geçersiz kılma) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller; JavaScript'e varsayılan izin; merkezi DNS yönlendirmesi (`DnsOverHttpsMode=off`); `BuiltInDnsClientEnabled=1` değerini devralır | Düşük |
+| **Katı** | 246 (Gelişmiş + 36 kayıt, 4 geçersiz kılma) | Azami gizlilik koruması; Cloudflare/Quad9 şablonlu katı DoH | Orta |
 
 Her seviye, önceki seviyelerdeki tüm politikaları kümülatif olarak içerir. Tam politika referansı için [README.md](README.md) dosyasına bakın.
 

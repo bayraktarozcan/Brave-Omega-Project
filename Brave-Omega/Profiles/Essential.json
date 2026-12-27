@@ -65,6 +65,13 @@
                          "platforms":  ["windows", "linux"]
                      },
                      {
+                         "name":  "SafeBrowsingDeepScanningEnabled",
+                         "type":  "DWord",
+                         "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
                          "name":  "WebRtcEventLogCollectionAllowed",
                          "type":  "DWord",
                          "value":  0,

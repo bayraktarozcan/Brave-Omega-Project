@@ -73,7 +73,6 @@ Describe "Policy Merge" -Tag "Unit" {
         $balanced  = Get-OmegaTierPolicies -Level "Balanced" -ScriptPath $ScriptMain
         $advanced  = Get-OmegaTierPolicies -Level "Advanced" -ScriptPath $ScriptMain
         $strict    = Get-OmegaTierPolicies -Level "Strict" -ScriptPath $ScriptMain
-
         $dl = $essential | Where-Object { $_.name -eq "DownloadRestrictions" }
         $dl -ne $null | Should -Be $true
         [int]$dl.value | Should -Be 4
@@ -86,12 +85,13 @@ Describe "Policy Merge" -Tag "Unit" {
         $strict.name   -contains "DisableSafeBrowsingProceedAnyway" | Should -Be $false
     }
 
-    It "should keep DNS and protected-content declarations exact across tier inheritance" {
+    It "should keep JavaScript, download scanning, DNS, and protected-content declarations exact across tier inheritance" {
         $braveOnly = Get-OmegaTierPolicies -Level "BraveOnly" -ScriptPath $ScriptMain
         $essential = Get-OmegaTierPolicies -Level "Essential" -ScriptPath $ScriptMain
         $balanced  = Get-OmegaTierPolicies -Level "Balanced" -ScriptPath $ScriptMain
         $advanced  = Get-OmegaTierPolicies -Level "Advanced" -ScriptPath $ScriptMain
         $strict    = Get-OmegaTierPolicies -Level "Strict" -ScriptPath $ScriptMain
+        $profileByTier = @{ Balanced = $balanced; Advanced = $advanced; Strict = $strict }
 
         $effectiveByTier = @{}
         $effectivePolicies = @{}
@@ -107,6 +107,19 @@ Describe "Policy Merge" -Tag "Unit" {
 
         [int]($essential | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 1
         [int]($strict    | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 0
+
+        @($braveOnly | Where-Object { $_.name -eq "SafeBrowsingDeepScanningEnabled" }).Count | Should -BeExactly 0
+        [int]($essential | Where-Object { $_.name -eq "SafeBrowsingDeepScanningEnabled" }).value | Should -Be 0
+        foreach ($tier in 'Balanced', 'Advanced', 'Strict') {
+            $profile = $profileByTier[$tier]
+            @($profile | Where-Object { $_.name -eq "SafeBrowsingDeepScanningEnabled" }).Count | Should -BeExactly 0
+            [int]$effectiveByTier[$tier]['SafeBrowsingDeepScanningEnabled'].value | Should -Be 0
+        }
+
+        [int]($advanced | Where-Object { $_.name -eq "DefaultJavaScriptSetting" }).value | Should -Be 1
+        @($strict | Where-Object { $_.name -eq "DefaultJavaScriptSetting" }).Count | Should -BeExactly 0
+        [int]$effectiveByTier['Advanced']['DefaultJavaScriptSetting'].value | Should -Be 1
+        [int]$effectiveByTier['Strict']['DefaultJavaScriptSetting'].value | Should -Be 1
 
         @($braveOnly | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).Count | Should -BeExactly 0
         @($essential | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).Count | Should -BeExactly 0

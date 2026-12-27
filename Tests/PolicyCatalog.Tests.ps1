@@ -15,10 +15,10 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
     It "has the expected incremental policy counts" {
         $expected = @{
             'BraveOnly' = 25
-            'Essential' = 59
+            'Essential' = 60
             'Balanced'  = 54
             'Advanced'  = 72
-            'Strict'    = 41
+            'Strict'    = 40
         }
         foreach ($tier in $script:Order) {
             @($script:Definitions[$tier]).Count | Should -BeExactly $expected[$tier]
@@ -38,9 +38,9 @@ Describe "Cumulative Merge" -Tag "Unit" {
     It "grows cumulative totals to 246 unique policies and documents the tier chain" {
         $expected = @{
             'BraveOnly' = 25
-            'Essential' = 84
-            'Balanced'  = 138
-            'Advanced'  = 209
+            'Essential' = 85
+            'Balanced'  = 139
+            'Advanced'  = 210
             'Strict'    = 246
         }
         foreach ($tier in $script:Order) {
@@ -243,8 +243,8 @@ Describe "Levels Json" -Tag "Unit" {
     }
 
     It "reports matching incremental and cumulative totals" {
-        $incremental = @{ 'BraveOnly'=25; 'Essential'=59; 'Balanced'=54; 'Advanced'=72; 'Strict'=41 }
-        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=84; 'Balanced'=138; 'Advanced'=209; 'Strict'=246 }
+        $incremental = @{ 'BraveOnly'=25; 'Essential'=60; 'Balanced'=54; 'Advanced'=72; 'Strict'=40 }
+        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=85; 'Balanced'=139; 'Advanced'=210; 'Strict'=246 }
         foreach ($tier in $script:Order) {
             $script:Json.perLevelIncremental.$tier | Should -BeExactly $incremental[$tier]
             $script:Json.cumulativeTotals.$tier    | Should -BeExactly $cumulative[$tier]

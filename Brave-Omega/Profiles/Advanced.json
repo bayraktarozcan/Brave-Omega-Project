@@ -155,7 +155,7 @@
                      {
                          "name":  "DefaultJavaScriptSetting",
                          "type":  "DWord",
-                         "value":  0,
+                         "value":  1,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      },

@@ -79,7 +79,7 @@ monetization features, and other privacy-eroding components — all without touc
 browser's internals or requiring any third-party tools.
 
 Brave Omega uses a **five-tier hardening model** — Brave Only (25 policies),
-Essential ⭐ (84), Balanced (138), Advanced (209), and Strict (246) — giving users precise control over
+Essential ⭐ (85), Balanced (139), Advanced (210), and Strict (246) — giving users precise control over
 their privacy posture, from minimal Brave-specific tweaks to comprehensive enterprise-grade
 hardening. Levels are cumulative: each tier includes all policies from previous tiers.
 
@@ -111,7 +111,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 | Feature | Description |
 |---------|-------------|
-| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (84 policies), **Balanced** (138), **Advanced** (209), or **Strict** (246) |
+| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (85 policies), **Balanced** (139), **Advanced** (210), or **Strict** (246) |
 | 🌐 **Multi-Type Registry Engine** | Supports DWord, String, MultiString, and ExpandString registry types — MultiString uses .NET API (`[Microsoft.Win32.Registry]`) natively since PowerShell lacks `REG_MULTI_SZ` cmdlets, and ExpandString is written as `REG_EXPAND_SZ` so environment variables such as `%USERPROFILE%` resolve |
 | 📋 **ADMX-Validated Policies** | Every policy entry sourced and verified against Brave's official ADMX templates and Chromium's policy documentation |
 | 🔄 **Idempotent Execution** | Run the script any number of times — same safe, consistent result every time |
@@ -214,9 +214,9 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN -Level 
 | Parameter Value (EN) | Parameter Value (TR) | Level | Policies |
 |---------------------|---------------------|-------|----------|
 | `-Level BraveOnly` | `-Level "Brave Yalnız"` | Brave Only | 25 |
-| `-Level Essential` | `-Level Temel` | Essential ⭐ | 84 |
-| `-Level Balanced` | `-Level Dengeli` | Balanced | 138 |
-| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 209 |
+| `-Level Essential` | `-Level Temel` | Essential ⭐ | 85 |
+| `-Level Balanced` | `-Level Dengeli` | Balanced | 139 |
+| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 210 |
 | `-Level Strict` | `-Level Katı` | Strict | 246 |
 
 > The `-ExecutionPolicy Bypass` flag applies only to this single command. No permanent execution policy change is made — close the window and everything resets.
@@ -269,9 +269,9 @@ and offers **five hardening levels** that determine how many policies are applie
 | Level | Total Policies | Brave-Origin | Chromium-Origin | Usability Impact |
 |-------|---------------|--------------|-----------------|-----------------|
 | **Brave Only** | 25 | 22 | 3 | None |
-| **Essential ⭐** | 84 | 25 | 59 | None |
-| **Balanced** | 138 | 28 | 110 | Low |
-| **Advanced** | 209 | 28 | 181 | Low |
+| **Essential ⭐** | 85 | 25 | 60 | None |
+| **Balanced** | 139 | 28 | 111 | Low |
+| **Advanced** | 210 | 28 | 182 | Low |
 | **Strict** | 246 | 29 | 217 | High |
 
 #### 6.2 Policy Sources & Methodology
@@ -446,7 +446,7 @@ no longer have any effect.
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Password leak warning trigger |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications while every other origin stays blocked; Strict clears this list |
 
-#### 9.3 Essential Level — Recommended Daily Use: Performance and Basic Privacy (59 Additional)
+#### 9.3 Essential Level — Recommended Daily Use: Performance and Basic Privacy (60 Additional)
 
 The recommended daily-use tier combines everyday browsing performance with basic privacy. It keeps telemetry, background pings, leaky features, and media capture off while leaving `NetworkPredictionOptions` unset, so DNS prefetching, pre-connection, and prerendering remain available and the user can still change them in browser settings. **Conscious tradeoff:** Essential does not enforce `NetworkPredictionOptions=2`; that network-prediction privacy is traded for browsing responsiveness. Balanced and every higher tier enforce `NetworkPredictionOptions=2` and close this gap.
 
@@ -461,6 +461,7 @@ The recommended daily-use tier combines everyday browsing performance with basic
 | `DomainReliabilityAllowed` | `0` | DWord | Diagnostic data to Google |
 | `BackgroundModeEnabled` | `0` | DWord | Background process tracking |
 | `SafeBrowsingSurveysEnabled` | `0` | DWord | Post-browsing surveys |
+| `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Prevents suspicious downloads from being sent to Google for deep scanning |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC event logs to Google |
 | `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC text logs to Google |
 | `AudioCaptureAllowed` | `0` | DWord | Microphone access |
@@ -598,7 +599,7 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `DnsOverHttpsMode` | `off` | String | Disables DoH for centralized OS/network DNS management (override) |
 | `ShowHomeButton` | `0` | DWord | Home button visibility |
 | `HideWebStoreIcon` | `1` | DWord | Web Store icon |
-| `DefaultJavaScriptSetting` | `0` | DWord | JavaScript execution |
+| `DefaultJavaScriptSetting` | `1` | DWord | Allows all sites to run JavaScript |
 | `GeminiSettings` | `1` | DWord | Gemini AI suggestions |
 | `AIModeSettings` | `1` | DWord | AI Mode in Search |
 | `ChromeSuggestionsSettings` | `1` | DWord | Chrome suggestions |
@@ -675,7 +676,6 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `TaskManagerEndProcessEnabled` | `0` | DWord | Task Manager |
 | `PrintingEnabled` | `0` | DWord | Print function |
 | `DisablePrintPreview` | `1` | DWord | Print preview |
-| `SafeBrowsingDeepScanningEnabled` | `1` | DWord | Server-side download scan |
 | `DeveloperToolsAvailability` | `2` | DWord | Developer Tools |
 | `BrowsingDataLifetime` | `{"data_types"=@(…);"time_to_live…"=24}` | String | Auto-clear browsing data |
 | `AlwaysOpenPdfExternally` | `1` | DWord | Built-in PDF viewer |
@@ -939,7 +939,7 @@ ve gizliliği aşındıran diğer özellikler sistematik biçimde devre dışı 
 yapısına hiç dokunulmaz; herhangi bir üçüncü taraf araç gerekmez.
 
 Brave Omega **beş katmanlı bir sıkılaştırma modeli** sunar — Brave Yalnız (25 politika),
-Temel ⭐ (84), Dengeli (138), Gelişmiş (209) ve Katı (246) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
+Temel ⭐ (85), Dengeli (139), Gelişmiş (210) ve Katı (246) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
 sağlar. Seviyeler kümülatiftir: her katman bir öncekinin tüm politikalarını içerir.
 
 > **Tek betik. İki dil. Sıfır maliyet.**
@@ -970,7 +970,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 | Özellik | Açıklama |
 |---------|----------|
-| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (84), **Dengeli** (138), **Gelişmiş** (209) veya **Katı** (246) |
+| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (85), **Dengeli** (139), **Gelişmiş** (210) veya **Katı** (246) |
 | 🌐 **Çoklu Tür Kayıt Defteri Motoru** | DWord, String, MultiString ve ExpandString kayıt türlerini otomatik dağıtır — MultiString için .NET API (`[Microsoft.Win32.Registry]`) kullanılır (PowerShell'de `REG_MULTI_SZ` cmdlet'i yoktur), ExpandString ise `REG_EXPAND_SZ` olarak yazılır; böylece `%USERPROFILE%` gibi ortam değişkenleri genişletilir |
 | 📋 **ADMX Doğrulamalı İlkeler** | Her politika girişi Brave'in resmî ADMX şablonları ve Chromium politika belgelendirmesi ile doğrulanmıştır |
 | 🔄 **Kararsız Olmayan Çalışma** | Betiği istediğiniz kadar çalıştırın — her seferinde aynı güvenli, tutarlı sonuç |
@@ -1074,9 +1074,9 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language TR -Level 
 | Parametre Değeri (TR) | Parametre Değeri (EN) | Seviye | Politika |
 |----------------------|----------------------|--------|----------|
 | `-Level "Brave Yalnız"` | `-Level BraveOnly` | Brave Yalnız | 25 |
-| `-Level Temel` | `-Level Essential` | Temel ⭐ | 84 |
-| `-Level Dengeli` | `-Level Balanced` | Dengeli | 138 |
-| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 209 |
+| `-Level Temel` | `-Level Essential` | Temel ⭐ | 85 |
+| `-Level Dengeli` | `-Level Balanced` | Dengeli | 139 |
+| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 210 |
 | `-Level Katı` | `-Level Strict` | Katı | 246 |
 
 > `-ExecutionPolicy Bypass` bayrağı yalnızca bu tek komut için geçerlidir. Kalıcı bir çalıştırma ilkesi değişikliği yapılmaz — pencereyi kapatın, her şey sıfırlanır.
@@ -1127,9 +1127,9 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 | Seviye | Toplam Politika | Brave Kaynaklı | Chromium Kaynaklı | Kullanım Etkisi |
 |--------|----------------|----------------|-------------------|-----------------|
 | **Brave Yalnız** | 25 | 22 | 3 | Yok |
-| **Temel ⭐** | 84 | 25 | 59 | Yok |
-| **Dengeli** | 138 | 28 | 110 | Düşük |
-| **Gelişmiş** | 209 | 28 | 181 | Düşük |
+| **Temel ⭐** | 85 | 25 | 60 | Yok |
+| **Dengeli** | 139 | 28 | 111 | Düşük |
+| **Gelişmiş** | 210 | 28 | 182 | Düşük |
 | **Katı** | 246 | 29 | 217 | Yüksek |
 
 #### 6.2 Politika Kaynakları ve Yöntem
@@ -1308,7 +1308,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `PasswordProtectionWarningTrigger` | `3` | DWord | Parola sızıntısı uyarı tetikleyici |
 | `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
 
-#### 9.3 Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (59 Ek)
+#### 9.3 Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (60 Ek)
 
 Önerilen günlük kullanım katmanı, günlük tarama performansını temel gizlilikle birleştirir. Telemetriyi, arka plan ping'lerini, sızdıran özellikleri ve medya yakalamayı kapalı tutar; `NetworkPredictionOptions` ayarsız kalır, böylece DNS ön getirme, ön bağlantı ve sayfa ön işleme kullanılabilir kalır ve kullanıcı bunları tarayıcı ayarlarından değiştirebilir. **Bilinçli ödün:** Temel, `NetworkPredictionOptions=2` değerini dayatmaz; bu ağ öngörüsü gizliliği günlük tarama akıcılığı lehine bilinçli olarak verilir. Dengeli ve üzeri katmanlar `NetworkPredictionOptions=2` değerini uygular ve bu açığı kapatır.
 
@@ -1323,6 +1323,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `DomainReliabilityAllowed` | `0` | DWord | Google'a tanı verisi |
 | `BackgroundModeEnabled` | `0` | DWord | Arka plan işlem izleme |
 | `SafeBrowsingSurveysEnabled` | `0` | DWord | Gezinti sonrası anketler |
+| `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Şüpheli indirmelerin Google'a derin tarama için gönderilmesini önler |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC olay günlükleri Google'a |
 | `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC metin günlükleri Google'a |
 | `AudioCaptureAllowed` | `0` | DWord | Mikrofon erişimi |
@@ -1460,7 +1461,7 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `DnsOverHttpsMode` | `off` | String | Merkezi işletim sistemi/ağ DNS yönetimi için DoH'u kapatır (geçersiz kılma) |
 | `ShowHomeButton` | `0` | DWord | Ana sayfa düğmesi görünürlüğü |
 | `HideWebStoreIcon` | `1` | DWord | Web Mağazası simgesi |
-| `DefaultJavaScriptSetting` | `0` | DWord | JavaScript çalıştırma |
+| `DefaultJavaScriptSetting` | `1` | DWord | Tüm sitelerin JavaScript çalıştırmasına izin verir |
 | `GeminiSettings` | `1` | DWord | Gemini AI önerileri |
 | `AIModeSettings` | `1` | DWord | Arama'da AI Modu |
 | `ChromeSuggestionsSettings` | `1` | DWord | Chrome önerileri |
@@ -1537,7 +1538,6 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `TaskManagerEndProcessEnabled` | `0` | DWord | Görev Yöneticisi |
 | `PrintingEnabled` | `0` | DWord | Yazdırma işlevi |
 | `DisablePrintPreview` | `1` | DWord | Yazdırma önizleme |
-| `SafeBrowsingDeepScanningEnabled` | `1` | DWord | Sunucu tarafı indirme taraması |
 | `DeveloperToolsAvailability` | `2` | DWord | Geliştirici araçları |
 | `BrowsingDataLifetime` | `{"data_types"=@(…);"time_to_live…"=24}` | String | Otomatik gezinti verisi temizleme |
 | `AlwaysOpenPdfExternally` | `1` | DWord | Yerleşik PDF görüntüleyici |
