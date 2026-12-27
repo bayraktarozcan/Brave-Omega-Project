@@ -68,7 +68,7 @@ Describe "Policy Merge" -Tag "Unit" {
         $MergedPolicies.Count | Should -BeExactly 246
     }
 
-    It "DownloadRestrictions should live in Essential only (smart value, not a blanket block)" {
+    It "DownloadRestrictions should use the requested Essential and Strict values" {
         $essential = Get-OmegaTierPolicies -Level "Essential" -ScriptPath $ScriptMain
         $balanced  = Get-OmegaTierPolicies -Level "Balanced" -ScriptPath $ScriptMain
         $advanced  = Get-OmegaTierPolicies -Level "Advanced" -ScriptPath $ScriptMain
@@ -76,10 +76,10 @@ Describe "Policy Merge" -Tag "Unit" {
         $dl = $essential | Where-Object { $_.name -eq "DownloadRestrictions" }
         $dl -ne $null | Should -Be $true
         [int]$dl.value | Should -Be 4
+        [int]($strict | Where-Object { $_.name -eq "DownloadRestrictions" }).value | Should -Be 1
 
         $balanced.name -contains "DownloadRestrictions" | Should -Be $false
         $advanced.name -contains "DownloadRestrictions" | Should -Be $false
-        $strict.name   -contains "DownloadRestrictions" | Should -Be $false
 
         $balanced.name -contains "DisableSafeBrowsingProceedAnyway" | Should -Be $true
         $strict.name   -contains "DisableSafeBrowsingProceedAnyway" | Should -Be $false
@@ -95,6 +95,9 @@ Describe "Policy Merge" -Tag "Unit" {
 
         $effectiveByTier = @{}
         $effectivePolicies = @{}
+        foreach ($policy in $braveOnly) {
+            $effectivePolicies[[string]$policy.name] = $policy
+        }
         foreach ($tier in @('Essential', 'Balanced', 'Advanced', 'Strict')) {
             foreach ($policy in (Get-OmegaTierPolicies -Level $tier -ScriptPath $ScriptMain)) {
                 $effectivePolicies[[string]$policy.name] = $policy
@@ -107,6 +110,38 @@ Describe "Policy Merge" -Tag "Unit" {
 
         [int]($essential | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 1
         [int]($strict    | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 0
+
+        [int]($braveOnly | Where-Object { $_.name -eq "IncognitoModeAvailability" }).value | Should -Be 0
+        foreach ($tier in @('Essential', 'Balanced', 'Advanced')) {
+            @((Get-OmegaTierPolicies -Level $tier -ScriptPath $ScriptMain) |
+                Where-Object { $_.name -eq 'IncognitoModeAvailability' }).Count | Should -BeExactly 0
+            [int]$effectiveByTier[$tier]['IncognitoModeAvailability'].value | Should -Be 0
+        }
+        [int]($strict | Where-Object { $_.name -eq 'IncognitoModeAvailability' }).value | Should -Be 1
+        [int]$effectiveByTier['Strict']['IncognitoModeAvailability'].value | Should -Be 1
+
+        [int]($essential | Where-Object { $_.name -eq 'DefaultClipboardSetting' }).value | Should -Be 2
+        @($strict | Where-Object { $_.name -eq 'DefaultClipboardSetting' }).Count | Should -BeExactly 0
+        foreach ($tier in @('Essential', 'Balanced', 'Advanced', 'Strict')) {
+            [int]$effectiveByTier[$tier]['DefaultClipboardSetting'].value | Should -Be 2
+        }
+        foreach ($tier in @('Essential', 'Balanced', 'Advanced')) {
+            [int]$effectiveByTier[$tier]['DownloadRestrictions'].value | Should -Be 4
+        }
+        [int]$effectiveByTier['Strict']['DownloadRestrictions'].value | Should -Be 1
+
+        @($braveOnly | Where-Object { $_.name -in @(
+            'SafeBrowsingProtectionLevel', 'PasswordProtectionWarningTrigger', 'NotificationsAllowedForUrls'
+        ) }).Count | Should -BeExactly 0
+        [int]($essential | Where-Object { $_.name -eq 'SafeBrowsingProtectionLevel' }).value | Should -Be 2
+        [int]($essential | Where-Object { $_.name -eq 'PasswordProtectionWarningTrigger' }).value | Should -Be 1
+        @($essential | Where-Object { $_.name -eq 'NotificationsAllowedForUrls' }).Count | Should -BeExactly 1
+        [int]$effectiveByTier['Strict']['SafeBrowsingProtectionLevel'].value | Should -Be 2
+        [int]$effectiveByTier['Strict']['PasswordProtectionWarningTrigger'].value | Should -Be 1
+        @($effectiveByTier['Essential']['NotificationsAllowedForUrls'].value) | Should -BeExactly @(
+            'https://web.whatsapp.com', 'https://outlook.live.com', 'https://outlook.office.com'
+        )
+        @($effectiveByTier['Strict']['NotificationsAllowedForUrls'].value).Count | Should -BeExactly 0
 
         @($braveOnly | Where-Object { $_.name -eq "SafeBrowsingDeepScanningEnabled" }).Count | Should -BeExactly 0
         [int]($essential | Where-Object { $_.name -eq "SafeBrowsingDeepScanningEnabled" }).value | Should -Be 0

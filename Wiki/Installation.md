@@ -107,7 +107,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN
 - Script asks for the target browser first (1 = Brave, 2 = Chrome; `-Browser Brave|Chrome` skips the question)
 - Script detects running browser processes → prompts continue/cancel
 - Creates timestamped `.reg` backup of HKLM policy hive
-- Displays level selection menu (1-5) and applies policies based on selected level (25/85/139/210/246 for Brave; Brave-only policies are skipped for Chrome)
+- Displays level selection menu (1-5) and applies policies based on selected level (23/87/141/212/246 for Brave; Brave-only policies are skipped for Chrome)
 - Shows per-category success/failure summary
 
 ### 5. Restart Brave
@@ -390,7 +390,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN
 - Betik önce hedef tarayıcıyı sorar (1 = Brave, 2 = Chrome; `-Browser Brave|Chrome` soruyu atlar)
 - Betik çalışan tarayıcı süreçlerini tespit eder → devam/iptal istemi gösterir
 - HKLM politika kovasının zaman damgalı `.reg` yedeğini oluşturur
-- Seviye seçim menüsünü gösterir (1-5) ve seçilen seviyeye göre politikaları uygular (Brave için 25/85/139/210/246; Chrome'da Brave'e özgü politikalar atlanır)
+- Seviye seçim menüsünü gösterir (1-5) ve seçilen seviyeye göre politikaları uygular (Brave için 23/87/141/212/246; Chrome'da Brave'e özgü politikalar atlanır)
 - Kategori bazında başarı/hata özetini gösterir
 
 ### 5. Brave'i Yeniden Başlat

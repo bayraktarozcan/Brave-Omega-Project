@@ -2,6 +2,13 @@
     "tier":  "Essential",
     "policies":  [
                      {
+                         "name":  "DefaultClipboardSetting",
+                         "type":  "DWord",
+                         "value":  2,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
                          "name":  "MetricsReportingEnabled",
                          "type":  "DWord",
                          "value":  0,
@@ -68,6 +75,31 @@
                          "name":  "SafeBrowsingDeepScanningEnabled",
                          "type":  "DWord",
                          "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "SafeBrowsingProtectionLevel",
+                         "type":  "DWord",
+                         "value":  2,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "PasswordProtectionWarningTrigger",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "NotificationsAllowedForUrls",
+                         "type":  "MultiString",
+                         "value":  [
+                                       "https://web.whatsapp.com",
+                                       "https://outlook.live.com",
+                                       "https://outlook.office.com"
+                                   ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      },

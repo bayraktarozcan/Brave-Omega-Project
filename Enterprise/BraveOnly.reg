@@ -20,8 +20,7 @@ Windows Registry Editor Version 5.00
 "DefaultBraveAdblockSetting"=dword:00000002
 "DefaultBraveFingerprintingV2Setting"=dword:00000003
 "EmailAliasesEnabled"=dword:00000000
-"PasswordProtectionWarningTrigger"=dword:00000003
-"SafeBrowsingProtectionLevel"=dword:00000002
+"IncognitoModeAvailability"=dword:00000000
 "TorDisabled"=dword:00000001
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsDisabledForUrls]
@@ -29,9 +28,3 @@ Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsEnabledForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsEnabledForUrls]
-
-[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\NotificationsAllowedForUrls]
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\NotificationsAllowedForUrls]
-"1"="https://web.whatsapp.com"
-"2"="https://outlook.live.com"
-"3"="https://outlook.office.com"

@@ -9,13 +9,6 @@
                          "platforms":  ["windows", "linux"]
                      },
                      {
-                         "name":  "DefaultClipboardSetting",
-                         "type":  "DWord",
-                         "value":  2,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
                          "name":  "DefaultFileSystemReadGuardSetting",
                          "type":  "DWord",
                          "value":  2,
@@ -66,6 +59,13 @@
                      },
                      {
                          "name":  "IncognitoModeAvailability",
+                         "type":  "DWord",
+                         "value":  1,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "DownloadRestrictions",
                          "type":  "DWord",
                          "value":  1,
                          "origin":  "chromium",

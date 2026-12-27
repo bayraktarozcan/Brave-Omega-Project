@@ -160,27 +160,9 @@
                          "platforms":  ["windows", "linux"]
                      },
                      {
-                         "name":  "SafeBrowsingProtectionLevel",
+                         "name":  "IncognitoModeAvailability",
                          "type":  "DWord",
-                         "value":  2,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "PasswordProtectionWarningTrigger",
-                         "type":  "DWord",
-                         "value":  3,
-                         "origin":  "chromium",
-                         "platforms":  ["windows", "linux"]
-                     },
-                     {
-                         "name":  "NotificationsAllowedForUrls",
-                         "type":  "MultiString",
-                         "value":  [
-                                       "https://web.whatsapp.com",
-                                       "https://outlook.live.com",
-                                       "https://outlook.office.com"
-                                   ],
+                         "value":  0,
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      }

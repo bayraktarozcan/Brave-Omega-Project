@@ -41,11 +41,11 @@ In addition to the three enforcement tiers, Brave Omega v2.0+ offers **five hard
 
 | Level | Policies | Scope | User Impact |
 | ------- | ---------- | ------- | ------------- |
-| **1. Brave Only** | 25 Brave-specific policies | HKLM | None |
-| **2. Essential** ⭐ | 25 + 60 = 85 | HKLM + HKCU + Omaha | None |
-| **3. Balanced** | 85 + 54 = 139 | + WebRTC, HTTPS, DNS, QUIC | Low |
-| **4. Advanced** | 139 + 71 new (1 DNS override) = 210 | + Sensors, Imports, Extensions, Profiles, centralized DNS | Low |
-| **5. Strict** | 210 + 36 entries (4 overrides) = 246 unique | + JIT, Cookies, Clipboard, FS, DevTools, Strict DoH | Medium |
+| **1. Brave Only** | 23 policies | HKLM | None |
+| **2. Essential** ⭐ | 23 + 64 = 87 | HKLM + HKCU + Omaha | None |
+| **3. Balanced** | 87 + 54 = 141 | + WebRTC, HTTPS, DNS, QUIC | Low |
+| **4. Advanced** | 141 + 71 new (1 DNS override) = 212 | + Sensors, Imports, Extensions, Profiles, centralized DNS | Low |
+| **5. Strict** | 212 + 34 new (6 overrides) = 246 unique | + JIT, Cookies, Filesystem, DevTools, Strict DoH | Medium |
 
 Select your level interactively when running the script or use the `-Level` parameter:
 
@@ -224,11 +224,11 @@ Brave Omega, Windows + Brave + Omaha yığınının her katmanında bağımsız 
 
 | Seviye | Politika | Kapsam | Kullanım Etkisi |
 | -------- | ---------- | -------- | ----------------- |
-| **1. Brave Yalnız** | 25 Brave'e özgü politika | HKLM | Yok |
-| **2. Temel** ⭐ | 25 + 60 = 85 | HKLM + HKCU + Omaha | Yok |
-| **3. Dengeli** | 85 + 54 = 139 | + WebRTC, HTTPS, DNS, QUIC | Düşük |
-| **4. Gelişmiş** | 139 + 71 yeni (1 DNS geçersiz kılma) = 210 | + Sensörler, İçe Aktarmalar, Uzantılar, Profiller, merkezi DNS | Düşük |
-| **5. Katı** | 210 + 36 kayıt (4 geçersiz kılma) = 246 benzersiz | + JIT, Çerezler, Pano, FS, DevTools, Katı DoH | Orta |
+| **1. Brave Yalnız** | 23 politika | HKLM | Yok |
+| **2. Temel** ⭐ | 23 + 64 = 87 | HKLM + HKCU + Omaha | Yok |
+| **3. Dengeli** | 87 + 54 = 141 | + WebRTC, HTTPS, DNS, QUIC | Düşük |
+| **4. Gelişmiş** | 141 + 71 yeni (1 DNS geçersiz kılma) = 212 | + Sensörler, İçe Aktarmalar, Uzantılar, Profiller, merkezi DNS | Düşük |
+| **5. Katı** | 212 + 34 yeni (6 geçersiz kılma) = 246 benzersiz | + JIT, Çerezler, Dosya sistemi, DevTools, Katı DoH | Orta |
 
 Betiği çalıştırırken seviyenizi etkileşimli olarak seçin veya `-Level` parametresini kullanın:
 
@@ -353,7 +353,7 @@ Bunun yerine politika başına yazma şunları sağlıyor:
 - **`-WhatIf` parametresi** değişiklikleri uygulamadan önizler
 - **`-Reset` parametresi** uygulanan tüm politikaları geri alır — önce iki kovanın da yedeğini alır, yedekleme başarısız olursa vazgeçer
 - Birden fazla çalıştırma = **özdeş sonuç**
-- 246 benzersiz kayıt defteri girişi (251 tanım; 5 kasıtlı geçersiz kılma: Gelişmiş'te 1, Katı'da 4)
+- 246 benzersiz kayıt defteri girişi (253 tanım; 7 kasıtlı geçersiz kılma: Gelişmiş'te 1, Katı'da 6)
 - Otomasyon / zamanlanmış görevler için güvenli
 
 ---

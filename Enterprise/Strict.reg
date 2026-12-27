@@ -96,7 +96,7 @@ Windows Registry Editor Version 5.00
 "DnsOverHttpsTemplates"="https://one.one.one.one/dns-query https://dns.quad9.net/dns-query"
 "DomainReliabilityAllowed"=dword:00000000
 "DownloadDirectory"=hex(2):25,00,55,00,53,00,45,00,52,00,50,00,52,00,4f,00,46,00,49,00,4c,00,45,00,25,00,5c,00,44,00,6f,00,77,00,6e,00,6c,00,6f,00,61,00,64,00,73,00,5c,00,00,00
-"DownloadRestrictions"=dword:00000004
+"DownloadRestrictions"=dword:00000001
 "EmailAliasesEnabled"=dword:00000000
 "EnableAuthNegotiatePort"=dword:00000000
 "EnableMediaRouter"=dword:00000000
@@ -140,7 +140,7 @@ Windows Registry Editor Version 5.00
 "PasswordLeakDetectionEnabled"=dword:00000001
 "PasswordManagerEnabled"=dword:00000000
 "PasswordManagerPasskeysEnabled"=dword:00000000
-"PasswordProtectionWarningTrigger"=dword:00000003
+"PasswordProtectionWarningTrigger"=dword:00000001
 "PasswordSharingEnabled"=dword:00000000
 "PaymentMethodQueryEnabled"=dword:00000000
 "PrefetchWithServiceWorkerEnabled"=dword:00000000

@@ -14,8 +14,8 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
 
     It "has the expected incremental policy counts" {
         $expected = @{
-            'BraveOnly' = 25
-            'Essential' = 60
+            'BraveOnly' = 23
+            'Essential' = 64
             'Balanced'  = 54
             'Advanced'  = 72
             'Strict'    = 40
@@ -37,10 +37,10 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
 Describe "Cumulative Merge" -Tag "Unit" {
     It "grows cumulative totals to 246 unique policies and documents the tier chain" {
         $expected = @{
-            'BraveOnly' = 25
-            'Essential' = 85
-            'Balanced'  = 139
-            'Advanced'  = 210
+            'BraveOnly' = 23
+            'Essential' = 87
+            'Balanced'  = 141
+            'Advanced'  = 212
             'Strict'    = 246
         }
         foreach ($tier in $script:Order) {
@@ -104,7 +104,7 @@ Describe "Cumulative Merge" -Tag "Unit" {
             'https://outlook.live.com',
             'https://outlook.office.com'
         )
-        foreach ($tier in @('BraveOnly', 'Essential', 'Balanced', 'Advanced')) {
+        foreach ($tier in @('Essential', 'Balanced', 'Advanced')) {
             $entry = $script:Cumulative[$tier]['NotificationsAllowedForUrls']
             $entry | Should -Not -BeNullOrEmpty
             @($entry.Value) | Should -BeExactly $expectedAllowed
@@ -243,8 +243,8 @@ Describe "Levels Json" -Tag "Unit" {
     }
 
     It "reports matching incremental and cumulative totals" {
-        $incremental = @{ 'BraveOnly'=25; 'Essential'=60; 'Balanced'=54; 'Advanced'=72; 'Strict'=40 }
-        $cumulative  = @{ 'BraveOnly'=25; 'Essential'=85; 'Balanced'=139; 'Advanced'=210; 'Strict'=246 }
+        $incremental = @{ 'BraveOnly'=23; 'Essential'=64; 'Balanced'=54; 'Advanced'=72; 'Strict'=40 }
+        $cumulative  = @{ 'BraveOnly'=23; 'Essential'=87; 'Balanced'=141; 'Advanced'=212; 'Strict'=246 }
         foreach ($tier in $script:Order) {
             $script:Json.perLevelIncremental.$tier | Should -BeExactly $incremental[$tier]
             $script:Json.cumulativeTotals.$tier    | Should -BeExactly $cumulative[$tier]
@@ -459,7 +459,7 @@ Describe "Checked-In Artifact Cross-Check" -Tag "Integration" {
     }
 
     It "checked-in reg values match the catalog values" {
-        $allowlist = @($script:CheckedInJson.levels.BraveOnly.policies |
+        $allowlist = @($script:CheckedInJson.levels.Essential.policies |
             Where-Object { $_.name -ceq 'NotificationsAllowedForUrls' }).value
         @($allowlist) | Should -BeExactly @(
             'https://web.whatsapp.com',

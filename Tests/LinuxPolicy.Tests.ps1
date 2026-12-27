@@ -63,11 +63,14 @@ Describe 'Linux managed-JSON renderer' -Tag 'Unit' {
         $json.ExtensionSettings | Should -BeOfType [System.Management.Automation.PSCustomObject]
     }
 
-    It 'emits empty lists as empty arrays' {
+    It 'keeps the BraveOnly empty lists empty and applies Essential notification allowlist' {
         $r = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'BraveOnly', '--platform', 'linux')
         $json = $r.Output | ConvertFrom-Json
         @($json.BraveShieldsDisabledForUrls).Count | Should -Be 0
-        @($json.NotificationsAllowedForUrls) | Should -BeExactly @(
+
+        $essentialResult = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'Essential', '--platform', 'linux')
+        $essentialJson = $essentialResult.Output | ConvertFrom-Json
+        @($essentialJson.NotificationsAllowedForUrls) | Should -BeExactly @(
             'https://web.whatsapp.com',
             'https://outlook.live.com',
             'https://outlook.office.com'

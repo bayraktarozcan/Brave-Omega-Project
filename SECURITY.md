@@ -123,7 +123,7 @@ Brave Omega implements browser hardening through **three independent enforcement
 │  ↳ User-modifiable, provides fallback protection          │
 ├──────────────────────────────────────────────────────────┤
 │  TIER 2 — HKLM Enterprise Policy (ADMX)                  │
-│  ↳ 25–246 policies depending on hardening level          │
+│  ↳ 23–246 policies depending on hardening level          │
 │  ↳ Locked/gray in browser UI — user cannot override       │
 │  ↳ Requires Administrator privileges to write             │
 ├──────────────────────────────────────────────────────────┤
@@ -294,11 +294,11 @@ Brave Omega offers five progressive hardening tiers:
 
 | Level | Policies | Description | Usability Impact |
 |-------|----------|-------------|-----------------|
-| **Brave Only** | 25 Brave-specific | Disables Brave's integrated services only | None |
-| **Essential ⭐** | 85 (Brave Only + 60) | Brave + zero-impact data leak prevention (recommended daily use); disables Safe Browsing deep download scanning | None |
-| **Balanced** | 139 (Essential + 54) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 | Low |
-| **Advanced** | 210 (Balanced + 71 new, 1 DNS override) | Enhanced privacy — sensors, imports, profiles; allows JavaScript by default; centralized DNS passthrough (`DnsOverHttpsMode=off`); inherits `BuiltInDnsClientEnabled=1` | Low |
-| **Strict** | 246 (Advanced + 36 entries, 4 overrides) | Maximum privacy preservation; strict DoH with Cloudflare/Quad9 templates | Medium |
+| **Brave Only** | 23 | Disables Brave's integrated services and allows Incognito mode | None |
+| **Essential ⭐** | 87 (Brave Only + 64) | Recommended daily use; blocks clipboard site permission, keeps Enhanced Safe Browsing, password reuse warnings, and site-specific notification allowlist; disables Safe Browsing deep download scanning | None |
+| **Balanced** | 141 (Essential + 54) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 | Low |
+| **Advanced** | 212 (Balanced + 71 new, 1 DNS override) | Enhanced privacy — sensors, imports, profiles; allows JavaScript by default; centralized DNS passthrough (`DnsOverHttpsMode=off`); inherits `BuiltInDnsClientEnabled=1` | Low |
+| **Strict** | 246 (Advanced + 34 new, 6 overrides) | Maximum privacy preservation; disables Incognito mode, blocks dangerous download types, and uses strict DoH with Cloudflare/Quad9 templates | Medium |
 
 Each level cumulatively includes all policies from previous levels. See [README.md](README.md) for the complete policy reference.
 
@@ -423,7 +423,7 @@ Brave Omega, tarayıcı sıkılaştırmasını **üç bağımsız zorunlu kılma
 │  ↳ Kullanıcı tarafından değiştirilebilir, yedek koruma    │
 ├──────────────────────────────────────────────────────────┤
 │  KATMAN 2 — HKLM Kurumsal Politika (ADMX)                │
-│  ↳ Sıkılaştırma seviyesine bağlı olarak 25–246 politika   │
+│  ↳ Sıkılaştırma seviyesine bağlı olarak 23–246 politika   │
 │  ↳ Tarayıcı arayüzünde kilitli/gri — kullanıcı değiştiremez│
 │  ↳ Yazmak için Yönetici ayrıcalıkları gerekir            │
 ├──────────────────────────────────────────────────────────┤
@@ -596,11 +596,11 @@ Brave Omega beş kademeli sıkılaştırma seviyesi sunar:
 
 | Seviye | Politika Sayısı | Açıklama | Kullanım Etkisi |
 |--------|----------------|----------|----------------|
-| **Brave Yalnız** | 25 Brave'e özgü | Yalnızca Brave'in tümleşik hizmetlerini kapatır | Yok |
-| **Temel ⭐** | 85 (Brave Yalnız + 60) | Brave + sıfır etkili veri sızıntısı önleme (önerilen günlük kullanım); Safe Browsing derin indirme taramasını kapatır | Yok |
-| **Dengeli** | 139 (Temel + 54) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 uygular | Düşük |
-| **Gelişmiş** | 210 (Dengeli + 71 yeni, 1 DNS geçersiz kılma) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller; JavaScript'e varsayılan izin; merkezi DNS yönlendirmesi (`DnsOverHttpsMode=off`); `BuiltInDnsClientEnabled=1` değerini devralır | Düşük |
-| **Katı** | 246 (Gelişmiş + 36 kayıt, 4 geçersiz kılma) | Azami gizlilik koruması; Cloudflare/Quad9 şablonlu katı DoH | Orta |
+| **Brave Yalnız** | 23 | Brave'in tümleşik hizmetlerini kapatır ve Gizli moda izin verir | Yok |
+| **Temel ⭐** | 87 (Brave Yalnız + 64) | Önerilen günlük kullanım; pano site iznini engeller, Gelişmiş Safe Browsing'i, parola yeniden kullanım uyarılarını ve site bildirim izin listesini korur; Safe Browsing derin indirme taramasını kapatır | Yok |
+| **Dengeli** | 141 (Temel + 54) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 uygular | Düşük |
+| **Gelişmiş** | 212 (Dengeli + 71 yeni, 1 DNS geçersiz kılma) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller; JavaScript'e varsayılan izin; merkezi DNS yönlendirmesi (`DnsOverHttpsMode=off`); `BuiltInDnsClientEnabled=1` değerini devralır | Düşük |
+| **Katı** | 246 (Gelişmiş + 34 yeni, 6 geçersiz kılma) | Azami gizlilik koruması; Gizli modu kapatır, tehlikeli indirme türlerini engeller ve Cloudflare/Quad9 şablonlu katı DoH kullanır | Orta |
 
 Her seviye, önceki seviyelerdeki tüm politikaları kümülatif olarak içerir. Tam politika referansı için [README.md](README.md) dosyasına bakın.
 

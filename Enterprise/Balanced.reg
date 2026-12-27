@@ -51,6 +51,7 @@ Windows Registry Editor Version 5.00
 "DefaultBraveFingerprintingV2Setting"=dword:00000003
 "DefaultBraveHttpsUpgradeSetting"=dword:00000002
 "DefaultBraveReferrersSetting"=dword:00000002
+"DefaultClipboardSetting"=dword:00000002
 "DefaultGeolocationSetting"=dword:00000002
 "DefaultNotificationsSetting"=dword:00000002
 "DefaultPopupsSetting"=dword:00000002
@@ -74,6 +75,7 @@ Windows Registry Editor Version 5.00
 "GenAILocalFoundationalModelSettings"=dword:00000001
 "GoogleSearchSidePanelEnabled"=dword:00000000
 "HttpsOnlyMode"="force_enabled"
+"IncognitoModeAvailability"=dword:00000000
 "IntensiveWakeUpThrottlingEnabled"=dword:00000001
 "LocalNetworkAccessPermissionsPolicyDefaultEnabled"=dword:00000000
 "MediaRecommendationsEnabled"=dword:00000000
@@ -88,7 +90,7 @@ Windows Registry Editor Version 5.00
 "PasswordDismissCompromisedAlertEnabled"=dword:00000000
 "PasswordManagerEnabled"=dword:00000000
 "PasswordManagerPasskeysEnabled"=dword:00000000
-"PasswordProtectionWarningTrigger"=dword:00000003
+"PasswordProtectionWarningTrigger"=dword:00000001
 "PaymentMethodQueryEnabled"=dword:00000000
 "PrefetchWithServiceWorkerEnabled"=dword:00000000
 "PrintHeaderFooter"=dword:00000000

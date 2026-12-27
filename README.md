@@ -78,8 +78,8 @@ systematically disables telemetry, analytics services, background pings, integra
 monetization features, and other privacy-eroding components — all without touching the
 browser's internals or requiring any third-party tools.
 
-Brave Omega uses a **five-tier hardening model** — Brave Only (25 policies),
-Essential ⭐ (85), Balanced (139), Advanced (210), and Strict (246) — giving users precise control over
+Brave Omega uses a **five-tier hardening model** — Brave Only (23 policies),
+Essential ⭐ (87), Balanced (141), Advanced (212), and Strict (246) — giving users precise control over
 their privacy posture, from minimal Brave-specific tweaks to comprehensive enterprise-grade
 hardening. Levels are cumulative: each tier includes all policies from previous tiers.
 
@@ -111,7 +111,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 | Feature | Description |
 |---------|-------------|
-| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (25 policies), **Essential ⭐** (85 policies), **Balanced** (139), **Advanced** (210), or **Strict** (246) |
+| 🔒 **Five-Tier Privacy Model** | Choose your hardening level: **Brave Only** (23 policies), **Essential ⭐** (87 policies), **Balanced** (141), **Advanced** (212), or **Strict** (246) |
 | 🌐 **Multi-Type Registry Engine** | Supports DWord, String, MultiString, and ExpandString registry types — MultiString uses .NET API (`[Microsoft.Win32.Registry]`) natively since PowerShell lacks `REG_MULTI_SZ` cmdlets, and ExpandString is written as `REG_EXPAND_SZ` so environment variables such as `%USERPROFILE%` resolve |
 | 📋 **ADMX-Validated Policies** | Every policy entry sourced and verified against Brave's official ADMX templates and Chromium's policy documentation |
 | 🔄 **Idempotent Execution** | Run the script any number of times — same safe, consistent result every time |
@@ -213,10 +213,10 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language EN -Level 
 
 | Parameter Value (EN) | Parameter Value (TR) | Level | Policies |
 |---------------------|---------------------|-------|----------|
-| `-Level BraveOnly` | `-Level "Brave Yalnız"` | Brave Only | 25 |
-| `-Level Essential` | `-Level Temel` | Essential ⭐ | 85 |
-| `-Level Balanced` | `-Level Dengeli` | Balanced | 139 |
-| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 210 |
+| `-Level BraveOnly` | `-Level "Brave Yalnız"` | Brave Only | 23 |
+| `-Level Essential` | `-Level Temel` | Essential ⭐ | 87 |
+| `-Level Balanced` | `-Level Dengeli` | Balanced | 141 |
+| `-Level Advanced` | `-Level Gelişmiş` | Advanced | 212 |
 | `-Level Strict` | `-Level Katı` | Strict | 246 |
 
 > The `-ExecutionPolicy Bypass` flag applies only to this single command. No permanent execution policy change is made — close the window and everything resets.
@@ -252,7 +252,7 @@ and offers **five hardening levels** that determine how many policies are applie
 ├─────────────────────────────────────────────────────────────┤
 │  TIER 2 — HKLM (Enterprise Policy Layer / ADMX)            │
 │  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
-│  ↳  25–246 ADMX-validated enterprise policies (level-based).     │
+│  ↳  23–246 ADMX-validated enterprise policies (level-based).     │
 │     Appear gray and locked in browser Settings UI.         │
 │     Cannot be overridden by user interaction.              │
 ├─────────────────────────────────────────────────────────────┤
@@ -268,10 +268,10 @@ and offers **five hardening levels** that determine how many policies are applie
 
 | Level | Total Policies | Brave-Origin | Chromium-Origin | Usability Impact |
 |-------|---------------|--------------|-----------------|-----------------|
-| **Brave Only** | 25 | 22 | 3 | None |
-| **Essential ⭐** | 85 | 25 | 60 | None |
-| **Balanced** | 139 | 28 | 111 | Low |
-| **Advanced** | 210 | 28 | 182 | Low |
+| **Brave Only** | 23 | 22 | 1 | None |
+| **Essential ⭐** | 87 | 25 | 62 | None |
+| **Balanced** | 141 | 28 | 113 | Low |
+| **Advanced** | 212 | 28 | 184 | Low |
 | **Strict** | 246 | 29 | 217 | High |
 
 #### 6.2 Policy Sources & Methodology
@@ -416,7 +416,7 @@ no longer have any effect.
 | `ChromeVariations` | HKCU | `1` | DWord | Restricts Chromium to critical field trials only |
 | `usagestats` *(per GUID)* | HKCU | `0` | DWord | Disables Omaha updater telemetry per application GUID |
 
-#### 9.2 Brave Only Level — Brave-Specific Policies (25)
+#### 9.2 Brave Only Level — Brave-Specific Policies (23)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -442,16 +442,15 @@ no longer have any effect.
 | `BraveShieldsDisabledForUrls` | `@()` | MultiString | Shields bypass list |
 | `BraveShieldsEnabledForUrls` | `@()` | MultiString | Shields force list |
 | `EmailAliasesEnabled` | `0` | DWord | Anonymous email aliases |
-| `SafeBrowsingProtectionLevel` | `2` | DWord | Safe Browsing protection level |
-| `PasswordProtectionWarningTrigger` | `3` | DWord | Password leak warning trigger |
-| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications while every other origin stays blocked; Strict clears this list |
+| `IncognitoModeAvailability` | `0` | DWord | Incognito mode is enabled; Strict disables it |
 
-#### 9.3 Essential Level — Recommended Daily Use: Performance and Basic Privacy (60 Additional)
+#### 9.3 Essential Level — Recommended Daily Use: Performance and Basic Privacy (64 Additional)
 
 The recommended daily-use tier combines everyday browsing performance with basic privacy. It keeps telemetry, background pings, leaky features, and media capture off while leaving `NetworkPredictionOptions` unset, so DNS prefetching, pre-connection, and prerendering remain available and the user can still change them in browser settings. **Conscious tradeoff:** Essential does not enforce `NetworkPredictionOptions=2`; that network-prediction privacy is traded for browsing responsiveness. Balanced and every higher tier enforce `NetworkPredictionOptions=2` and close this gap.
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
+| `DefaultClipboardSetting` | `2` | DWord | Blocks sites from using the clipboard site permission |
 | `MetricsReportingEnabled` | `0` | DWord | Chromium usage/crash metrics |
 | `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Visited URLs to Google |
 | `SearchSuggestEnabled` | `0` | DWord | Keystroke data leak |
@@ -462,6 +461,9 @@ The recommended daily-use tier combines everyday browsing performance with basic
 | `BackgroundModeEnabled` | `0` | DWord | Background process tracking |
 | `SafeBrowsingSurveysEnabled` | `0` | DWord | Post-browsing surveys |
 | `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Prevents suspicious downloads from being sent to Google for deep scanning |
+| `SafeBrowsingProtectionLevel` | `2` | DWord | Enhanced Safe Browsing protection |
+| `PasswordProtectionWarningTrigger` | `1` | DWord | Warns when a protected password is reused on a non-allowed site |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications; Strict clears this list |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC event logs to Google |
 | `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC text logs to Google |
 | `AudioCaptureAllowed` | `0` | DWord | Microphone access |
@@ -477,7 +479,7 @@ The recommended daily-use tier combines everyday browsing performance with basic
 | `ProxySettings` | `{"ProxyMode":"system"}` | String | Proxy configuration |
 | `ExtensionInstallSources` | `@()` | MultiString | Extension install sources |
 | `ScreenCaptureAllowed` | `0` | DWord | Screen capture API |
-| `DownloadRestrictions` | `4` | DWord | Dangerous download warnings suppressed |
+| `DownloadRestrictions` | `4` | DWord | Blocks downloads confirmed malicious by Safe Browsing |
 | `AutofillGenAiSettings` | `2` | DWord | AI autofill sends form structure to a model server |
 | `GeminiActOnWebAllowedForURLs` | `@()` | MultiString | An allowlist can re-enable Gemini acting on sites |
 | `GeminiActOnWebBlockedForURLs` | `@("*")` | MultiString | Gemini integrations act on page content |
@@ -651,7 +653,7 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
 | `EnableUnsafeSwiftShader` | `0` | DWord | The software WebGL fallback carries the removed SwiftShader risk |
 
-#### 9.6 Strict Level — Advanced + Maximum Privacy (37 Additional, 4 Overrides)
+#### 9.6 Strict Level — Advanced + Maximum Privacy (34 New Policies, 6 Overrides)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -664,7 +666,6 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `DisableScreenshots` | `1` | DWord | In-browser screenshots stay available |
 | `VideoCaptureAllowedUrls` | `@()` | MultiString | Listed URLs bypass the camera prompt |
 | `TranslateEnabled` | `0` | DWord | Text to Google for translation |
-| `DefaultClipboardSetting` | `2` | DWord | Clipboard read/write |
 | `DefaultFileSystemReadGuardSetting` | `2` | DWord | File system read |
 | `DefaultFileSystemWriteGuardSetting` | `2` | DWord | File system write |
 | `DefaultInsecureContentSetting` | `2` | DWord | Mixed content |
@@ -673,6 +674,7 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `ImportBookmarks` | `0` | DWord | Cross-browser bookmarks |
 | `DefaultBraveRemember1PStorageSetting` | `2` | DWord | First-party storage |
 | `IncognitoModeAvailability` | `1` | DWord | Incognito mode |
+| `DownloadRestrictions` | `1` | DWord | Blocks malicious downloads and dangerous file types |
 | `TaskManagerEndProcessEnabled` | `0` | DWord | Task Manager |
 | `PrintingEnabled` | `0` | DWord | Print function |
 | `DisablePrintPreview` | `1` | DWord | Print preview |
@@ -694,11 +696,12 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 
 > The Advanced profile overrides `DnsOverHttpsMode` (`off`) for centralized
 > OS/network DNS management. It inherits `BuiltInDnsClientEnabled=1` from
-> Balanced. The Strict profile overrides four inherited policies: it clears
+> Balanced. The Strict profile overrides six inherited policies: it clears
 > `NotificationsAllowedForUrls`, extends `PrinterTypeDenyList`, enforces
 > `DnsOverHttpsMode` (`secure`, paired with `DnsOverHttpsTemplates`), and sets
-> `ProtectedContentIdentifiersAllowed` to `0`. The five overrides are already
-> counted at their first level, so the unique total remains 246 (251 declarations).
+> `ProtectedContentIdentifiersAllowed` to `0`; it also disables Incognito mode
+> and changes `DownloadRestrictions` to `1`. The seven overrides across Advanced
+> and Strict leave 246 unique policies across 253 declarations.
 
 ---
 
@@ -938,8 +941,8 @@ aktarımı (telemetri), analiz hizmetleri, arka plan pingleri, tümleşik para k
 ve gizliliği aşındıran diğer özellikler sistematik biçimde devre dışı bırakılır. Tarayıcının iç
 yapısına hiç dokunulmaz; herhangi bir üçüncü taraf araç gerekmez.
 
-Brave Omega **beş katmanlı bir sıkılaştırma modeli** sunar — Brave Yalnız (25 politika),
-Temel ⭐ (85), Dengeli (139), Gelişmiş (210) ve Katı (246) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
+Brave Omega **beş katmanlı bir sıkılaştırma modeli** sunar — Brave Yalnız (23 politika),
+Temel ⭐ (87), Dengeli (141), Gelişmiş (212) ve Katı (246) — kullanıcılara gizlilik duruşları üzerinde hassas kontrol
 sağlar. Seviyeler kümülatiftir: her katman bir öncekinin tüm politikalarını içerir.
 
 > **Tek betik. İki dil. Sıfır maliyet.**
@@ -970,7 +973,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 | Özellik | Açıklama |
 |---------|----------|
-| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (25 politika), **Temel ⭐** (85), **Dengeli** (139), **Gelişmiş** (210) veya **Katı** (246) |
+| 🔒 **Beş Katmanlı Gizlilik Modeli** | Sıkılaştırma seviyenizi seçin: **Brave Yalnız** (23 politika), **Temel ⭐** (87), **Dengeli** (141), **Gelişmiş** (212) veya **Katı** (246) |
 | 🌐 **Çoklu Tür Kayıt Defteri Motoru** | DWord, String, MultiString ve ExpandString kayıt türlerini otomatik dağıtır — MultiString için .NET API (`[Microsoft.Win32.Registry]`) kullanılır (PowerShell'de `REG_MULTI_SZ` cmdlet'i yoktur), ExpandString ise `REG_EXPAND_SZ` olarak yazılır; böylece `%USERPROFILE%` gibi ortam değişkenleri genişletilir |
 | 📋 **ADMX Doğrulamalı İlkeler** | Her politika girişi Brave'in resmî ADMX şablonları ve Chromium politika belgelendirmesi ile doğrulanmıştır |
 | 🔄 **Kararsız Olmayan Çalışma** | Betiği istediğiniz kadar çalıştırın — her seferinde aynı güvenli, tutarlı sonuç |
@@ -1073,10 +1076,10 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Language TR -Level 
 
 | Parametre Değeri (TR) | Parametre Değeri (EN) | Seviye | Politika |
 |----------------------|----------------------|--------|----------|
-| `-Level "Brave Yalnız"` | `-Level BraveOnly` | Brave Yalnız | 25 |
-| `-Level Temel` | `-Level Essential` | Temel ⭐ | 85 |
-| `-Level Dengeli` | `-Level Balanced` | Dengeli | 139 |
-| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 210 |
+| `-Level "Brave Yalnız"` | `-Level BraveOnly` | Brave Yalnız | 23 |
+| `-Level Temel` | `-Level Essential` | Temel ⭐ | 87 |
+| `-Level Dengeli` | `-Level Balanced` | Dengeli | 141 |
+| `-Level Gelişmiş` | `-Level Advanced` | Gelişmiş | 212 |
 | `-Level Katı` | `-Level Strict` | Katı | 246 |
 
 > `-ExecutionPolicy Bypass` bayrağı yalnızca bu tek komut için geçerlidir. Kalıcı bir çalıştırma ilkesi değişikliği yapılmaz — pencereyi kapatın, her şey sıfırlanır.
@@ -1110,7 +1113,7 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 ├─────────────────────────────────────────────────────────────┤
 │  KATMAN 2 — HKLM (Kurumsal İlke Katmanı / ADMX)           │
 │  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
-│  ↳  25–246 ADMX doğrulamalı kurumsal ilke (seviye bazlı).  │
+│  ↳  23–246 ADMX doğrulamalı kurumsal ilke (seviye bazlı).  │
 │     Tarayıcı Ayarlar arayüzünde gri/kilitli görünür.      │
 │     Kullanıcı etkileşimiyle değiştirilemez.               │
 ├─────────────────────────────────────────────────────────────┤
@@ -1126,10 +1129,10 @@ kaç politikanın uygulanacağını belirleyen **beş sıkılaştırma seviyesi*
 
 | Seviye | Toplam Politika | Brave Kaynaklı | Chromium Kaynaklı | Kullanım Etkisi |
 |--------|----------------|----------------|-------------------|-----------------|
-| **Brave Yalnız** | 25 | 22 | 3 | Yok |
-| **Temel ⭐** | 85 | 25 | 60 | Yok |
-| **Dengeli** | 139 | 28 | 111 | Düşük |
-| **Gelişmiş** | 210 | 28 | 182 | Düşük |
+| **Brave Yalnız** | 23 | 22 | 1 | Yok |
+| **Temel ⭐** | 87 | 25 | 62 | Yok |
+| **Dengeli** | 141 | 28 | 113 | Düşük |
+| **Gelişmiş** | 212 | 28 | 184 | Düşük |
 | **Katı** | 246 | 29 | 217 | Yüksek |
 
 #### 6.2 Politika Kaynakları ve Yöntem
@@ -1278,7 +1281,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `ChromeVariations` | HKCU | `1` | DWord | Chromium'u yalnızca kritik alan denemeleriyle sınırlar |
 | `usagestats` *(GUID başına)* | HKCU | `0` | DWord | Uygulama GUID tanımlayıcısı başına Omaha güncelleyici veri aktarımını devre dışı bırakır |
 
-#### 9.2 Brave Yalnız Seviyesi — Brave'e Özgü Politikalar (25)
+#### 9.2 Brave Yalnız Seviyesi — Brave'e Özgü Politikalar (23)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
@@ -1304,16 +1307,15 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `BraveShieldsDisabledForUrls` | `@()` | MultiString | Kalkan atlama listesi |
 | `BraveShieldsEnabledForUrls` | `@()` | MultiString | Kalkan zorlama listesi |
 | `EmailAliasesEnabled` | `0` | DWord | Anonim e-posta takma adları |
-| `SafeBrowsingProtectionLevel` | `2` | DWord | Safe Browsing koruma düzeyi |
-| `PasswordProtectionWarningTrigger` | `3` | DWord | Parola sızıntısı uyarı tetikleyici |
-| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi boşaltır |
+| `IncognitoModeAvailability` | `0` | DWord | Gizli mod etkindir; Katı kapatır |
 
-#### 9.3 Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (60 Ek)
+#### 9.3 Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (64 Ek)
 
 Önerilen günlük kullanım katmanı, günlük tarama performansını temel gizlilikle birleştirir. Telemetriyi, arka plan ping'lerini, sızdıran özellikleri ve medya yakalamayı kapalı tutar; `NetworkPredictionOptions` ayarsız kalır, böylece DNS ön getirme, ön bağlantı ve sayfa ön işleme kullanılabilir kalır ve kullanıcı bunları tarayıcı ayarlarından değiştirebilir. **Bilinçli ödün:** Temel, `NetworkPredictionOptions=2` değerini dayatmaz; bu ağ öngörüsü gizliliği günlük tarama akıcılığı lehine bilinçli olarak verilir. Dengeli ve üzeri katmanlar `NetworkPredictionOptions=2` değerini uygular ve bu açığı kapatır.
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
+| `DefaultClipboardSetting` | `2` | DWord | Sitelerin pano site iznini kullanmasını engeller |
 | `MetricsReportingEnabled` | `0` | DWord | Chromium kullanım/çökme metrikleri |
 | `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Ziyaret edilen URL'ler Google'a |
 | `SearchSuggestEnabled` | `0` | DWord | Tuş vuruşu veri sızıntısı |
@@ -1324,6 +1326,9 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `BackgroundModeEnabled` | `0` | DWord | Arka plan işlem izleme |
 | `SafeBrowsingSurveysEnabled` | `0` | DWord | Gezinti sonrası anketler |
 | `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Şüpheli indirmelerin Google'a derin tarama için gönderilmesini önler |
+| `SafeBrowsingProtectionLevel` | `2` | DWord | Gelişmiş Safe Browsing koruması |
+| `PasswordProtectionWarningTrigger` | `1` | DWord | Korumalı parolanın izin verilmeyen sitede yeniden kullanılmasını uyarır |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir; Katı bu listeyi boşaltır |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC olay günlükleri Google'a |
 | `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC metin günlükleri Google'a |
 | `AudioCaptureAllowed` | `0` | DWord | Mikrofon erişimi |
@@ -1339,7 +1344,7 @@ daha kötüsü, sessizce artık hiçbir etkisi olmayan eski yapılandırmaları 
 | `ProxySettings` | `{"ProxyMode":"system"}` | String | Vekil sunucu yapılandırması |
 | `ExtensionInstallSources` | `@()` | MultiString | Eklenti yükleme kaynakları |
 | `ScreenCaptureAllowed` | `0` | DWord | Ekran yakalama API'si |
-| `DownloadRestrictions` | `4` | DWord | Tehlikeli indirme uyarıları bastırılır |
+| `DownloadRestrictions` | `4` | DWord | Safe Browsing'in kötü amaçlı olduğunu doğruladığı indirmeleri engeller |
 | `AutofillGenAiSettings` | `2` | DWord | Otomatik doldurmadaki yapay zeka, form yapısını model sunucusuna gönderir |
 | `GeminiActOnWebAllowedForURLs` | `@()` | MultiString | İzin listesi, Gemini'nin sitelerde eyleme geçmesini yeniden açabilir |
 | `GeminiActOnWebBlockedForURLs` | `@("*")` | MultiString | Gemini entegrasyonları sayfa içeriği üzerinde eylem yapar |
@@ -1513,7 +1518,7 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |
 | `EnableUnsafeSwiftShader` | `0` | DWord | Yazılım WebGL yedeği, desteği bitirilen SwiftShader riskini taşır |
 
-#### 9.6 Katı Seviye — Gelişmiş + Azami Gizlilik (37 Ek, 4 Geçersiz Kılma)
+#### 9.6 Katı Seviye — Gelişmiş + Azami Gizlilik (34 Yeni Politika, 6 Geçersiz Kılma)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
@@ -1526,7 +1531,6 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `DisableScreenshots` | `1` | DWord | Tarayıcı içi ekran görüntüsü açık kalır |
 | `VideoCaptureAllowedUrls` | `@()` | MultiString | Listelenen URL'ler kamera istemini atlar |
 | `TranslateEnabled` | `0` | DWord | Google'a çeviri için metin |
-| `DefaultClipboardSetting` | `2` | DWord | Pano okuma/yazma |
 | `DefaultFileSystemReadGuardSetting` | `2` | DWord | Dosya sistemi okuma |
 | `DefaultFileSystemWriteGuardSetting` | `2` | DWord | Dosya sistemi yazma |
 | `DefaultInsecureContentSetting` | `2` | DWord | Karma içerik |
@@ -1535,6 +1539,7 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `ImportBookmarks` | `0` | DWord | Tarayıcılar arası yer imleri |
 | `DefaultBraveRemember1PStorageSetting` | `2` | DWord | Birinci taraf depolama |
 | `IncognitoModeAvailability` | `1` | DWord | Gizli mod |
+| `DownloadRestrictions` | `1` | DWord | Kötü amaçlı indirmeleri ve tehlikeli dosya türlerini engeller |
 | `TaskManagerEndProcessEnabled` | `0` | DWord | Görev Yöneticisi |
 | `PrintingEnabled` | `0` | DWord | Yazdırma işlevi |
 | `DisablePrintPreview` | `1` | DWord | Yazdırma önizleme |
@@ -1557,11 +1562,11 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 > Gelişmiş profili merkezi işletim sistemi/ağ DNS yönetimi için `DnsOverHttpsMode` (`off`)
 > değerini geçersiz kılar. `BuiltInDnsClientEnabled=1` değerini Dengeli'den devralır.
 > Katı profili ise
-> devralınan dört politikayı geçersiz kılar: `NotificationsAllowedForUrls` listesini
+> devralınan altı politikayı geçersiz kılar: `NotificationsAllowedForUrls` listesini
 > boşaltır, `PrinterTypeDenyList` listesini genişletir, `DnsOverHttpsMode` (`secure`,
 > `DnsOverHttpsTemplates` ile birlikte) uygular ve `ProtectedContentIdentifiersAllowed`
-> değerini `0` yapar. Beş geçersiz kılmanın tamamı ilk seviyelerinde sayıldığı için
-> benzersiz toplam 246 (251 tanım) olarak kalır.
+> değerini `0` yapar; Gizli modu kapatır ve `DownloadRestrictions` değerini `1` yapar.
+> Gelişmiş ve Katı'daki yedi geçersiz kılmayla benzersiz toplam 246 (253 tanım) olur.
 
 ---
 
