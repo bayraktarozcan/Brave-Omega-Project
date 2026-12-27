@@ -92,6 +92,18 @@ Describe "Policy Merge" -Tag "Unit" {
         $advanced  = Get-OmegaTierPolicies -Level "Advanced" -ScriptPath $ScriptMain
         $strict    = Get-OmegaTierPolicies -Level "Strict" -ScriptPath $ScriptMain
 
+        $effectiveByTier = @{}
+        $effectivePolicies = @{}
+        foreach ($tier in @('Essential', 'Balanced', 'Advanced', 'Strict')) {
+            foreach ($policy in (Get-OmegaTierPolicies -Level $tier -ScriptPath $ScriptMain)) {
+                $effectivePolicies[[string]$policy.name] = $policy
+            }
+            $effectiveByTier[$tier] = @{} + $effectivePolicies
+            $revocationPolicy = $effectiveByTier[$tier]['EnableOnlineRevocationChecks']
+            $revocationPolicy | Should -Not -BeNullOrEmpty -Because "$tier inherits the Essential revocation policy"
+            [int]$revocationPolicy.value | Should -BeExactly 0
+        }
+
         [int]($essential | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 1
         [int]($strict    | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 0
 
@@ -103,6 +115,9 @@ Describe "Policy Merge" -Tag "Unit" {
         [int]($advanced | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).value | Should -Be 0
 
         ($strict | Where-Object { $_.name -eq "DnsOverHttpsMode" }).value | Should -BeExactly "secure"
+        $strictBuiltInDns = $effectiveByTier['Strict']['BuiltInDnsClientEnabled']
+        $strictBuiltInDns | Should -Not -BeNullOrEmpty -Because 'Strict inherits the Advanced DNS client policy'
+        [int]$strictBuiltInDns.value | Should -Be 0
         ($strict | Where-Object { $_.name -eq "DnsOverHttpsTemplates" }).value | Should -BeExactly "https://one.one.one.one/dns-query https://dns.quad9.net/dns-query"
     }
 }
