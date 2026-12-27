@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-27T16:52:19Z",
+  "generatedAtUtc": "2026-12-27T19:34:24Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -16,7 +16,7 @@
     "BraveOnly": 25,
     "Essential": 59,
     "Balanced": 54,
-    "Advanced": 73,
+    "Advanced": 72,
     "Strict": 41
   },
   "cumulativeTotals": {
@@ -1595,7 +1595,7 @@
         {
           "name": "BuiltInDnsClientEnabled",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "ChromeSuggestionsSettings",
@@ -2725,7 +2725,7 @@
         {
           "name": "BuiltInDnsClientEnabled",
           "type": "DWord",
-          "value": 0
+          "value": 1
         },
         {
           "name": "CACertificateManagementAllowed",

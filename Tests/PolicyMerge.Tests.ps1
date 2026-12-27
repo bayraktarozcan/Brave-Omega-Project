@@ -86,7 +86,8 @@ Describe "Policy Merge" -Tag "Unit" {
         $strict.name   -contains "DisableSafeBrowsingProceedAnyway" | Should -Be $false
     }
 
-    It "should keep DoH, BuiltInDnsClientEnabled, QuicAllowed, and ProtectedContentIdentifiersAllowed tier overrides exact" {
+    It "should keep DNS and protected-content declarations exact across tier inheritance" {
+        $braveOnly = Get-OmegaTierPolicies -Level "BraveOnly" -ScriptPath $ScriptMain
         $essential = Get-OmegaTierPolicies -Level "Essential" -ScriptPath $ScriptMain
         $balanced  = Get-OmegaTierPolicies -Level "Balanced" -ScriptPath $ScriptMain
         $advanced  = Get-OmegaTierPolicies -Level "Advanced" -ScriptPath $ScriptMain
@@ -107,17 +108,21 @@ Describe "Policy Merge" -Tag "Unit" {
         [int]($essential | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 1
         [int]($strict    | Where-Object { $_.name -eq "ProtectedContentIdentifiersAllowed" }).value | Should -Be 0
 
+        @($braveOnly | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).Count | Should -BeExactly 0
+        @($essential | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).Count | Should -BeExactly 0
         ($balanced | Where-Object { $_.name -eq "DnsOverHttpsMode" }).value | Should -BeExactly "automatic"
         [int]($balanced | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).value | Should -Be 1
         [int]($balanced | Where-Object { $_.name -eq "QuicAllowed" }).value | Should -Be 1
 
         ($advanced | Where-Object { $_.name -eq "DnsOverHttpsMode" }).value | Should -BeExactly "off"
-        [int]($advanced | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).value | Should -Be 0
+        @($advanced | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).Count | Should -BeExactly 0
+        [int]$effectiveByTier['Advanced']['BuiltInDnsClientEnabled'].value | Should -Be 1
 
         ($strict | Where-Object { $_.name -eq "DnsOverHttpsMode" }).value | Should -BeExactly "secure"
+        @($strict | Where-Object { $_.name -eq "BuiltInDnsClientEnabled" }).Count | Should -BeExactly 0
         $strictBuiltInDns = $effectiveByTier['Strict']['BuiltInDnsClientEnabled']
-        $strictBuiltInDns | Should -Not -BeNullOrEmpty -Because 'Strict inherits the Advanced DNS client policy'
-        [int]$strictBuiltInDns.value | Should -Be 0
+        $strictBuiltInDns | Should -Not -BeNullOrEmpty -Because 'Strict inherits the Balanced DNS client policy'
+        [int]$strictBuiltInDns.value | Should -Be 1
         ($strict | Where-Object { $_.name -eq "DnsOverHttpsTemplates" }).value | Should -BeExactly "https://one.one.one.one/dns-query https://dns.quad9.net/dns-query"
     }
 }

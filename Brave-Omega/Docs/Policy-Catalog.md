@@ -19,7 +19,7 @@
 
 > **Source:** `BraveOmega.ps1` v3.6.0.0 (bilingual EN/TR)\
 > **Date:** 2026-12-18\
-> **Total unique policies:** 246 (252 declarations; 6 intentional overrides)\
+> **Total unique policies:** 246 (251 declarations; 5 intentional overrides)\
 > **Type distribution:** 185 DWord · 19 String · 41 MultiString · 1 ExpandString\
 > **Validated on:** runtime version detection (no pinned target); Brave Stable, Beta, and Nightly supported; policy definitions reviewed against the Brave Stable ADMX package
 
@@ -180,7 +180,7 @@
 | 135 | `MediaRecommendationsEnabled` | DWord | `0` | Balanced | Windows·Linux | Media recommendations are personalized from browsing |
 | 136 | `SharedArrayBufferUnrestrictedAccessAllowed` | DWord | `0` | Balanced | Windows·Linux | Shared memory widens Spectre-class side channels |
 | 137 | `ApplicationBoundEncryptionEnabled` | DWord | `1` | Balanced | Windows·Linux | Storage keys unbound from the app can be read by others |
-| 138 | `BuiltInDnsClientEnabled` | DWord | `1` | Balanced | Windows·Linux | Built-in DNS client (overridden to `0` in Advanced for centralized DNS) |
+| 138 | `BuiltInDnsClientEnabled` | DWord | `1` | Balanced | Windows·Linux | Built-in DNS client; inherited by higher tiers |
 | 139 | `DefaultSensorsSetting` | DWord | `2` | Advanced | Windows·Linux | Device motion/light sensors |
 | 140 | `DefaultLocalFontsSetting` | DWord | `2` | Advanced | Windows·Linux | Font fingerprinting |
 | 141 | `DefaultSerialGuardSetting` | DWord | `2` | Advanced | Windows·Linux | Serial API access |
@@ -303,8 +303,8 @@ Data leak prevention. No usability impact. Stops all Chromium/Brave telemetry, b
 ### Balanced — 54 policies (+54 = 138 cumulative)
 Security & convenience balance. WebRTC hardening, automatic encrypted DNS (`DnsOverHttpsMode=automatic`, `BuiltInDnsClientEnabled=1`, `QuicAllowed=1`), cookie blocking, password/autofill disable, permission defaults, site isolation, download controls, Dark Reader extension. Adds WebRTC post-quantum key agreement.
 
-### Advanced — 73 policies (+73 = 209 cumulative)
-Extended hardening. Disables sensors, fonts, serial, idle detection, guest mode, cross-browser imports, extension restrictions, JavaScript default off, AI features disabled. Google Cast is disabled end to end and per-URL WebRTC handling is pinned to the strict value. Intentionally overrides `DnsOverHttpsMode=off` and `BuiltInDnsClientEnabled=0` (2 overrides) for centralized OS/network DNS management.
+### Advanced — 72 policies (+72 = 209 cumulative)
+Extended hardening. Disables sensors, fonts, serial, idle detection, guest mode, cross-browser imports, extension restrictions, JavaScript default off, AI features disabled. Google Cast is disabled end to end and per-URL WebRTC handling is pinned to the strict value. Intentionally overrides `DnsOverHttpsMode=off` (1 override) for centralized OS/network DNS management; it inherits `BuiltInDnsClientEnabled=1` from Balanced.
 
 ### Strict — 41 policies (+41 = 246 cumulative)
 Maximum privacy. Disables translation, clipboard, file system, JIT, cookies, printing, downloads, developer tools, cloud reporting. Auto-clears browsing data every 24 hours. Enforces `DnsOverHttpsTemplates` (Cloudflare primary, Quad9 fallback) alongside 4 overrides: `NotificationsAllowedForUrls`, `PrinterTypeDenyList`, `DnsOverHttpsMode=secure`, and `ProtectedContentIdentifiersAllowed=0`.
@@ -353,7 +353,7 @@ All 25 BraveOnly policies are also applied on Linux through the managed JSON ins
 
 > **Kaynak:** `BraveOmega.ps1` v3.6.0.0 (iki dilli EN/TR)\
 > **Tarih:** 2026-12-18\
-> **Toplam benzersiz politika:** 246 (252 tanım; 6 kasıtlı geçersiz kılma)\
+> **Toplam benzersiz politika:** 246 (251 tanım; 5 kasıtlı geçersiz kılma)\
 > **Tür dağılımı:** 185 DWord · 19 String · 41 MultiString · 1 ExpandString\
 > **Doğrulandı:** çalışma anında sürüm algılama (sabit hedef yok); Brave Stable, Beta ve Nightly desteklenir; politika tanımları Brave Stable ADMX paketine göre gözden geçirilir
 
@@ -526,7 +526,7 @@ All 25 BraveOnly policies are also applied on Linux through the managed JSON ins
 | 135 | `MediaRecommendationsEnabled` | DWord | `0` | Dengeli | Windows·Linux | Medya önerileri gezinmeye göre kişiselleştirilir |
 | 136 | `SharedArrayBufferUnrestrictedAccessAllowed` | DWord | `0` | Dengeli | Windows·Linux | Paylaşılan bellek Spectre sınıfı yan kanalları genişletir |
 | 137 | `ApplicationBoundEncryptionEnabled` | DWord | `1` | Dengeli | Windows·Linux | Uygulamaya bağlanmayan depolama anahtarları başkalarınca okunabilir |
-| 138 | `BuiltInDnsClientEnabled` | DWord | `1` | Dengeli | Windows·Linux | Yerleşik DNS istemcisi (merkezi DNS için Gelişmiş'te `0` olarak geçersiz kılınır) |
+| 138 | `BuiltInDnsClientEnabled` | DWord | `1` | Dengeli | Windows·Linux | Yerleşik DNS istemcisi; üst seviyeler devralır |
 | 139 | `DefaultSensorsSetting` | DWord | `2` | İleri | Windows·Linux | Hareket/ışık sensörleri |
 | 140 | `DefaultLocalFontsSetting` | DWord | `2` | İleri | Windows·Linux | Yazı tipi parmak izi |
 | 141 | `DefaultSerialGuardSetting` | DWord | `2` | İleri | Windows·Linux | Serial API erişimi |
@@ -649,8 +649,8 @@ Veri sızıntısı önleme. Kullanılabilirlik etkisi yok. Tüm Chromium/Brave t
 ### Dengeli — 54 politika (+54 = 138 kümülatif)
 Güvenlik ve kullanım dengesi. WebRTC sıkılaştırması, otomatik şifreli DNS (`DnsOverHttpsMode=automatic`, `BuiltInDnsClientEnabled=1`, `QuicAllowed=1`), çerez engelleme, parola/otomatik doldurma devre dışı bırakma, izin varsayılanları, site izolasyonu, indirme kontrolleri, Dark Reader eklentisi. WebRTC kuantum sonrası anahtar anlaşmasını ekler.
 
-### İleri — 73 politika (+73 = 209 kümülatif)
-Genişletilmiş sıkılaştırma. Sensörler, yazı tipleri, seri bağlantı noktası, boşta algılama, misafir modu, tarayıcılar arası içe aktarmalar, eklenti kısıtlamaları, JavaScript varsayılanı kapalı, yapay zeka özellikleri devre dışı. Google Cast uçtan uca kapatılır ve URL bazlı WebRTC işlemesi sıkı değere sabitlenir. Merkezi işletim sistemi/ağ DNS yönetimi için bilinçli olarak `DnsOverHttpsMode=off` ve `BuiltInDnsClientEnabled=0` ile geçersiz kılar (2 geçersiz kılma).
+### İleri — 72 politika (+72 = 209 kümülatif)
+Genişletilmiş sıkılaştırma. Sensörler, yazı tipleri, seri bağlantı noktası, boşta algılama, misafir modu, tarayıcılar arası içe aktarmalar, eklenti kısıtlamaları, JavaScript varsayılanı kapalı, yapay zeka özellikleri devre dışı. Google Cast uçtan uca kapatılır ve URL bazlı WebRTC işlemesi sıkı değere sabitlenir. Merkezi işletim sistemi/ağ DNS yönetimi için yalnızca `DnsOverHttpsMode=off` değerini bilinçli olarak geçersiz kılar (1 geçersiz kılma); `BuiltInDnsClientEnabled=1` değerini Dengeli'den devralır.
 
 ### Katı — 41 politika (+41 = 246 kümülatif)
 Azami gizlilik. Çeviri, pano, dosya sistemi, JIT, çerezler, yazdırma, indirmeler, geliştirici araçları, bulut raporlama devre dışı. Gezinti verilerini her 24 saatte bir otomatik temizler. `DnsOverHttpsTemplates` (Cloudflare birincil, Quad9 yedek) ile birlikte 4 geçersiz kılma uygular: `NotificationsAllowedForUrls`, `PrinterTypeDenyList`, `DnsOverHttpsMode=secure` ve `ProtectedContentIdentifiersAllowed=0`.

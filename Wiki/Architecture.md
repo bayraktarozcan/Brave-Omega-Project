@@ -44,7 +44,7 @@ In addition to the three enforcement tiers, Brave Omega v2.0+ offers **five hard
 | **1. Brave Only** | 25 Brave-specific policies | HKLM | None |
 | **2. Essential** ⭐ | 25 + 59 = 84 | HKLM + HKCU + Omaha | None |
 | **3. Balanced** | 84 + 54 = 138 | + WebRTC, HTTPS, DNS, QUIC | Low |
-| **4. Advanced** | 138 + 71 new (2 DNS overrides) = 209 | + Sensors, Imports, Extensions, Profiles, centralized DNS | Low |
+| **4. Advanced** | 138 + 71 new (1 DNS override) = 209 | + Sensors, Imports, Extensions, Profiles, centralized DNS | Low |
 | **5. Strict** | 209 + 41 entries (4 overrides) = 246 unique | + JIT, Cookies, Clipboard, FS, DevTools, Strict DoH | Medium |
 
 Select your level interactively when running the script or use the `-Level` parameter:
@@ -227,7 +227,7 @@ Brave Omega, Windows + Brave + Omaha yığınının her katmanında bağımsız 
 | **1. Brave Yalnız** | 25 Brave'e özgü politika | HKLM | Yok |
 | **2. Temel** ⭐ | 25 + 59 = 84 | HKLM + HKCU + Omaha | Yok |
 | **3. Dengeli** | 84 + 54 = 138 | + WebRTC, HTTPS, DNS, QUIC | Düşük |
-| **4. Gelişmiş** | 138 + 71 yeni (2 DNS geçersiz kılma) = 209 | + Sensörler, İçe Aktarmalar, Uzantılar, Profiller, merkezi DNS | Düşük |
+| **4. Gelişmiş** | 138 + 71 yeni (1 DNS geçersiz kılma) = 209 | + Sensörler, İçe Aktarmalar, Uzantılar, Profiller, merkezi DNS | Düşük |
 | **5. Katı** | 209 + 41 kayıt (4 geçersiz kılma) = 246 benzersiz | + JIT, Çerezler, Pano, FS, DevTools, Katı DoH | Orta |
 
 Betiği çalıştırırken seviyenizi etkileşimli olarak seçin veya `-Level` parametresini kullanın:
@@ -353,7 +353,7 @@ Bunun yerine politika başına yazma şunları sağlıyor:
 - **`-WhatIf` parametresi** değişiklikleri uygulamadan önizler
 - **`-Reset` parametresi** uygulanan tüm politikaları geri alır — önce iki kovanın da yedeğini alır, yedekleme başarısız olursa vazgeçer
 - Birden fazla çalıştırma = **özdeş sonuç**
-- 246 benzersiz kayıt defteri girişi (252 tanım; 6 kasıtlı geçersiz kılma: Gelişmiş'te 2, Katı'da 4)
+- 246 benzersiz kayıt defteri girişi (251 tanım; 5 kasıtlı geçersiz kılma: Gelişmiş'te 1, Katı'da 4)
 - Otomasyon / zamanlanmış görevler için güvenli
 
 ---

@@ -184,7 +184,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `MediaRecommendationsEnabled` | `0` | DWord | Media recommendations are personalized from browsing |
 | `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Shared memory widens Spectre-class side channels |
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Storage keys unbound from the app can be read by others |
-| `BuiltInDnsClientEnabled` | `1` | DWord | Built-in DNS client (overridden to `0` in Advanced for centralized DNS) |
+| `BuiltInDnsClientEnabled` | `1` | DWord | Built-in DNS client; inherited by higher tiers |
 
 ### Advanced Level — Balanced + Enhanced Privacy (72 Total)
 
@@ -209,7 +209,6 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | Native messaging host allowlist |
 | `NativeMessagingUserLevelHosts` | `1` | DWord | User-level native messaging hosts |
 | `DnsOverHttpsMode` | `off` | String | Disables DoH for centralized OS/network DNS management (override) |
-| `BuiltInDnsClientEnabled` | `0` | DWord | Delegates DNS to OS resolver for centralized DNS management (override) |
 | `ShowHomeButton` | `0` | DWord | Home button visibility |
 | `HideWebStoreIcon` | `1` | DWord | Web Store icon |
 | `DefaultJavaScriptSetting` | `0` | DWord | JavaScript execution |
@@ -306,14 +305,14 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `LocalNetworkBlockedForUrls` | `@()` | MultiString | Local network capture blocklist |
 | `DnsOverHttpsTemplates` | `https://one.one.one.one/dns-query https://dns.quad9.net/dns-query` | String | Strict DoH resolvers (Cloudflare primary, Quad9 fallback) |
 
-> The Advanced profile overrides `DnsOverHttpsMode` (`off`) and
-> `BuiltInDnsClientEnabled` (`0`) for centralized OS/network DNS management.
+> The Advanced profile overrides `DnsOverHttpsMode` (`off`) for centralized
+> OS/network DNS management and inherits `BuiltInDnsClientEnabled=1` from Balanced.
 > The Strict profile overrides four inherited policies: it sets
 > `NotificationsAllowedForUrls` to an empty list, extends
 > `PrinterTypeDenyList`, enforces `DnsOverHttpsMode` (`secure`, paired with
 > `DnsOverHttpsTemplates`), and sets `ProtectedContentIdentifiersAllowed` to `0`.
-> Because all six overrides replace existing entries rather than adding new ones,
-> the unique total stays at 246 (252 declarations).
+> Because all five overrides replace existing entries rather than adding new ones,
+> the unique total stays at 246 (251 declarations).
 
 ---
 
@@ -551,7 +550,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `MediaRecommendationsEnabled` | `0` | DWord | Medya önerileri gezinmeye göre kişiselleştirilir |
 | `SharedArrayBufferUnrestrictedAccessAllowed` | `0` | DWord | Paylaşılan bellek Spectre sınıfı yan kanalları genişletir |
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Uygulamaya bağlanmayan depolama anahtarları başkalarınca okunabilir |
-| `BuiltInDnsClientEnabled` | `1` | DWord | Yerleşik DNS istemcisi (merkezi DNS için Gelişmiş'te `0` olarak geçersiz kılınır) |
+| `BuiltInDnsClientEnabled` | `1` | DWord | Yerleşik DNS istemcisi; üst seviyeler devralır |
 
 ### Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (72 Toplam)
 
@@ -576,7 +575,6 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | S/MIME yerel mesajlaşma ana bilgisayarı |
 | `NativeMessagingUserLevelHosts` | `1` | DWord | Kullanıcı düzeyi yerel mesajlaşma ana bilgisayarları |
 | `DnsOverHttpsMode` | `off` | String | Merkezi işletim sistemi/ağ DNS yönetimi için DoH'u kapatır (geçersiz kılma) |
-| `BuiltInDnsClientEnabled` | `0` | DWord | Merkezi DNS yönetimi için OS çözümleyicisine devreder (geçersiz kılma) |
 | `ShowHomeButton` | `0` | DWord | Ana sayfa düğmesi görünürlüğü |
 | `HideWebStoreIcon` | `1` | DWord | Web Mağazası simgesi |
 | `DefaultJavaScriptSetting` | `0` | DWord | JavaScript çalıştırma |
@@ -674,12 +672,13 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `DnsOverHttpsTemplates` | `https://one.one.one.one/dns-query https://dns.quad9.net/dns-query` | String | Katı DoH çözümleyicileri (Cloudflare birincil, Quad9 yedek) |
 
 > Gelişmiş profili merkezi işletim sistemi/ağ DNS yönetimi için `DnsOverHttpsMode` (`off`)
-> ve `BuiltInDnsClientEnabled` (`0`) politikalarını geçersiz kılar. Katı profili ise
+> değerini geçersiz kılar ve `BuiltInDnsClientEnabled=1` değerini Dengeli'den devralır.
+> Katı profili ise
 > devralınan dört politikayı geçersiz kılar: `NotificationsAllowedForUrls` listesini
 > boşaltır, `PrinterTypeDenyList` listesini genişletir, `DnsOverHttpsMode` (`secure`,
 > `DnsOverHttpsTemplates` ile birlikte) uygular ve `ProtectedContentIdentifiersAllowed`
 > değerini `0` yapar. Altı geçersiz kılmanın tamamı yeni politika eklemek yerine mevcut
-> olanı değiştirdiği için benzersiz toplam 246 (252 tanım) olarak kalır.
+> olanı değiştirdiği için benzersiz toplam 246 (251 tanım) olarak kalır.
 
 ---
 

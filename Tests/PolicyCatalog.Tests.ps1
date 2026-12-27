@@ -17,7 +17,7 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
             'BraveOnly' = 25
             'Essential' = 59
             'Balanced'  = 54
-            'Advanced'  = 73
+            'Advanced'  = 72
             'Strict'    = 41
         }
         foreach ($tier in $script:Order) {
@@ -243,7 +243,7 @@ Describe "Levels Json" -Tag "Unit" {
     }
 
     It "reports matching incremental and cumulative totals" {
-        $incremental = @{ 'BraveOnly'=25; 'Essential'=59; 'Balanced'=54; 'Advanced'=73; 'Strict'=41 }
+        $incremental = @{ 'BraveOnly'=25; 'Essential'=59; 'Balanced'=54; 'Advanced'=72; 'Strict'=41 }
         $cumulative  = @{ 'BraveOnly'=25; 'Essential'=84; 'Balanced'=138; 'Advanced'=209; 'Strict'=246 }
         foreach ($tier in $script:Order) {
             $script:Json.perLevelIncremental.$tier | Should -BeExactly $incremental[$tier]
