@@ -17,7 +17,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies
 | **2. Essential** ⭐ | 58 | UsageStatsInSample | 83 | Includes Level 1 |
 | **3. Balanced** | 53 | UsageStatsInSample | 136 | Includes Levels 1-2 |
 | **4. Advanced** | 72 | UsageStatsInSample | 208 | Includes Levels 1-3 |
-| **5. Strict** | 38 (2 overrides) | UsageStatsInSample | 244 | Includes Levels 1-4 |
+| **5. Strict** | 36 (2 overrides) | UsageStatsInSample | 244 | Includes Levels 1-4 |
 
 **Essential is the recommended daily-use tier (performance + basic privacy).** Conscious tradeoff: Essential leaves `NetworkPredictionOptions` unset, so DNS prefetching, pre-connection, and prerendering stay available and user-changeable; Balanced and every higher tier enforce `NetworkPredictionOptions=2` (no network prediction).
 
@@ -261,7 +261,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **244 enterprise policies
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
 | `EnableUnsafeSwiftShader` | `0` | DWord | The software WebGL fallback carries the removed SwiftShader risk |
 
-### Strict Level — Advanced + Maximum Privacy (38 Additional)
+### Strict Level — Advanced + Maximum Privacy (36 Additional, 2 Overrides)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
@@ -376,7 +376,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | **2. Temel** ⭐ | 58 | UsageStatsInSample | 83 | 1. Seviyeyi kapsar |
 | **3. Dengeli** | 53 | UsageStatsInSample | 136 | 1-2. Seviyeleri kapsar |
 | **4. Gelişmiş** | 72 | UsageStatsInSample | 208 | 1-3. Seviyeleri kapsar |
-| **5. Katı** | 38 (2 geçersiz kılma) | UsageStatsInSample | 244 | 1-4. Seviyeleri kapsar |
+| **5. Katı** | 36 (2 geçersiz kılma) | UsageStatsInSample | 244 | 1-4. Seviyeleri kapsar |
 
 **Temel, önerilen günlük kullanım katmanıdır (performans + temel gizlilik).** Bilinçli ödün: Temel, `NetworkPredictionOptions` ayarını boş bırakır; böylece DNS ön getirme, ön bağlantı ve sayfa ön işleme kullanılabilir ve kullanıcı tarafından değiştirilebilir kalır. Dengeli ve üzeri tüm katmanlar `NetworkPredictionOptions=2` değerini uygular (ağ öngörüsü yok).
 
@@ -620,7 +620,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |
 | `EnableUnsafeSwiftShader` | `0` | DWord | Yazılım WebGL yedeği, desteği bitirilen SwiftShader riskini taşır |
 
-### Katı Seviye — Gelişmiş + Azami Gizlilik (38 Ek)
+### Katı Seviye — Gelişmiş + Azami Gizlilik (36 Ek, 2 Geçersiz Kılma)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |

@@ -648,7 +648,7 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
 | `EnableUnsafeSwiftShader` | `0` | DWord | The software WebGL fallback carries the removed SwiftShader risk |
 
-#### 9.6 Strict Level — Advanced + Maximum Privacy (38 Additional)
+#### 9.6 Strict Level — Advanced + Maximum Privacy (36 Additional, 2 Overrides)
 
 | Registry Key | Value | Type | Effect |
 |--------------|-------|------|--------|
@@ -1504,7 +1504,7 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |
 | `EnableUnsafeSwiftShader` | `0` | DWord | Yazılım WebGL yedeği, desteği bitirilen SwiftShader riskini taşır |
 
-#### 9.6 Katı Seviye — Gelişmiş + Azami Gizlilik (38 Ek)
+#### 9.6 Katı Seviye — Gelişmiş + Azami Gizlilik (36 Ek, 2 Geçersiz Kılma)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 |------------------------|-------|-----|------|
