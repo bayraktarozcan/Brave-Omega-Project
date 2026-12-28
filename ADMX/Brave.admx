@@ -1,9 +1,9 @@
 <?xml version="1.0" ?>
 <policyDefinitions revision="1.0" schemaVersion="1.0">
-  <!--brave version: 160.1.104.10-->
+  <!--brave version: 160.1.104.32-->
   <!--Brave Omega: BraveLocalAIEnabled, PsstEnabled, and
   SafeBrowsingExtendedReportingEnabled are removed from this copy of the
-  upstream 160.1.104.10 template. The first two are inactive in Brave; the
+  upstream 160.1.104.32 template. The first two are inactive in Brave; the
   third was removed from Chromium in M145, so Brave ignores it. Shipping
   them produced unknown-policy entries in brave://policy/.
   Rationale: Wiki/Rejected-Policies.md. Re-verify before restoring.-->
