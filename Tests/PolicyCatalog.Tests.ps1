@@ -15,10 +15,10 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
     It "has the expected incremental policy counts" {
         $expected = @{
             'BraveOnly' = 22
-            'Essential' = 65
+            'Essential' = 68
             'Balanced'  = 54
-            'Advanced'  = 72
-            'Strict'    = 40
+            'Advanced'  = 76
+            'Strict'    = 41
         }
         foreach ($tier in $script:Order) {
             @($script:Definitions[$tier]).Count | Should -BeExactly $expected[$tier]
@@ -35,13 +35,13 @@ Describe "Policy Definitions Loading" -Tag "Unit" {
 }
 
 Describe "Cumulative Merge" -Tag "Unit" {
-    It "grows cumulative totals to 246 unique policies and documents the tier chain" {
+    It "grows cumulative totals to 247 unique policies and documents the tier chain" {
         $expected = @{
             'BraveOnly' = 22
-            'Essential' = 87
-            'Balanced'  = 141
-            'Advanced'  = 212
-            'Strict'    = 246
+            'Essential' = 90
+            'Balanced'  = 144
+            'Advanced'  = 215
+            'Strict'    = 247
         }
         foreach ($tier in $script:Order) {
             $script:Cumulative[$tier].Count | Should -BeExactly $expected[$tier]
@@ -100,16 +100,33 @@ Describe "Cumulative Merge" -Tag "Unit" {
         }
 
         $expectedAllowed = @(
-            'https://web.whatsapp.com',
+            'https://mail.google.com',
             'https://outlook.live.com',
-            'https://outlook.office.com'
+            'https://outlook.office.com',
+            'https://mail.proton.me',
+            'https://mail.yahoo.com',
+            'https://www.icloud.com',
+            'https://app.fastmail.com',
+            'https://mail.zoho.com',
+            'https://web.whatsapp.com'
         )
-        foreach ($tier in @('Essential', 'Balanced', 'Advanced')) {
+        foreach ($tier in @('Essential', 'Balanced')) {
             $entry = $script:Cumulative[$tier]['NotificationsAllowedForUrls']
             $entry | Should -Not -BeNullOrEmpty
             @($entry.Value) | Should -BeExactly $expectedAllowed
         }
-        @($script:Cumulative['Strict']['NotificationsAllowedForUrls'].Value).Count | Should -BeExactly 0
+        @($script:Cumulative['Advanced']['NotificationsAllowedForUrls'].Value) | Should -BeExactly @(
+            'https://web.whatsapp.com',
+            'https://outlook.live.com',
+            'https://outlook.office.com'
+        )
+        @($script:Cumulative['Strict']['NotificationsAllowedForUrls'].Value) |
+            Should -BeExactly @('https://web.whatsapp.com')
+
+        foreach ($name in @('AudioCaptureAllowedUrls', 'VideoCaptureAllowedUrls', 'ScreenCaptureAllowedByOrigins')) {
+            @($script:Cumulative['Advanced'][$name].Value).Count | Should -BeExactly 0
+            @($script:Cumulative['Strict'][$name].Value) | Should -BeExactly @('https://web.whatsapp.com')
+        }
     }
 
     It "each tier is a superset of the previous tier" {
@@ -201,7 +218,7 @@ Describe "Reg Content" -Tag "Unit" {
     }
 
     It "writes an empty MultiString as an empty subkey" {
-        $name = 'ScreenCaptureAllowedByOrigins'
+        $name = 'SameOriginTabCaptureAllowedByOrigins'
         $start = $script:StrictReg.IndexOf("[$('HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\' + $name)]")
         $start | Should -BeGreaterOrEqual 0
         $deleteStart = $script:StrictReg.IndexOf("[-$('HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\' + $name)]")
@@ -243,8 +260,8 @@ Describe "Levels Json" -Tag "Unit" {
     }
 
     It "reports matching incremental and cumulative totals" {
-        $incremental = @{ 'BraveOnly'=22; 'Essential'=65; 'Balanced'=54; 'Advanced'=72; 'Strict'=40 }
-        $cumulative  = @{ 'BraveOnly'=22; 'Essential'=87; 'Balanced'=141; 'Advanced'=212; 'Strict'=246 }
+        $incremental = @{ 'BraveOnly'=22; 'Essential'=68; 'Balanced'=54; 'Advanced'=76; 'Strict'=41 }
+        $cumulative  = @{ 'BraveOnly'=22; 'Essential'=90; 'Balanced'=144; 'Advanced'=215; 'Strict'=247 }
         foreach ($tier in $script:Order) {
             $script:Json.perLevelIncremental.$tier | Should -BeExactly $incremental[$tier]
             $script:Json.cumulativeTotals.$tier    | Should -BeExactly $cumulative[$tier]
@@ -274,10 +291,10 @@ Describe "Levels Json" -Tag "Unit" {
         }
     }
 
-    It "serializes an empty MultiString as an empty array" {
+    It "serializes strict origin exceptions as explicit WhatsApp-only arrays" {
         $screenCapture = $script:Json.levels.Strict.policies |
             Where-Object { $_.name -eq 'ScreenCaptureAllowedByOrigins' }
-        @($screenCapture.value).Count | Should -BeExactly 0
+        @($screenCapture.value) | Should -BeExactly @('https://web.whatsapp.com')
     }
 
     It "contains no empty-object or null value stubs" {
@@ -324,8 +341,8 @@ Describe "Full Export" -Tag "Integration" {
         $catalog = Get-Content -Path (Join-Path $script:OutDir 'levels.json') -Raw | ConvertFrom-Json
         $catalog.generatedBy  | Should -BeExactly 'Scripts/Export-PolicyCatalog.ps1'
         $catalog.scriptVersion | Should -Match '^v\d+\.\d+\.\d+\.\d+$'
-        $catalog.cumulativeTotals.Strict | Should -BeExactly 246
-        @($catalog.levels.Strict.policies).Count | Should -BeExactly 246
+        $catalog.cumulativeTotals.Strict | Should -BeExactly 247
+        @($catalog.levels.Strict.policies).Count | Should -BeExactly 247
     }
 
     It "fails loudly when expected counts are out of date" {
@@ -470,9 +487,15 @@ Describe "Checked-In Artifact Cross-Check" -Tag "Integration" {
         $allowlist = @($script:CheckedInJson.levels.Essential.policies |
             Where-Object { $_.name -ceq 'NotificationsAllowedForUrls' }).value
         @($allowlist) | Should -BeExactly @(
-            'https://web.whatsapp.com',
+            'https://mail.google.com',
             'https://outlook.live.com',
-            'https://outlook.office.com'
+            'https://outlook.office.com',
+            'https://mail.proton.me',
+            'https://mail.yahoo.com',
+            'https://www.icloud.com',
+            'https://app.fastmail.com',
+            'https://mail.zoho.com',
+            'https://web.whatsapp.com'
         )
 
         # Bilingual documents carry one row per language half; the landing page

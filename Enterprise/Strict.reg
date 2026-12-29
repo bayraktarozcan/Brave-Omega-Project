@@ -213,6 +213,10 @@ Windows Registry Editor Version 5.00
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AlternativeBrowserParameters]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AlternativeBrowserParameters]
 
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AudioCaptureAllowedUrls]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AudioCaptureAllowedUrls]
+"1"="https://web.whatsapp.com"
+
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsDisabledForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsDisabledForUrls]
 
@@ -329,6 +333,7 @@ Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\NotificationsAllowedForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\NotificationsAllowedForUrls]
+"1"="https://web.whatsapp.com"
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\PasswordManagerBlocklist]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\PasswordManagerBlocklist]
@@ -352,6 +357,7 @@ Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ScreenCaptureAllowedByOrigins]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ScreenCaptureAllowedByOrigins]
+"1"="https://web.whatsapp.com"
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\SyncTypesListDisabled]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\SyncTypesListDisabled]
@@ -372,6 +378,7 @@ Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\VideoCaptureAllowedUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\VideoCaptureAllowedUrls]
+"1"="https://web.whatsapp.com"
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]

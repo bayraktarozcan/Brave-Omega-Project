@@ -491,7 +491,7 @@ Facts this project states once, here. Nothing below restates a rule from §§1�
 | Brave | _(unpinned — detected at runtime)_ | `$ValidatedBrave` (populated from install; V3 never blocks) |
 | Chromium | _(unpinned — detected at runtime)_ | `$ValidatedChromium` (populated from install; V3 never blocks) |
 
-Policy totals: 246 across 5 tiers; cumulative chain `22 → 87 → 141 → 212 → 246` (Brave; Chrome keeps the 217 chromium-origin policies).
+Policy totals: 247 across 5 tiers; cumulative chain `22 → 90 → 144 → 215 → 247` (Brave; Chrome keeps the 218 chromium-origin policies).
 
 Versions follow `v{Version}.{Major}.{Minor}.{Revision}`. Bump scope: Revision = bug fixes, Minor = security patches and improvements, Major = features, Version = major additions. Every runtime, build and dev dependency uses the latest version; no pinned version is kept.
 
@@ -515,7 +515,7 @@ Run from the repository root (PowerShell 7+ `pwsh` when present, otherwise Windo
 Invoke-Pester Tests/ -PassThru          # expected: 483/483 passing
 
 # ADMX cross-reference
-& "ADMX/ADMX-Validate.ps1"              # expected: PASS - 246/246
+& "ADMX/ADMX-Validate.ps1"              # expected: PASS - 247/247
 
 # PSScriptAnalyzer (exclude list is an array; a comma-joined string is silently
 # accepted and then ignored, so pass a real array)

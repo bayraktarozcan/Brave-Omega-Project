@@ -1,17 +1,17 @@
 {
-    "version":  "v3.6.0.0",
-    "releaseDate":  "2026-12-18",
-    "policyTotal":  246,
-    "chain":  [
-        22,
-                  87,
-                  141,
-                  212,
-                  246
-              ],
-    "chromeTotal":  217,
-    "admxEntries":  774,
-    "pesterTotal":  483,
-    "testFiles":  57,
-    "workflowCount":  14
+  "version": "v3.6.0.0",
+  "releaseDate": "2026-12-18",
+  "policyTotal": 247,
+  "chain": [
+    22,
+    90,
+    144,
+    215,
+    247
+  ],
+  "chromeTotal": 218,
+  "admxEntries": 774,
+  "pesterTotal": 483,
+  "testFiles": 57,
+  "workflowCount": 14
 }

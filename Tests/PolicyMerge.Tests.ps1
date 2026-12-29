@@ -57,7 +57,7 @@ Describe "Policy Merge" -Tag "Unit" {
         $MergedPolicies.Count | Should -Be 5
     }
 
-    It "should produce 246 unique policies after cumulative merge from data layer" {
+    It "should produce 247 unique policies after cumulative merge from data layer" {
         $LevelOrder = Get-OmegaLevelOrder -ScriptPath $ScriptMain
         $MergedPolicies = @{}
         foreach ($tier in $LevelOrder) {
@@ -65,7 +65,7 @@ Describe "Policy Merge" -Tag "Unit" {
                 $MergedPolicies[$p.name] = $tier
             }
         }
-        $MergedPolicies.Count | Should -BeExactly 246
+        $MergedPolicies.Count | Should -BeExactly 247
     }
 
     It "DownloadRestrictions should use the requested Essential and Strict values" {
@@ -85,7 +85,7 @@ Describe "Policy Merge" -Tag "Unit" {
         $strict.name   -contains "DisableSafeBrowsingProceedAnyway" | Should -Be $false
     }
 
-    It "should keep JavaScript, download scanning, DNS, and protected-content declarations exact across tier inheritance" {
+    It "should keep JavaScript, download scanning, DNS, protected-content, and permission allowlist declarations exact across tier inheritance" {
         $braveOnly = Get-OmegaTierPolicies -Level "BraveOnly" -ScriptPath $ScriptMain
         $essential = Get-OmegaTierPolicies -Level "Essential" -ScriptPath $ScriptMain
         $balanced  = Get-OmegaTierPolicies -Level "Balanced" -ScriptPath $ScriptMain
@@ -140,9 +140,17 @@ Describe "Policy Merge" -Tag "Unit" {
         [int]$effectiveByTier['Strict']['SafeBrowsingProtectionLevel'].value | Should -Be 1
         [int]$effectiveByTier['Strict']['PasswordProtectionWarningTrigger'].value | Should -Be 1
         @($effectiveByTier['Essential']['NotificationsAllowedForUrls'].value) | Should -BeExactly @(
-            'https://web.whatsapp.com', 'https://outlook.live.com', 'https://outlook.office.com'
+            'https://mail.google.com',
+            'https://outlook.live.com',
+            'https://outlook.office.com',
+            'https://mail.proton.me',
+            'https://mail.yahoo.com',
+            'https://www.icloud.com',
+            'https://app.fastmail.com',
+            'https://mail.zoho.com',
+            'https://web.whatsapp.com'
         )
-        @($effectiveByTier['Strict']['NotificationsAllowedForUrls'].value).Count | Should -BeExactly 0
+        @($effectiveByTier['Strict']['NotificationsAllowedForUrls'].value) | Should -BeExactly @('https://web.whatsapp.com')
 
         @($braveOnly | Where-Object { $_.name -eq "SafeBrowsingDeepScanningEnabled" }).Count | Should -BeExactly 0
         [int]($essential | Where-Object { $_.name -eq "SafeBrowsingDeepScanningEnabled" }).value | Should -Be 0
@@ -173,5 +181,84 @@ Describe "Policy Merge" -Tag "Unit" {
         $strictBuiltInDns | Should -Not -BeNullOrEmpty -Because 'Strict inherits the Balanced DNS client policy'
         [int]$strictBuiltInDns.value | Should -Be 1
         ($strict | Where-Object { $_.name -eq "DnsOverHttpsTemplates" }).value | Should -BeExactly "https://one.one.one.one/dns-query https://dns.quad9.net/dns-query"
+
+        $expectedNotifications = @(
+            'https://mail.google.com',
+            'https://outlook.live.com',
+            'https://outlook.office.com',
+            'https://mail.proton.me',
+            'https://mail.yahoo.com',
+            'https://www.icloud.com',
+            'https://app.fastmail.com',
+            'https://mail.zoho.com',
+            'https://web.whatsapp.com'
+        )
+        $expectedAudio = @(
+            'https://chatgpt.com',
+            'https://claude.ai',
+            'https://gemini.google.com',
+            'https://chat.mistral.ai',
+            'https://duck.ai',
+            'https://lumo.proton.me',
+            'https://www.perplexity.ai',
+            'https://web.whatsapp.com',
+            'https://teams.microsoft.com',
+            'https://teams.cloud.microsoft',
+            'https://meet.google.com',
+            'https://app.zoom.us',
+            'https://app.zoom.com',
+            'https://web.webex.com'
+        )
+        $expectedCommunication = @(
+            'https://web.whatsapp.com',
+            'https://teams.microsoft.com',
+            'https://teams.cloud.microsoft',
+            'https://meet.google.com',
+            'https://app.zoom.us',
+            'https://app.zoom.com',
+            'https://web.webex.com'
+        )
+        $whatsappOnly = @('https://web.whatsapp.com')
+        $advancedNotifications = @(
+            'https://web.whatsapp.com',
+            'https://outlook.live.com',
+            'https://outlook.office.com'
+        )
+        $allowlistNames = @(
+            'AudioCaptureAllowedUrls',
+            'VideoCaptureAllowedUrls',
+            'ScreenCaptureAllowedByOrigins',
+            'NotificationsAllowedForUrls'
+        )
+
+        foreach ($name in $allowlistNames) {
+            $essentialValue = @($effectiveByTier['Essential'][$name].value)
+            $essentialValue | Should -Not -Contain '*'
+            @($essentialValue | Sort-Object -Unique).Count | Should -BeExactly $essentialValue.Count
+
+            foreach ($tier in @('Advanced', 'Strict')) {
+                $direct = @((Get-OmegaTierPolicies -Level $tier -ScriptPath $ScriptMain) |
+                    Where-Object { $_.name -ceq $name })
+                $direct.Count | Should -BeExactly 1 -Because "$tier must override Essential for $name"
+            }
+        }
+
+        @($effectiveByTier['Essential']['NotificationsAllowedForUrls'].value) | Should -BeExactly $expectedNotifications
+        @($effectiveByTier['Essential']['AudioCaptureAllowedUrls'].value) | Should -BeExactly $expectedAudio
+        @($effectiveByTier['Essential']['VideoCaptureAllowedUrls'].value) | Should -BeExactly $expectedCommunication
+        @($effectiveByTier['Essential']['ScreenCaptureAllowedByOrigins'].value) | Should -BeExactly $expectedCommunication
+
+        foreach ($name in @('AudioCaptureAllowedUrls', 'VideoCaptureAllowedUrls', 'ScreenCaptureAllowedByOrigins')) {
+            @($effectiveByTier['Advanced'][$name].value).Count | Should -BeExactly 0 -Because "Advanced keeps the 1587 state without new capture allowlists"
+            @($effectiveByTier['Strict'][$name].value) | Should -BeExactly $whatsappOnly
+        }
+        @($effectiveByTier['Advanced']['NotificationsAllowedForUrls'].value) | Should -BeExactly $advancedNotifications
+        @($effectiveByTier['Strict']['NotificationsAllowedForUrls'].value) | Should -BeExactly $whatsappOnly
+
+        foreach ($name in @('AudioCaptureAllowed', 'VideoCaptureAllowed', 'ScreenCaptureAllowed')) {
+            [int]$effectiveByTier['Essential'][$name].value | Should -BeExactly 0
+            [int]$effectiveByTier['Advanced'][$name].value | Should -BeExactly 0
+            [int]$effectiveByTier['Strict'][$name].value | Should -BeExactly 0
+        }
     }
 }

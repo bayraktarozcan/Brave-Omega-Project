@@ -160,9 +160,7 @@
                      {
                          "name":  "ScreenCaptureAllowedByOrigins",
                          "type":  "MultiString",
-                         "value":  [
-
-                                   ],
+                         "value":  ["https://web.whatsapp.com"],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      },
@@ -214,9 +212,7 @@
                      {
                          "name":  "NotificationsAllowedForUrls",
                          "type":  "MultiString",
-                         "value":  [
-
-                                   ],
+                         "value":  ["https://web.whatsapp.com"],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      },
@@ -290,9 +286,14 @@
                      {
                          "name":  "VideoCaptureAllowedUrls",
                          "type":  "MultiString",
-                         "value":  [
-
-                                   ],
+                         "value":  ["https://web.whatsapp.com"],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "AudioCaptureAllowedUrls",
+                         "type":  "MultiString",
+                         "value":  ["https://web.whatsapp.com"],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      },

@@ -1332,8 +1332,8 @@ Brave politika uygulanmışken açılmadığı için kaldırılan politikalar.
 
 *Last updated: v3.6.0.0 (2026-12-18)*
 *Total policies ever rejected/removed: 41*
-*Current active policies: 246 (v3.6.0.0)*
+*Current active policies: 247 (v3.6.0.0)*
 
 *Son güncelleme: v3.6.0.0 (2026-12-18)*
 *Toplam reddedilen/kaldırılan politika: 41*
-*Mevcut aktif politikalar: 246 (v3.6.0.0)*
+*Mevcut aktif politikalar: 247 (v3.6.0.0)*

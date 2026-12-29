@@ -5,7 +5,7 @@
 
 # 📋 Policy Reference — Complete Registry Table
 
-Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies** across 5 progressive restriction levels, plus 2 documented legacy HKCU user-preference keys.
+Complete policy reference for Brave Omega v3.6.0.0 — **247 enterprise policies** across 5 progressive restriction levels, plus 2 documented legacy HKCU user-preference keys.
 
 ---
 
@@ -14,16 +14,16 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | Level | Additional Policies | HKCU | HKLM | Cumulative Total |
 | ------- | ---------- | ------ | ------ | ------------ |
 | **1. Brave Only** | 22 | — | 22 | Base |
-| **2. Essential** ⭐ | 65 | UsageStatsInSample | 87 | Includes Level 1 |
-| **3. Balanced** | 54 | UsageStatsInSample | 141 | Includes Levels 1-2 |
-| **4. Advanced** | 71 (1 override) | UsageStatsInSample | 212 | Includes Levels 1-3 |
-| **5. Strict** | 34 (6 overrides) | UsageStatsInSample | 246 | Includes Levels 1-4 |
+| **2. Essential** ⭐ | 68 | UsageStatsInSample | 90 | Includes Level 1 |
+| **3. Balanced** | 54 | UsageStatsInSample | 144 | Includes Levels 1-2 |
+| **4. Advanced** | 76 (5 overrides) | UsageStatsInSample | 215 | Includes Levels 1-3 |
+| **5. Strict** | 41 (9 overrides) | UsageStatsInSample | 247 | Includes Levels 1-4 |
 
 **Essential is the recommended daily-use tier (performance + basic privacy).** Conscious tradeoff: Essential leaves `NetworkPredictionOptions` unset, so DNS prefetching, pre-connection, and prerendering stay available and user-changeable; Balanced and every higher tier enforce `NetworkPredictionOptions=2` (no network prediction).
 
 ## Policy Reference by Level
 
-> All 246 enterprise policies are listed below (plus 2 legacy HKCU keys marked as such) — no need to consult the script. Policies are organized by registry hive and hardening level.
+> All 247 enterprise policies are listed below (plus 2 legacy HKCU keys marked as such) — no need to consult the script. Policies are organized by registry hive and hardening level.
 
 ### HKCU — User-Level Preferences (All Levels)
 
@@ -60,7 +60,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `BraveShieldsEnabledForUrls` | `@()` | MultiString | Shields force list |
 | `EmailAliasesEnabled` | `0` | DWord | Anonymous email aliases |
 
-### Essential Level — Recommended Daily Use: Performance and Basic Privacy (65 Additional)
+### Essential Level — Recommended Daily Use: Performance and Basic Privacy (68 Additional)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
@@ -78,11 +78,14 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Prevents suspicious downloads from being sent to Google for deep scanning |
 | `SafeBrowsingProtectionLevel` | `1` | DWord | Standard Safe Browsing protection |
 | `PasswordProtectionWarningTrigger` | `1` | DWord | Warns when a protected password is reused on a non-allowed site |
-| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Allows WhatsApp Web and Outlook notifications; Strict clears this list |
+| `NotificationsAllowedForUrls` | `@("https://mail.google.com", "https://outlook.live.com", "https://outlook.office.com", "https://mail.proton.me", "https://mail.yahoo.com", "https://www.icloud.com", "https://app.fastmail.com", "https://mail.zoho.com", "https://web.whatsapp.com")` | MultiString | Allows notifications for listed mail, chat, and meeting origins while every other origin stays blocked; Strict narrows this list to WhatsApp Web |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC event logs to Google |
 | `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC text logs to Google |
 | `AudioCaptureAllowed` | `0` | DWord | Microphone access |
 | `VideoCaptureAllowed` | `0` | DWord | Camera access |
+| `AudioCaptureAllowedUrls` | `@("https://chatgpt.com", "https://claude.ai", "https://gemini.google.com", "https://chat.mistral.ai", "https://duck.ai", "https://lumo.proton.me", "https://www.perplexity.ai", "https://web.whatsapp.com", "https://teams.microsoft.com", "https://teams.cloud.microsoft", "https://meet.google.com", "https://app.zoom.us", "https://app.zoom.com", "https://web.webex.com")` | MultiString | Allows microphone access for listed AI assistant and meeting origins while every other origin stays blocked |
+| `VideoCaptureAllowedUrls` | `@("https://web.whatsapp.com", "https://teams.microsoft.com", "https://teams.cloud.microsoft", "https://meet.google.com", "https://app.zoom.us", "https://app.zoom.com", "https://web.webex.com")` | MultiString | Allows camera access for listed meeting origins while every other origin stays blocked |
+| `ScreenCaptureAllowedByOrigins` | `@("https://web.whatsapp.com", "https://teams.microsoft.com", "https://teams.cloud.microsoft", "https://meet.google.com", "https://app.zoom.us", "https://app.zoom.com", "https://web.webex.com")` | MultiString | Allows screen capture for listed meeting origins while every other origin stays blocked |
 | `BraveGlobalPrivacyControlEnabled` | `1` | DWord | GPC header |
 | `DefaultWebUsbGuardSetting` | `2` | DWord | USB device access |
 | `DefaultWebBluetoothGuardSetting` | `2` | DWord | Bluetooth device access |
@@ -189,7 +192,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Storage keys unbound from the app can be read by others |
 | `BuiltInDnsClientEnabled` | `1` | DWord | Built-in DNS client; inherited by higher tiers |
 
-### Advanced Level — Balanced + Enhanced Privacy (72 Total)
+### Advanced Level — Balanced + Enhanced Privacy (76 Total)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
@@ -212,6 +215,9 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | Native messaging host allowlist |
 | `NativeMessagingUserLevelHosts` | `1` | DWord | User-level native messaging hosts |
 | `DnsOverHttpsMode` | `off` | String | Disables DoH for centralized OS/network DNS management (override) |
+| `AudioCaptureAllowedUrls` | `@()` | MultiString | Clears inherited microphone allowlist (override) |
+| `VideoCaptureAllowedUrls` | `@()` | MultiString | Clears inherited camera allowlist (override) |
+| `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Clears inherited screen-capture allowlist (override) |
 | `ShowHomeButton` | `0` | DWord | Home button visibility |
 | `HideWebStoreIcon` | `1` | DWord | Web Store icon |
 | `DefaultJavaScriptSetting` | `1` | DWord | Allows all sites to run JavaScript |
@@ -266,7 +272,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Renderer memory is exposed to cross-process side channels |
 | `EnableUnsafeSwiftShader` | `0` | DWord | The software WebGL fallback carries the removed SwiftShader risk |
 
-### Strict Level — Advanced + Maximum Privacy (34 New Policies, 6 Overrides)
+### Strict Level — Advanced + Maximum Privacy (32 New Policies, 9 Overrides)
 
 | Registry Key | Value | Type | Effect |
 | -------------- | ------- | ------ | -------- |
@@ -277,7 +283,8 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `CAHintCertificates` | `@()` | MultiString | Hint certificates aid path building |
 | `CAPlatformIntegrationEnabled` | `1` | DWord | Platform certificates stop being trusted |
 | `DisableScreenshots` | `1` | DWord | In-browser screenshots stay available |
-| `VideoCaptureAllowedUrls` | `@()` | MultiString | Listed URLs bypass the camera prompt |
+| `VideoCaptureAllowedUrls` | `@("https://web.whatsapp.com")` | MultiString | Narrows the camera allowlist to WhatsApp Web (override) |
+| `AudioCaptureAllowedUrls` | `@("https://web.whatsapp.com")` | MultiString | Narrows the microphone allowlist to WhatsApp Web (override) |
 | `TranslateEnabled` | `0` | DWord | Text to Google for translation |
 | `DefaultFileSystemReadGuardSetting` | `2` | DWord | File system read |
 | `DefaultFileSystemWriteGuardSetting` | `2` | DWord | File system write |
@@ -299,7 +306,7 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `SpellCheckServiceEnabled` | `0` | DWord | Spell check network service |
 | `BrowserSignin` | `0` | DWord | Chrome sign-in prompt |
 | `SyncDisabled` | `1` | DWord | Brave Sync |
-| `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Screen capture allowlist |
+| `ScreenCaptureAllowedByOrigins` | `@("https://web.whatsapp.com")` | MultiString | Narrows the screen-capture allowlist to WhatsApp Web (override) |
 | `SameOriginTabCaptureAllowedByOrigins` | `@()` | MultiString | Same-origin tab capture |
 | `TabCaptureAllowedByOrigins` | `@()` | MultiString | Tab capture allowlist |
 | `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Window capture allowlist |
@@ -307,14 +314,16 @@ Complete policy reference for Brave Omega v3.6.0.0 — **246 enterprise policies
 | `LocalNetworkBlockedForUrls` | `@()` | MultiString | Local network capture blocklist |
 | `DnsOverHttpsTemplates` | `https://one.one.one.one/dns-query https://dns.quad9.net/dns-query` | String | Strict DoH resolvers (Cloudflare primary, Quad9 fallback) |
 
-> The Advanced profile overrides `DnsOverHttpsMode` (`off`) for centralized
-> OS/network DNS management and inherits `BuiltInDnsClientEnabled=1` from Balanced.
-> The Strict profile overrides six inherited policies: it sets
-> `NotificationsAllowedForUrls` to an empty list, extends
-> `PrinterTypeDenyList`, enforces `DnsOverHttpsMode` (`secure`, paired with
-> `DnsOverHttpsTemplates`), sets `ProtectedContentIdentifiersAllowed` to `0`,
-> disables Incognito mode, and changes `DownloadRestrictions` to `1`. Seven
-> overrides across Advanced and Strict leave 246 unique policies (253 declarations).
+> The Advanced profile overrides five inherited policies: `DnsOverHttpsMode`
+> (`off`) for centralized OS/network DNS management, `NotificationsAllowedForUrls`
+> (WhatsApp Web and Outlook), and it clears the microphone, camera, and
+> screen-capture allowlists. It inherits `BuiltInDnsClientEnabled=1` from
+> Balanced. The Strict profile overrides nine inherited policies: it narrows all
+> four permission allowlists to WhatsApp Web, extends `PrinterTypeDenyList`,
+> enforces `DnsOverHttpsMode` (`secure`, paired with `DnsOverHttpsTemplates`), sets
+> `ProtectedContentIdentifiersAllowed` to `0`, disables Incognito mode, and
+> changes `DownloadRestrictions` to `1`. The 14 overrides across Advanced and
+> Strict leave 247 unique policies across 261 declarations.
 > `SafeBrowsingDeepScanningEnabled=0`
 > is set at Essential and inherited by every higher tier.
 
@@ -338,7 +347,7 @@ After running Brave Omega, verify all policies at:
 brave://policy
 ```
 
-All 246 policies should show as **Active** (green checkmark).
+All 247 policies should show as **Active** (green checkmark).
 
 ---
 
@@ -375,7 +384,7 @@ All 246 policies should show as **Active** (green checkmark).
 
 # 📋 Politika Başvurusu — Tam Kayıt Defteri Tablosu
 
-Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kısıtlama düzeyinde **246 kurumsal politika** ve belgelenmiş 2 eski HKCU kullanıcı tercihi anahtarı.
+Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kısıtlama düzeyinde **247 kurumsal politika** ve belgelenmiş 2 eski HKCU kullanıcı tercihi anahtarı.
 
 ---
 
@@ -384,16 +393,16 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | Seviye | Ek Politikalar | HKCU | HKLM | Kümülatif Toplam |
 | -------- | ---------- | ------ | ------ | ----------- |
 | **1. Brave Yalnız** | 22 (22 Brave) | — | 22 | Temel |
-| **2. Temel** ⭐ | 65 | UsageStatsInSample | 87 | 1. Seviyeyi kapsar |
-| **3. Dengeli** | 54 | UsageStatsInSample | 141 | 1-2. Seviyeleri kapsar |
-| **4. Gelişmiş** | 71 (1 geçersiz kılma) | UsageStatsInSample | 212 | 1-3. Seviyeleri kapsar |
-| **5. Katı** | 34 (6 geçersiz kılma) | UsageStatsInSample | 246 | 1-4. Seviyeleri kapsar |
+| **2. Temel** ⭐ | 68 | UsageStatsInSample | 90 | 1. Seviyeyi kapsar |
+| **3. Dengeli** | 54 | UsageStatsInSample | 144 | 1-2. Seviyeleri kapsar |
+| **4. Gelişmiş** | 76 (5 geçersiz kılma) | UsageStatsInSample | 215 | 1-3. Seviyeleri kapsar |
+| **5. Katı** | 41 (9 geçersiz kılma) | UsageStatsInSample | 247 | 1-4. Seviyeleri kapsar |
 
 **Temel, önerilen günlük kullanım katmanıdır (performans + temel gizlilik).** Bilinçli ödün: Temel, `NetworkPredictionOptions` ayarını boş bırakır; böylece DNS ön getirme, ön bağlantı ve sayfa ön işleme kullanılabilir ve kullanıcı tarafından değiştirilebilir kalır. Dengeli ve üzeri tüm katmanlar `NetworkPredictionOptions=2` değerini uygular (ağ öngörüsü yok).
 
 ## Seviyelere göre Politika Başvurusu
 
-> 246 kurumsal politikanın tamamı (artık eski olarak işaretlenmiş 2 HKCU anahtarı) aşağıda listelenmiştir — betik kaynağına bakmanıza gerek yok. Politikalar kayıt defteri kovanı ve sıkılaştırma seviyesine göre düzenlenmiştir.
+> 247 kurumsal politikanın tamamı (artık eski olarak işaretlenmiş 2 HKCU anahtarı) aşağıda listelenmiştir — betik kaynağına bakmanıza gerek yok. Politikalar kayıt defteri kovanı ve sıkılaştırma seviyesine göre düzenlenmiştir.
 
 ### HKCU — Kullanıcı Düzeyi Tercihleri (Tüm Seviyeler)
 
@@ -430,7 +439,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `BraveShieldsEnabledForUrls` | `@()` | MultiString | Kalkan zorlama listesi |
 | `EmailAliasesEnabled` | `0` | DWord | Anonim e-posta takma adları |
 
-### Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (65 Ek)
+### Temel Seviye — Önerilen Günlük Kullanım: Performans ve Temel Gizlilik (68 Ek)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
@@ -448,11 +457,14 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Şüpheli indirmelerin Google'a derin tarama için gönderilmesini önler |
 | `SafeBrowsingProtectionLevel` | `1` | DWord | Standart Safe Browsing koruması |
 | `PasswordProtectionWarningTrigger` | `1` | DWord | Korumalı parolanın izin verilmeyen sitede yeniden kullanımında uyarır |
-| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | WhatsApp Web ve Outlook bildirimlerine izin verir; Katı bu listeyi boşaltır |
+| `NotificationsAllowedForUrls` | `@("https://mail.google.com", "https://outlook.live.com", "https://outlook.office.com", "https://mail.proton.me", "https://mail.yahoo.com", "https://www.icloud.com", "https://app.fastmail.com", "https://mail.zoho.com", "https://web.whatsapp.com")` | MultiString | Listelenen e-posta, sohbet ve toplantı kaynaklarına bildirim izni verir, diğer tüm kaynaklar engelli kalır; Katı bu listeyi WhatsApp Web ile daraltır |
 | `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC olay günlükleri Google'a |
 | `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC metin günlükleri Google'a |
 | `AudioCaptureAllowed` | `0` | DWord | Mikrofon erişimi |
 | `VideoCaptureAllowed` | `0` | DWord | Kamera erişimi |
+| `AudioCaptureAllowedUrls` | `@("https://chatgpt.com", "https://claude.ai", "https://gemini.google.com", "https://chat.mistral.ai", "https://duck.ai", "https://lumo.proton.me", "https://www.perplexity.ai", "https://web.whatsapp.com", "https://teams.microsoft.com", "https://teams.cloud.microsoft", "https://meet.google.com", "https://app.zoom.us", "https://app.zoom.com", "https://web.webex.com")` | MultiString | Listelenen yapay zeka asistanı ve toplantı kaynaklarına mikrofon erişimi verir, diğer tüm kaynaklar engelli kalır |
+| `VideoCaptureAllowedUrls` | `@("https://web.whatsapp.com", "https://teams.microsoft.com", "https://teams.cloud.microsoft", "https://meet.google.com", "https://app.zoom.us", "https://app.zoom.com", "https://web.webex.com")` | MultiString | Listelenen toplantı kaynaklarına kamera erişimi verir, diğer tüm kaynaklar engelli kalır |
+| `ScreenCaptureAllowedByOrigins` | `@("https://web.whatsapp.com", "https://teams.microsoft.com", "https://teams.cloud.microsoft", "https://meet.google.com", "https://app.zoom.us", "https://app.zoom.com", "https://web.webex.com")` | MultiString | Listelenen toplantı kaynaklarına ekran yakalama izni verir, diğer tüm kaynaklar engelli kalır |
 | `BraveGlobalPrivacyControlEnabled` | `1` | DWord | GPC başlığı |
 | `DefaultWebUsbGuardSetting` | `2` | DWord | USB cihaz erişimi |
 | `DefaultWebBluetoothGuardSetting` | `2` | DWord | Bluetooth cihaz erişimi |
@@ -559,7 +571,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `ApplicationBoundEncryptionEnabled` | `1` | DWord | Uygulamaya bağlanmayan depolama anahtarları başkalarınca okunabilir |
 | `BuiltInDnsClientEnabled` | `1` | DWord | Yerleşik DNS istemcisi; üst seviyeler devralır |
 
-### Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (72 Toplam)
+### Gelişmiş Seviye — Dengeli + Gelişmiş Gizlilik (76 Toplam)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
@@ -582,6 +594,9 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | S/MIME yerel mesajlaşma ana bilgisayarı |
 | `NativeMessagingUserLevelHosts` | `1` | DWord | Kullanıcı düzeyi yerel mesajlaşma ana bilgisayarları |
 | `DnsOverHttpsMode` | `off` | String | Merkezi işletim sistemi/ağ DNS yönetimi için DoH'u kapatır (geçersiz kılma) |
+| `AudioCaptureAllowedUrls` | `@()` | MultiString | Devralınan mikrofon izin listesini temizler (geçersiz kılma) |
+| `VideoCaptureAllowedUrls` | `@()` | MultiString | Devralınan kamera izin listesini temizler (geçersiz kılma) |
+| `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Devralınan ekran yakalama izin listesini temizler (geçersiz kılma) |
 | `ShowHomeButton` | `0` | DWord | Ana sayfa düğmesi görünürlüğü |
 | `HideWebStoreIcon` | `1` | DWord | Web Mağazası simgesi |
 | `DefaultJavaScriptSetting` | `1` | DWord | Tüm sitelerin JavaScript çalıştırmasına izin verir |
@@ -636,7 +651,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `RestrictCoreSharingOnRenderer` | `1` | DWord | Oluşturucu belleği süreçler arası yan kanallara açıktır |
 | `EnableUnsafeSwiftShader` | `0` | DWord | Yazılım WebGL yedeği, desteği bitirilen SwiftShader riskini taşır |
 
-### Katı Seviye — Gelişmiş + Azami Gizlilik (34 Yeni Politika, 6 Geçersiz Kılma)
+### Katı Seviye — Gelişmiş + Azami Gizlilik (32 Yeni Politika, 9 Geçersiz Kılma)
 
 | Kayıt Defteri Anahtarı | Değer | Tür | Etki |
 | ------------------------ | ------- | ----- | ------ |
@@ -647,7 +662,8 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `CAHintCertificates` | `@()` | MultiString | İpucu sertifikaları yol inşasına yardım eder |
 | `CAPlatformIntegrationEnabled` | `1` | DWord | Platform sertifikaları güvenilmez hale gelir |
 | `DisableScreenshots` | `1` | DWord | Tarayıcı içi ekran görüntüsü açık kalır |
-| `VideoCaptureAllowedUrls` | `@()` | MultiString | Listelenen URL'ler kamera istemini atlar |
+| `VideoCaptureAllowedUrls` | `@("https://web.whatsapp.com")` | MultiString | Kamera izin listesini WhatsApp Web ile sınırlar (geçersiz kılma) |
+| `AudioCaptureAllowedUrls` | `@("https://web.whatsapp.com")` | MultiString | Mikrofon izin listesini WhatsApp Web ile sınırlar (geçersiz kılma) |
 | `TranslateEnabled` | `0` | DWord | Google'a çeviri için metin |
 | `DefaultFileSystemReadGuardSetting` | `2` | DWord | Dosya sistemi okuma |
 | `DefaultFileSystemWriteGuardSetting` | `2` | DWord | Dosya sistemi yazma |
@@ -669,7 +685,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `SpellCheckServiceEnabled` | `0` | DWord | Yazım denetimi ağ hizmeti |
 | `BrowserSignin` | `0` | DWord | Chrome giriş istemi |
 | `SyncDisabled` | `1` | DWord | Brave Sync |
-| `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Ekran yakalama izin listesi |
+| `ScreenCaptureAllowedByOrigins` | `@("https://web.whatsapp.com")` | MultiString | Ekran yakalama izin listesini WhatsApp Web ile sınırlar (geçersiz kılma) |
 | `SameOriginTabCaptureAllowedByOrigins` | `@()` | MultiString | Aynı köken sekme yakalama |
 | `TabCaptureAllowedByOrigins` | `@()` | MultiString | Sekme yakalama izin listesi |
 | `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Pencere yakalama izin listesi |
@@ -677,15 +693,7 @@ Brave Omega v3.6.0.0 için tam politika başvurusu — 5 kademeli ilerleyici kı
 | `LocalNetworkBlockedForUrls` | `@()` | MultiString | Yerel ağ yakalama engelleme listesi |
 | `DnsOverHttpsTemplates` | `https://one.one.one.one/dns-query https://dns.quad9.net/dns-query` | String | Katı DoH çözümleyicileri (Cloudflare birincil, Quad9 yedek) |
 
-> Gelişmiş profili merkezi işletim sistemi/ağ DNS yönetimi için `DnsOverHttpsMode` (`off`)
-> değerini geçersiz kılar ve `BuiltInDnsClientEnabled=1` değerini Dengeli'den devralır.
-> Katı profili ise
-> devralınan altı politikayı geçersiz kılar: `NotificationsAllowedForUrls` listesini
-> boşaltır, `PrinterTypeDenyList` listesini genişletir, `DnsOverHttpsMode` (`secure`,
-> `DnsOverHttpsTemplates` ile birlikte) uygular ve `ProtectedContentIdentifiersAllowed`
-> değerini `0` yapar; Gizli modu kapatır ve `DownloadRestrictions` değerini `1` yapar.
-> Gelişmiş ve Katı'daki yedi geçersiz kılma benzersiz toplamı 246'da (253 tanım) tutar.
-> `SafeBrowsingDeepScanningEnabled=0` Temel'de tanımlanır ve üst seviyelere devredilir.
+> Gelişmiş profili beş devralınan politikayı geçersiz kılar: merkezi işletim sistemi/ağ DNS yönetimi için `DnsOverHttpsMode` (`off`), `NotificationsAllowedForUrls` (WhatsApp Web ve Outlook) ve mikrofon, kamera ile ekran yakalama izin listelerini temizler. `BuiltInDnsClientEnabled=1` değerini Dengeli'den devralır. Katı profili dokuz devralınan politikayı geçersiz kılar: dört izin listesini WhatsApp Web ile sınırlar, `PrinterTypeDenyList` listesini genişletir, `DnsOverHttpsMode` (`secure`, `DnsOverHttpsTemplates` ile birlikte) uygular, `ProtectedContentIdentifiersAllowed` değerini `0` yapar, Gizli modu kapatır ve `DownloadRestrictions` değerini `1` yapar. Gelişmiş ve Katı'daki 14 geçersiz kılmayla benzersiz toplam 247 (261 tanım) olur. `SafeBrowsingDeepScanningEnabled=0` Temel'de tanımlanır ve üst seviyelere devredilir.
 
 ---
 
@@ -707,7 +715,7 @@ Brave Omega'yı çalıştırdıktan sonra tüm politikaları şu adreste doğrul
 brave://policy
 ```
 
-246 politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
+247 politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
 
 ---
 

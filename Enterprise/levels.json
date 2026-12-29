@@ -1,6 +1,6 @@
 {
   "generatedBy": "Scripts/Export-PolicyCatalog.ps1",
-  "generatedAtUtc": "2026-12-27T22:49:40Z",
+  "generatedAtUtc": "2026-12-28T17:50:21Z",
   "sourceScript": "Brave-Omega\\BraveOmega.ps1",
   "scriptVersion": "v3.6.0.0",
   "registryTargetHklm": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
@@ -14,17 +14,17 @@
   ],
   "perLevelIncremental": {
     "BraveOnly": 22,
-    "Essential": 65,
+    "Essential": 68,
     "Balanced": 54,
-    "Advanced": 72,
-    "Strict": 40
+    "Advanced": 76,
+    "Strict": 41
   },
   "cumulativeTotals": {
     "BraveOnly": 22,
-    "Essential": 87,
-    "Balanced": 141,
-    "Advanced": 212,
-    "Strict": 246
+    "Essential": 90,
+    "Balanced": 144,
+    "Advanced": 215,
+    "Strict": 247
   },
   "levels": {
     "BraveOnly": {
@@ -144,8 +144,8 @@
       ]
     },
     "Essential": {
-      "policyCount": 87,
-      "cumulativeCount": 87,
+      "policyCount": 90,
+      "cumulativeCount": 90,
       "policies": [
         {
           "name": "AdsSettingForIntrusiveAdsSites",
@@ -171,6 +171,26 @@
           "name": "AudioCaptureAllowed",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "AudioCaptureAllowedUrls",
+          "type": "MultiString",
+          "value": [
+            "https://chatgpt.com",
+            "https://claude.ai",
+            "https://gemini.google.com",
+            "https://chat.mistral.ai",
+            "https://duck.ai",
+            "https://lumo.proton.me",
+            "https://www.perplexity.ai",
+            "https://web.whatsapp.com",
+            "https://teams.microsoft.com",
+            "https://teams.cloud.microsoft",
+            "https://meet.google.com",
+            "https://app.zoom.us",
+            "https://app.zoom.com",
+            "https://web.webex.com"
+          ]
         },
         {
           "name": "AutofillGenAiSettings",
@@ -475,9 +495,15 @@
           "name": "NotificationsAllowedForUrls",
           "type": "MultiString",
           "value": [
-            "https://web.whatsapp.com",
+            "https://mail.google.com",
             "https://outlook.live.com",
-            "https://outlook.office.com"
+            "https://outlook.office.com",
+            "https://mail.proton.me",
+            "https://mail.yahoo.com",
+            "https://www.icloud.com",
+            "https://app.fastmail.com",
+            "https://mail.zoho.com",
+            "https://web.whatsapp.com"
           ]
         },
         {
@@ -531,6 +557,19 @@
           "value": 0
         },
         {
+          "name": "ScreenCaptureAllowedByOrigins",
+          "type": "MultiString",
+          "value": [
+            "https://web.whatsapp.com",
+            "https://teams.microsoft.com",
+            "https://teams.cloud.microsoft",
+            "https://meet.google.com",
+            "https://app.zoom.us",
+            "https://app.zoom.com",
+            "https://web.webex.com"
+          ]
+        },
+        {
           "name": "SearchSuggestEnabled",
           "type": "DWord",
           "value": 0
@@ -571,6 +610,19 @@
           "value": 0
         },
         {
+          "name": "VideoCaptureAllowedUrls",
+          "type": "MultiString",
+          "value": [
+            "https://web.whatsapp.com",
+            "https://teams.microsoft.com",
+            "https://teams.cloud.microsoft",
+            "https://meet.google.com",
+            "https://app.zoom.us",
+            "https://app.zoom.com",
+            "https://web.webex.com"
+          ]
+        },
+        {
           "name": "VoiceTypingSettings",
           "type": "DWord",
           "value": 2
@@ -593,8 +645,8 @@
       ]
     },
     "Balanced": {
-      "policyCount": 141,
-      "cumulativeCount": 141,
+      "policyCount": 144,
+      "cumulativeCount": 144,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -635,6 +687,26 @@
           "name": "AudioCaptureAllowed",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "AudioCaptureAllowedUrls",
+          "type": "MultiString",
+          "value": [
+            "https://chatgpt.com",
+            "https://claude.ai",
+            "https://gemini.google.com",
+            "https://chat.mistral.ai",
+            "https://duck.ai",
+            "https://lumo.proton.me",
+            "https://www.perplexity.ai",
+            "https://web.whatsapp.com",
+            "https://teams.microsoft.com",
+            "https://teams.cloud.microsoft",
+            "https://meet.google.com",
+            "https://app.zoom.us",
+            "https://app.zoom.com",
+            "https://web.webex.com"
+          ]
         },
         {
           "name": "AudioSandboxEnabled",
@@ -1077,9 +1149,15 @@
           "name": "NotificationsAllowedForUrls",
           "type": "MultiString",
           "value": [
-            "https://web.whatsapp.com",
+            "https://mail.google.com",
             "https://outlook.live.com",
-            "https://outlook.office.com"
+            "https://outlook.office.com",
+            "https://mail.proton.me",
+            "https://mail.yahoo.com",
+            "https://www.icloud.com",
+            "https://app.fastmail.com",
+            "https://mail.zoho.com",
+            "https://web.whatsapp.com"
           ]
         },
         {
@@ -1203,6 +1281,19 @@
           "value": 0
         },
         {
+          "name": "ScreenCaptureAllowedByOrigins",
+          "type": "MultiString",
+          "value": [
+            "https://web.whatsapp.com",
+            "https://teams.microsoft.com",
+            "https://teams.cloud.microsoft",
+            "https://meet.google.com",
+            "https://app.zoom.us",
+            "https://app.zoom.com",
+            "https://web.webex.com"
+          ]
+        },
+        {
           "name": "SearchSuggestEnabled",
           "type": "DWord",
           "value": 0
@@ -1278,6 +1369,19 @@
           "value": 0
         },
         {
+          "name": "VideoCaptureAllowedUrls",
+          "type": "MultiString",
+          "value": [
+            "https://web.whatsapp.com",
+            "https://teams.microsoft.com",
+            "https://teams.cloud.microsoft",
+            "https://meet.google.com",
+            "https://app.zoom.us",
+            "https://app.zoom.com",
+            "https://web.webex.com"
+          ]
+        },
+        {
           "name": "VoiceTypingSettings",
           "type": "DWord",
           "value": 2
@@ -1315,8 +1419,8 @@
       ]
     },
     "Advanced": {
-      "policyCount": 212,
-      "cumulativeCount": 212,
+      "policyCount": 215,
+      "cumulativeCount": 215,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -1377,6 +1481,11 @@
           "name": "AudioCaptureAllowed",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "AudioCaptureAllowedUrls",
+          "type": "MultiString",
+          "value": []
         },
         {
           "name": "AudioSandboxEnabled",
@@ -2291,6 +2400,11 @@
           "value": 0
         },
         {
+          "name": "ScreenCaptureAllowedByOrigins",
+          "type": "MultiString",
+          "value": []
+        },
+        {
           "name": "SearchContentSharingSettings",
           "type": "DWord",
           "value": 1
@@ -2403,6 +2517,11 @@
           "value": 0
         },
         {
+          "name": "VideoCaptureAllowedUrls",
+          "type": "MultiString",
+          "value": []
+        },
+        {
           "name": "VoiceTypingSettings",
           "type": "DWord",
           "value": 2
@@ -2445,8 +2564,8 @@
       ]
     },
     "Strict": {
-      "policyCount": 246,
-      "cumulativeCount": 246,
+      "policyCount": 247,
+      "cumulativeCount": 247,
       "policies": [
         {
           "name": "AccessCodeCastDeviceDuration",
@@ -2512,6 +2631,13 @@
           "name": "AudioCaptureAllowed",
           "type": "DWord",
           "value": 0
+        },
+        {
+          "name": "AudioCaptureAllowedUrls",
+          "type": "MultiString",
+          "value": [
+            "https://web.whatsapp.com"
+          ]
         },
         {
           "name": "AudioSandboxEnabled",
@@ -3290,7 +3416,9 @@
         {
           "name": "NotificationsAllowedForUrls",
           "type": "MultiString",
-          "value": []
+          "value": [
+            "https://web.whatsapp.com"
+          ]
         },
         {
           "name": "NTPCardsVisible",
@@ -3552,7 +3680,9 @@
         {
           "name": "ScreenCaptureAllowedByOrigins",
           "type": "MultiString",
-          "value": []
+          "value": [
+            "https://web.whatsapp.com"
+          ]
         },
         {
           "name": "SearchContentSharingSettings",
@@ -3694,7 +3824,9 @@
         {
           "name": "VideoCaptureAllowedUrls",
           "type": "MultiString",
-          "value": []
+          "value": [
+            "https://web.whatsapp.com"
+          ]
         },
         {
           "name": "VoiceTypingSettings",

@@ -22,14 +22,14 @@ Describe 'Linux managed-JSON renderer' -Tag 'Unit' {
         $r.ExitCode | Should -Not -Be 0 -Because 'an unknown browser has no profile and no policy directory'
     }
 
-    It 'renders 244 keys for brave Strict on linux' {
+    It 'renders 245 keys for brave Strict on linux' {
         $r = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'Strict', '--platform', 'linux')
         $r.ExitCode | Should -Be 0
         $json = $r.Output | ConvertFrom-Json
         $json.PSObject.Properties |
             Measure-Object | Select-Object -ExpandProperty Count |
-            Should -Be 244
-        @($json.NotificationsAllowedForUrls).Count | Should -BeExactly 0
+            Should -Be 245
+        @($json.NotificationsAllowedForUrls) | Should -BeExactly @('https://web.whatsapp.com')
     }
 
     It 'renders exactly the chromium-origin set for chrome' {
@@ -38,14 +38,20 @@ Describe 'Linux managed-JSON renderer' -Tag 'Unit' {
         $keys = @((($r.Output | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $_.Name }))
         $brave = @('BraveAIChatEnabled', 'TorDisabled', 'EmailAliasesEnabled', 'DefaultBraveAdblockSetting')
         foreach ($name in $brave) { $keys | Should -Not -Contain $name }
-        $keys.Count | Should -Be 215
+        $keys.Count | Should -Be 216
     }
 
     It 'prefers platform values per platform' {
         $expectedAllowed = @(
-            'https://web.whatsapp.com',
+            'https://mail.google.com',
             'https://outlook.live.com',
-            'https://outlook.office.com'
+            'https://outlook.office.com',
+            'https://mail.proton.me',
+            'https://mail.yahoo.com',
+            'https://www.icloud.com',
+            'https://app.fastmail.com',
+            'https://mail.zoho.com',
+            'https://web.whatsapp.com'
         )
         $lin = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'Balanced', '--platform', 'linux')
         $win = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'Balanced', '--platform', 'windows')
@@ -71,10 +77,35 @@ Describe 'Linux managed-JSON renderer' -Tag 'Unit' {
         $essentialResult = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'Essential', '--platform', 'linux')
         $essentialJson = $essentialResult.Output | ConvertFrom-Json
         @($essentialJson.NotificationsAllowedForUrls) | Should -BeExactly @(
+            'https://mail.google.com',
+            'https://outlook.live.com',
+            'https://outlook.office.com',
+            'https://mail.proton.me',
+            'https://mail.yahoo.com',
+            'https://www.icloud.com',
+            'https://app.fastmail.com',
+            'https://mail.zoho.com',
+            'https://web.whatsapp.com'
+        )
+        $advancedResult = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'Advanced', '--platform', 'linux')
+        $advancedResult.ExitCode | Should -Be 0
+        $advanced = $advancedResult.Output | ConvertFrom-Json
+        foreach ($name in @('AudioCaptureAllowedUrls', 'VideoCaptureAllowedUrls', 'ScreenCaptureAllowedByOrigins')) {
+            @($advanced.$name).Count | Should -BeExactly 0
+        }
+        @($advanced.NotificationsAllowedForUrls) | Should -BeExactly @(
             'https://web.whatsapp.com',
             'https://outlook.live.com',
             'https://outlook.office.com'
         )
+
+        $strictResult = Invoke-OmegaRenderer @('--browser', 'brave', '--tier', 'Strict', '--platform', 'linux')
+        $strictResult.ExitCode | Should -Be 0
+        $strict = $strictResult.Output | ConvertFrom-Json
+        @($strict.AudioCaptureAllowedUrls) | Should -BeExactly @('https://web.whatsapp.com')
+        @($strict.VideoCaptureAllowedUrls) | Should -BeExactly @('https://web.whatsapp.com')
+        @($strict.ScreenCaptureAllowedByOrigins) | Should -BeExactly @('https://web.whatsapp.com')
+        @($strict.NotificationsAllowedForUrls) | Should -BeExactly @('https://web.whatsapp.com')
     }
 
     It 'defaults to the linux platform' {

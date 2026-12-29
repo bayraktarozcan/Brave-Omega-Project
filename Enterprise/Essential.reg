@@ -79,6 +79,23 @@ Windows Registry Editor Version 5.00
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AlternativeBrowserParameters]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AlternativeBrowserParameters]
 
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AudioCaptureAllowedUrls]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\AudioCaptureAllowedUrls]
+"1"="https://chatgpt.com"
+"2"="https://claude.ai"
+"3"="https://gemini.google.com"
+"4"="https://chat.mistral.ai"
+"5"="https://duck.ai"
+"6"="https://lumo.proton.me"
+"7"="https://www.perplexity.ai"
+"8"="https://web.whatsapp.com"
+"9"="https://teams.microsoft.com"
+"10"="https://teams.cloud.microsoft"
+"11"="https://meet.google.com"
+"12"="https://app.zoom.us"
+"13"="https://app.zoom.com"
+"14"="https://web.webex.com"
+
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsDisabledForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\BraveShieldsDisabledForUrls]
 
@@ -113,9 +130,35 @@ Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\NotificationsAllowedForUrls]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\NotificationsAllowedForUrls]
-"1"="https://web.whatsapp.com"
+"1"="https://mail.google.com"
 "2"="https://outlook.live.com"
 "3"="https://outlook.office.com"
+"4"="https://mail.proton.me"
+"5"="https://mail.yahoo.com"
+"6"="https://www.icloud.com"
+"7"="https://app.fastmail.com"
+"8"="https://mail.zoho.com"
+"9"="https://web.whatsapp.com"
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ScreenCaptureAllowedByOrigins]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ScreenCaptureAllowedByOrigins]
+"1"="https://web.whatsapp.com"
+"2"="https://teams.microsoft.com"
+"3"="https://teams.cloud.microsoft"
+"4"="https://meet.google.com"
+"5"="https://app.zoom.us"
+"6"="https://app.zoom.com"
+"7"="https://web.webex.com"
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\VideoCaptureAllowedUrls]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\VideoCaptureAllowedUrls]
+"1"="https://web.whatsapp.com"
+"2"="https://teams.microsoft.com"
+"3"="https://teams.cloud.microsoft"
+"4"="https://meet.google.com"
+"5"="https://app.zoom.us"
+"6"="https://app.zoom.com"
+"7"="https://web.webex.com"
 
 [-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\WebRtcDiagnosticLogCollectionAllowedForOrigins]

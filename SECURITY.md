@@ -123,7 +123,7 @@ Brave Omega implements browser hardening through **three independent enforcement
 │  ↳ User-modifiable, provides fallback protection          │
 ├──────────────────────────────────────────────────────────┤
 │  TIER 2 — HKLM Enterprise Policy (ADMX)                  │
-│  ↳ 22–246 policies depending on hardening level          │
+│  ↳ 22–247 policies depending on hardening level          │
 │  ↳ Locked/gray in browser UI — user cannot override       │
 │  ↳ Requires Administrator privileges to write             │
 ├──────────────────────────────────────────────────────────┤
@@ -295,10 +295,10 @@ Brave Omega offers five progressive hardening tiers:
 | Level | Policies | Description | Usability Impact |
 |-------|----------|-------------|-----------------|
 | **Brave Only** | 22 | Disables Brave's integrated services and allows Incognito mode | None |
-| **Essential ⭐** | 87 (Brave Only + 65) | Recommended daily use; blocks clipboard site permission while trusted copy and paste remain available, keeps Standard Safe Browsing, password reuse warnings, and site-specific notification allowlist; disables Safe Browsing deep download scanning | Low |
-| **Balanced** | 141 (Essential + 54) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 | Low |
-| **Advanced** | 212 (Balanced + 71 new, 1 DNS override) | Enhanced privacy — sensors, imports, profiles; allows JavaScript by default; centralized DNS passthrough (`DnsOverHttpsMode=off`); inherits `BuiltInDnsClientEnabled=1` | Low |
-| **Strict** | 246 (Advanced + 34 new, 6 overrides) | Maximum privacy preservation; disables Incognito mode, blocks dangerous download types, and uses strict DoH with Cloudflare/Quad9 templates | Medium |
+| **Essential ⭐** | 90 (Brave Only + 68) | Recommended daily use; blocks clipboard site permission while trusted copy and paste remain available, keeps Standard Safe Browsing, password reuse warnings, and site-specific notification and media-capture allowlists; disables Safe Browsing deep download scanning | Low |
+| **Balanced** | 144 (Essential + 54) | Full security baseline with minor changes; enforces NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 | Low |
+| **Advanced** | 215 (Balanced + 71 new, 5 overrides) | Enhanced privacy — sensors, imports, profiles; allows JavaScript by default; centralized DNS passthrough (`DnsOverHttpsMode=off`); clears inherited media-capture allowlists and narrows notifications to WhatsApp Web and Outlook; inherits `BuiltInDnsClientEnabled=1` | Low |
+| **Strict** | 247 (Advanced + 32 new, 9 overrides) | Maximum privacy preservation; disables Incognito mode, blocks dangerous download types, narrows all four permission allowlists to WhatsApp Web, and uses strict DoH with Cloudflare/Quad9 templates | Medium |
 
 Each level cumulatively includes all policies from previous levels. See [README.md](README.md) for the complete policy reference.
 
@@ -423,7 +423,7 @@ Brave Omega, tarayıcı sıkılaştırmasını **üç bağımsız zorunlu kılma
 │  ↳ Kullanıcı tarafından değiştirilebilir, yedek koruma    │
 ├──────────────────────────────────────────────────────────┤
 │  KATMAN 2 — HKLM Kurumsal Politika (ADMX)                │
-│  ↳ Sıkılaştırma seviyesine bağlı olarak 22–246 politika   │
+│  ↳ Sıkılaştırma seviyesine bağlı olarak 22–247 politika   │
 │  ↳ Tarayıcı arayüzünde kilitli/gri — kullanıcı değiştiremez│
 │  ↳ Yazmak için Yönetici ayrıcalıkları gerekir            │
 ├──────────────────────────────────────────────────────────┤
@@ -597,10 +597,10 @@ Brave Omega beş kademeli sıkılaştırma seviyesi sunar:
 | Seviye | Politika Sayısı | Açıklama | Kullanım Etkisi |
 |--------|----------------|----------|----------------|
 | **Brave Yalnız** | 22 | Brave'in tümleşik hizmetlerini kapatır ve Gizli moda izin verir | Yok |
-| **Temel ⭐** | 87 (Brave Yalnız + 65) | Önerilen günlük kullanım; güvenilir kopyalama ve yapıştırma kullanılabilirken pano site iznini engeller, Standart Safe Browsing'i, parola yeniden kullanım uyarılarını ve site bildirim izin listesini korur; Safe Browsing derin indirme taramasını kapatır | Düşük |
-| **Dengeli** | 141 (Temel + 54) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 uygular | Düşük |
-| **Gelişmiş** | 212 (Dengeli + 71 yeni, 1 DNS geçersiz kılma) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller; JavaScript'e varsayılan izin; merkezi DNS yönlendirmesi (`DnsOverHttpsMode=off`); `BuiltInDnsClientEnabled=1` değerini devralır | Düşük |
-| **Katı** | 246 (Gelişmiş + 34 yeni, 6 geçersiz kılma) | Azami gizlilik koruması; Gizli modu kapatır, tehlikeli indirme türlerini engeller ve Cloudflare/Quad9 şablonlu katı DoH kullanır | Orta |
+| **Temel ⭐** | 90 (Brave Yalnız + 68) | Önerilen günlük kullanım; güvenilir kopyalama ve yapıştırma kullanılabilirken pano site iznini engeller, Standart Safe Browsing'i, parola yeniden kullanım uyarılarını ve siteye özel bildirim ile medya yakalama izin listelerini korur; Safe Browsing derin indirme taramasını kapatır | Düşük |
+| **Dengeli** | 144 (Temel + 54) | Tam güvenlik temeli, küçük değişiklikler; NetworkPredictionOptions=2, BuiltInDnsClientEnabled=1, QuicAllowed=1 uygular | Düşük |
+| **Gelişmiş** | 215 (Dengeli + 71 yeni, 5 geçersiz kılma) | Gelişmiş gizlilik — sensörler, içe aktarmalar, profiller; JavaScript'e varsayılan izin; merkezi DNS yönlendirmesi (`DnsOverHttpsMode=off`); devralınan medya yakalama izin listelerini temizler ve bildirimleri WhatsApp Web ile Outlook'a daraltır; `BuiltInDnsClientEnabled=1` değerini devralır | Düşük |
+| **Katı** | 247 (Gelişmiş + 32 yeni, 9 geçersiz kılma) | Azami gizlilik koruması; Gizli modu kapatır, tehlikeli indirme türlerini engeller, dört izin listesini WhatsApp Web ile sınırlar ve Cloudflare/Quad9 şablonlu katı DoH kullanır | Orta |
 
 Her seviye, önceki seviyelerdeki tüm politikaları kümülatif olarak içerir. Tam politika referansı için [README.md](README.md) dosyasına bakın.
 

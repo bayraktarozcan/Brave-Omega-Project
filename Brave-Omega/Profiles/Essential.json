@@ -103,9 +103,37 @@
                          "name":  "NotificationsAllowedForUrls",
                          "type":  "MultiString",
                          "value":  [
-                                       "https://web.whatsapp.com",
+                                       "https://mail.google.com",
                                        "https://outlook.live.com",
-                                       "https://outlook.office.com"
+                                       "https://outlook.office.com",
+                                       "https://mail.proton.me",
+                                       "https://mail.yahoo.com",
+                                       "https://www.icloud.com",
+                                       "https://app.fastmail.com",
+                                       "https://mail.zoho.com",
+                                       "https://web.whatsapp.com"
+                                   ],
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "AudioCaptureAllowedUrls",
+                         "type":  "MultiString",
+                         "value":  [
+                                       "https://chatgpt.com",
+                                       "https://claude.ai",
+                                       "https://gemini.google.com",
+                                       "https://chat.mistral.ai",
+                                       "https://duck.ai",
+                                       "https://lumo.proton.me",
+                                       "https://www.perplexity.ai",
+                                       "https://web.whatsapp.com",
+                                       "https://teams.microsoft.com",
+                                       "https://teams.cloud.microsoft",
+                                       "https://meet.google.com",
+                                       "https://app.zoom.us",
+                                       "https://app.zoom.com",
+                                       "https://web.webex.com"
                                    ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
@@ -135,6 +163,21 @@
                          "name":  "VideoCaptureAllowed",
                          "type":  "DWord",
                          "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "VideoCaptureAllowedUrls",
+                         "type":  "MultiString",
+                         "value":  [
+                                       "https://web.whatsapp.com",
+                                       "https://teams.microsoft.com",
+                                       "https://teams.cloud.microsoft",
+                                       "https://meet.google.com",
+                                       "https://app.zoom.us",
+                                       "https://app.zoom.com",
+                                       "https://web.webex.com"
+                                   ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      },
@@ -214,6 +257,21 @@
                          "name":  "ScreenCaptureAllowed",
                          "type":  "DWord",
                          "value":  0,
+                         "origin":  "chromium",
+                         "platforms":  ["windows", "linux"]
+                     },
+                     {
+                         "name":  "ScreenCaptureAllowedByOrigins",
+                         "type":  "MultiString",
+                         "value":  [
+                                       "https://web.whatsapp.com",
+                                       "https://teams.microsoft.com",
+                                       "https://teams.cloud.microsoft",
+                                       "https://meet.google.com",
+                                       "https://app.zoom.us",
+                                       "https://app.zoom.com",
+                                       "https://web.webex.com"
+                                   ],
                          "origin":  "chromium",
                          "platforms":  ["windows", "linux"]
                      },
