@@ -602,6 +602,7 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | Native messaging host allowlist |
 | `NativeMessagingUserLevelHosts` | `1` | DWord | User-level native messaging hosts |
 | `DnsOverHttpsMode` | `off` | String | Disables DoH for centralized OS/network DNS management (override) |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Narrows the notification allowlist to WhatsApp Web and Outlook (override) |
 | `AudioCaptureAllowedUrls` | `@()` | MultiString | Clears inherited microphone allowlist (override) |
 | `VideoCaptureAllowedUrls` | `@()` | MultiString | Clears inherited camera allowlist (override) |
 | `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Clears inherited screen-capture allowlist (override) |
@@ -671,6 +672,8 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `CAPlatformIntegrationEnabled` | `1` | DWord | Platform certificates stop being trusted |
 | `DisableScreenshots` | `1` | DWord | In-browser screenshots stay available |
 | `VideoCaptureAllowedUrls` | `@("https://web.whatsapp.com")` | MultiString | Narrows the camera allowlist to WhatsApp Web (override) |
+| `AudioCaptureAllowedUrls` | `@("https://web.whatsapp.com")` | MultiString | Narrows the microphone allowlist to WhatsApp Web (override) |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | Narrows the notification allowlist to WhatsApp Web (override) |
 | `TranslateEnabled` | `0` | DWord | Text to Google for translation |
 | `DefaultFileSystemReadGuardSetting` | `2` | DWord | File system read |
 | `DefaultFileSystemWriteGuardSetting` | `2` | DWord | File system write |
@@ -681,8 +684,10 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `DefaultBraveRemember1PStorageSetting` | `2` | DWord | First-party storage |
 | `IncognitoModeAvailability` | `1` | DWord | Incognito mode |
 | `DownloadRestrictions` | `1` | DWord | Blocks malicious downloads and dangerous file types |
+| `ProtectedContentIdentifiersAllowed` | `0` | DWord | Disables protected content identifiers (override) |
 | `TaskManagerEndProcessEnabled` | `0` | DWord | Task Manager |
 | `PrintingEnabled` | `0` | DWord | Print function |
+| `PrinterTypeDenyList` | `local, cloud, extension, pdf` | MultiString | Blocks every printer destination (override) |
 | `DisablePrintPreview` | `1` | DWord | Print preview |
 | `DeveloperToolsAvailability` | `2` | DWord | Developer Tools |
 | `BrowsingDataLifetime` | `{"data_types"=@(…);"time_to_live…"=24}` | String | Auto-clear browsing data |
@@ -698,6 +703,7 @@ Adds the security baseline and takes over `NetworkPredictionOptions=2`, which fo
 | `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Window capture allowlist |
 | `LocalNetworkAllowedForUrls` | `@()` | MultiString | Local network capture allowlist |
 | `LocalNetworkBlockedForUrls` | `@()` | MultiString | Local network capture blocklist |
+| `DnsOverHttpsMode` | `secure` | String | Enforces encrypted DNS (override) |
 | `DnsOverHttpsTemplates` | `https://one.one.one.one/dns-query https://dns.quad9.net/dns-query` | String | Strict DoH resolvers (Cloudflare primary, Quad9 fallback) |
 
 > The Advanced profile overrides five inherited policies: `DnsOverHttpsMode`
@@ -1475,6 +1481,7 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `NativeMessagingAllowlist` | `com.microsoft.outlook.smime.chromenativeapp` | MultiString | S/MIME yerel mesajlaşma ana bilgisayarı |
 | `NativeMessagingUserLevelHosts` | `1` | DWord | Kullanıcı düzeyi yerel mesajlaşma ana bilgisayarları |
 | `DnsOverHttpsMode` | `off` | String | Merkezi işletim sistemi/ağ DNS yönetimi için DoH'u kapatır (geçersiz kılma) |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")` | MultiString | Bildirim listesini WhatsApp Web ve Outlook ile sınırlar (geçersiz kılma) |
 | `AudioCaptureAllowedUrls` | `@()` | MultiString | Devralınan mikrofon izin listesini temizler (geçersiz kılma) |
 | `VideoCaptureAllowedUrls` | `@()` | MultiString | Devralınan kamera izin listesini temizler (geçersiz kılma) |
 | `ScreenCaptureAllowedByOrigins` | `@()` | MultiString | Devralınan ekran yakalama izin listesini temizler (geçersiz kılma) |
@@ -1544,6 +1551,8 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `CAPlatformIntegrationEnabled` | `1` | DWord | Platform sertifikaları güvenilmez hale gelir |
 | `DisableScreenshots` | `1` | DWord | Tarayıcı içi ekran görüntüsü açık kalır |
 | `VideoCaptureAllowedUrls` | `@("https://web.whatsapp.com")` | MultiString | Kamera izin listesini WhatsApp Web ile sınırlar (geçersiz kılma) |
+| `AudioCaptureAllowedUrls` | `@("https://web.whatsapp.com")` | MultiString | Mikrofon izin listesini WhatsApp Web ile sınırlar (geçersiz kılma) |
+| `NotificationsAllowedForUrls` | `@("https://web.whatsapp.com")` | MultiString | Bildirim listesini yalnızca WhatsApp Web'e sınırlar (geçersiz kılma) |
 | `TranslateEnabled` | `0` | DWord | Google'a çeviri için metin |
 | `DefaultFileSystemReadGuardSetting` | `2` | DWord | Dosya sistemi okuma |
 | `DefaultFileSystemWriteGuardSetting` | `2` | DWord | Dosya sistemi yazma |
@@ -1554,8 +1563,10 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `DefaultBraveRemember1PStorageSetting` | `2` | DWord | Birinci taraf depolama |
 | `IncognitoModeAvailability` | `1` | DWord | Gizli mod |
 | `DownloadRestrictions` | `1` | DWord | Kötü amaçlı indirmeleri ve tehlikeli dosya türlerini engeller |
+| `ProtectedContentIdentifiersAllowed` | `0` | DWord | Korumalı içerik tanımlayıcılarını kapatır (geçersiz kılma) |
 | `TaskManagerEndProcessEnabled` | `0` | DWord | Görev Yöneticisi |
 | `PrintingEnabled` | `0` | DWord | Yazdırma işlevi |
+| `PrinterTypeDenyList` | `local, cloud, extension, pdf` | MultiString | Tüm yazıcı hedeflerini engeller (geçersiz kılma) |
 | `DisablePrintPreview` | `1` | DWord | Yazdırma önizleme |
 | `DeveloperToolsAvailability` | `2` | DWord | Geliştirici araçları |
 | `BrowsingDataLifetime` | `{"data_types"=@(…);"time_to_live…"=24}` | String | Otomatik gezinti verisi temizleme |
@@ -1571,6 +1582,7 @@ Güvenlik taban çizgisini ekler ve `NetworkPredictionOptions=2` değerini devra
 | `WindowCaptureAllowedByOrigins` | `@()` | MultiString | Pencere yakalama izin listesi |
 | `LocalNetworkAllowedForUrls` | `@()` | MultiString | Yerel ağ yakalama izin listesi |
 | `LocalNetworkBlockedForUrls` | `@()` | MultiString | Yerel ağ yakalama engelleme listesi |
+| `DnsOverHttpsMode` | `secure` | String | Şifreli DNS'i zorunlu kılar (geçersiz kılma) |
 | `DnsOverHttpsTemplates` | `https://one.one.one.one/dns-query https://dns.quad9.net/dns-query` | String | Katı DoH çözümleyicileri (Cloudflare birincil, Quad9 yedek) |
 
 > Gelişmiş profili beş devralınan politikayı geçersiz kılar: merkezi işletim sistemi/ağ DNS yönetimi için `DnsOverHttpsMode` (`off`), `NotificationsAllowedForUrls` (WhatsApp Web ve Outlook) ve mikrofon, kamera ile ekran yakalama izin listelerini temizler. `BuiltInDnsClientEnabled=1` değerini Dengeli'den devralır. Katı profili dokuz devralınan politikayı geçersiz kılar: dört izin listesini WhatsApp Web ile sınırlar, `PrinterTypeDenyList` listesini genişletir, `DnsOverHttpsMode` (`secure`, `DnsOverHttpsTemplates` ile birlikte) uygular, `ProtectedContentIdentifiersAllowed` değerini `0` yapar, Gizli modu kapatır ve `DownloadRestrictions` değerini `1` yapar. Gelişmiş ve Katı'daki 14 geçersiz kılmayla benzersiz toplam 247 (261 tanım) olur.

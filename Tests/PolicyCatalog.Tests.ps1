@@ -498,26 +498,50 @@ Describe "Checked-In Artifact Cross-Check" -Tag "Integration" {
             'https://web.whatsapp.com'
         )
 
-        # Bilingual documents carry one row per language half; the landing page
-        # carries the single Turkish current-state row. Pin the exact row count
-        # (and uniqueness) so deleting one language half cannot hide behind the
-        # other, then require the exact rendered allowlist so an extra origin
-        # cannot slip in beside the valid ones.
-        $documents = [ordered]@{
+        # Bilingual documents carry one row per language half for the Essential
+        # base list and for each tier override; the landing page carries the
+        # single Turkish base row in plain text (override rows use HTML entities).
+        # Pin the exact row count and uniqueness per shape so deleting one
+        # language half cannot hide behind the other, then require the exact
+        # rendered allowlist so an extra origin cannot slip in beside valid ones.
+        $baseDocuments = [ordered]@{
             'README.md'                          = 2
             'Wiki/Policy-Reference.md'           = 2
             'Brave-Omega/Docs/Policy-Catalog.md' = 2
             'index.html'                         = 1
         }
+        $overrideDocuments = [ordered]@{
+            'README.md'                = 2
+            'Wiki/Policy-Reference.md' = 2
+        }
         $expectedList = '@("' + ($allowlist -join '", "') + '")'
-        foreach ($document in $documents.Keys) {
-            $expectedRows = $documents[$document]
+        $expectedAdvancedList = '@("https://web.whatsapp.com", "https://outlook.live.com", "https://outlook.office.com")'
+        $expectedStrictList = '@("https://web.whatsapp.com")'
+        foreach ($document in $baseDocuments.Keys) {
+            $expectedRows = $baseDocuments[$document]
             $rows = @(Get-Content -LiteralPath (Join-Path $ProjectRoot $document) -Encoding UTF8 |
-                Where-Object { $_ -match 'NotificationsAllowedForUrls' -and $_ -match 'whatsapp\.com|outlook\.(live|office)\.com' })
-            @($rows).Count | Should -BeExactly $expectedRows -Because "$document must keep one notification row per documented language"
+                Where-Object { $_ -match 'NotificationsAllowedForUrls' -and $_ -match 'mail\.google\.com' })
+            @($rows).Count | Should -BeExactly $expectedRows -Because "$document must keep one Essential notification row per documented language"
             @($rows | Sort-Object -Unique).Count | Should -BeExactly $expectedRows -Because "$document must not repeat one language half in place of the other"
             foreach ($row in $rows) {
-                $row.Contains($expectedList) | Should -BeTrue -Because "$document must show the exact notification allowlist"
+                $row.Contains($expectedList) | Should -BeTrue -Because "$document must show the exact Essential notification allowlist"
+            }
+        }
+        foreach ($document in $overrideDocuments.Keys) {
+            $expectedRows = $overrideDocuments[$document]
+            $advancedRows = @(Get-Content -LiteralPath (Join-Path $ProjectRoot $document) -Encoding UTF8 |
+                Where-Object { $_ -match 'NotificationsAllowedForUrls' -and $_ -match 'outlook\.live\.com' -and $_ -notmatch 'mail\.google\.com' })
+            @($advancedRows).Count | Should -BeExactly $expectedRows -Because "$document must keep one Advanced notification override per documented language"
+            @($advancedRows | Sort-Object -Unique).Count | Should -BeExactly $expectedRows -Because "$document must not repeat one language half in place of the other"
+            foreach ($row in $advancedRows) {
+                $row.Contains($expectedAdvancedList) | Should -BeTrue -Because "$document must show the exact Advanced notification allowlist"
+            }
+            $strictRows = @(Get-Content -LiteralPath (Join-Path $ProjectRoot $document) -Encoding UTF8 |
+                Where-Object { $_ -match 'NotificationsAllowedForUrls' -and $_ -match 'web\.whatsapp\.com' -and $_ -notmatch 'outlook\.' -and $_ -notmatch 'mail\.google\.com' })
+            @($strictRows).Count | Should -BeExactly $expectedRows -Because "$document must keep one Strict notification override per documented language"
+            @($strictRows | Sort-Object -Unique).Count | Should -BeExactly $expectedRows -Because "$document must not repeat one language half in place of the other"
+            foreach ($row in $strictRows) {
+                $row.Contains($expectedStrictList) | Should -BeTrue -Because "$document must show the exact Strict notification allowlist"
             }
         }
 

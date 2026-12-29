@@ -340,7 +340,7 @@ Maximum privacy. Disables translation, file system, JIT, cookies, printing, down
 | macOS | _(planned)_ | Brave-only tier via `defaults write` |
 | Linux | `Install-OmegaLinux.sh` | Brave-only tier via Chromium policy JSON |
 
-All 23 BraveOnly policies are also applied on Linux through the managed JSON installer; macOS support is planned. Windows seals policies in HKLM and anchors them to the Omaha GUID. Two policies are Windows-only (`ProtectedContentIdentifiersAllowed`, `RestrictCoreSharingOnRenderer`), so Linux `brave`/`Strict` renders 244 policies and `chrome`/`Strict` renders 215.
+All 23 BraveOnly policies are also applied on Linux through the managed JSON installer; macOS support is planned. Windows seals policies in HKLM and anchors them to the Omaha GUID. Two policies are Windows-only (`ProtectedContentIdentifiersAllowed`, `RestrictCoreSharingOnRenderer`), so Linux `brave`/`Strict` renders 245 policies and `chrome`/`Strict` renders 216.
 
 ---
 
@@ -675,4 +675,4 @@ Azami gizlilik. Çeviri, dosya sistemi, JIT, çerezler, yazdırma, indirmeler, g
 | macOS | _(planlandı)_ | Yalnızca Brave Yalnız katmanı, `defaults write` ile |
 | Linux | `Install-OmegaLinux.sh` | Yalnızca Brave Yalnız katmanı, Chromium politika JSON'u ile |
 
-23 Brave Yalnız politikasının tamamı yönetilen JSON kurucusu aracılığıyla Linux'ta da uygulanır; macOS desteği planlanmaktadır. Windows, politikaları HKLM'de mühürler ve Omaha GUID'ine bağlar. İki politika yalnızca Windows içindir (`ProtectedContentIdentifiersAllowed`, `RestrictCoreSharingOnRenderer`); bu nedenle Linux `brave`/`Strict` 244, `chrome`/`Strict` 215 politika üretir.
+23 Brave Yalnız politikasının tamamı yönetilen JSON kurucusu aracılığıyla Linux'ta da uygulanır; macOS desteği planlanmaktadır. Windows, politikaları HKLM'de mühürler ve Omaha GUID'ine bağlar. İki politika yalnızca Windows içindir (`ProtectedContentIdentifiersAllowed`, `RestrictCoreSharingOnRenderer`); bu nedenle Linux `brave`/`Strict` 245, `chrome`/`Strict` 216 politika üretir.
