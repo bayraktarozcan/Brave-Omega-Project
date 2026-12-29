@@ -16,6 +16,8 @@ on:
   schedule:
     - cron: "0 9 * * 1"
   workflow_dispatch:
+  pull_request:
+    types: [closed]
 
 concurrency:
   group: admx-refresh
@@ -26,12 +28,45 @@ permissions:
   pull-requests: write
 
 jobs:
+  cleanup:
+    name: Delete merged refresh branch
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'chore/admx-')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete head branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api -X DELETE "repos/${REPO}/git/refs/heads/${BRANCH//\//%2F}"
+
   refresh:
     name: Refresh Brave ADMX snapshot
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
         uses: actions/checkout@main
+
+      - name: Delete merged ADMX refresh branches
+        env:
+          GH_TOKEN: ${{ secrets.ADMX_REFRESH_TOKEN || secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r ref; do
+            [ -n "$ref" ] || continue
+            branch="${ref#refs/heads/}"
+            merged=$(gh pr list --repo "$REPO" --state merged --head "$branch" --json number --jq 'length')
+            if [ "$merged" -gt 0 ]; then
+              gh api -X DELETE "repos/${REPO}/git/refs/heads/${branch//\//%2F}"
+              echo "Deleted merged branch ${branch}."
+            fi
+          done < <(git ls-remote --heads origin 'refs/heads/chore/admx-*' | awk '{print $2}')
 
       - name: Probe and apply the vendor template refresh
         id: refresh
@@ -77,7 +112,7 @@ jobs:
             if [ -n "$PR_NUMBER" ]; then
               ARMED=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json autoMergeRequest --jq 'if .autoMergeRequest then "armed" else "none" end')
               if [ "$ARMED" = "none" ]; then
-                gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash --delete-branch || merge_arm_failed=1
+                gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash || merge_arm_failed=1
               else
                 echo "Pull request #${PR_NUMBER} already has auto-merge armed."
               fi
